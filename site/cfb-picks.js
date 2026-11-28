@@ -342,6 +342,8 @@
     } finally { L.busy = false; }
     if ((location.hash || "").startsWith("#/cfb/picks")) rerender();
   }
+  // coming back to a hidden tab refreshes right away instead of waiting for the next 30 s tick (same as the NFL side)
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && (location.hash || "").startsWith("#/cfb/picks") && ready()) poll(); });
   function startPolling() {
     if (P.timer) return;
     P.timer = setInterval(() => {
