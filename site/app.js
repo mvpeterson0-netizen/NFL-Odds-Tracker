@@ -1163,9 +1163,15 @@ async function status() {
   };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkVer(); });
   // Pick up new lines / snapshots / stats without a manual reload: check for new site data every 5 minutes.
+  // A tiny stamp (data/stamp.txt, the build time) is checked first; the full data file (~1 MB) is downloaded only when it differs.
+  // If the stamp can't be read, the data file is downloaded as before.
   setInterval(async () => {
     checkVer();
     try {
+      try {
+        const st = await fetch(`data/stamp.txt?t=${Date.now()}`, { cache: "no-store" });
+        if (st.ok && (await st.text()).trim() === D.generated_utc) return; // nothing new
+      } catch { /* no stamp: fall through to the full download */ }
       const r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
       if (!r.ok) return;
       const nd = await r.json();

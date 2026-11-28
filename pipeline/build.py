@@ -926,6 +926,8 @@ def build(log):
     from .challenger_theses import weekly_rollup
     out['research_theses'] = weekly_rollup(diagnostics=out['challenger_diagnostics'])
     write_json(OUT_PATH, out, compact=True)
+    # tiny "data changed" stamp: the app checks this every 5 minutes and downloads data.json only when it differs
+    (OUT_PATH.parent / "stamp.txt").write_text(out["generated_utc"] + "\n", encoding="utf-8")
     log.append(f"build: {len(players)} players ({n_extra} extra, with lines but not slotted), {len(slots)} slot rows, {len(leads)} leads, "
                f"{len(unmatched)} unmatched lines, {d.unmapped_snaps} unmapped snap rows")
     return out
