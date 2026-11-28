@@ -567,13 +567,12 @@
     if (PK()) PK().prepare(C.games.filter((g) => g.week === cw && g.status === "scheduled").map((g) => g.game_id));
     let h = `<div class="sg-ttl"><h2 class="gsec">Signals${SG.fwd ? ` <span class="muted small" style="font-weight:600">· since freeze</span>` : ""}</h2></div>
       <div class="mtabs"><button class="gchip ${SG.fwd ? "" : "on"}" data-csgfwd="0"><b>Season</b></button><button class="gchip ${SG.fwd ? "on" : ""}" data-csgfwd="1"><b>Since freeze</b></button></div>
-      <p class="muted small">From the 2026-11-27 CFB study: "big game, line raised, now Under" and the QB line-move fade. Tap a tile for its players; the small buttons pick the version. Week ${cw} is the current week.</p>${PK() ? PK().slot(sgPool()) : ""}`;
+      <p class="muted small">From the 2026-11-27 CFB study: "big game, line raised, now Under" and the QB line-move fade. Tap a tile for its players; the small buttons pick the version. Week ${cw} is the current week.</p>`;
     const rows = [SGT.slice(0, 2), SGT.slice(2)];
-    for (const row of rows) {
-      h += `<div class="sg-grid">${row.map(sgTile).join("")}</div>`;
-      const sel = row.find((t) => t.id === SG.sel);
-      if (sel) h += sgPanel(sel);
-    }
+    for (const row of rows) h += `<div class="sg-grid">${row.map(sgTile).join("")}</div>`;
+    h += PK() ? PK().slot(sgPool()) : ""; // Select all / the one FanDuel button sit under the tiles, above the player lists
+    const sel = SGT.find((t) => t.id === SG.sel);
+    if (sel) h += sgPanel(sel);
     if (!SG.sel) { // every player who fits any version this week, most signals first; completed games listed after
       const m = new Map();
       for (const t of SGT) for (const o of t.opts) for (const b of sgThisWk(t, o.v)) {
