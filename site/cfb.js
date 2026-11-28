@@ -499,6 +499,8 @@
     return { s, by, bets: bs };
   }
   const sgThisWk = (t, v) => sgBets(t, v).filter((b) => b.r.wk === sgCurWk());
+  // already in My picks and the game isn't final yet: kept off the Signals lists (it lives on the Picks tab); once final it shows under Completed
+  const sgHidden = (b) => b.r.g.status !== "final" && !!(PK() && PK().picked(b.r, b.side === "over" ? "o" : "u"));
   function sgSpark(by, band) {
     const pts = []; let W = 0, U = 0;
     for (const { w, list } of by) { const s = tally(list); U += s.U; W += s.n; pts.push({ w, n: s.n, roi: s.n ? s.roi : null, cum: W ? (100 * U) / W : null }); }
@@ -545,13 +547,13 @@
   // keys "Select all" checks: every upcoming player on screen (the open tile's version, else every tile and version), by game|market|player|side
   function sgPool() {
     const keys = [];
-    for (const t of SGT) { if (SG.sel && t.id !== SG.sel) continue; for (const o of SG.sel ? [sgOpt(t)] : t.opts) for (const b of sgThisWk(t, o.v)) if (b.r.g.status !== "final") keys.push(`${b.r.g.game_id}|${b.r.mk.id}|${b.r.key}|${b.side === "over" ? "o" : "u"}`); }
+    for (const t of SGT) { if (SG.sel && t.id !== SG.sel) continue; for (const o of SG.sel ? [sgOpt(t)] : t.opts) for (const b of sgThisWk(t, o.v)) if (b.r.g.status !== "final" && !sgHidden(b)) keys.push(`${b.r.g.game_id}|${b.r.mk.id}|${b.r.key}|${b.side === "over" ? "o" : "u"}`); }
     return keys;
   }
   const SG_SHORT = { bigbeat: "Beat", jump: "Jump", qbfade: "QB Fade" };
   const sgChip = (t, o) => `<span class="chip" role="button" tabindex="0" data-csgopt="${t.id}:${o.v}">${esc(SG_SHORT[t.id])} · ${esc(o.tg)}</span>`;
   function sgPanel(t) {
-    const o = sgOpt(t), st = sgRec(t), now = sgThisWk(t), up = now.filter((b) => b.r.g.status !== "final"), done = now.filter((b) => b.r.g.status === "final");
+    const o = sgOpt(t), st = sgRec(t), now = sgThisWk(t), up = now.filter((b) => b.r.g.status !== "final" && !sgHidden(b)), done = now.filter((b) => b.r.g.status === "final");
     const d = o.disc, ds = `${d.rec}, ${d.roi > 0 ? "+" : ""}${d.roi}% ROI, 95% interval ${d.lo > 0 ? "+" : ""}${d.lo}% to +${d.hi}%`;
     let h = `<div class="panel sg-pan"><div class="body"><p><b>${esc(t.tile)} · ${esc(o.lbl)}</b> <a href="#" data-csig-clear class="small" style="float:right">Clear</a></p>
       <p class="small">${esc(o.def)}</p>
@@ -571,6 +573,8 @@
     const rows = [SGT.slice(0, 2), SGT.slice(2)];
     for (const row of rows) h += `<div class="sg-grid">${row.map(sgTile).join("")}</div>`;
     h += PK() ? PK().slot(sgPool()) : ""; // Select all / the one FanDuel button sit under the tiles, above the player lists
+    const hid = new Set(); for (const t of SGT) for (const o of t.opts) for (const b of sgThisWk(t, o.v)) if (sgHidden(b)) hid.add(`${b.r.g.game_id}|${b.r.mk.id}|${b.r.key}|${b.side}`);
+    if (hid.size) h += `<p class="muted small">${hid.size} pick${hid.size === 1 ? "" : "s"} already in My picks ${hid.size === 1 ? "is" : "are"} hidden here until the game is final.</p>`;
     const sel = SGT.find((t) => t.id === SG.sel);
     if (sel) h += sgPanel(sel);
     if (!SG.sel) { // every player who fits any version this week, most signals first; completed games listed after
@@ -580,7 +584,7 @@
         const e = m.get(k) || m.set(k, { b, tags: [] }).get(k); e.tags.push(sgChip(t, o));
       }
       const all = [...m.values()].sort((a, b) => b.tags.length - a.tags.length || a.b.r.g.kickoff.localeCompare(b.b.r.g.kickoff) || a.b.r.name.localeCompare(b.b.r.name));
-      const up = all.filter((e) => e.b.r.g.status !== "final"), done = all.filter((e) => e.b.r.g.status === "final");
+      const up = all.filter((e) => e.b.r.g.status !== "final" && !sgHidden(e.b)), done = all.filter((e) => e.b.r.g.status === "final");
       const PAGE = 25, pages = Math.max(1, Math.ceil(up.length / PAGE)), pg = Math.min(Math.max(SG.pg || 0, 0), pages - 1); SG.pg = pg;
       h += `<h3 class="sg-sec">Players hitting the most signals (${up.length})</h3>` + (up.length ? `<div class="panel rlist">${up.slice(pg * PAGE, pg * PAGE + PAGE).map((e) => sgRow(e.b, e.tags.join(""))).join("")}</div>` +
         (pages > 1 ? `<div class="rl-pager small"><button type="button" class="linkbtn" data-csgpg="-1" ${pg === 0 ? "disabled" : ""}>‹ Prev</button><span class="muted">Page ${pg + 1} of ${pages} · ${pg * PAGE + 1}–${Math.min(up.length, pg * PAGE + PAGE)} of ${up.length}</span><button type="button" class="linkbtn" data-csgpg="1" ${pg === pages - 1 ? "disabled" : ""}>Next ›</button></div>` : "")
