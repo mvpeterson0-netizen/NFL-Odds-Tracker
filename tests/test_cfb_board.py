@@ -22,8 +22,8 @@ NAMES = ["Test Player", "Tést Plàyer", "Test Player Jr.", "T.J. Sample", "TJ S
 STAMPS = ["2026-11-01T17:00:00+00:00", "2026-11-01T18:30:00+00:00", "2026-11-02T01:05:00+00:00", "2026-11-02T01:05:00+00:00"]
 
 
-def js_rows(games, lines):
-    p = subprocess.run(["node", str(HELPER)], input=json.dumps({"games": games, "lines": lines}),
+def js_rows(games, lines, board=None):
+    p = subprocess.run(["node", str(HELPER)], input=json.dumps({"games": games, "lines": lines, "board": board or []}),
                        capture_output=True, text=True, check=True)
     return json.loads(p.stdout)
 
@@ -95,7 +95,14 @@ class BuildTests(unittest.TestCase):
                               rnd.choice(BOOKS), rnd.choice(MARKETS), rnd.choice(NAMES), rnd.choice([24.5, 55.5, 199.5, 250.0]),
                               rnd.choice([-120, -110, 100, None]), rnd.choice([-105, 115, None])))
             rnd.shuffle(L)   # the pipeline sorts by id itself
-            self.assertEqual(strip(cfb_board.build_rows(L, "x")), strip(js_rows(GAMES, L)), f"trial {trial}")
+            py = cfb_board.build_rows(L, "x")
+            from_lines = js_rows(GAMES, L)
+            self.assertEqual(strip(py), strip(from_lines), f"trial {trial}")
+            # the app given the pipeline's board rows (no raw lines) shows the same rows, in the same order
+            self.assertEqual(js_rows(GAMES, [], py), from_lines, f"trial {trial} (board)")
+            # half the games from board rows, the other half from raw lines (fallback): same again
+            mixed = js_rows(GAMES, [l for l in L if l["game_id"] == "g2"], [r for r in py if r["game_id"] == "g1"])
+            self.assertEqual(mixed, from_lines, f"trial {trial} (mixed)")
 
 
 class RunTests(unittest.TestCase):

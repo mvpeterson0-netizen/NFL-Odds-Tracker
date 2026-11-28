@@ -1,7 +1,7 @@
 "use strict";
 // Stix college football (CFB side; Power 4 games only): Board, Results and player cards.
 // The data lives in the Stix database (not in this public repo) and is readable only by signed-in users who confirmed 21+;
-// the database enforces that, this file just asks. Reads the tables made by supabase/011_cfb.sql and 012_cfb_team_names.sql.
+// the database enforces that, this file just asks. Reads the tables made by supabase/011_cfb.sql and 012_cfb_team_names.sql, and 019 / 020 (pre-built board rows, results with positions).
 (function () {
   const ACC = () => window.STIX_ACCOUNT;
   const PK = () => window.STIX_CFB_PICKS || null; // cfb-picks.js: My picks, bet buttons (CFB side only)
@@ -46,9 +46,11 @@
   const weeksList = () => [...new Set(C.games.map((g) => g.week).filter((w) => w != null))].sort((a, b) => a - b);
 
   async function loadGames() { C.games = await getAll("/rest/v1/cfb_games?select=*&order=kickoff.asc,game_id.asc"); }
-  // Loading is done in parallel: up to 3 weeks at a time (each week's lines and results together), then every player position
-  // that isn't known yet in a few big batches, once for all the weeks (not once per week). Calls queue behind each other so two
-  // screens asking for the same weeks never download them twice.
+  // Loading is done in parallel: up to 3 weeks at a time. Each week is one round of requests: the pre-built board rows
+  // (cfb_board, made by the pipeline from cfb_lines; supabase/019), which games have them, which games have lines at all, and
+  // the box-score results with each player's position (cfb_results_pos; supabase/020). A game that has lines but no board rows
+  // yet (e.g. the pipeline's rebuild hasn't run) falls back to its raw lines, boiled down here as before.
+  // Calls queue behind each other so two screens asking for the same weeks never download them twice.
   async function pool(tasks, n) {
     let i = 0;
     await Promise.all(Array.from({ length: Math.min(n, tasks.length) }, async () => { while (i < tasks.length) await tasks[i++](); }));
@@ -63,23 +65,26 @@
     const need = list.filter((w) => !C.weekData[w]), gen = C.gen, raw = {};
     if (!need.length) return;
     await pool(need.map((wk) => async () => {
-      const ids = C.games.filter((g) => g.week === wk).map((g) => g.game_id), d = { lines: [], results: [] };
+      const ids = C.games.filter((g) => g.week === wk).map((g) => g.game_id), d = { board: [], lines: [], results: [] };
       if (ids.length) {
-        [d.lines, d.results] = await Promise.all([
-          getAll(`/rest/v1/cfb_lines?select=game_id,pull_type,captured_utc,book,market,player_name,line,over_price,under_price&game_id=in.${inList(ids)}&order=id.asc`),
-          getAll(`/rest/v1/cfb_results?select=game_id,athlete_id,player_name,team_name,pass_att,pass_yds,rush_att,rush_yds,rec,rec_yds&game_id=in.${inList(ids)}&order=game_id.asc,athlete_id.asc`)]);
+        const inIds = inList(ids);
+        const [board, built, posted, results] = await Promise.all([
+          getAll(`/rest/v1/cfb_board?select=game_id,market,player_key,player_name,kind,books&game_id=in.${inIds}&order=game_id.asc,market.asc,player_key.asc`),
+          getAll(`/rest/v1/cfb_board_state?select=game_id&game_id=in.${inIds}&order=game_id.asc`),
+          getAll(`/rest/v1/cfb_pull_state?select=game_id&first_ok_utc=not.is.null&game_id=in.${inIds}&order=game_id.asc`),
+          getAll(`/rest/v1/cfb_results_pos?select=game_id,athlete_id,player_name,team_name,pass_att,pass_yds,rush_att,rush_yds,rec,rec_yds,pos&game_id=in.${inIds}&order=game_id.asc,athlete_id.asc`)]);
+        const have = new Set(built.map((b) => b.game_id)), missing = posted.map((p) => p.game_id).filter((g) => !have.has(g));
+        d.board = board.filter((b) => have.has(b.game_id));
+        d.results = results;
+        if (missing.length) d.lines = await getAll(`/rest/v1/cfb_lines?select=game_id,pull_type,captured_utc,book,market,player_name,line,over_price,under_price&game_id=in.${inList(missing)}&order=id.asc`);
       }
       raw[wk] = d;
     }), 3);
-    const unknown = [...new Set(need.flatMap((w) => raw[w].results.map((r) => r.athlete_id)).filter((a) => !(a in C.pos)))], batches = [];
-    for (let i = 0; i < unknown.length; i += 200) batches.push(unknown.slice(i, i + 200));
-    await pool(batches.map((b) => async () => {
-      const got = {};
-      for (const p of await getAll(`/rest/v1/cfb_players?select=athlete_id,pos&athlete_id=in.${inList(b)}&order=athlete_id.asc`)) got[p.athlete_id] = p.pos;
-      if (gen === C.gen) for (const a of b) C.pos[a] = got[a] || "";
-    }), 6);
     if (gen !== C.gen) return; // signed out while loading: drop it
-    for (const wk of need) { raw[wk].results.forEach((r) => (r.pos = C.pos[r.athlete_id] || "")); C.weekData[wk] = raw[wk]; }
+    for (const wk of need) {
+      for (const r of raw[wk].results) { r.pos = r.pos || ""; C.pos[r.athlete_id] = r.pos; }
+      C.weekData[wk] = raw[wk];
+    }
   }
   const loadWeek = async (wk) => { await loadWeeks([wk]); return C.weekData[wk]; };
   const loadAllWeeks = () => loadWeeks(weeksList());
@@ -100,14 +105,15 @@
     const games = new Map(C.games.filter((g) => g.week === wk).map((g) => [g.game_id, g]));
     const resBy = new Map();
     for (const r of d.results) (resBy.get(r.game_id) || resBy.set(r.game_id, new Map()).get(r.game_id)).set(norm(r.player_name), r);
+    // one entry per game + market + player: { gid, kind, books (main line first) }
+    const entries = d.board.map((b) => ({ gid: b.game_id, kind: b.kind,
+      books: b.books.map((x) => Object.assign({ game_id: b.game_id, market: b.market, player_name: b.player_name, pull_type: b.kind }, x)) }));
     const groups = new Map();
-    for (const l of d.lines) {
+    for (const l of d.lines) { // raw lines (games without board rows yet): boiled down here, same rules as pipeline/cfb_board.py
       const k = `${l.game_id}|${l.market}|${norm(l.player_name)}`;
       (groups.get(k) || groups.set(k, []).get(k)).push(l);
     }
-    const rows = [];
     for (const ls of groups.values()) {
-      const g = games.get(ls[0].game_id); if (!g) continue;
       const kind = ls.some((l) => l.pull_type === "pregame") ? "pregame" : "first";
       const byBook = new Map();
       for (const l of ls.filter((x) => x.pull_type === kind)) { // latest capture per book
@@ -117,6 +123,11 @@
         const ra = BOOK_RANK.indexOf(a.book), rb = BOOK_RANK.indexOf(b.book);
         return (ra < 0 ? 9 : ra) - (rb < 0 ? 9 : rb) || a.book.localeCompare(b.book);
       });
+      entries.push({ gid: ls[0].game_id, kind, books });
+    }
+    const rows = [];
+    for (const { gid, kind, books } of entries) {
+      const g = games.get(gid); if (!g || !books.length) continue;
       const main = books[0], mk = MK.find((m) => m.id === main.market);
       const res = (resBy.get(g.game_id) || new Map()).get(norm(main.player_name)) || null;
       let act = null, outcome = "";
@@ -131,7 +142,7 @@
       rows.push({ g, wk, mk, name: main.player_name, key: norm(main.player_name), team: res ? res.team_name : "", side, pos: res ? res.pos : "",
         main, books, kind, act, outcome });
     }
-    rows.sort((a, b) => a.g.kickoff.localeCompare(b.g.kickoff) || a.g.game_id.localeCompare(b.g.game_id) || (a.side || "").localeCompare(b.side || "") || a.name.localeCompare(b.name));
+    rows.sort((a, b) => a.g.kickoff.localeCompare(b.g.kickoff) || a.g.game_id.localeCompare(b.g.game_id) || (a.side || "").localeCompare(b.side || "") || a.name.localeCompare(b.name) || MK.indexOf(a.mk) - MK.indexOf(b.mk)); // same player, same game: Passing, Rushing, Receiving
     return rows;
   }
   const teamAbbr = (r) => (r.side ? abbr(r.g, r.side) : "");
@@ -149,7 +160,7 @@
         const up = weeks.find((w) => C.games.some((g) => g.week === w && g.status !== "final"));
         let pick = up != null ? up : weeks[weeks.length - 1];
         await loadWeek(pick);
-        if (!C.weekData[pick].lines.length && weeks.indexOf(pick) > 0) { // next week's lines aren't posted yet: show last week
+        if (!C.weekData[pick].board.length && !C.weekData[pick].lines.length && weeks.indexOf(pick) > 0) { // next week's lines aren't posted yet: show last week
           C.note = `Week ${pick}'s lines aren't posted yet (they usually appear midweek). Showing week ${weeks[weeks.indexOf(pick) - 1]}.`;
           pick = weeks[weeks.indexOf(pick) - 1];
           await loadWeek(pick);
