@@ -162,6 +162,8 @@
     return `<input type="checkbox" class="rl-ck" data-cpkck="${esc(k)}" aria-label="Add ${esc(r.name)} ${sideWord(side)} to the FanDuel slip" ${SEL.has(k) ? "checked" : ""}>` +
       (mine && mine.side === side ? `<span class="chip" title="Already in My picks">Picked</span>` : "");
   }
+  // true when this bet (side "o" | "u") is already saved in My picks; the CFB Signals page hides it until the game is final
+  const picked = (r, side) => ready() && P.picks.some((p) => p.id === pickKey(r.g.game_id, r.name, r.mk.id) && p.side === side);
   function resolve(k) {
     const [gid, mk, key, side] = k.split("|"), api = CFB() && CFB().api, r = api && api.findRow ? api.findRow(gid, mk, key) : null;
     return r && open(r) ? { k, r, side } : null;
@@ -419,5 +421,5 @@
   function prepare(gids) { if (ready()) { if (!P.loaded && !P.loading && !P.err) setTimeout(load, 0); if (gids && gids.length) ensureLinks(gids); } }
 
   if (ACC()) ACC().onChange(() => { if (!ACC().signedIn()) { P.picks = []; P.loaded = false; P.err = ""; P.games = {}; P.results = {}; P.resultsFor = new Set(); P.links = {}; P.linksAt = {}; P.live = { ev: {}, box: {}, at: 0, err: "", busy: false }; } });
-  window.STIX_CFB_PICKS = { view, bind: () => { bind(); refreshSlip(); }, check, slot, playerBox, prepare, ready, _t: { slipHtml, slipState, SEL, SLIP, saveMany, grade, rec, parseBox, parseStatus, pickKey, linkFor, profit, state: P, setGames: (g) => { P.games = g; } } };
+  window.STIX_CFB_PICKS = { view, bind: () => { bind(); refreshSlip(); }, check, picked, slot, playerBox, prepare, ready, _t: { slipHtml, slipState, SEL, SLIP, saveMany, grade, rec, parseBox, parseStatus, pickKey, linkFor, profit, state: P, setGames: (g) => { P.games = g; } } };
 })();
