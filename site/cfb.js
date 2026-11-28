@@ -4,6 +4,7 @@
 // the database enforces that, this file just asks. Reads the tables made by supabase/011_cfb.sql and 012_cfb_team_names.sql.
 (function () {
   const ACC = () => window.STIX_ACCOUNT;
+  const PK = () => window.STIX_CFB_PICKS || null; // cfb-picks.js: My picks, bet buttons (CFB side only)
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const MK = [
     { id: "player_pass_yds", label: "Passing yards", short: "Passing", stat: "pass_yds" },
@@ -375,6 +376,7 @@
       <div class="mtabs">${mks.map((m) => `<button data-pm="${m.id}" class="${m.id === mid ? "on" : ""}">${esc(m.label)}</button>`).join("")}</div>
       <div class="c-sum"><div><b>${rs.length}</b><span>games with a line</span></div><div><b>${num(avgLine)}</b><span>avg line</span></div>${gr.length ? `<div><b>${num(avgAct)}</b><span>avg actual</span></div><div class="over"><b>${gr.filter((r) => r.outcome === "over").length}</b><span>Over</span></div><div class="under"><b>${gr.filter((r) => r.outcome === "under").length}</b><span>Under</span></div>` : ""}</div>`;
     const hasFirst = rs.some((r) => r.kind === "first" && r.g.status !== "final");
+    if (PK()) h += PK().playerBox(rs);
     h += `<div class="panel"><div class="chart">${chart(rs)}</div><div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Line (green = over hit, red = under)</span>${hasFirst ? `<span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>First-posted line (not graded yet)</span>` : ""}</div></div>`;
     h += `<div class="panel"><table class="ctable"><thead><tr><th>Wk</th><th>Opp</th><th class="num">Line</th><th class="num">Act</th><th>Result</th><th class="num">Score</th></tr></thead><tbody>` +
       rs.map((r) => `<tr><td>${r.wk}</td><td>${r.side ? (r.side === "home" ? "vs " : "@ ") + esc(abbr(r.g, r.side === "home" ? "away" : "home")) + rankCell(oppRank(r, pg), pg, r.mk) : esc(matchup(r.g))}</td>
@@ -538,7 +540,7 @@
     const meta = `<span class="muted small">${c.pos ? esc(c.pos) + " · " : ""}${esc(abbr(r.g, c.side))} ${c.side === "home" ? "vs" : "@"} ${esc(opp)} · ${r.g.status === "final" ? `Final ${esc(abbr(r.g, "away"))} ${r.g.away_score}–${r.g.home_score} ${esc(abbr(r.g, "home"))}` : esc(fmtKo(r.g.kickoff))}${first}</span>`;
     const ch = chips ? `<span class="sg-chips">${chips}</span>` : "";
     return `<div class="rlrow sg-pr"><div class="rlhead">${pLink(r)}<span class="muted small sg-tm">${esc(abbr(r.g, c.side))}</span><span class="rlstat">${{ player_pass_yds: "Pass yds", player_rush_yds: "Rush yds", player_reception_yds: "Rec yds" }[r.mk.id]}</span><span class="chip rl-side ${b.side}">${b.side === "over" ? "Over" : "Under"} ${num(L)}</span>${res}</div>
-      ${why ? `<div class="sg-m"><span class="small sg-gap">${esc(why)}</span>${ch}</div><div class="sg-m">${meta}</div>` : `<div class="sg-m">${meta}${ch}</div>`}</div>`;
+      ${why ? `<div class="sg-m"><span class="small sg-gap">${esc(why)}</span>${ch}</div><div class="sg-m">${meta}</div>` : `<div class="sg-m">${meta}${ch}</div>`}${PK() ? PK().betRow(r, [b.side === "over" ? "o" : "u"]) : ""}</div>`;
   }
   const SG_SHORT = { bigbeat: "Beat", jump: "Jump", qbfade: "QB Fade" };
   const sgChip = (t, o) => `<span class="chip" role="button" tabindex="0" data-csgopt="${t.id}:${o.v}">${esc(SG_SHORT[t.id])} · ${esc(o.tg)}</span>`;
@@ -556,6 +558,7 @@
   }
   function signals() {
     const cw = sgCurWk();
+    if (PK()) PK().prepare(C.games.filter((g) => g.week === cw && g.status === "scheduled").map((g) => g.game_id));
     let h = `<div class="sg-ttl"><h2 class="gsec">Signals${SG.fwd ? ` <span class="muted small" style="font-weight:600">· since freeze</span>` : ""}</h2></div>
       <div class="mtabs"><button class="gchip ${SG.fwd ? "" : "on"}" data-csgfwd="0"><b>Season</b></button><button class="gchip ${SG.fwd ? "on" : ""}" data-csgfwd="1"><b>Since freeze</b></button></div>
       <p class="muted small">From the 2026-11-27 CFB study: "big game, line raised, now Under" and the QB line-move fade. Tap a tile for its players; the small buttons pick the version. Week ${cw} is the current week.</p>`;
@@ -594,6 +597,7 @@
     if (!C.games && !C.loading && !C.err) setTimeout(start, 0);
     if (C.err) return head + `<p class="pad pk-err">${esc(C.err)} <button id="c-retry">Retry</button></p>`;
     if (!C.games || C.wk == null) return head + (C.games && !C.games.length ? `<p class="muted pad">No college football games collected yet.</p>` : `<p class="muted pad">Loading college football…</p>`);
+    if (arg === "picks") return head + (PK() ? PK().view() : `<p class="pad">College picks didn't load. Try refreshing.</p>`);
     const needAll = arg === "results" || arg === "signals" || arg.startsWith("player-");
     if (!C.weekData[C.wk] || (needAll && !allLoaded())) { setTimeout(start, 0); return head + `<p class="muted pad">Loading…</p>`; }
     if (arg.startsWith("player-")) return playerCard(arg.slice(7).replace(/_/g, " "));
@@ -618,6 +622,7 @@
       C.q = e.target.value; clearTimeout(bind.t);
       bind.t = setTimeout(() => { rerender(); const el = $("c-q"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 200);
     });
+    if (PK()) PK().bind();
     if (ACC()) ACC().bind();
   }
   // remember which groups are open across redraws (toggle doesn't bubble, so listen in the capture phase)
@@ -626,5 +631,17 @@
     if (!ACC().signedIn()) { C.games = null; C.wk = null; C.weekData = {}; C.pos = {}; C.gen++; RC.clear(); DEF.key = ""; SG.key = ""; SG.idx = null; C.err = ""; C.note = ""; }
     rerender();
   });
-  window.STIX_CFB = { view, bind, norm, rowsFor, _state: C };
+  // what cfb-picks.js needs to turn a tapped bet button back into its Board row (never changes any data here)
+  const api = {
+    findRow: (gid, mk, key) => { const g = C.games && C.games.find((x) => x.game_id === gid); return g ? rowsFor(g.week).find((r) => r.g.game_id === gid && r.mk.id === mk && r.key === key) || null : null; },
+    athleteId: (r) => { // ESPN athlete id from the saved box scores, matched on name and team; null when not known
+      for (const w of weeksList().slice().reverse()) {
+        const d = C.weekData[w]; if (!d) continue;
+        const x = d.results.find((q) => norm(q.player_name) === r.key && (!r.team || q.team_name === r.team));
+        if (x) return x.athlete_id;
+      }
+      return null;
+    },
+  };
+  window.STIX_CFB = { view, bind, norm, rowsFor, api, _state: C };
 })();
