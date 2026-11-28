@@ -22,7 +22,7 @@
   const SUM = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=";
   const POLL_MS = 30000, FETCH_MS = 12000, LINKS_TTL = 3 * 60000, GAMES_TTL = 2 * 60000;
   const P = { picks: [], loaded: false, loading: false, err: "", saving: 0, at: 0, games: {}, gamesAt: 0, results: {}, resultsFor: new Set(),
-    links: {}, linksAt: {}, live: { ev: {}, box: {}, at: 0, err: "", busy: false }, timer: null, gradedOpen: false };
+    links: {}, linksAt: {}, live: { ev: {}, box: {}, at: 0, err: "", busy: false }, timer: null, gradedOpen: false, howOpen: false };
 
   // ---------- helpers ----------
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "")
@@ -362,21 +362,95 @@
   }
   const clockTxt = (ev) => (!ev ? "" : ev.state === "post" ? "Final" : ev.state === "pre" ? "Not started" : ev.detail || `Q${ev.period} ${ev.clock}`);
 
-  // ---------- screens ----------
-  function liveRow(x) {
-    const p = x.p, g = P.games[p.gid], ev = P.live.ev[p.gid], ls = liveStat(p), mk = MK[p.mk];
-    let status = `<span class="muted small">waiting for live numbers</span>`, big = "–";
-    if (ls) {
-      big = num(ls.v);
-      const left = p.line - ls.v, over = p.side === "o";
-      if (ev && ev.state === "post") status = `<span class="muted small">game over · grading when the box score is saved</span>`;
-      else if (over) status = ls.v > p.line ? `<span class="pk-res hit">Over hit so far</span>` : `<span class="small">needs <b>${num(Math.floor(left) + 1)}</b> more</span>`;
-      else status = ls.v > p.line ? `<span class="pk-res miss">Over the line · Under lost</span>` : `<span class="small"><b>${num(left)}</b> yds of room</span>`;
-    }
-    return `<div class="pk-row"><div><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> · ${esc(mk.label)}
-      <span class="muted small">${esc(matchupOf(g))}${ev ? ` · ${esc(ev.as)}–${esc(ev.hs)} ${esc(clockTxt(ev))}` : ""}</span>
-      <div class="small"><b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book)})</span> · now <b>${big}</b></div></div><div>${status}</div></div>`;
+  // ---------- live tracker panel (same look and rules as the NFL panel in live.js; CFB side only) ----------
+  // Bar = stat so far against the line (white mark at the line); grey tick = where an even pace would be. Units are a rough estimate,
+  // NOT validated: chance of winning from the stat so far and time left, at the odds saved with the pick. Decided picks show the real result.
+  const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+  const cdf = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+  // share of the game played (0–1) from ESPN's period and clock: four 15-minute quarters; overtime counts as nearly done
+  function frac(ev) {
+    if (!ev) return null;
+    if (ev.state === "post") return 1;
+    if (ev.state === "pre" || !ev.state) return 0;
+    const per = ev.period || 1, m = String(ev.clock || "0:00").split(":");
+    const left = (parseFloat(m[0]) || 0) + (m.length > 1 ? (parseFloat(m[1]) || 0) / 60 : 0);
+    if (per >= 5) return 0.97;
+    return Math.max(0, Math.min(((per - 1) * 15 + (15 - left)) / 60, 0.99));
   }
+  const uTxt = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}u`;
+  // This week's picks stay out of Graded until Tuesday (device time) after their game; the Live panel shows them as Settled meanwhile (same as the NFL side).
+  const releaseAt = (ko) => { const d = new Date(ko), add = ((2 - d.getDay() + 7) % 7) || 7; return new Date(d.getFullYear(), d.getMonth(), d.getDate() + add).getTime(); };
+  const held = (p) => { const g = P.games[p.gid]; return !!g && !!g.kickoff && started(g) && releaseAt(g.kickoff) > Date.now(); };
+  // One pick → what to show. status: ok / risk / dead / hit / push / void / wait
+  function evalPlay(x) {
+    const p = x.p, gr = x.g, ev = P.live.ev[p.gid], ls = liveStat(p), f = frac(ev), over = p.side === "o", line = p.line;
+    const base = { p, ev, clock: clockTxt(ev), cur: null, status: "wait", chip: "No stats yet", room: "", units: null, unitsTxt: "", locked: false, pct: 0, pace: null };
+    if (gr && ["hit", "miss", "push", "void"].includes(gr.st)) { // the official grade (final box score saved by the pipeline) wins once it exists
+      const win_ = gr.st === "hit", st = gr.st === "miss" ? "dead" : gr.st === "hit" ? "hit" : gr.st, cur = gr.act == null ? null : gr.act;
+      const units = st === "push" || st === "void" ? 0 : p.odds != null && isFinite(p.odds) && p.odds !== 0 ? (win_ ? payout(p.odds) : -1) : null;
+      const room = st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${num(cur - line)}` : `Short by ${num(line - cur)}`) : (win_ ? `Under by ${num(line - cur)}` : `Over by ${num(cur - line)}`);
+      return { ...base, cur, status: st, chip: { hit: "Hit", dead: over ? "Miss" : "Dead", push: "Push", void: "Void" }[st], room, units, locked: true, clock: "Final",
+        pct: cur == null ? 0 : Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, unitsTxt: units == null ? "no odds saved" : uTxt(units) + " locked" };
+    }
+    if (!ls || !ls.inBox) return base;
+    const cur = ls.v, out = { ...base, cur, pct: Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, pace: f == null ? null : f * 0.8 * 100 };
+    const final = ev && ev.state === "post";
+    let pr, status, locked = false;
+    if (over && cur > line) { status = "hit"; pr = 1; locked = true; }
+    else if (!over && cur > line) { status = "dead"; pr = 0; locked = true; }
+    else if (final) {
+      if (cur === line) { status = "push"; pr = null; locked = true; }
+      else if (over) { status = "dead"; pr = 0; locked = true; } // Over finished short
+      else { status = "hit"; pr = 1; locked = true; } // Under finished below
+    } else {
+      const fr = Math.max(f || 0, 0.02), w = Math.min(fr / 0.5, 1) * 0.5;
+      const rate = (1 - w) * line + w * (cur / fr);
+      const exp = cur + (1 - fr) * rate, sd = Math.max(0.45 * line * Math.sqrt(1 - fr), 1);
+      const pu = cdf((line - exp) / sd);
+      pr = over ? 1 - pu : pu;
+      status = pr >= 0.5 ? "ok" : "risk";
+    }
+    let units = null;
+    if (status === "push") units = 0;
+    else if (p.odds != null && isFinite(p.odds) && p.odds !== 0) units = pr * payout(p.odds) - (1 - pr);
+    const room = status === "dead" && !final ? `Over by ${num(cur - line)}` : status === "dead" ? (over ? `Short by ${num(line - cur)}` : `Over by ${num(cur - line)}`)
+      : status === "hit" ? (over ? `Cleared by ${num(cur - line)}` : `Under by ${num(line - cur)}`) : status === "push" ? "Exactly on the line"
+      : over ? `${num(line - cur)} yds to go` : `${num(line - cur)} yds of room`;
+    return { ...out, status, chip: { ok: "On track", risk: "At risk", dead: over && final ? "Miss" : "Dead", hit: "Hit", push: "Push" }[status], room, units, locked,
+      unitsTxt: units == null ? "no odds saved" : uTxt(units) + (locked ? " locked" : " est.") };
+  }
+  function liveRowHtml(r) {
+    const p = r.p, g = P.games[p.gid], mk = MK[p.mk];
+    const bar = r.cur == null ? `<div class="lv-bar"></div>` : `<div class="lv-bar"><div class="lv-fill lv-f-${r.status}" style="width:${r.pct.toFixed(1)}%"></div>${r.pace != null && r.status !== "hit" && r.status !== "dead" ? `<div class="lv-pace" style="left:${r.pace.toFixed(1)}%" title="Even pace"></div>` : ""}<div class="lv-line" title="Prop line"></div></div>`;
+    const now = r.cur == null ? `<span class="muted">Waiting for live stats</span>` : `<b>${num(r.cur)}</b> now`;
+    return `<div class="lv-row"><div class="lv-top"><div class="lv-who"><span class="lv-tag pick">Pick</span><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> <span class="muted small">${esc(p.pos || "")}${p.pos && p.team ? " · " : ""}${esc(p.team || "")}</span></div><span class="lv-chip lv-${r.status}">${esc(r.chip)}</span></div>
+      <div class="lv-l2 small muted"><span>${sideWord(p.side)} ${num(p.line)} ${esc(mk.short.toLowerCase())}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
+      <div class="lv-l2 small muted"><span>${now} · ${esc(matchupOf(g))} ${esc(r.clock)}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div></div>`;
+  }
+  function livePanel(tracked) {
+    const rows = tracked.map(evalPlay);
+    if (!rows.length) return "";
+    const room = (r) => (r.cur == null ? 1e9 : r.p.line - r.cur);
+    const alive = rows.filter((r) => r.status === "ok" || r.status === "risk"), done = rows.filter((r) => r.locked || r.status === "void"), wait = rows.filter((r) => r.status === "wait");
+    const by = (a, b) => room(a) - room(b) || a.p.name.localeCompare(b.p.name);
+    const secs = [["Needs attention", alive.filter((r) => r.status === "risk").sort(by)], ["On track", alive.filter((r) => r.status === "ok").sort(by)],
+      ["Settled", done.sort((a, b) => (a.status === "dead") - (b.status === "dead") || by(a, b))], ["No live stats yet", wait]];
+    const sum = rows.reduce((s, r) => s + (r.units || 0), 0);
+    // W/L: settled = decided picks (pushes counted apart); on pace = settled + live picks counted by current lean (On track = W, At risk = L)
+    const wl = (pace) => { let w = 0, l = 0, ps = 0; rows.forEach((r) => { if (r.status === "hit" || (pace && r.status === "ok")) w++; else if (r.status === "dead" || (pace && r.status === "risk")) l++; else if (r.status === "push") ps++; }); const n = w + l;
+      return { txt: n ? `${w}–${l}${ps ? `–${ps}` : ""} (${Math.round((100 * w) / n)}%)` : "—" }; };
+    const noOdds = rows.filter((r) => r.units == null && r.status !== "wait").length;
+    const age = P.live.at ? Math.max(0, Math.round((Date.now() - P.live.at) / 1000)) : null;
+    const stale = !!P.live.err || (age != null && age > 120);
+    const h = secs.filter((s) => s[1].length).map(([t, l]) => `<h4 class="lv-h">${t}</h4>${l.map(liveRowHtml).join("")}`).join("");
+    return `<div class="panel lv" id="cpk-lv"><h3><span class="lv-dot${stale ? " stale" : ""}"></span>${alive.length || wait.length ? "Live" : "Current week"} <span class="muted small">(${rows.length}) · ${P.live.err ? esc(P.live.err) : age == null ? (!alive.length && !wait.length ? "No games in-progress" : "loading…") : `<span id="cpk-lv-age">updated ${age}s ago</span>`}</span></h3><div class="body">
+      <div class="lv-sum"><span>Est. net <b>${uTxt(sum)}</b></span></div>
+      <div class="lv-sum lv-wl"><span>Settled <b>${wl(false).txt}</b></span><span>On pace <b>${wl(true).txt}</b></span></div>${h}
+      <details class="lv-how small muted" ${P.howOpen ? "open" : ""}><summary>How to read this</summary><p>Bar = stat so far against the line (white mark); grey tick = where an even pace would be. Live numbers come from ESPN and are provisional until the game is final. Units are a rough estimate (not validated): chance of winning from the stat so far and time left, at the odds saved with the pick. Decided picks show the real result. Est. net, Settled and On pace count every college pick you saved whose game has started this week. Settled = picks already won or lost (a push is listed last); On pace also counts live picks by their current lean (On track as a win, At risk as a loss).${noOdds ? ` ${noOdds} pick${noOdds === 1 ? "" : "s"} without saved odds show no units.` : ""}</p></details></div></div>`;
+  }
+  setInterval(() => { const a = document.getElementById("cpk-lv-age"); if (a && P.live.at && !P.live.err) a.textContent = `updated ${Math.max(0, Math.round((Date.now() - P.live.at) / 1000))}s ago`; }, 5000);
+
+  // ---------- screens ----------
   function row(p, g) {
     const gm = P.games[p.gid], mk = MK[p.mk];
     const chip = { hit: `<span class="pk-res hit">Hit</span>`, miss: `<span class="pk-res miss">Miss</span>`, push: `<span class="pk-res">Push</span>`, void: `<span class="pk-res">Void</span>` }[g.st] || "";
@@ -391,30 +465,28 @@
     if (!P.loaded) { if (!P.loading && !P.err) setTimeout(() => load(true), 0); return P.err ? `<p class="pad pk-err">${esc(P.err)} <button id="cpk-retry">Retry</button></p>` : `<p class="muted pad">Loading your college picks…</p>`; }
     setTimeout(startPolling, 0);
     const all = P.picks.map((p) => ({ p, g: grade(p) })).sort((a, b) => (P.games[a.p.gid] ? P.games[a.p.gid].kickoff : "").localeCompare(P.games[b.p.gid] ? P.games[b.p.gid].kickoff : "") || a.p.name.localeCompare(b.p.name));
-    const open = all.filter((x) => x.g.st === "open"), locked = all.filter((x) => x.g.st === "locked"), graded = all.filter((x) => ["hit", "miss", "push", "void"].includes(x.g.st)).reverse();
-    const liveNow = locked.filter((x) => { const g = P.games[x.p.gid]; return g && g.status !== "final" && liveStat(x.p) !== null; });
-    const liveIds = new Set(liveNow.map((x) => x.p.id));
+    // the live panel holds every pick whose game has started and is still going, or ended this week (held out of Graded until Tuesday)
+    const tracked = all.filter((x) => { const g = P.games[x.p.gid]; return x.g.st !== "open" && g && (g.status !== "final" || held(x.p)); });
+    const liveIds = new Set(tracked.map((x) => x.p.id));
+    const open = all.filter((x) => x.g.st === "open"), locked = all.filter((x) => x.g.st === "locked" && !liveIds.has(x.p.id)), graded = all.filter((x) => ["hit", "miss", "push", "void"].includes(x.g.st) && !liveIds.has(x.p.id)).reverse();
+    const nHeld = tracked.filter((x) => ["hit", "miss", "push", "void"].includes(x.g.st)).length;
     const R = rec(graded);
     const status = P.saving ? "Saving…" : P.err ? `<span class="pk-err">${esc(P.err)}</span> <button id="cpk-retry">Retry</button>` : "Saved to your account";
     let h = `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
       <div class="pk-stat"><span>Profit / loss</span><b class="${R.bets && R.pl > 0 ? "pk-up" : R.bets && R.pl < 0 ? "pk-down" : ""}">${R.bets ? unitsTxt(R.pl) : "—"}</b>${R.bets ? `<span>${money(R.pl)} at $${unit().toFixed(2)}/unit${R.noOdds ? ` · ${R.noOdds} win${R.noOdds === 1 ? "" : "s"} with no odds saved aren't counted` : ""}</span>` : ""}</div></div>
       <p class="muted small">${status}</p>`;
     const sec = (title, l, empty, fn) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length ? l.map(fn || ((x) => row(x.p, x.g))).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
-    if (liveNow.length || locked.some((x) => P.games[x.p.gid] && P.games[x.p.gid].status !== "final")) {
-      h += `<div class="panel"><h3>Live (${liveNow.length}) <span class="muted small" style="font-weight:400">· updates every 30 s while this page is open${P.live.at ? `, last ${new Date(P.live.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })}` : ""}</span></h3><div class="body">` +
-        (liveNow.length ? liveNow.map(liveRow).join("") : `<p class="muted small">${P.live.busy ? "Checking live numbers…" : "No live numbers yet for your started games."}</p>`) +
-        (P.live.err ? `<p class="small pk-err">${esc(P.live.err)}</p>` : "") +
-        `<p class="muted small">Live numbers come from ESPN and are provisional. A pick only counts toward your record after the final box score is saved.</p></div></div>`;
-    }
+    h += livePanel(tracked);
     h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player's card or the Signals page and tap Over or Under.");
-    h += sec("Locked · game started", locked.filter((x) => !liveIds.has(x.p.id)), "Picks move here at kickoff. They can't be changed or removed after that.");
-    h += `<details class="panel pk-graded" ${P.gradedOpen ? "open" : ""}><summary><b>Graded (${graded.length})</b> <span class="muted small">· tap to show</span></summary><div class="body">${graded.length ? graded.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">Graded picks appear here after the final box score is saved.</p>`}</div></details>`;
+    h += sec("Locked · game started", locked, "Picks move here at kickoff. They can't be changed or removed after that.");
+    h += `<details class="panel pk-graded" ${P.gradedOpen ? "open" : ""}><summary><b>Graded (${graded.length})</b> <span class="muted small">· tap to show${nHeld ? ` · ${nHeld} from this week move here Tuesday` : ""}</span></summary><div class="body">${graded.length ? graded.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">Graded picks appear here after the final box score is saved.</p>`}</div></details>`;
     return h + `<p class="muted small">College picks are separate from your NFL picks. Graded against the line and odds saved when you picked (the book's line, not the Board's graded line). Over hits when the actual is above that line; equal = push; a player not in the box score = void. 1 unit per pick. Locks are enforced by the Stix server at kickoff. Research tool only.</p>`;
   }
   function bind() {
     const $ = (id) => document.getElementById(id);
     const rt = $("cpk-retry"); if (rt) rt.addEventListener("click", () => { P.err = ""; load(true); rerender(); });
     document.querySelectorAll("[data-cpk-del]").forEach((b) => b.addEventListener("click", () => remove(b.dataset.cpkDel)));
+    document.querySelectorAll(".lv-how").forEach((d) => d.addEventListener("toggle", () => { P.howOpen = d.open; }));
     document.querySelectorAll(".pk-graded").forEach((d) => d.addEventListener("toggle", () => { P.gradedOpen = d.open; }));
   }
   // whatever the CFB screens ask for when they open: load picks, links for the games on screen
