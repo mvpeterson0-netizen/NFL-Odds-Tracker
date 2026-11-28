@@ -262,11 +262,11 @@
         try { await loadMap(gids); if (gids.every((g) => !FEED.ev[g])) FEED.err = "game not found on ESPN [" + (FEED.dbg || "") + "]"; else if (String(FEED.err).startsWith("game not found on ESPN")) FEED.err = ""; } catch (e) { FEED.err = "ESPN unreachable (" + (e && e.name === "AbortError" ? "timed out" : String((e && e.message) || e).slice(0, 40)) + ")"; }
       }
       // A game still marked pre-game (page opened before kickoff) re-reads the scoreboard at most once per MAP_MS so it flips to live on its own.
-      // Games holding one of the user's own picks refresh every 30 s; games with only signal plays every 60 s (each summary is ~45 KB compressed).
-      const mine = new Set(ps.filter((p) => p.pickId).map((p) => p.gid)), now = Date.now();
+      // Every tracked game refreshes every 30 s (each summary is ~45 KB compressed), and right away when the tab opens or comes back into view.
+      const now = Date.now();
       const offi = (g) => ps.filter((p) => p.gid === g).every((p) => p.gr && ["hit", "miss", "push", "void"].includes(p.gr.st));
       const want = gids.filter((g) => !offi(g) && FEED.ev[g] && FEED.ev[g].state !== "pre" && !(FEED.box[g] && FEED.box[g].final)
-        && (!FEED.box[g] || now - FEED.box[g].at >= (mine.has(g) ? POLL_MS : 2 * POLL_MS) - 2000));
+        && (!FEED.box[g] || now - FEED.box[g].at >= POLL_MS - 2000));
       let bad = 0;
       await Promise.all(want.map(async (g) => {
         try {
