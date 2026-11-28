@@ -2,8 +2,9 @@
 // Stix CFB picks (CFB side only; Michael, 2026-11-28): Over/Under picks on college player props, kept apart from the NFL picks.
 //  • Storage: the cfb_picks table (supabase/011_cfb.sql), NOT the NFL picks table. The database refuses adding, changing or
 //    removing a CFB pick once its game has kicked off (the phone's clock is never used). Only the signed-in 21+ owner can read them.
-//  • Picking: a "Bet on FanDuel" button opens the book's own bet-slip link (cfb_links, supabase/018_cfb_links.sql) in a new tab and
-//    saves the pick at that link's line and odds. When a line has no link, a plain "Pick Over/Under" button saves it at the Board line.
+//  • Picking: every upcoming pick has a checkbox (CFB Signals rows, player cards). Select all / Clear and ONE "Bet on FanDuel" button at
+//    the top act on everything checked: it opens FanDuel with all of them on the slip (links from cfb_links, supabase/018_cfb_links.sql;
+//    up to 25 per link) and saves each to My picks at the link's line and odds. "Save to My picks only" saves without opening a book.
 //  • Live: while the CFB Picks page is open and visible, the browser asks ESPN's public college-football game summary every 30 s for
 //    games that hold a pick that has kicked off. Unofficial endpoint: no SLA, may change. Numbers are provisional; grading only
 //    uses the final box score the pipeline saves in cfb_results.
@@ -115,10 +116,10 @@
     } catch (e) { need.forEach((g) => delete P.linksAt[g]); }
   }
   // the slip link to offer: FanDuel first, then DraftKings; only https links to a known book, only before kickoff
-  function linkFor(gid, mk, name, side) {
+  function linkFor(gid, mk, name, side, only) {
     const e = ((P.links[gid] || {})[`${mk}|${norm(name)}|${side === "o" ? "over" : "under"}`]) || null;
     if (!e) return null;
-    for (const b of ["fanduel", "draftkings"]) {
+    for (const b of only ? [only] : ["fanduel", "draftkings"]) {
       const l = e[b];
       if (l && /^https:\/\//i.test(l.link || "") && l.line != null) return { book: b, line: Number(l.line), odds: l.price == null ? null : Number(l.price), url: l.link, cap: l.captured_utc };
     }
@@ -126,16 +127,6 @@
   }
 
   // ---------- save / remove ----------
-  async function save(pick) {
-    const before = P.picks;
-    P.picks = P.picks.filter((p) => p.id !== pick.id).concat(Object.assign({}, pick, { saving: true }));
-    P.saving++; P.err = ""; rerender();
-    const r = await ACC().db("/rest/v1/cfb_picks?on_conflict=user_id,pick_key", { method: "POST", body: toRow(pick), prefer: "resolution=merge-duplicates,return=representation" });
-    P.saving--;
-    if (r.ok && Array.isArray(r.data) && r.data[0]) { P.picks = P.picks.filter((p) => p.id !== pick.id).concat(fromRow(r.data[0])); if (!P.games[pick.gid] && pick.g) P.games[pick.gid] = pick.g; }
-    else { P.picks = before; P.err = `Pick not saved: ${r.error}`; }
-    rerender();
-  }
   async function remove(id) {
     const before = P.picks;
     P.picks = P.picks.filter((p) => p.id !== id);
@@ -153,42 +144,123 @@
       side, line, odds, book, cap: cap || r.main.captured_utc, g };
   }
 
-  // ---------- the buttons (used on signal rows and the player card) ----------
-  // r = a Board row; side = "o" | "u". Nothing is drawn once the game has started.
-  function betBtn(r, side) {
-    if (!ready() || started(r.g) || r.g.status !== "scheduled") return "";
-    const lk = linkFor(r.g.game_id, r.mk.id, r.name, side), mine = P.picks.find((p) => p.id === pickKey(r.g.game_id, r.name, r.mk.id));
-    const on = mine && mine.side === side ? " on" : "";
-    const dat = `data-cpk="${esc(r.g.game_id)}|${esc(r.mk.id)}|${esc(r.key)}|${side}"`;
-    if (lk) {
-      const t = `${sideWord(side)} ${num(lk.line)} ${oddsTxt(lk.odds)}`.trim();
-      return `<a class="cpk-btn${on}" ${dat} href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer" title="Opens ${esc(BOOKS[lk.book])} with this bet on the slip and saves it to My picks">${on ? "✓ " : ""}${esc(t)} <span class="small">Bet on ${esc(BOOKS[lk.book])}</span></a>`;
-    }
-    const t = `${sideWord(side)} ${num(r.main.line)} ${oddsTxt(side === "o" ? r.main.over_price : r.main.under_price)}`.trim();
-    return `<button type="button" class="cpk-btn${on}" ${dat} title="Saves this to My picks (no book link is available for this line)">${on ? "✓ " : ""}${esc(t)} <span class="small">Pick</span></button>`;
+  // ---------- checkboxes + one FanDuel slip at the top (like the NFL Signals page) ----------
+  // Every upcoming pick has a checkbox. "Select all" / "Clear" and one "Bet on FanDuel" button at the top act on everything checked:
+  // the button opens FanDuel with all checked bets on one slip (up to FD_MAX per link; more are split into several links) and, when
+  // the save switch is on, saves each of them to My picks at FanDuel's line and odds from its link. Nothing is drawn once a game started.
+  const FD_SLIP = /^https:\/\/sportsbook\.fanduel\.com\/addToBetslip\?/, FD_MAX = 25, LS_SAVE = "stix_cfb_fdsave";
+  const SEL = new Set();               // "game|market|player|side" of every checked pick (one side per player and market)
+  const SLIP = { chunks: [], pool: [], msg: "" };
+  const fdSave = () => { try { return localStorage.getItem(LS_SAVE) !== "0"; } catch (e) { return true; } };
+  const setFdSave = (v) => { try { localStorage.setItem(LS_SAVE, v ? "1" : "0"); } catch (e) { /* stays on for this page */ } };
+  const keyOf = (r, side) => `${r.g.game_id}|${r.mk.id}|${r.key}|${side}`;
+  const open = (r) => ready() && !started(r.g) && r.g.status === "scheduled";
+  // r = a Board row; side = "o" | "u". Empty once the game has started.
+  function check(r, side) {
+    if (!open(r)) return "";
+    const k = keyOf(r, side), mine = P.picks.find((p) => p.id === pickKey(r.g.game_id, r.name, r.mk.id));
+    return `<input type="checkbox" class="rl-ck" data-cpkck="${esc(k)}" aria-label="Add ${esc(r.name)} ${sideWord(side)} to the FanDuel slip" ${SEL.has(k) ? "checked" : ""}>` +
+      (mine && mine.side === side ? `<span class="chip" title="Already in My picks">Picked</span>` : "");
   }
-  const betRow = (r, sides) => (ready() && !started(r.g) && r.g.status === "scheduled" ? `<div class="cpk-row">${sides.map((s) => betBtn(r, s)).join("")}</div>` : "");
-  // the player card's box: every upcoming game with a line on the selected market
+  function resolve(k) {
+    const [gid, mk, key, side] = k.split("|"), api = CFB() && CFB().api, r = api && api.findRow ? api.findRow(gid, mk, key) : null;
+    return r && open(r) ? { k, r, side } : null;
+  }
+  // the pick as FanDuel's link offers it (line and odds the slip will carry); null when this bet has no usable FanDuel slip link
+  function fdLeg(x) {
+    const lk = linkFor(x.r.g.game_id, x.r.mk.id, x.r.name, x.side, "fanduel");
+    if (!lk || !FD_SLIP.test(lk.url)) return null;
+    let m = null, sel = null;
+    try { const u = new URL(lk.url); m = u.searchParams.get("marketId"); sel = u.searchParams.get("selectionId"); } catch (e) { return null; }
+    if (!/^[\d.]+$/.test(m || "") || !/^\d+$/.test(sel || "")) return null;
+    return { x, m, sel, lk };
+  }
+  const slipUrl = (legs) => "https://sportsbook.fanduel.com/addToBetslip?" + legs.map((l, j) => `marketId[${j}]=${l.m}&selectionId[${j}]=${l.sel}`).join("&");
+  const pickFrom = (x, lk) => (lk ? buildPick(x.r, x.side, lk.line, lk.odds, "FanDuel", lk.cap)
+    : buildPick(x.r, x.side, Number(x.r.main.line), x.side === "o" ? x.r.main.over_price : x.r.main.under_price, BOOKS[x.r.main.book] || x.r.main.book, x.r.main.captured_utc));
+  function slipState() {
+    const items = [...SEL].map(resolve).filter(Boolean), legs = [], missing = [];
+    for (const x of items) { const l = fdLeg(x); if (l) legs.push(l); else missing.push(x); }
+    SLIP.chunks = [];
+    for (let i = 0; i < legs.length; i += FD_MAX) { const part = legs.slice(i, i + FD_MAX); SLIP.chunks.push({ legs: part, url: slipUrl(part) }); }
+    return { items, legs, missing };
+  }
+  function slipHtml() {
+    if (!ready()) return "";
+    const { items, legs, missing } = slipState(), many = SLIP.chunks.length > 1;
+    const picker = `<span class="small rl-pick"><button type="button" class="linkbtn" data-cpkall="1">Select all</button> · <button type="button" class="linkbtn" data-cpkall="0">Clear</button> <span class="muted">${items.length} selected</span></span>`;
+    const sw = `<label class="rl-fdsave small"><input type="checkbox" data-cpkfdsave ${fdSave() ? "checked" : ""}> Also save these to My picks when I tap <span class="muted">(${fdSave() ? "on" : "off: the slip opens, nothing is saved"})</span></label>`;
+    let body;
+    if (!items.length) body = `<span class="betbtn rl-off" aria-disabled="true" style="opacity:.5">Check picks to add them to the FanDuel slip</span>`;
+    else if (!legs.length) body = `<span class="betbtn rl-off" aria-disabled="true" style="opacity:.5">None of the checked picks have a FanDuel link</span>`;
+    else body = SLIP.chunks.map((c, k) => `<a class="betbtn${many ? " rl-slip" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" data-cpkgo="${k}" title="Opens FanDuel with ${c.legs.length} bet${c.legs.length === 1 ? "" : "s"} on the slip">${many ? `Slip ${k + 1}: ` : ""}Bet on FanDuel (${c.legs.length}) ↗</a>`).join("");
+    const note = (many ? `<span class="muted small rl-fdnote">FanDuel takes up to ${FD_MAX} bets per link, so these ${legs.length} bets are split into ${SLIP.chunks.length} slips. Open each one.</span>` : "") +
+      (missing.length && legs.length ? `<span class="muted small">No FanDuel link for: ${esc(missing.map((m) => m.r.name).join(", "))} (not on the slip).</span>` : "") +
+      (items.length ? `<button type="button" class="linkbtn small" data-cpksave="1">${missing.length || !legs.length ? `Save ${items.length} to My picks only` : `Save to My picks only (no bet)`}</button>` : "") +
+      (SLIP.msg ? `<span class="small ${SLIP.msg.startsWith("Couldn't") ? "pk-err" : ""}">${esc(SLIP.msg)}</span>` : "");
+    return `<div class="betbox rl-fd cpk-slip">${picker}${sw}${body}${note}</div>`;
+  }
+  function refreshSlip() {
+    const el = document.querySelector("#cpk-slot"); if (el) el.innerHTML = slipHtml();
+  }
+  // where the box goes on a screen; bind() fills it in. pool = the keys "Select all" should check.
+  const slot = (pool) => { SLIP.pool = pool || []; return ready() ? `<div id="cpk-slot"></div>` : ""; };
+  // the player card's box: every upcoming game with a line on the selected market (Over and Under checkboxes)
   function playerBox(rs) {
-    const up = rs.filter((r) => r.g.status === "scheduled" && !started(r.g));
+    const up = rs.filter((r) => open(r));
     if (!ready() || !up.length) return "";
     ensureLinks(up.map((r) => r.g.game_id));
     if (!P.loaded && !P.loading && !P.err) setTimeout(load, 0);
-    return `<div class="panel"><h3>Pick ${esc(up[0].mk.label.toLowerCase())}</h3><div class="body">` + up.map((r) => `<div class="cpk-game"><div class="small"><b>${esc(matchupOf(r.g))}</b> <span class="muted">· ${esc(fmtKo(r.g.kickoff))}${r.kind === "first" ? " · first-posted line" : ""}</span></div>${betRow(r, ["o", "u"])}</div>`).join("") +
-      `<p class="muted small">Tap a side: your book opens with the bet on the slip and the pick is saved to <a href="#/cfb/picks">My picks</a> at the line and odds shown. Picks lock at kickoff.</p></div></div>`;
+    const lab = (r, side) => { const lk = linkFor(r.g.game_id, r.mk.id, r.name, side, "fanduel"), ln = lk ? lk.line : Number(r.main.line), od = lk ? lk.odds : (side === "o" ? r.main.over_price : r.main.under_price);
+      return `<label class="cpk-opt">${check(r, side)} <b>${sideWord(side)} ${num(ln)}</b> ${oddsTxt(od)}</label>`; };
+    return `<div class="panel"><h3>Pick ${esc(up[0].mk.label.toLowerCase())}</h3><div class="body">${slot(up.flatMap((r) => [keyOf(r, "o"), keyOf(r, "u")]))}` + up.map((r) => `<div class="cpk-game"><div class="small"><b>${esc(matchupOf(r.g))}</b> <span class="muted">· ${esc(fmtKo(r.g.kickoff))}${r.kind === "first" ? " · first-posted line" : ""}</span></div><div class="cpk-row">${lab(r, "o")}${lab(r, "u")}</div></div>`).join("") +
+      `<p class="muted small">Check the bets you want, then use the FanDuel button at the top: it opens FanDuel with them on the slip and saves them to <a href="#/cfb/picks">My picks</a> at the line and odds from the link. Picks lock at kickoff.</p></div></div>`;
   }
-  // the tap: saves the pick (the link itself opens through the anchor). Delegated, bound once.
+  async function saveMany(picks) {
+    picks = picks.filter((p) => p.line != null && isFinite(p.line) && !started(p.g));
+    if (!picks.length || !ready()) return;
+    const before = P.picks, ids = new Set(picks.map((p) => p.id));
+    P.picks = P.picks.filter((p) => !ids.has(p.id)).concat(picks.map((p) => Object.assign({}, p, { saving: true })));
+    P.saving++; P.err = ""; SLIP.msg = ""; refreshSlip();
+    const r = await ACC().db("/rest/v1/cfb_picks?on_conflict=user_id,pick_key", { method: "POST", body: picks.map(toRow), prefer: "resolution=merge-duplicates,return=representation" });
+    P.saving--;
+    if (r.ok && Array.isArray(r.data) && r.data.length) {
+      P.picks = P.picks.filter((p) => !ids.has(p.id)).concat(r.data.map(fromRow));
+      for (const p of picks) if (!P.games[p.gid] && p.g) P.games[p.gid] = p.g;
+      SLIP.msg = `Saved ${r.data.length} pick${r.data.length === 1 ? "" : "s"} to My picks.`;
+    } else { P.picks = before; P.err = `Pick not saved: ${r.error}`; SLIP.msg = `Couldn't save: ${r.error}`; }
+    refreshSlip();
+  }
   document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("[data-cpk]");
-    if (!b || !ready()) return;
-    const [gid, mk, key, side] = b.dataset.cpk.split("|"), api = CFB() && CFB().api;
-    const r = api && api.findRow ? api.findRow(gid, mk, key) : null;
-    if (!r || started(r.g) || r.g.status !== "scheduled") return;
-    const lk = linkFor(gid, mk, r.name, side);
-    const pick = lk ? buildPick(r, side, lk.line, lk.odds, BOOKS[lk.book], lk.cap)
-      : buildPick(r, side, Number(r.main.line), side === "o" ? r.main.over_price : r.main.under_price, BOOKS[r.main.book] || r.main.book, r.main.captured_utc);
-    if (pick.line == null || !isFinite(pick.line)) return;
-    save(pick); // the anchor (if any) still opens the book
+    const t = e.target, q = (sel) => (t && t.closest ? t.closest(sel) : null);
+    const all = q("[data-cpkall]");
+    if (all) {
+      SEL.clear();
+      if (all.dataset.cpkall === "1") {
+        const seen = new Set();
+        for (const k of SLIP.pool) { const x = resolve(k); const g = x && k.slice(0, k.lastIndexOf("|")); if (x && !seen.has(g)) { seen.add(g); SEL.add(k); } } // one side per player and market
+      }
+      document.querySelectorAll("[data-cpkck]").forEach((el) => { el.checked = SEL.has(el.dataset.cpkck); });
+      SLIP.msg = ""; refreshSlip(); return;
+    }
+    const go = q("[data-cpkgo]");
+    if (go) { // the link opens as usual; with the save switch on, every bet on that slip is saved
+      const c = SLIP.chunks[+go.dataset.cpkgo || 0];
+      if (c && fdSave() && ready()) saveMany(c.legs.map((l) => pickFrom(l.x, l.lk)));
+      return;
+    }
+    const sv = q("[data-cpksave]");
+    if (sv) saveMany(slipState().items.map((x) => pickFrom(x, fdLeg(x) ? fdLeg(x).lk : null)));
+  });
+  document.addEventListener("change", (e) => {
+    const t = e.target, ck = t && t.matches && t.matches("[data-cpkck]") ? t : null;
+    if (ck) {
+      const k = ck.dataset.cpkck, base = k.slice(0, k.lastIndexOf("|")), other = `${base}|${k.endsWith("|o") ? "u" : "o"}`;
+      if (ck.checked) { SEL.add(k); SEL.delete(other); document.querySelectorAll("[data-cpkck]").forEach((el) => { if (el.dataset.cpkck === other) el.checked = false; }); }
+      else SEL.delete(k);
+      SLIP.msg = ""; refreshSlip(); return;
+    }
+    if (t && t.matches && t.matches("[data-cpkfdsave]")) { setFdSave(t.checked); refreshSlip(); }
   });
 
   // ---------- grading ----------
@@ -347,5 +419,5 @@
   function prepare(gids) { if (ready()) { if (!P.loaded && !P.loading && !P.err) setTimeout(load, 0); if (gids && gids.length) ensureLinks(gids); } }
 
   if (ACC()) ACC().onChange(() => { if (!ACC().signedIn()) { P.picks = []; P.loaded = false; P.err = ""; P.games = {}; P.results = {}; P.resultsFor = new Set(); P.links = {}; P.linksAt = {}; P.live = { ev: {}, box: {}, at: 0, err: "", busy: false }; } });
-  window.STIX_CFB_PICKS = { view, bind, betRow, playerBox, prepare, ready, _t: { grade, rec, parseBox, parseStatus, pickKey, linkFor, profit, state: P, setGames: (g) => { P.games = g; } } };
+  window.STIX_CFB_PICKS = { view, bind: () => { bind(); refreshSlip(); }, check, slot, playerBox, prepare, ready, _t: { slipHtml, slipState, SEL, SLIP, saveMany, grade, rec, parseBox, parseStatus, pickKey, linkFor, profit, state: P, setGames: (g) => { P.games = g; } } };
 })();
