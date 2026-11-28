@@ -2,6 +2,7 @@
 // NFL Prop Tracker front end. Reads data/data.json (built by the GitHub Action). No external libraries.
 
 let D = null;
+let D_ERR = ""; // why data.json failed to load, shown on NFL pages (college football pages don't need it)
 const S = { tab: "board", defMk: "WR:rec_yds", defAsc: true, wk: null, game: "", team: "", pos: "", q: "", slotWk: null, slotTeam: "", market: {}, showAn: false };
 const SLOT_ORDER = ["QB1", "RB1", "RB2", "WR1", "WR2", "WR3", "TE1", "TE2"];
 const app = document.getElementById("app");
@@ -1019,6 +1020,8 @@ function render() {
   document.querySelectorAll("#more-menu a").forEach((a) => a.classList.toggle("on", a.dataset.tab === moreTab));
   const mb = document.getElementById("more-btn"); if (mb) mb.classList.toggle("on", !!moreTab);
   closeMore();
+  // NFL data (data.json) may still be downloading: college football pages draw without it; NFL pages wait.
+  if (!D && !isCfb) { app.innerHTML = D_ERR ? `<p class="pad">Could not load data (${esc(D_ERR)}).</p>` : `<p class="pad muted">Loading…</p>`; return; }
   // Phone layout (mobile.js) may take over the Board and player pages on narrow screens.
   // If it is missing or throws, the normal desktop view renders instead.
   let mobileHtml = null;
@@ -1130,20 +1133,24 @@ async function status() {
 }
 
 (async function init() {
+  // College football doesn't use data.json, so a #/cfb page draws right away instead of waiting for the NFL download.
+  const cfbFirst = () => /^#\/cfb/.test(location.hash || "");
+  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+  if (cfbFirst()) render();
   try {
     const r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     D = await r.json();
   } catch (e) {
-    app.innerHTML = `<p class="pad">Could not load data (${esc(e.message)}).</p>`;
+    D_ERR = e.message || "error";
+    if (!cfbFirst()) app.innerHTML = `<p class="pad">Could not load data (${esc(D_ERR)}).</p>`;
     document.getElementById("status").textContent = "No data";
     return;
   }
   index();
   S.wk = defaultWeek();
   S.slotWk = D.current_week || S.wk;
-  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
-  render();
+  if (!cfbFirst()) render(); // a college football page already drawn is left as it is
   status();
   // Site code version (version.txt is written at deploy). If a newer version goes live, reload to pick it up.
   const getVer = async () => { try { const r = await fetch(`version.txt?t=${Date.now()}`, { cache: "no-store" }); return r.ok ? (await r.text()).trim() : null; } catch { return null; } };
