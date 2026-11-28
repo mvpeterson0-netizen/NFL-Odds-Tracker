@@ -54,7 +54,10 @@ class Store:
 
     def select(self, table: str, params: dict | None = None) -> list[dict]:
         """All matching rows (pages through Supabase's 1000-row limit). `params` are PostgREST filters,
-        e.g. {"select": "game_id,status", "game_id": "in.(1,2)", "order": "game_id"}."""
+        e.g. {"select": "game_id,status", "game_id": "in.(1,2)", "order": "game_id"}.
+        A "limit" in `params` asks for at most that many rows in one request (no paging)."""
+        if params and "limit" in params:
+            return self._req("GET", table, dict(params)) or []
         out, offset = [], 0
         while True:
             p = dict(params or {})
@@ -100,8 +103,12 @@ class MemoryStore:
     def select(self, table, params=None):
         self._check(table)
         rows = [dict(r) for r in self.t.get(table, [])]
+        num = lambda x: float(x) if str(x).lstrip("-").replace(".", "", 1).isdigit() else str(x)  # noqa: E731
         for k, v in (params or {}).items():
             if k in ("select", "order", "limit", "offset"):
+                continue
+            if v.startswith("gt."):
+                rows = [r for r in rows if r.get(k) is not None and num(r.get(k)) > num(v[3:])]
                 continue
             if v.startswith("in.(") and v.endswith(")"):
                 ok = set(v[4:-1].split(","))
@@ -110,6 +117,12 @@ class MemoryStore:
                 rows = [r for r in rows if str(r.get(k)) == v[3:]]
             elif v.startswith("gte."):
                 rows = [r for r in rows if str(r.get(k)) >= v[4:]]
+        order = (params or {}).get("order")
+        if order and "," not in order:   # one column, "col" / "col.asc" / "col.desc"
+            col, _, way = order.partition(".")
+            rows.sort(key=lambda r: num(r.get(col)), reverse=(way == "desc"))
+        if "limit" in (params or {}):
+            rows = rows[: int(params["limit"])]
         return rows
 
     def _key(self, row, on_conflict):
