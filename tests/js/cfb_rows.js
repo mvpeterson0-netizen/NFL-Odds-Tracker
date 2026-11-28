@@ -1,6 +1,6 @@
 // Test helper (not part of the site): runs the app's own site/cfb.js buildRows on lines given on stdin and prints
 // one entry per row, so tests/test_cfb_board.py can check pipeline/cfb_board.py gives the same answer.
-// stdin: {"games": [cfb_games rows], "lines": [cfb_lines rows]}. stdout: [{game_id, market, player_key, player_name, kind, books}].
+// stdin: {"games": [cfb_games rows], "lines": [cfb_lines rows], "board": [cfb_board rows, optional]}. stdout: [{game_id, market, player_key, player_name, kind, books}].
 "use strict";
 const fs = require("fs"), path = require("path");
 const input = JSON.parse(fs.readFileSync(0, "utf8"));
@@ -15,7 +15,8 @@ C.games = input.games;
 const weeks = [...new Set(input.games.map((g) => g.week))];
 for (const w of weeks) {
   const ids = new Set(input.games.filter((g) => g.week === w).map((g) => g.game_id));
-  C.weekData[w] = { lines: input.lines.filter((l) => ids.has(l.game_id)).sort((a, b) => a.id - b.id), results: [] };
+  C.weekData[w] = { board: (input.board || []).filter((b) => ids.has(b.game_id)),
+    lines: input.lines.filter((l) => ids.has(l.game_id)).sort((a, b) => a.id - b.id), results: [] };
 }
 const out = [];
 for (const w of weeks) for (const r of X.rowsFor(w)) {
