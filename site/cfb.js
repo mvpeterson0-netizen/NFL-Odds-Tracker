@@ -539,8 +539,14 @@
     const first = r.kind === "first" ? ` · <span title="First-posted line: the line about 1 hour before kickoff wasn't captured, so this bet doesn't count in the record">1st line</span>` : "";
     const meta = `<span class="muted small">${c.pos ? esc(c.pos) + " · " : ""}${esc(abbr(r.g, c.side))} ${c.side === "home" ? "vs" : "@"} ${esc(opp)} · ${r.g.status === "final" ? `Final ${esc(abbr(r.g, "away"))} ${r.g.away_score}–${r.g.home_score} ${esc(abbr(r.g, "home"))}` : esc(fmtKo(r.g.kickoff))}${first}</span>`;
     const ch = chips ? `<span class="sg-chips">${chips}</span>` : "";
-    return `<div class="rlrow sg-pr"><div class="rlhead">${pLink(r)}<span class="muted small sg-tm">${esc(abbr(r.g, c.side))}</span><span class="rlstat">${{ player_pass_yds: "Pass yds", player_rush_yds: "Rush yds", player_reception_yds: "Rec yds" }[r.mk.id]}</span><span class="chip rl-side ${b.side}">${b.side === "over" ? "Over" : "Under"} ${num(L)}</span>${res}</div>
-      ${why ? `<div class="sg-m"><span class="small sg-gap">${esc(why)}</span>${ch}</div><div class="sg-m">${meta}</div>` : `<div class="sg-m">${meta}${ch}</div>`}${PK() ? PK().betRow(r, [b.side === "over" ? "o" : "u"]) : ""}</div>`;
+    return `<div class="rlrow sg-pr"><div class="rlhead">${PK() ? PK().check(r, b.side === "over" ? "o" : "u") : ""}${pLink(r)}<span class="muted small sg-tm">${esc(abbr(r.g, c.side))}</span><span class="rlstat">${{ player_pass_yds: "Pass yds", player_rush_yds: "Rush yds", player_reception_yds: "Rec yds" }[r.mk.id]}</span><span class="chip rl-side ${b.side}">${b.side === "over" ? "Over" : "Under"} ${num(L)}</span>${res}</div>
+      ${why ? `<div class="sg-m"><span class="small sg-gap">${esc(why)}</span>${ch}</div><div class="sg-m">${meta}</div>` : `<div class="sg-m">${meta}${ch}</div>`}</div>`;
+  }
+  // keys "Select all" checks: every upcoming player on screen (the open tile's version, else every tile and version), by game|market|player|side
+  function sgPool() {
+    const keys = [];
+    for (const t of SGT) { if (SG.sel && t.id !== SG.sel) continue; for (const o of SG.sel ? [sgOpt(t)] : t.opts) for (const b of sgThisWk(t, o.v)) if (b.r.g.status !== "final") keys.push(`${b.r.g.game_id}|${b.r.mk.id}|${b.r.key}|${b.side === "over" ? "o" : "u"}`); }
+    return keys;
   }
   const SG_SHORT = { bigbeat: "Beat", jump: "Jump", qbfade: "QB Fade" };
   const sgChip = (t, o) => `<span class="chip" role="button" tabindex="0" data-csgopt="${t.id}:${o.v}">${esc(SG_SHORT[t.id])} · ${esc(o.tg)}</span>`;
@@ -561,7 +567,7 @@
     if (PK()) PK().prepare(C.games.filter((g) => g.week === cw && g.status === "scheduled").map((g) => g.game_id));
     let h = `<div class="sg-ttl"><h2 class="gsec">Signals${SG.fwd ? ` <span class="muted small" style="font-weight:600">· since freeze</span>` : ""}</h2></div>
       <div class="mtabs"><button class="gchip ${SG.fwd ? "" : "on"}" data-csgfwd="0"><b>Season</b></button><button class="gchip ${SG.fwd ? "on" : ""}" data-csgfwd="1"><b>Since freeze</b></button></div>
-      <p class="muted small">From the 2026-11-27 CFB study: "big game, line raised, now Under" and the QB line-move fade. Tap a tile for its players; the small buttons pick the version. Week ${cw} is the current week.</p>`;
+      <p class="muted small">From the 2026-11-27 CFB study: "big game, line raised, now Under" and the QB line-move fade. Tap a tile for its players; the small buttons pick the version. Week ${cw} is the current week.</p>${PK() ? PK().slot(sgPool()) : ""}`;
     const rows = [SGT.slice(0, 2), SGT.slice(2)];
     for (const row of rows) {
       h += `<div class="sg-grid">${row.map(sgTile).join("")}</div>`;
