@@ -1132,15 +1132,63 @@ async function status() {
   if (/^#\/(guide|log|slots|account)/.test(location.hash || "")) render();
 }
 
+// ---------- this device's copy of data.json ----------
+// The last downloaded data.json is kept on the device (IndexedDB). On the next visit, if the tiny stamp (data/stamp.txt,
+// the build time) still matches it, the page draws from that copy without downloading ~1 MB again. Any problem here
+// (private browsing, storage full, blocked) just means the file is downloaded as before.
+const DCACHE = (() => {
+  const NAME = "stix", STORE = "files", KEY = "nfl-data", WAIT_MS = 1500;
+  const open = () => new Promise((ok, bad) => {
+    const rq = indexedDB.open(NAME, 1);
+    rq.onupgradeneeded = () => rq.result.createObjectStore(STORE);
+    rq.onsuccess = () => ok(rq.result); rq.onerror = () => bad(rq.error); rq.onblocked = () => bad(new Error("blocked"));
+  });
+  const withTimeout = (p) => Promise.race([p, new Promise((ok) => setTimeout(() => ok(null), WAIT_MS))]);
+  async function get() { // { stamp, text } or null
+    try {
+      return await withTimeout(open().then((db) => new Promise((ok) => {
+        const rq = db.transaction(STORE, "readonly").objectStore(STORE).get(KEY);
+        rq.onsuccess = () => { const v = rq.result; ok(v && typeof v.stamp === "string" && typeof v.text === "string" ? v : null); };
+        rq.onerror = () => ok(null);
+      })));
+    } catch { return null; }
+  }
+  async function put(stamp, text) {
+    try {
+      const db = await open();
+      db.transaction(STORE, "readwrite").objectStore(STORE).put({ stamp, text, saved: Date.now() }, KEY);
+    } catch { /* not kept: next visit downloads */ }
+  }
+  return { get, put };
+})();
+async function readStamp() {
+  try { const r = await fetch(`data/stamp.txt?t=${Date.now()}`, { cache: "no-store" }); return r.ok ? (await r.text()).trim() : null; } catch { return null; }
+}
+async function downloadData() { // downloads data.json, keeps a copy on the device, returns the parsed data
+  const r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const text = await r.text(), d = JSON.parse(text);
+  if (d && d.generated_utc) DCACHE.put(d.generated_utc, text);
+  return d;
+}
+
 (async function init() {
   // College football doesn't use data.json, so a #/cfb page draws right away instead of waiting for the NFL download.
   const cfbFirst = () => /^#\/cfb/.test(location.hash || "");
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
   if (cfbFirst()) render();
   try {
-    const r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    D = await r.json();
+    const [cached, stamp] = await Promise.all([DCACHE.get(), readStamp()]);
+    let d = null;
+    if (cached && stamp && cached.stamp === stamp) { try { d = JSON.parse(cached.text); } catch { d = null; } } // nothing new since last visit
+    if (!d) {
+      try { d = await downloadData(); }
+      catch (e) { // offline or the site didn't answer: the device's copy (if any) is better than nothing; the status line shows its age
+        if (!cached) throw e;
+        d = JSON.parse(cached.text);
+      }
+    }
+    D = d;
   } catch (e) {
     D_ERR = e.message || "error";
     if (!cfbFirst()) app.innerHTML = `<p class="pad">Could not load data (${esc(D_ERR)}).</p>`;
@@ -1168,13 +1216,8 @@ async function status() {
   setInterval(async () => {
     checkVer();
     try {
-      try {
-        const st = await fetch(`data/stamp.txt?t=${Date.now()}`, { cache: "no-store" });
-        if (st.ok && (await st.text()).trim() === D.generated_utc) return; // nothing new
-      } catch { /* no stamp: fall through to the full download */ }
-      const r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!r.ok) return;
-      const nd = await r.json();
+      if ((await readStamp()) === D.generated_utc) return; // nothing new (no stamp: fall through to the full download)
+      const nd = await downloadData();
       if (nd.generated_utc === D.generated_utc) return;
       D = nd; index();
       if (!S.wkUser) S.wk = defaultWeek(); // e.g. the page was open across Monday 8 AM
