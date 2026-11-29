@@ -510,6 +510,7 @@ function chartSVG(rows, mid, o = {}) {
 }
 
 function analysisPanel(pid, mid, rows) {
+  if (!hasExtra()) return `<div class="panel"><div class="body">${extraWait("the analysis")}</div></div>`;
   const an = (D.analysis[pid] || {})[mid] || {};
   const f = (v, n) => (v == null ? NA() : `${num(v, 1)}${n != null ? ` <span class="muted small">(n=${n})</span>` : ""}`);
   let h = `<div class="grid2">
@@ -783,6 +784,7 @@ function viewSlots() {
 }
 
 function weekPullsPanel() {
+  if (!hasExtra()) return ""; // viewLog shows one "Loading…" note for the extra parts
   const W = D.week_pulls;
   if (!W || !W.pulls) return "";
   const PT = { pregame: "Pre-game", mon: "Mon", thu: "Thu", sun: "Sun AM" };
@@ -842,6 +844,7 @@ function viewLog(live) {
     for (const r of live.slice(0, 15)) h += `<tr><td>${fmtTime(r.run_started_at || r.created_at)}</td><td>${esc(r.event)}</td><td>${esc(r.conclusion || r.status)}</td><td><a href="${esc(r.html_url)}">log</a></td></tr>`;
     h += `</tbody></table></div>`;
   }
+  if (!hasExtra()) return h + `<div class="panel"><div class="body">${extraWait("this week's pulls, the pull log and run history")}</div></div>`;
   h += `<div class="panel scroll"><h3>Pull log (snapshots: Mon / Thu / Sun AM; graded line: pre-game ~3 h before kickoff)</h3><table><thead><tr><th>Game</th><th>Type</th><th>Status</th><th>Attempted</th><th class="num">Min before KO</th><th>In window</th><th>Markets</th><th class="num">Lines</th><th class="num">Credits used / left</th><th>Note</th></tr></thead><tbody>`;
   const pl = [...D.pull_log].reverse();
   if (!pl.length) h += `<tr><td colspan="10" class="muted">No pulls yet. The first pull runs about 3 hours before the next kickoff.</td></tr>`;
@@ -875,6 +878,7 @@ function upcomingLinesWeek(now = new Date()) {
   return next.length ? Math.min(...next) : D.current_week;
 }
 function weekLinesPanel() {
+  if (!hasExtra()) return `<div class="panel"><div class="body">${extraWait("this week's line status")}</div></div>`;
   const wk = upcomingLinesWeek();
   const games = Object.entries(D.games).filter(([, g]) => g.wk === wk).sort((a, b) => a[1].ko.localeCompare(b[1].ko) || a[0].localeCompare(b[0]));
   if (!games.length) return "";
@@ -1146,14 +1150,14 @@ async function status() {
 // the build time) still matches it, the page draws from that copy without downloading ~1 MB again. Any problem here
 // (private browsing, storage full, blocked) just means the file is downloaded as before.
 const DCACHE = (() => {
-  const NAME = "stix", STORE = "files", KEY = "nfl-data", WAIT_MS = 1500;
+  const NAME = "stix", STORE = "files", WAIT_MS = 1500;
   const open = () => new Promise((ok, bad) => {
     const rq = indexedDB.open(NAME, 1);
     rq.onupgradeneeded = () => rq.result.createObjectStore(STORE);
     rq.onsuccess = () => ok(rq.result); rq.onerror = () => bad(rq.error); rq.onblocked = () => bad(new Error("blocked"));
   });
   const withTimeout = (p) => Promise.race([p, new Promise((ok) => setTimeout(() => ok(null), WAIT_MS))]);
-  async function get() { // { stamp, text } or null
+  async function get(KEY) { // { stamp, text } or null
     try {
       return await withTimeout(open().then((db) => new Promise((ok) => {
         const rq = db.transaction(STORE, "readonly").objectStore(STORE).get(KEY);
@@ -1162,24 +1166,63 @@ const DCACHE = (() => {
       })));
     } catch { return null; }
   }
-  async function put(stamp, text) {
+  async function put(KEY, stamp, text) {
     try {
       const db = await open();
       db.transaction(STORE, "readwrite").objectStore(STORE).put({ stamp, text, saved: Date.now() }, KEY);
     } catch { /* not kept: next visit downloads */ }
   }
-  return { get, put };
+  async function del(KEY) {
+    try { const db = await open(); db.transaction(STORE, "readwrite").objectStore(STORE).delete(KEY); } catch { /* ignore */ }
+  }
+  return { get, put, del };
 })();
 async function readStamp() {
   try { const r = await fetch(`data/stamp.txt?t=${Date.now()}`, { cache: "no-store" }); return r.ok ? (await r.text()).trim() : null; } catch { return null; }
 }
-async function downloadData() { // downloads data.json, keeps a copy on the device, returns the parsed data
-  const r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
+// The data comes in two parts (split at deploy by pipeline/split_site_data.py): core.json has everything the first screens
+// use; extra.json has the parts only the Guide / Slots / Log pages and a player's "Show analysis" use. If core.json isn't
+// there (e.g. the split failed), the whole data.json is downloaded instead, as before.
+const EXTRA_KEYS = ["analysis", "week_pulls", "pull_log", "runs"];
+const hasExtra = () => !!(D && EXTRA_KEYS.every((k) => k in D));
+async function downloadData() { // core.json (or data.json), keeps a copy on the device, returns the parsed data
+  let r = await fetch(`data/core.json?t=${Date.now()}`, { cache: "no-store" }).catch(() => null);
+  if (!r || !r.ok) r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const text = await r.text(), d = JSON.parse(text);
-  if (d && d.generated_utc) DCACHE.put(d.generated_utc, text);
+  if (d && d.generated_utc) DCACHE.put("nfl-core", d.generated_utc, text);
   return d;
 }
+let extraLoading = null;
+function loadExtra() { // fills D's extra parts (device copy if it matches, else extra.json); redraws pages that use them
+  if (hasExtra() || extraLoading || EXTRA_ERR) return extraLoading; // EXTRA_ERR is cleared when new data arrives
+  const want = D && D.generated_utc;
+  extraLoading = (async () => {
+    try {
+      let text = null;
+      const c = await DCACHE.get("nfl-extra");
+      if (c && c.stamp === want) text = c.text;
+      if (!text) {
+        const r = await fetch(`data/extra.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        text = await r.text();
+      }
+      const x = JSON.parse(text);
+      if (!D || D.generated_utc !== want) return; // newer data arrived meanwhile: that load asks again
+      if (x.generated_utc !== want) throw new Error("extra.json is from another build");
+      DCACHE.put("nfl-extra", want, text);
+      for (const k of EXTRA_KEYS) if (k in x) D[k] = x[k];
+      for (const k of EXTRA_KEYS) if (!(k in D)) D[k] = k === "analysis" ? {} : k === "week_pulls" ? null : [];
+      const [, tab] = (location.hash || "").split("/");
+      if (["guide", "log", "slots"].includes(tab) || (tab === "player" && S.showAn)) render();
+    } catch (e) { EXTRA_ERR = e.message || "error"; const [, tab] = (location.hash || "").split("/"); if (["guide", "log", "slots", "player"].includes(tab)) render(); }
+    finally { extraLoading = null; }
+  })();
+  return extraLoading;
+}
+let EXTRA_ERR = "";
+const extraWait = (what) => { if (!extraLoading && !EXTRA_ERR) setTimeout(loadExtra, 0); // after a failure: retried on the next data refresh or page load, not in a loop
+  return EXTRA_ERR ? `<p class="muted small">${esc(what)} couldn't load (${esc(EXTRA_ERR)}). Try refreshing.</p>` : `<p class="muted small">Loading ${esc(what)}…</p>`; };
 
 (async function init() {
   // College football doesn't use data.json, so a #/cfb page draws right away instead of waiting for the NFL download.
@@ -1187,7 +1230,7 @@ async function downloadData() { // downloads data.json, keeps a copy on the devi
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
   if (cfbFirst()) render();
   try {
-    const [cached, stamp] = await Promise.all([DCACHE.get(), readStamp()]);
+    const [cached, stamp] = await Promise.all([DCACHE.get("nfl-core"), readStamp()]);
     let d = null;
     if (cached && stamp && cached.stamp === stamp) { try { d = JSON.parse(cached.text); } catch { d = null; } } // nothing new since last visit
     if (!d) {
@@ -1209,6 +1252,8 @@ async function downloadData() { // downloads data.json, keeps a copy on the devi
   S.slotWk = D.current_week || S.wk;
   if (!cfbFirst()) render(); // a college football page already drawn is left as it is
   status();
+  setTimeout(loadExtra, 1000); // the Guide / Slots / Log parts and "Show analysis", once the first screen is up
+  DCACHE.del("nfl-data"); // device copy kept by the previous version (whole data.json): no longer used
   // Site code version (version.txt is written at deploy). If a newer version goes live, reload to pick it up.
   const getVer = async () => { try { const r = await fetch(`version.txt?t=${Date.now()}`, { cache: "no-store" }); return r.ok ? (await r.text()).trim() : null; } catch { return null; } };
   let SITE_V = await getVer();
@@ -1228,7 +1273,7 @@ async function downloadData() { // downloads data.json, keeps a copy on the devi
       if ((await readStamp()) === D.generated_utc) return; // nothing new (no stamp: fall through to the full download)
       const nd = await downloadData();
       if (nd.generated_utc === D.generated_utc) return;
-      D = nd; index();
+      D = nd; index(); EXTRA_ERR = ""; setTimeout(loadExtra, 1000);
       if (!S.wkUser) S.wk = defaultWeek(); // e.g. the page was open across Monday 8 AM
       const typing = document.activeElement && document.activeElement.id === "f-q";
       const board = document.querySelector(".panel.board"), keep = board ? board.scrollTop : 0;
