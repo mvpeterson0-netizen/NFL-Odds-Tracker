@@ -60,6 +60,7 @@
       ["sy", 29, "↓YPC", ["syc40", "syl45", "syypc"], ["N=40", "45+", "Spike"], "Short-yardage receiver after a big Over", "Low YPC"],
       ["fh", 32, "1H", ["fhr30", "fhnl"], ["+30%", "No Long"], "First-half Over, line raised", "1st Half", null, "ind"],
       ["su", 41, "DOG", ["sp1", "sp2", "sp4"], ["Yds", "Catch", "Pass"], "Team a 10+ point underdog", "Big Dog", null, null, true],
+      ["nqb", 44, "NQB", ["nqb2", "nqb1"], ["Start 1–2", "Start 1"], "Starting QB with few starts", "New QB", null, "ind"],
     ].map(([id, n, label, mem, lbl, what, tile, lblT, pg, spr]) => ({
       id, n, side: "under", label, tile, page: pg || undefined, spread: !!spr, optTile: (v) => (lblT || lbl)[v - 1], opts: mem.map((_, i) => i + 1), optFmt: (v) => lbl[v - 1], members: Object.fromEntries(mem.map((m, i) => [i + 1, m])), cm: id === "cm1",
       short: () => memTab(id).short(), title: `${what} (${lbl.join(" / ")})`, why: "", desc: () => memTab(id).desc(),
@@ -82,6 +83,13 @@
     { id: "qbch", n: 8, page: "ind", side: "under", qbch: true, label: "QBCH", short: () => "WR/TE rec yd under when the starting QB changed",
       title: "WR/TE rec yds Under when the starting QB changed", why: "A new starting QB may mean lower passing volume or a less proven connection, while the receivers' lines still reflect the old QB.",
       desc: () => `Bet a WR's or TE's <b>receiving yards Under</b> when his team's QB this game is <b>not the QB who played the 1st quarter of its previous game</b>.<div class="sg-sub"><b>How the QBs are picked:</b></div><ul class="sg-ul"><li>Previous game: the QB with the most 1st-quarter plays (play-by-play).</li><li>This game: the QB the book has posted a passing-yards line for, so players can be flagged before kickoff.</li></ul>` },
+    { id: "nqb2", hid: true, n: 44, page: "ind", side: "under", nqb: true, nqbCur: 2, nqbPrev: 4, label: "NQB-2", short: () => "WR/TE rec yds and catches Under when the QB is in his 1st or 2nd start of the year and started 3 or fewer games last year",
+      // NQB (2026-11-28, Michael): the "new / inexperienced starting QB" idea, two versions behind one tile toggle. QBCH is a separate, unchanged thesis and keeps running.
+      title: "WR/TE Under when the starting QB has few starts (1st or 2nd start of the year)", why: "A QB new to the job may throw less or to different targets, while the receivers' lines still reflect the team's earlier QB.",
+      desc: () => `Bet a WR's or TE's <b>receiving yards Under</b> or <b>receptions Under</b> when his team's QB this game meets both:<ul class="sg-ul"><li>It is his <b>1st or 2nd start of this season</b> (he started at most 1 earlier game this year, with any team).</li><li>He started <b>3 or fewer games last season</b> (regular season).</li></ul><div class="sg-sub"><b>How starts are counted:</b></div><ul class="sg-ul"><li>This game: the QB the book has posted a passing-yards line for, so players can be flagged before kickoff.</li><li>Earlier games this season: the QB with the most 1st-quarter plays in each finished game (play-by-play).</li><li>Last season: the starting QB in nflverse's game file.</li></ul><div class="sg-sub"><b>Where it comes from:</b> found after looking at 2024, 2025 and 2026 results (a side finding of the QB-quality study), so no season is a clean test. The Start 1 toggle is the strictest cut of the same idea.</div>` },
+    { id: "nqb1", hid: true, n: 45, page: "ind", side: "under", nqb: true, nqbCur: 1, nqbPrev: 1, label: "NQB-1", short: () => "WR/TE rec yds and catches Under when the QB is making his first start of the year and did not start last year",
+      title: "WR/TE Under when the starting QB is on his first start of the year with no starts last year", why: "A QB new to the job may throw less or to different targets, while the receivers' lines still reflect the team's earlier QB.",
+      desc: () => `Bet a WR's or TE's <b>receiving yards Under</b> or <b>receptions Under</b> when his team's QB this game meets both:<ul class="sg-ul"><li>It is his <b>first start of this season</b> (no earlier start this year, with any team).</li><li>He <b>did not start a game last season</b>.</li></ul>This includes rookies and veterans who sat out last year. It is the strictest cut of the NQB idea; the other toggle also allows a 2nd start and up to 3 starts last year.<div class="sg-sub"><b>How starts are counted:</b></div><ul class="sg-ul"><li>This game: the QB the book has posted a passing-yards line for, so players can be flagged before kickoff.</li><li>Earlier games this season: the QB with the most 1st-quarter plays in each finished game (play-by-play).</li><li>Last season: the starting QB in nflverse's game file.</li></ul><div class="sg-sub"><b>Where it comes from:</b> found after looking at 2024, 2025 and 2026 results (a side finding of the QB-quality study), so no season is a clean test.</div>` },
     { id: "qbr2", page: "old", n: 4, side: "under", label: "QB-R2", opts: [5, 7], optFmt: (v) => `+${v}`, short: () => `QB rush yd under when line is ${RL.opt.qbr2}+yd above his last-game line`,
       title: "QB rush Under when the line jumps", why: "A raised QB rushing line may overshoot.",
       desc: () => `Bet a QB's <b>rushing yards Under</b> when this week's rushing-yards line is at least <b>${RL.opt.qbr2} yards higher</b> than his line in his previous game. The toggle changes the size of the jump. The idea is that a big raise may overshoot.` },
@@ -173,7 +181,7 @@
       title: "Receptions Under priced −130 to −149 → receptions Under", why: "At this price the book already leans Under; the replay says it still paid, while heavier juice (−150 or worse) did not.",
       desc: () => `Bet a WR's, TE's or RB's <b>receptions Under</b> when the <b>Under price is between −130 and −149</b> (both ends included).<ul class="sg-ul"><li>The price is the Under price on the line being scored (the graded pre-game line, about 3 hours before kickoff). Until that line is captured, the list uses the latest price showing, so a player can join or leave the list when the price moves across the band.</li><li>No line-move, game or player-type condition. The odds are the only trigger.</li></ul><div class="sg-sub"><b>Where it comes from:</b> a price-bucket split of every receptions prop on 2025 and 2026 weeks 1 to 11 (no 2024 receptions lines exist). The band was chosen <b>after</b> seeing that split, so those weeks are discovery, not a clean test. The neighbors in the same replay: Unders priced −115 to −129 returned about +3.5% and −150 to −164 about −1.7%, so the edge is not smooth across prices and part of it is probably noise. <b>Break-even:</b> 56.5% at −130 up to 59.8% at −149. <b>By position (also seen after the fact):</b> WR did the work (+13.6%), TE about +1.6% and RB about −0.5%. <b>Overlap:</b> a bet can also be a Rec Up, SP2 or WX1 bet.</div>` },
   ];
-  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
+  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
   // Rules 1–3 for everyone; 4–8 only for people signed in to a Stix account (Google), Michael 2026-10-29.
   // Front-end gate only: the data behind every rule is in data.json, which anyone can download.
   const FREE_RULES = 3;
@@ -420,6 +428,7 @@
     tab = MEM(tab);
     if (TABS.find((t) => t.id === tab)?.cm) return computeCM(TABS.find((t) => t.id === tab));
     if (TABS.find((t) => t.id === tab)?.qbch) return computeQBCH();
+    if (TABS.find((t) => t.id === tab)?.nqb) return computeNQB(TABS.find((t) => t.id === tab));
     if (TABS.find((t) => t.id === tab)?.frozen) return frozenCandidates(tab);
     const out = [];
     const indTab = TABS.find((t) => t.id === tab)?.page === "ind"; // Indicator rules cover every quoted player (as the audit did), not just slotted ones
@@ -471,7 +480,7 @@
   const HEADS = {
     qbru: ["Line", "Last 3"], qbr1: ["Line", "Last 3"], qbr4: ["Line", "Last 3"], qbr2: ["Line (last game → now)", "Last 3"],
     cm1te: ["Line (last week → now)", "QB vs receivers"], cm120: ["Line (last week → now)", "QB vs receivers"],
-    qbch: ["Line", "QB"],
+    qbch: ["Line", "QB"], nqb2: ["Line", "QB"], nqb1: ["Line", "QB"],
     sc1: ["Line (last game → now)", "Last game"], sc2: ["Line (last game → now)", "Last game"],
     l9: ["Line", "Last 3"], tr3: ["Line", "Target rate"], s03: ["Line", "Last 3"],
     sp1: ["Line", "Spread"], sp2: ["Line", "Spread"], sp3: ["Line", "Spread"], sp4: ["Line", "Spread"], sp5: ["Line", "Spread"],
@@ -757,6 +766,13 @@
   // RP1 replay (2026-11-27, claude/rec-price-split-2026-11-27.md): WR + TE + RB receptions Under priced -130 to -149 (inclusive), DraftKings main line (FanDuel fallback), 1 unit at the saved Under price,
   // 2025 + 2026 wk 1-11 (no 2024 receptions lines), week-cluster 95% interval (4,000 resamples of weeks). The price band was chosen after seeing the price-bucket split.
   STUDY.rp1 = { rec: "543–321", roi: 8.0, lo: 3.6, hi: 12.0, yr: [8.0, 7.9], yrl: ["2025", "2026"], win: "2025 + 2026 wk 1–11 · WR + TE + RB receptions · Under priced −130 to −149 · no 2024 receptions lines", found: "Found on these same two seasons: the −130 to −149 band was picked after seeing every price bucket, so neither season is a clean test. −115 to −129 returned about +3.5% and −150 to −164 about −1.7%." };
+  // NQB replay (2026-11-28, claude/nqb-replay-2026-11-28.md): WR + TE receiving yards Under and receptions Under, DraftKings main line (FanDuel fallback), 1 unit at the saved Under price, pushes
+  // refunded, 2024 + 2025 + 2026 wk 1-11 (2024 has no receptions lines, so 2024 is receiving yards only), week-cluster 95% interval (20,000 resamples of weeks). "This game's QB" is the QB with a posted
+  // pass-yds line where the data has one (2025 archive, 2026 live rule); 2024 has no QB lines, so 2024 uses the nflverse game file's actual starter. Earlier starts come from the game file (2024, 2025) or the
+  // 1st-quarter QB (2026). Found as a side finding on these same seasons, so no season is a clean test.
+  const NQB_FOUND = "Found as a side finding of the QB-quality study on all three seasons, so no season is a clean out-of-sample test. Several cuts of the idea were tried and these are the better-looking ones. Both intervals include zero.";
+  STUDY.nqb2 = { rec: "416–300", roi: 8.6, lo: -2.3, hi: 17.9, yr: [16.6, 7.2, 4.4], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · WR + TE receiving yards + receptions (2024 yards only)", found: NQB_FOUND };
+  STUDY.nqb1 = { rec: "166–104", roi: 14.0, lo: -4.5, hi: 29.4, yr: [24.9, 19.2, 0.5], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · WR + TE receiving yards + receptions (2024 yards only)", found: NQB_FOUND };
   STUDY.rrwt = { rec: "405–233", roi: 10.8, lo: 4.8, hi: 16.7, yr: [9.4, 12.5], yrl: ["2025", "2026"], win: "2025 + 2026 wk 1–11 · WR + TE receptions · no 2024 receptions lines", found: "Found on these same two seasons, and the WR + TE cut was chosen after seeing them, so neither season is a clean test." };
   // GR1-D replay (2026-11-27): the GR1 universe (QB + RB rushing yards, grass, neutral sites left out) with his team an underdog (nflverse spread_line, pick'em left out), same source,
   // price rule and week-cluster interval (20,000 resamples) as GR1, 2024 + 2025 + 2026 wk 1-11 (the window before the 2026-11-27 freeze). Underdog filter chosen after seeing the results.
@@ -831,6 +847,9 @@
 <symbol id="sgi-beat" viewBox="0 0 48 48"><line x1="4" y1="34" x2="44" y2="34" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="25" y="8" width="17" height="32" rx="2.5" fill="currentColor"/><rect x="6" y="28" width="10" height="12" rx="2" fill="currentColor" fill-opacity=".4"/><path d="M20.5 10v22M17.5 13l3-3 3 3M17.5 29l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text x="33.5" y="28" text-anchor="middle" font-size="12" font-weight="500" style="fill:var(--sgi-bg)">3x</text></symbol>
 <symbol id="sgi-u20" viewBox="0 0 48 48"><line x1="4" y1="38" x2="44" y2="38" stroke="currentColor" stroke-width="1.5" stroke-opacity=".5"/><line x1="35" y1="10" x2="35" y2="38" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="4" y="19" width="27" height="15" rx="2.5" fill="currentColor"/><text x="17.5" y="30" text-anchor="middle" font-size="11" font-weight="500" style="fill:var(--sgi-bg)">&lt;20</text></symbol>
 <symbol id="sgi-wind" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h22a5 5 0 1 0-5-5"/><path d="M6 26h31a5 5 0 1 1-5 5"/><path d="M6 35h14"/></g></symbol>
+<symbol id="sgi-startn" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="11" height="22" rx="2.5" fill="currentColor"/><rect x="18.5" y="13" width="11" height="22" rx="2.5" fill="currentColor" fill-opacity=".38"/><rect x="33" y="13" width="11" height="22" rx="2.5" stroke-opacity=".4" stroke-dasharray="3 3"/></g></symbol>
+<symbol id="sgi-exp" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="15" r="4.5" fill="currentColor"/><circle cx="24" cy="15" r="4.5" fill="currentColor"/><circle cx="37" cy="15" r="4.5" fill="currentColor"/><circle cx="11" cy="33" r="4.5" stroke-opacity=".4"/><circle cx="24" cy="33" r="4.5" stroke-opacity=".4"/><circle cx="37" cy="33" r="4.5" stroke-opacity=".4"/></g></symbol>
+<symbol id="sgi-exp0" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="15" r="4.5" stroke-opacity=".4"/><circle cx="24" cy="15" r="4.5" stroke-opacity=".4"/><circle cx="37" cy="15" r="4.5" stroke-opacity=".4"/><circle cx="11" cy="33" r="4.5" stroke-opacity=".4"/><circle cx="24" cy="33" r="4.5" stroke-opacity=".4"/><circle cx="37" cy="33" r="4.5" stroke-opacity=".4"/><line x1="5" y1="40" x2="43" y2="8" stroke-width="2.5" stroke-linecap="round"/></g></symbol>
 <symbol id="sgi-open" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 38c4-14 10-21 19-21s15 7 19 21"/><line x1="5" y1="38" x2="43" y2="38" stroke-opacity=".5"/><circle cx="24" cy="9" r="3" fill="currentColor"/></g></symbol>
 </defs></svg>`;
   // Gate pieces shared by the late-yardage rules (wording follows LY_* above).
@@ -858,6 +877,8 @@
     qbr2: { bet: "Under · QB rush yds", g: () => [{ i: "up", c: "pu", t: `${RL.opt.qbr2}+`, tp: "br", l: `Line up ${RL.opt.qbr2}+ yds`, s: "vs his previous game's line · toggle: 5 or 7" }] },
     qbr4: { bet: "Under · QB rush yds", g: () => [{ i: "form", c: "bl", l: "High rushing line", s: `Line is ${RL.opt.qbr4}+ rush yds · toggle: 25 or 40` }] },
     qbch: { bet: "Under · rec yds · WR TE", g: () => [{ i: "swap", c: "am", l: "New starting QB", s: "Not the QB who played the 1st quarter of his team's last game" }] },
+    nqb2: { bet: "Under · rec yds + receptions · WR TE", g: () => [{ i: "startn", c: "am", t: "1–2", tp: "br", l: "1st or 2nd start of the year", s: "At most 1 earlier start this season, with any team" }, { i: "exp", c: "bl", t: "≤3", tp: "br", l: "Few starts last season", s: "3 or fewer regular-season starts last year" }] },
+    nqb1: { bet: "Under · rec yds + receptions · WR TE", g: () => [{ i: "startn", c: "am", t: "1", tp: "br", l: "First start of the year", s: "No earlier start this season, with any team" }, { i: "exp0", c: "bl", t: "0", tp: "br", l: "No starts last season", s: "Not the starting QB in any game last year" }] },
     sc1: { bet: "Under · rec yds · WR TE", g: () => [{ i: "trail", c: "gr", l: "Team was trailing", s: "Down 7+ on half or more of its plays, last game" }, { i: "cal", c: "bl", l: "Last Week Over", s: "Receiving yards" }, RAISE] },
     sc2: { bet: "Under · rush yds · RB", g: () => [{ i: "lead", c: "gr", l: "Team was leading", s: "Up 7+ on half or more of its plays, last game" }, { i: "cal", c: "bl", l: "Last Week Over", s: "Rushing yards" }, RAISE] },
     cm1te: { bet: "Under · rec yds · TE", g: () => [{ i: "down", c: "pu", t: "15+", tp: "tr", l: "QB pass line cut 15+", s: "vs last week" }, { i: "lag", c: "am", l: "Receiver lines lag 10+", s: "QB's line fell 10+ more than the receivers' lines combined" }] },
@@ -892,7 +913,7 @@
   const POS_ORDER = {
     sy25: ["TE", "RB", "WR"], synl: ["WR", "TE", "RB"], syc40: ["TE", "RB", "WR"], syl45: ["TE", "WR", "RB"], syypc: ["WR", "TE", "RB"], fhr30: ["RB", "TE", "WR"], fhnl: ["WR", "TE", "RB"],
     bl200: ["TE", "WR", "RB"], nlu20: ["RB", "TE", "WR"],
-    sc1: ["TE", "WR"], qbch: ["TE", "WR"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], rp1: ["WR", "TE", "RB"],
+    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], rp1: ["WR", "TE", "RB"],
   };
   function betText(id, sg) {
     const rest = sg.bet.slice(sg.bet.indexOf(" ") + 1), po = POS_ORDER[id];
@@ -945,7 +966,7 @@
     return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
-  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch", "Pass"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null] };
+  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch", "Pass"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]] };
   const popLabel = (t) => { const e = t && POPN[t.id]; if (!e) return null; const v = RL.opt[t.id], o = e[1] ? (Array.isArray(e[1]) ? e[1][v - 1] : e[1][v]) : null; return o ? `${e[0]} · ${o}` : e[0]; };
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
@@ -1029,7 +1050,7 @@
   // "Since freeze" view (Michael 2026-11-27): swipe right on the Signals heading to switch every tile to the record counted from the week each signal was frozen.
   // Display only: no rule, list, score or stored data changes, and the tile order does not move. A freeze week is the first week whose bets are forward;
   // FWD_WK is from claude/frozen-signal-register.md and the CHANGELOG (Wk 10 is a transition week, left out). tr3 (merged Thu 2026-11-26) starts Wk 13 to be safe.
-  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, rrwt: 13, rp1: 13 };
+  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, rrwt: 13, rp1: 13, nqb2: 13, nqb1: 13 };
   const fwdId = (t) => (t.members ? t.members[RL.opt[t.id]] : t.id);
   const fwdWk = (t) => FWD_WK[fwdId(t)] ?? FWD_WK0;
   const fwdList = (t, list) => (RL.fwd ? list.filter((x) => x.r.wk >= fwdWk(t)) : list);
@@ -1090,7 +1111,7 @@
   }
   const seasonTally = (t) => tally(sigRec(t).all);
   // Toggles that keep their OPT0 default instead of auto-picking the best season setting (Michael 2026-11-16: QB-R4 opens on 25+, not 40+).
-  const PINNED_OPT = { qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
+  const PINNED_OPT = { qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true, nqb: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
   function initOpts(tabs) {
     RL.optInit = RL.optInit || {};
     if (RL.optInit[SGPAGE] || !laWeeks().length) return;
@@ -1103,7 +1124,7 @@
   function rankStat(t) { return t.opts ? withOpt(t, bestOpt(t, rankTally), () => rankTally(t)) : rankTally(t); }
   const IND_GROUPS = [
     ["Spread-based · timing unverified", "The spread is nflverse's closing-type number, which may differ from the one posted 3 hours before kickoff.", ["sp3", "sp6", "gr1d"]],
-    ["Found on all three seasons · no clean test", "Picked after seeing 2024, 2025 and 2026 (Price 130-149 has only 2025 and 2026: there are no 2024 receptions lines), so no season is a held-out test. Forward records only.", ["tr3", "gr1", "wx1", "rp1"]],
+    ["Found on all three seasons · no clean test", "Picked after seeing 2024, 2025 and 2026 (Price 130-149 has only 2025 and 2026, and New QB's 2024 is receiving yards only: there are no 2024 receptions lines), so no season is a held-out test. Forward records only.", ["tr3", "gr1", "wx1", "rp1", "nqb"]],
     ["Fading", "Much smaller on the 2024 hold-out than when found (L9 +4.5%, S03 −1%).", ["l9", "s03"]],
     ["Did not hold up on 2024", "Negative on 2024, the season held out when these were found. Definitions stay frozen and forward logging continues.", ["gs", "qbch", "fh", "bl200", "nlu20", "sy25", "synl"], "fold"], // "fold": starts closed, opened with its header button (Michael 2026-11-27)
   ];
@@ -1716,12 +1737,81 @@
     }
     return out;
   }
+  // NQB (2026-11-28, Michael): WR/TE receiving yards Under and receptions Under when this game's QB has few starts. QBCH (above) is a separate, unchanged thesis.
+  // "This game's QB" = the QB the book posted a passing-yards line for (QB1 slot first, else the biggest line), as in QBCH. His starts this season before this game =
+  // finished games where he was his team's starter (1st-quarter QB from play-by-play, else the game file's starter, else the QB with the most snaps; any team).
+  // His starts last season = the player's st_prev (nflverse game file, added by the pipeline); a QB without st_prev is skipped rather than guessed.
+  // The tab sets the limits: starts this season before this game < nqbCur and starts last season < nqbPrev.
+  function nqbTeams(final, cMax, pMax) {
+    const now = Date.now(), qbs = D.players.filter((p) => p.pos === "QB"), snapQB = new Map(), byId = new Map(); // QB id -> weeks he started
+    for (const p of qbs) for (const r of D.rows[p.id] || []) {
+      if (!r.final || r.played !== true) continue;
+      const k = r.gid + "|" + r.team, cur = snapQB.get(k);
+      if (!cur || (r.snap ?? 0) > (cur.snap ?? 0)) snapQB.set(k, { id: p.id, snap: r.snap });
+    }
+    const startOf = (gid, team) => {
+      const g = D.games[gid], side = g && (g.home === team ? "h" : g.away === team ? "a" : null);
+      if (!side) return null;
+      const q = g[side + "q1"]; if (q && q.id) return q.id;
+      const f = g[side + "q"]; return f && f.id ? f.id : (snapQB.get(gid + "|" + team) || {}).id || null;
+    };
+    for (const [gid, g] of Object.entries(D.games)) {
+      if (!g.final) continue;
+      for (const team of [g.home, g.away]) { const id = startOf(gid, team); if (id) { if (!byId.has(id)) byId.set(id, []); byId.get(id).push(g.wk); } }
+    }
+    const lineOf = (m) => (final ? (m && m.lstat === "ok" && m.line != null ? m.line : null) : (curLine(m) || {}).line ?? null);
+    const out = [];
+    for (const [gid, g] of Object.entries(D.games)) {
+      if (final ? !g.final : !gameScope(g.final, g.ko, now)) continue;
+      for (const team of [g.home, g.away]) {
+        const lined = qbs.map((p) => ({ p, r: (D.rows[p.id] || []).find((x) => x.gid === gid && x.team === team) }))
+          .map((x) => ({ ...x, l: x.r ? lineOf(x.r.m && x.r.m.pass_yds) : null })).filter((x) => x.l != null);
+        const pick = lined.find((x) => x.r.slot === "QB1") || lined.sort((a, b) => b.l - a.l)[0];
+        if (!pick || pick.p.st_prev == null) continue;
+        const nCur = (byId.get(pick.p.id) || []).filter((w) => w < g.wk).length;
+        if (nCur >= cMax || pick.p.st_prev >= pMax) continue;
+        out.push({ gid, team, wk: g.wk, starter: { id: pick.p.id, name: pick.p.name }, nCur, nPrev: pick.p.st_prev });
+      }
+    }
+    return out;
+  }
+  function nqbBets(final, t) {
+    const out = [];
+    for (const g of nqbTeams(final, t.nqbCur, t.nqbPrev)) {
+      const note = `${g.starter.name} (start ${g.nCur + 1} this season · ${g.nPrev} last season)`;
+      for (const p of D.players) {
+        if (p.pos !== "WR" && p.pos !== "TE") continue;
+        const r = (D.rows[p.id] || []).find((x) => x.gid === g.gid && x.team === g.team); if (!r || !r.m) continue;
+        for (const mid of ["rec_yds", "rec"]) {
+          const m = r.m[mid]; if (!m) continue;
+          const cur = final ? (m.lstat === "ok" && m.line != null ? { line: m.line, label: "pre-game", cap: m.cap } : null) : curLine(m);
+          if (cur) out.push({ g, p, r, mid, m, cur, note });
+        }
+      }
+    }
+    return out;
+  }
+  function computeNQB(t) {
+    return nqbBets(false, t).filter((e) => (!RL.gid || e.r.gid === RL.gid) && (!RL.mk || RL.mk === e.mid)).map((e) => ({
+      c: { p: e.p, r: e.r, mid: e.mid, cur: e.cur }, note: e.note, rank: -koMs({ r: e.r }), cells: [`<b>${num(e.cur.line)}</b>`, e.note] }));
+  }
+  function analyzeNQB(t, wk) {
+    const out = [];
+    for (const e of nqbBets(true, t)) {
+      const { p, r, mid, m } = e;
+      if (r.wk !== wk || m.op == null || m.up == null || !["over", "under", "push"].includes(m.res)) continue;
+      const o = m.res === "push" ? "push" : m.res === "under" ? "hit" : "miss";
+      out.push({ p, r, mid, m, rule: t, side: "under", out: o, u: o === "hit" ? payout(m.up) : o === "miss" ? -1 : 0, odds: m.up, pl: null, pm: null, f: null, note: e.note });
+    }
+    return out;
+  }
   // Every graded bet one rule made in one week: [{p, r, mid, m, side, out: "hit"|"miss"|"push", u, pm, pl, f}]
   function analyze(tab, wk) {
     tab = MEM(tab);
     const t = TABS.find((x) => x.id === tab), out = [];
     if (t && t.cm) return analyzeCM(t, wk);
     if (t && t.qbch) return analyzeQBCH(t, wk);
+    if (t && t.nqb) return analyzeNQB(t, wk);
     if (t?.frozen) {
       for (const x of frozenEntries(tab)) {
         const { v, decision, p, r, mid } = x;
@@ -1770,7 +1860,7 @@
       case "rrwt": return `Line ${num(x.lpl)} → ${line}`;
       case "qbr2": case "sc1": case "sc2": case "sy25": case "synl": case "syc40": case "syl45": case "syypc": case "fhr30": case "fhnl": case "bl200": case "nlu20": return `Line ${num(x.pl)} → ${line}`;
       case "wx1": { const wd = obsWind(x.r.gid); if (wd != null) return `Wind ${num(wd, 0)} mph`; const pw = projWind(x.r.gid, x.r.ko); return pw == null ? "" : `Projected wind ${num(pw, 0)} mph`; }
-      case "qbch": return esc(x.note);
+      case "qbch": case "nqb1": case "nqb2": return esc(x.note);
       case "gr1d": { const st = D.games[x.r.gid] && D.games[x.r.gid].stadium, fb = favBy(x.r); return `Grass${st ? " · " + esc(st) : ""}${fb != null ? " · team " + spreadTxt(fb) : ""}`; }
       case "gr1": { const st = D.games[x.r.gid] && D.games[x.r.gid].stadium; return st ? `Grass · ${esc(st)}` : "Grass"; }
       case "sp1": case "sp2": case "sp3": case "sp4": case "sp5": case "sp6": { const fb = favBy(x.r); return fb == null ? "" : `Team ${spreadTxt(fb)}`; }
