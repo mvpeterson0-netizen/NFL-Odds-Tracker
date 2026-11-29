@@ -33,6 +33,9 @@
   // ---------- helpers ----------
   const now = () => Date.now();
   const started = (ko) => !ko || new Date(ko).getTime() <= now();
+  // Picks tab "Today" filter: only picks whose game kicks off today (device time). Not remembered between visits.
+  const TD = { on: false };
+  const isToday = (ko) => { if (!ko) return false; const d = new Date(ko), n = new Date(); return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate(); };
   const live = () => (mode() === "acct" ? AC.picks : ST.picks.filter((p) => !p.deleted));
   const sideWord = (s) => (s === "o" ? "Over" : "Under");
   const lineNum = (v) => (v == null ? "" : Number.isInteger(v) ? String(v) : v.toFixed(1));
@@ -424,18 +427,25 @@
     return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", n: c.hit + c.miss + c.push, pl, noOdds, bets: list.length };
   }
   function picksView(list, statusTxt, lockNote) {
-    const all = list.map((p) => ({ p, g: grade(p) })).sort((a, b) => (a.p.ko || "").localeCompare(b.p.ko || "") || a.p.name.localeCompare(b.p.name));
+    const full = list.map((p) => ({ p, g: grade(p) })).sort((a, b) => (a.p.ko || "").localeCompare(b.p.ko || "") || a.p.name.localeCompare(b.p.name));
+    const nToday = full.filter((x) => isToday(x.p.ko)).length;
+    const all = TD.on ? full.filter((x) => isToday(x.p.ko)) : full;
     const open = all.filter((x) => x.g.st === "open");
     const inLive = window.STIX_LIVE ? window.STIX_LIVE.pickIds() : new Set(); // in-progress picks are shown in the Live panel instead
-    const locked = all.filter((x) => x.g.st === "locked" && !inLive.has(x.p.id) && !held(x.p));
+    const lockedOf = (a) => a.filter((x) => x.g.st === "locked" && !inLive.has(x.p.id) && !held(x.p));
+    const locked = lockedOf(all);
     const nHeld = all.filter((x) => held(x.p) && x.g.st !== "open").length; // this week's picks: shown in the Live panel until Tuesday
     const graded = all.filter((x) => ["hit", "miss", "push", "void"].includes(x.g.st) && !held(x.p)).reverse();
-    const R = rec(graded);
-    let h = `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
+    let R = rec(graded);
+    // Today: the cards count today's decided picks, including ones still held out of Graded (same as the Live panel's Settled line)
+    if (TD.on && mode() === "acct" && window.STIX_LIVE && window.STIX_LIVE.settled) { try { R = window.STIX_LIVE.settled(); } catch (e) { console.error("today totals failed", e); } }
+    let h = `<div class="pk-filter" role="group" aria-label="Filter picks"><button type="button" class="pk-fbtn${TD.on ? "" : " on"}" data-pkf="all" aria-pressed="${!TD.on}">All</button><button type="button" class="pk-fbtn${TD.on ? " on" : ""}" data-pkf="today" aria-pressed="${TD.on}">Today (${nToday})</button></div>`;
+    h += `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
       <div class="pk-stat"><span>Profit / loss</span><b class="${R.bets && R.pl > 0 ? "pk-up" : R.bets && R.pl < 0 ? "pk-down" : ""}">${R.bets ? units(R.pl) : "—"}</b>${R.bets ? `<span>${money(R.pl)} at $${unit().toFixed(2)}/unit</span>` : ""}</div></div>`;
+    if (TD.on && !all.length) h += `<p class="muted small">No picks for games today.</p>`;
     const sec = (title, l, empty) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length ? l.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
     if (mode() === "acct" && window.STIX_LIVE) { try { h += window.STIX_LIVE.panel(); } catch (e) { console.error("live panel failed", e); } }
-    const nShare = open.length + locked.length + inLive.size;
+    const nShare = full.filter((x) => x.g.st === "open").length + lockedOf(full).length + inLive.size; // sharing is not affected by the Today filter
     if (nShare && window.STIX_SHARE && window.STIX_SHARE.openPicks) h += `<p class="pk-sharerow"><button id="pk-share" class="sh-main" type="button">Share this week's picks (${nShare})</button></p>`;
     h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player page and tap Over or Under.");
     h += sec("Locked · game started", locked, "Picks move here at kickoff. They can't be changed or removed after that.");
@@ -526,6 +536,7 @@
     const fs = document.getElementById("fd-save");
     if (fs) fs.addEventListener("change", () => { try { localStorage.setItem("stix_fd_save", fs.checked ? "1" : "0"); } catch (e) { /* not remembered */ } });
     document.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => removePick(b.dataset.del)));
+    document.querySelectorAll("[data-pkf]").forEach((b) => b.addEventListener("click", () => { const on = b.dataset.pkf === "today"; if (on !== TD.on) { TD.on = on; rerender(); } }));
     const rt = document.getElementById("pk-retry"); if (rt) rt.addEventListener("click", sync);
     const sh = document.getElementById("pk-share");
     if (sh) sh.addEventListener("click", () => {
@@ -577,7 +588,7 @@
   }
   const pickFor = (key) => (mode() === "acct" ? AC.picks.find((p) => p.id === key) || null : null);
   const acctReady = () => mode() === "acct" && AC.loaded;
-  window.STIX_PICKS = { list: live, held, grade, enabled, box, view: viewOuter, bind: bindOuter, sync, recordBet, recordBets, fdOptions, offer, wantedLabel, clearWanted, savePick, pickFor, acctReady, lineNow, nextRow };
+  window.STIX_PICKS = { list: live, held, grade, todayOnly: () => TD.on, isToday, enabled, box, view: viewOuter, bind: bindOuter, sync, recordBet, recordBets, fdOptions, offer, wantedLabel, clearWanted, savePick, pickFor, acctReady, lineNow, nextRow };
   // Account changes (signed in / out, 21+ confirmed, unit size): reload picks and redraw.
   if (ACC()) ACC().onChange(() => {
     if (!ACC().signedIn()) { AC.picks = []; AC.loaded = false; AC.uid = null; }

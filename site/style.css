@@ -183,6 +183,9 @@ button.badd { font-size: 12px; padding: 3px 10px; }
 .pk-btn { flex: 1; min-height: 40px; font-size: 15px; }
 .pk-btn.on { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
 .pk-err { color: var(--under); }
+.pk-filter { display: flex; gap: 6px; margin: 0 0 6px; }
+.pk-fbtn { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+.pk-fbtn.on { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
 .pk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 720px; margin-bottom: 6px; }
 .pk-up { color: var(--over); }
 .pk-down { color: var(--under); }
