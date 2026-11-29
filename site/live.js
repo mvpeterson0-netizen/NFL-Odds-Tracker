@@ -150,14 +150,13 @@
   const UNIT = { pass_yds: "yds", rush_yds: "yds", rec_yds: "yds", rec: "rec", pass_att: "att", pass_cmp: "cmp", rush_att: "car" };
 
   // Live unit estimate (not validated). zl = how far on/off track this side is, in standard deviations (see evalPlay).
-  // On track: a small credit near the line that grows faster the further ahead, capped below a full win (only a settled play is a full win).
-  // Off track: only a tiny debit when slightly off, then an S-shaped (bell-curve style) ramp toward a full loss when far off.
+  // Both directions use the same S-shaped (bell-curve style) ramp, not a straight line: barely moves near the line, steepens in the middle, flattens at the cap.
+  // On track: credit up to 90% of a full win (only a settled play is a full win). Off track: debit up to a full loss.
   const CR_Z = 2.5, DB_Z = 2, CR_MAX = 0.9;
   const sstep = (t) => t * t * (3 - 2 * t);
+  const sCurve = (t) => sstep(sstep(Math.max(0, Math.min(t, 1))));
   function curveUnits(zl, w) {
-    if (zl >= 0) { const t = Math.min(zl / CR_Z, 1); return CR_MAX * w * t * t; }
-    const t = Math.min(-zl / DB_Z, 1);
-    return -sstep(sstep(t));
+    return zl >= 0 ? CR_MAX * w * sCurve(zl / CR_Z) : -sCurve(-zl / DB_Z);
   }
 
   // One play → what to show. status: ok / risk / dead / hit / push / wait
