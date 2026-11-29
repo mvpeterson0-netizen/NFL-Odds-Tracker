@@ -111,10 +111,7 @@ def main() -> int:
             notify.two_hour_run(log)
         except Exception as ex:
             log.append(f"two-hour alert: skipped ({type(ex).__name__}: {str(ex)[:80]})")
-        try:  # optional: WX1 wind alert (pre-kickoff wind 15+ mph), sent by the workflow after deploy (never fails the run)
-            notify.wind_run(log)
-        except Exception as ex:
-            log.append(f"wind alert: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+        # WX1 wind alert (notify.wind_run) turned off 2026-11-28 at Michael's request; the severe-weather alert below is unchanged.
         try:  # optional: severe-weather candidate alert (forecast, then pre-kickoff reading), sent by the workflow after deploy (never fails the run)
             notify.severe_run(log)
         except Exception as ex:
