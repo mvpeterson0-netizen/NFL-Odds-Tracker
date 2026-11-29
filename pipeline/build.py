@@ -15,7 +15,7 @@ from .common import (COLLECTION_START_UTC, DATA, SITE, iso, norm_name, parse_iso
                      utcnow, write_json)
 from .defense import DefenseRanks, as_fields
 from .weather import load as load_weather
-from .nflverse import Data, load_sources
+from .nflverse import PRIOR_STARTS_PATH, Data, load_sources
 from .odds import CAPTURES_PATH, LINKS_PATH, PULL_LOG_PATH, SNAPSHOTS, TRACK_DIR, WINDOW_CLOSE, WINDOW_OPEN, ptype
 from .slots import update_slots
 from . import espn_box
@@ -743,11 +743,16 @@ def build(log):
         url = shots.get(pid, (0, ""))[1]
         return url if url.startswith("https://") else ""
 
+    # Starts per QB in the previous regular season (nflverse game file), for the NQB signal. A QB with no starts gets 0; if the
+    # file is missing the field is left off, and the signal then skips that QB rather than guess.
+    prior = (read_json(PRIOR_STARTS_PATH, None) or {}).get("starts")
     for p in players.values():
         p.pop("_w", None)
         img = headshot(p["id"])
         if img:
             p["img"] = img
+        if prior is not None and p.get("pos") == "QB":
+            p["st_prev"] = int(prior.get(p["id"], 0))
 
     weeks_with_games = sorted({int(g["week"]) for g in games})
     cur = None

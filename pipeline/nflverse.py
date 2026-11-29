@@ -32,6 +32,7 @@ LABELS = {
 
 SOURCES_PATH = DATA / "sources.json"
 SCHEDULE_PATH = DATA / "schedule.csv"
+PRIOR_STARTS_PATH = DATA / "qb_starts_prior.json"  # starts per QB (gsis id) in the PREVIOUS regular season, for the NQB signal
 SCHEDULE_FIELDS = ["game_id", "season", "game_type", "week", "gameday", "gametime", "kickoff_utc",
                    "away_team", "home_team", "away_score", "home_score", "result", "location", "stadium",
                    "spread_line",  # spread_line = points the home team is favored by (nflverse)
@@ -82,6 +83,29 @@ def download(name: str) -> list[dict]:
     return read_csv_bytes(body, gz=gz)
 
 
+def prior_season_starts(rows: list[dict], season: int) -> dict:
+    """Regular-season starts per QB id in `season`, from the nflverse game file's starting QBs (a post-game record).
+    One start per team-game; playoffs are left out. Used for the previous season only, which is complete."""
+    out: dict = {}
+    for r in rows:
+        if r.get("season") != str(season) or r.get("game_type") != "REG":
+            continue
+        for side in ("home", "away"):
+            q = (r.get(f"{side}_qb_id") or "").strip()
+            if q:
+                out[q] = out.get(q, 0) + 1
+    return out
+
+
+def refresh_prior_starts(rows: list[dict]) -> None:
+    starts = prior_season_starts(rows, SEASON - 1)
+    if not starts:  # nflverse has no previous-season starters: leave any saved file alone
+        return
+    new = {"season": SEASON - 1, "source": "nflverse schedules (starting QBs, regular season)", "starts": starts}
+    if read_json(PRIOR_STARTS_PATH, None) != new:
+        write_json(PRIOR_STARTS_PATH, new)
+
+
 def refresh_schedule(force: bool = False) -> bool:
     """Refresh the slim season schedule. Returns True if anything changed."""
     src = load_sources()
@@ -89,9 +113,10 @@ def refresh_schedule(force: bool = False) -> bool:
     # A schedule file saved before a column was added (e.g. spread_line) is refreshed once even if nflverse hasn't changed.
     has_all = SCHEDULE_PATH.exists() and all(f in (SCHEDULE_PATH.read_text(encoding="utf-8").split("\n", 1)[0].strip().split(","))
                                              for f in SCHEDULE_FIELDS)
-    if not force and has_all and ts and src.get("schedule", {}).get("last_updated") == ts:
+    if not force and has_all and PRIOR_STARTS_PATH.exists() and ts and src.get("schedule", {}).get("last_updated") == ts:
         return False
     rows = download("schedule")
+    refresh_prior_starts(rows)
     out = []
     for r in rows:
         if r.get("season") != str(SEASON):
