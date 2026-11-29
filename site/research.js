@@ -586,6 +586,7 @@
   // marketId[i]=…&selectionId[i]=… (Michael's iPhone test 2026-10-29: 3 bets all landed; repeated or comma-separated
   // parameters did not work). Each bet uses FanDuel's own current line. Players without a FanDuel link in the latest
   // pull, or whose game has started, are left out and named. Tapping also saves the picks to My picks (one save) only when the switch above the list is on (off by default).
+  const DK_SET = 5; // bets per DraftKings link in the better-line popup (Michael, 2026-11-29: small sets so he can see which loaded)
   const FD_SLIP_MAX = 25; // most bets in one FanDuel slip link (Michael, 2026-11-01)
   const FD_SLIP = /^https:\/\/sportsbook\.fanduel\.com\/addToBetslip\?/;
   // Whether a tap on "Add all to FanDuel slip" also saves those picks to My picks. Off unless switched on (Michael,
@@ -629,9 +630,14 @@
     const flagged = chunk.legs.filter((l) => l.dk), keep = chunk.legs.filter((l) => !l.dk);
     const toDk = flagged.filter((l) => l.dk.oc), noDk = flagged.filter((l) => !l.dk.oc);
     const caps = toDk.map((l) => l.dk.cap).filter(Boolean).sort(), asOf = caps.length ? fmtTime(caps[0]) : "";
-    const rows = flagged.map((l) => `<li><b>${esc(l.name)}</b> ${esc(l.label)} ${l.side === "o" ? "Over" : "Under"}<br><span class="muted small">FD ${num(l.bet.line)} ${odds(l.bet.odds)} · DK ${num(l.dk.line)} ${odds(l.dk.odds)} (better ${l.dk.why})</span></li>`).join("");
-    const fdUrl = keep.length ? slipUrl(keep) : "", dkUrl = toDk.length ? dkSlipUrl(toDk) : "";
-    const dkBtn = (label) => `<a class="betbtn" data-dkpick="dk" href="${esc(dkUrl)}" target="_blank" rel="noopener">${label} ↗<span class="muted small rl-dkasof">DK lines as of ${esc(asOf)}. If DK moved a line since, that bet won't load.</span></a>`;
+    // DK bets go in sets of DK_SET per link, numbered in list order, so a set that loads short is easy to spot (Michael, 2026-11-29).
+    const dkSets = [];
+    for (let i = 0; i < toDk.length; i += DK_SET) dkSets.push(toDk.slice(i, i + DK_SET));
+    const numOf = new Map(toDk.map((l, i) => [l, i + 1]));
+    const dkRange = (k) => { const from = k * DK_SET + 1, to = from + dkSets[k].length - 1; return from === to ? `bet ${from}` : `bets ${from}–${to}`; };
+    const rows = [...toDk, ...noDk].map((l) => `${numOf.has(l) && dkSets.length > 1 && (numOf.get(l) - 1) % DK_SET === 0 ? `<li class="rl-dkh">DK ${dkRange((numOf.get(l) - 1) / DK_SET)}</li>` : ""}<li>${numOf.has(l) ? `${numOf.get(l)}. ` : ""}<b>${esc(l.name)}</b> ${esc(l.label)} ${l.side === "o" ? "Over" : "Under"}<br><span class="muted small">FD ${num(l.bet.line)} ${odds(l.bet.odds)} · DK ${num(l.dk.line)} ${odds(l.dk.odds)} (better ${l.dk.why})</span></li>`).join("");
+    const fdUrl = keep.length ? slipUrl(keep) : "";
+    const dkBtns = (one) => `<div class="rl-dksets">${dkSets.map((set, k) => `<a class="betbtn rl-dkset" data-dkpick="dk" data-dkset="${k}" href="${esc(dkSlipUrl(set))}" target="_blank" rel="noopener" title="Opens DraftKings with ${set.length} bet${set.length === 1 ? "" : "s"} on the slip">${dkSets.length > 1 ? `DK ${dkRange(k)}` : `${one} (${set.length})`} ↗</a>`).join("")}</div><span class="muted small rl-dkasof">DK lines as of ${esc(asOf)}. If DK moved a line since, that bet won't load.</span>`;
     const close = `<button type="button" class="betbtn" data-dkpick="cancel">Close</button>`;
     const el = document.createElement("div"); el.className = "rl-dkpop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
     const step1 = () => {
@@ -640,14 +646,14 @@
       const only = keep.length
         ? `<a class="betbtn" data-dkpick="best" href="${esc(fdUrl)}" target="_blank" rel="noopener">Only take best FD lines to FD (${keep.length}) ↗</a>`
         : `<span class="betbtn rl-off" aria-disabled="true" style="opacity:.5">No bets have the best line on FD</span>`;
-      const dk = toDk.length ? dkBtn(`Take better DK lines to DK (${toDk.length})`) : "";
-      el.innerHTML = `<div class="rl-dkcard"><b>${flagged.length} of ${chunk.legs.length} bets ${flagged.length === 1 ? "has" : "have"} a better line on DraftKings</b><ul>${rows}</ul>
+      const dk = toDk.length ? dkBtns("Take better DK lines to DK") : "";
+      el.innerHTML = `<div class="rl-dkcard"><b>${flagged.length} of ${chunk.legs.length} bets ${flagged.length === 1 ? "has" : "have"} a better line on DraftKings</b><ul class="rl-dkl">${rows}</ul>
         ${noDk.length ? `<p class="muted small">No DraftKings link for: ${esc(noDk.map((l) => l.name).join(", "))}</p>` : ""}
         <div class="rl-dkbtns">${both}${only}${dk}<a class="betbtn" data-dkpick="all" href="${esc(chunk.url)}" target="_blank" rel="noopener">Take all ${chunk.legs.length} to FD ↗</a>${close}</div></div>`;
     };
     const step2 = () => {
       el.innerHTML = `<div class="rl-dkcard"><b>Step 2 of 2</b><p class="small">Sent ${keep.length} bet${keep.length === 1 ? "" : "s"} to FanDuel. Now the ${toDk.length} better on DraftKings:</p>
-        <div class="rl-dkbtns">${dkBtn(`Next: open DraftKings (${toDk.length})`)}${close}</div></div>`;
+        <div class="rl-dkbtns">${dkBtns("Next: open DraftKings")}${close}</div></div>`;
     };
     const save = (legs) => {
       if (!window.STIX_PICKS || !fdSave() || !legs.length) return;
@@ -659,7 +665,7 @@
       const pick = b.dataset.dkpick;
       if (pick === "cancel") { el.remove(); return; }
       // The link opens as usual; the popup stays so the next choice is one tap away.
-      if (pick === "dk") save(toDk.map(dkLeg));
+      if (pick === "dk") save((dkSets[+b.dataset.dkset] || []).map(dkLeg));
       else save(chunk.legs); // best, all, both: every checked bet as FanDuel (Michael 2026-11-16), as before
       if (pick === "both") { setTimeout(step2, 0); return; }
       if (!b.querySelector(".rl-done")) b.insertAdjacentHTML("beforeend", ` <span class="rl-done">✓ opened</span>`);
