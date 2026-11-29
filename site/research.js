@@ -634,9 +634,9 @@
     const dkSets = [];
     for (let i = 0; i < toDk.length; i += DK_SET) dkSets.push(toDk.slice(i, i + DK_SET));
     const numOf = new Map(toDk.map((l, i) => [l, i + 1]));
-    const rows = [...toDk, ...noDk].map((l) => `<li>${numOf.has(l) ? `${numOf.get(l)}. ` : ""}<b>${esc(l.name)}</b> ${esc(l.label)} ${l.side === "o" ? "Over" : "Under"}<br><span class="muted small">FD ${num(l.bet.line)} ${odds(l.bet.odds)} · DK ${num(l.dk.line)} ${odds(l.dk.odds)} (better ${l.dk.why})</span></li>`).join("");
-    const fdUrl = keep.length ? slipUrl(keep) : "";
     const dkRange = (k) => { const from = k * DK_SET + 1, to = from + dkSets[k].length - 1; return from === to ? `bet ${from}` : `bets ${from}–${to}`; };
+    const rows = [...toDk, ...noDk].map((l) => `${numOf.has(l) && dkSets.length > 1 && (numOf.get(l) - 1) % DK_SET === 0 ? `<li class="rl-dkh">DK ${dkRange((numOf.get(l) - 1) / DK_SET)}</li>` : ""}<li>${numOf.has(l) ? `${numOf.get(l)}. ` : ""}<b>${esc(l.name)}</b> ${esc(l.label)} ${l.side === "o" ? "Over" : "Under"}<br><span class="muted small">FD ${num(l.bet.line)} ${odds(l.bet.odds)} · DK ${num(l.dk.line)} ${odds(l.dk.odds)} (better ${l.dk.why})</span></li>`).join("");
+    const fdUrl = keep.length ? slipUrl(keep) : "";
     const dkBtns = (one) => `<div class="rl-dksets">${dkSets.map((set, k) => `<a class="betbtn rl-dkset" data-dkpick="dk" data-dkset="${k}" href="${esc(dkSlipUrl(set))}" target="_blank" rel="noopener" title="Opens DraftKings with ${set.length} bet${set.length === 1 ? "" : "s"} on the slip">${dkSets.length > 1 ? `DK ${dkRange(k)}` : `${one} (${set.length})`} ↗</a>`).join("")}</div><span class="muted small rl-dkasof">DK lines as of ${esc(asOf)}. If DK moved a line since, that bet won't load.</span>`;
     const close = `<button type="button" class="betbtn" data-dkpick="cancel">Close</button>`;
     const el = document.createElement("div"); el.className = "rl-dkpop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
