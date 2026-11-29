@@ -78,8 +78,9 @@
     return { st: "locked", why: "in progress" };
   }
   function rerender() {
-    const t = (location.hash || "").split("/")[1];
-    if ((t === "picks" || t === "player" || t === "guide" || t === "slots" || t === "log" || t === "account") && typeof render === "function" && D) {
+    const hp = (location.hash || "").split("/"), t = hp[1];
+    // the main Signals page (no sub-page) also refreshes, so a pick just saved leaves its list (NFL Signals hide picked players)
+    if ((t === "picks" || t === "player" || t === "guide" || t === "slots" || t === "log" || t === "account" || (t === "search" && !hp[2])) && typeof render === "function" && D) {
       const y = window.scrollY; render(); window.scrollTo(0, y);
     }
     showTab();
