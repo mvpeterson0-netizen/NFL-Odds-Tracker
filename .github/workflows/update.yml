@@ -118,6 +118,12 @@ jobs:
           echo "$V" > site/version.txt
           grep -c "?v=$V" site/index.html
 
+      - name: Split data file (core.json for first screens, extra.json loaded later; uploaded copy only)
+        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        # data.json stays whole and published. If this step fails, the app falls back to data.json.
+        continue-on-error: true
+        run: python -m pipeline.split_site_data site/data
+
       - name: Upload site
         if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
         uses: actions/upload-pages-artifact@v3
