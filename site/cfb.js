@@ -14,7 +14,7 @@
   const BOOK = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", fanatics: "Fanatics", betrivers: "BetRivers", espnbet: "ESPN BET", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff" };
   const BOOK_RANK = ["draftkings", "fanduel"];
   const C = { games: null, wk: null, weekData: {}, loading: false, err: "", mk: "player_pass_yds", q: "", game: "", note: "",
-    rWk: "", rMk: "", rPos: "", rBy: "week", rGame: "", open: {}, pMk: "", pos: {}, gen: 0 };
+    rWk: "", rMk: "", rPos: "", rBy: "week", rGame: "", open: {}, pMk: "", pos: {}, gen: 0, marks: null };
 
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "")
     .replace(/[^a-z ]+/g, " ").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim();
@@ -46,6 +46,55 @@
   const weeksList = () => [...new Set(C.games.map((g) => g.week).filter((w) => w != null))].sort((a, b) => a - b);
 
   async function loadGames() { C.games = await getAll("/rest/v1/cfb_games?select=*&order=kickoff.asc,game_id.asc"); }
+
+  // ---------- this device's copy of each week (signed-in users only) ----------
+  // A week's board rows and results are kept on the device with a "signature": for each of its games, when the pipeline last
+  // rebuilt its board rows (cfb_board_state.built_utc) and last saved its box score (cfb_pull_state.results_fetched_utc).
+  // Next visit, a week whose signature is unchanged (and that was saved less than a day ago, so player positions stay fresh)
+  // is drawn from the copy instead of downloaded. The copy belongs to the signed-in user and is deleted on sign-out.
+  // Any storage problem (private browsing, blocked) just means the week is downloaded as before.
+  const WC = (() => {
+    const NAME = "stix", STORE = "files", PREFIX = "cfb-wk-", MAX_AGE = 24 * 3600e3, WAIT_MS = 1500, VER = 1;
+    const open = () => new Promise((ok, bad) => {
+      const rq = indexedDB.open(NAME, 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore(STORE);
+      rq.onsuccess = () => ok(rq.result); rq.onerror = () => bad(rq.error); rq.onblocked = () => bad(new Error("blocked"));
+    });
+    const uid = () => { try { return (ACC().user() || {}).id || ""; } catch { return ""; } };
+    async function get(wk, sig) {
+      const me = uid(); if (!me || !sig) return null;
+      try {
+        const v = await Promise.race([open().then((db) => new Promise((ok) => {
+          const rq = db.transaction(STORE, "readonly").objectStore(STORE).get(PREFIX + wk);
+          rq.onsuccess = () => ok(rq.result || null); rq.onerror = () => ok(null);
+        })), new Promise((ok) => setTimeout(() => ok(null), WAIT_MS))]);
+        return v && v.ver === VER && v.user === me && v.sig === sig && Date.now() - v.saved < MAX_AGE ? v.data : null;
+      } catch { return null; }
+    }
+    async function put(wk, sig, data) {
+      const me = uid(); if (!me || !sig) return;
+      try { const db = await open(); db.transaction(STORE, "readwrite").objectStore(STORE).put({ ver: VER, user: me, sig, saved: Date.now(), data }, PREFIX + wk); } catch { /* not kept */ }
+    }
+    async function wipe() { // every week's copy (sign-out)
+      try {
+        const db = await open(), st = db.transaction(STORE, "readwrite").objectStore(STORE), rq = st.getAllKeys();
+        rq.onsuccess = () => { for (const k of rq.result || []) if (String(k).startsWith(PREFIX)) st.delete(k); };
+      } catch { /* nothing kept */ }
+    }
+    return { get, put, wipe };
+  })();
+  // per game: [board rebuilt, box score saved] (null = not loaded; then nothing is reused or kept)
+  async function loadMarks() {
+    try {
+      const [b, r] = await Promise.all([getAll("/rest/v1/cfb_board_state?select=game_id,built_utc&order=game_id.asc"),
+        getAll("/rest/v1/cfb_pull_state?select=game_id,results_fetched_utc&order=game_id.asc")]);
+      const m = {};
+      for (const x of b) (m[x.game_id] = m[x.game_id] || ["", ""])[0] = x.built_utc || "";
+      for (const x of r) (m[x.game_id] = m[x.game_id] || ["", ""])[1] = x.results_fetched_utc || "";
+      C.marks = m;
+    } catch { C.marks = null; }
+  }
+  const weekSig = (wk) => (C.marks ? JSON.stringify(C.games.filter((g) => g.week === wk).map((g) => [g.game_id, ...(C.marks[g.game_id] || ["", ""])])) : "");
   // Loading is done in parallel: up to 3 weeks at a time. Each week is one round of requests: the pre-built board rows
   // (cfb_board, made by the pipeline from cfb_lines; supabase/019), which games have them, which games have lines at all, and
   // the box-score results with each player's position (cfb_results_pos; supabase/020). A game that has lines but no board rows
@@ -65,6 +114,8 @@
     const need = list.filter((w) => !C.weekData[w]), gen = C.gen, raw = {};
     if (!need.length) return;
     await pool(need.map((wk) => async () => {
+      const sig = weekSig(wk), kept = await WC.get(wk, sig);
+      if (kept) { raw[wk] = kept; return; } // unchanged since this device saved it
       const ids = C.games.filter((g) => g.week === wk).map((g) => g.game_id), d = { board: [], lines: [], results: [] };
       if (ids.length) {
         const inIds = inList(ids);
@@ -79,6 +130,7 @@
         if (missing.length) d.lines = await getAll(`/rest/v1/cfb_lines?select=game_id,pull_type,captured_utc,book,market,player_name,line,over_price,under_price&game_id=in.${inList(missing)}&order=id.asc`);
       }
       raw[wk] = d;
+      if (gen === C.gen) WC.put(wk, sig, d);
     }), 3);
     if (gen !== C.gen) return; // signed out while loading: drop it
     for (const wk of need) {
@@ -153,7 +205,7 @@
     if (C.loading) return;
     C.loading = true; C.err = "";
     try {
-      if (!C.games) await loadGames();
+      if (!C.games) await Promise.all([loadGames(), loadMarks()]);
       if (/^#\/cfb\/(results|signals|player-)/.test(location.hash || "")) await loadAllWeeks();
       if (C.wk == null && C.games.length) {
         const weeks = weeksList();
@@ -648,9 +700,10 @@
   // remember which groups are open across redraws (toggle doesn't bubble, so listen in the capture phase)
   document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.classList && d.classList.contains("la-wk") && d.dataset.cwk) { if (d.open) C.open[d.dataset.cwk] = true; else delete C.open[d.dataset.cwk]; } }, true);
   if (ACC()) ACC().onChange(() => {
-    if (!ACC().signedIn()) { C.games = null; C.wk = null; C.weekData = {}; C.pos = {}; C.gen++; RC.clear(); DEF.key = ""; SG.key = ""; SG.idx = null; C.err = ""; C.note = ""; }
+    if (!ACC().signedIn()) { WC.wipe(); C.marks = null; C.games = null; C.wk = null; C.weekData = {}; C.pos = {}; C.gen++; RC.clear(); DEF.key = ""; SG.key = ""; SG.idx = null; C.err = ""; C.note = ""; }
     rerender();
   });
+  try { if (ACC() && !ACC().signedIn()) WC.wipe(); } catch { /* ignore */ } // opened signed out: no CFB copy stays on this device
   // what cfb-picks.js needs to turn a tapped bet button back into its Board row (never changes any data here)
   const api = {
     findRow: (gid, mk, key) => { const g = C.games && C.games.find((x) => x.game_id === gid); return g ? rowsFor(g.week).find((r) => r.g.game_id === gid && r.mk.id === mk && r.key === key) || null : null; },
