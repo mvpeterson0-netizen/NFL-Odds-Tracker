@@ -1357,6 +1357,12 @@
     if (!g) { g = { ...t, tog: [] }; entry.sigs.push(g); }
     if (v != null && !g.tog.includes(t.optFmt(v))) g.tog.push(t.optFmt(v));
   }
+  const HID = { up: 0, live: 0 }; // how many players the last playerRows() calls left out because the pick is already saved
+  function pickSaved(x) {
+    const PK = window.STIX_PICKS; if (!PK || !PK.pickFor) return false;
+    const q = PK.pickFor(`${x.c.r.wk}|${x.c.p.id}|${x.c.mid}`);
+    return !!q && q.side === (x.side === "over" ? "o" : "u");
+  }
   function playerRows(tabs, picked, live) {
     const map = new Map();
     LIVE_PASS = !!live;
@@ -1377,6 +1383,10 @@
     } finally { LIVE_PASS = false; }
     let rows = [...map.values()];
     if (picked.length) rows = rows.filter((x) => picked.some((t) => x.sigs.some((y) => y.id === t.id)));
+    // Already saved to My picks on the same side (Michael 2026-11-29, same as the CFB side): kept off the upcoming and in-progress lists
+    // (and so off Select all / the FanDuel slip); it lives on the Picks tab, and shows under "Completed" once the game is final.
+    const nAll = rows.length; rows = rows.filter((x) => !pickSaved(x));
+    HID[live ? "live" : "up"] = nAll - rows.length;
     const byGap = picked.length === 1 && picked[0].cm;
     rows.sort((a, b) => (byGap ? (b.gap ?? -1e9) - (a.gap ?? -1e9) : 0) || b.sigs.length - a.sigs.length || (b.gap ?? -1e9) - (a.gap ?? -1e9) || koMs(a.c) - koMs(b.c) || a.c.p.name.localeCompare(b.c.p.name));
     return rows;
@@ -1449,10 +1459,11 @@
     const rows = playerRows(tabs, picked, false), live = liveHtml(tabs, picked) + doneHtml(tabs, picked);
     const lastV = sgView() === "last";
     const head = `<h3 class="sg-sec">${lastV ? `Still to play, week ${sgWk()}${picked.length ? ` · ${picked.length > 1 ? "fit any of " + picked.length + " picked signals" : "fit this signal"}` : ""} (${rows.length})` : picked.length ? `Players who fit ${picked.length > 1 ? "any of " + picked.length + " picked signals" : "this signal"} (${rows.length})` : `Players hitting the most signals (${rows.length})`}</h3>`;
-    if (!rows.length) return head + `<p class="muted">${lastV ? "No players left to play from last week's games." : picked.length > 1 ? "No upcoming player fits any of those signals." : picked.length === 1 && picked[0] && picked[0].id === "wx1" ? "No open-air game has a forecast or locked wind of 15+ mph right now. Players show as Projected while the forecast is 15+ mph, then lock in or drop at the wind reading about 20 minutes before kickoff (you get an alert when it locks in)." : "No upcoming players right now. Lines for most games arrive Monday night to Tuesday; this fills in as they do."}</p>` + live;
+    const hidN = HID.up + HID.live, hidNote = hidN ? `<p class="muted small">${hidN} pick${hidN === 1 ? "" : "s"} already in My picks ${hidN === 1 ? "is" : "are"} hidden here until the game is final.</p>` : "";
+    if (!rows.length) return head + hidNote + `<p class="muted">${lastV ? "No players left to play from last week's games." : picked.length > 1 ? "No upcoming player fits any of those signals." : picked.length === 1 && picked[0] && picked[0].id === "wx1" ? "No open-air game has a forecast or locked wind of 15+ mph right now. Players show as Projected while the forecast is 15+ mph, then lock in or drop at the wind reading about 20 minutes before kickoff (you get an alert when it locks in)." : "No upcoming players right now. Lines for most games arrive Monday night to Tuesday; this fills in as they do."}</p>` + live;
     const pages = Math.ceil(rows.length / PAGE), key = `bp|${sgWk() ?? ""}|${picked.map((t) => t.id).join("+")}|${RL.gid || ""}|${RL.mk || ""}|${RL.q}|${tnfOn() ? "today" : ""}`, pg = Math.min(Math.max(+(RL.pg || {})[key] || 0, 0), pages - 1);
     (RL.pg = RL.pg || {})[key] = pg; RL.curKey = key;
-    let h = head + fdSlipBox(BP, rows) + `<div class="panel rlist">`;
+    let h = head + hidNote + fdSlipBox(BP, rows) + `<div class="panel rlist">`;
     for (const x of rows.slice(pg * PAGE, pg * PAGE + PAGE)) {
       const { p, r, mid, cur } = x.c;
       h += `<div class="rlrow sg-pr"><div class="rlhead"><input type="checkbox" class="rl-ck" data-rlck="${esc(rowKey(x))}" aria-label="Add ${esc(p.name)} to the FanDuel slip" ${selOf(BP.id).has(rowKey(x)) ? "checked" : ""}><a class="pname" href="#/player/${p.id}" data-rpid="${esc(p.id)}" data-rmid="${esc(mid)}">${esc(p.name)}</a>
