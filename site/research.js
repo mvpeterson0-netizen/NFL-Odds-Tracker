@@ -61,6 +61,8 @@
       ["fh", 32, "1H", ["fhr30", "fhnl"], ["+30%", "No Long"], "First-half Over, line raised", "1st Half", null, "ind"],
       ["su", 41, "DOG", ["sp1", "sp2", "sp4"], ["Yds", "Catch", "Pass"], "Team a 10+ point underdog", "Big Dog", null, null, true],
       ["nqb", 44, "NQB", ["nqb2", "nqb1"], ["Start 1–2", "Start 1"], "Starting QB with few starts", "New QB", null, "ind"],
+      // WX tile (Michael 2026-11-28): replaces WX1 on the page. Two toggles, each its own signal and record; a player in a game with both shows under both.
+      ["wx", 36, "WX", ["wx18", "wxr3"], ["Wind 18+", "Rain 0.3+"], "Outdoor game with strong wind or heavy rain", "WX", null, "ind"],
     ].map(([id, n, label, mem, lbl, what, tile, lblT, pg, spr]) => ({
       id, n, side: "under", label, tile, page: pg || undefined, spread: !!spr, optTile: (v) => (lblT || lbl)[v - 1], opts: mem.map((_, i) => i + 1), optFmt: (v) => lbl[v - 1], members: Object.fromEntries(mem.map((m, i) => [i + 1, m])), cm: id === "cm1",
       short: () => memTab(id).short(), title: `${what} (${lbl.join(" / ")})`, why: "", desc: () => memTab(id).desc(),
@@ -159,9 +161,17 @@
       desc: () => `${LY_WHO}<ul class="sg-ul">${LY_PREV}${LY_UP()}<li>His longest catch in that game was <b>under 20 yards</b>.</li></ul>` },
     // ---- Weather indicator (2026-11-24, Michael): scored on the wind measured after the game, so it can only be scored on finished games ----
     // A forecast version has not been tested. Historical replay picked after seeing results; tracked forward from the day it was added.
-    { id: "wx1", n: 36, page: "ind", side: "under", label: "WX1", short: () => "Outdoor game, wind 15+ mph at 20 min before kickoff",
+    { id: "wx1", hid: true, n: 36, page: "ind", side: "under", label: "WX1", short: () => "Outdoor game, wind 15+ mph at 20 min before kickoff",
       title: "Outdoor game, wind 15+ mph (read 20 min before kickoff) → pass yds, receptions or rec yds Under", why: "Strong wind may hold down the passing game, and the line may not price it in.",
       desc: () => `Bet a QB's <b>passing yards Under</b>, or a WR's, TE's or RB's <b>receptions Under</b> or <b>receiving yards Under</b>, when both are true:<ul class="sg-ul"><li>The game is <b>outdoors</b> (an open-air stadium; domes and retractable roofs are left out).</li><li>The <b>wind is 15 mph or more</b>, read about <b>20 minutes before kickoff</b>.</li></ul><div class="sg-sub"><b>How it works:</b> before the 20-minute reading exists, players in an open-air game show here as <b>Projected</b> when the stadium's forecast wind (refreshed about every 3 hours) is 15 mph or more. About 20 minutes before each kickoff the app takes one wind reading for the stadium (a weather-model forecast for the kickoff hour) and keeps it. At 15+ the players are <b>locked in</b> (you get an alert) and the record is scored on that reading; under 15 they drop off. Projected players are never scored. A game with no reading does not count. The 2025 results use the wind measured after each game, which can't be known before kickoff, so they are a replay, not a test of this version.</div>` },
+    // ---- WX toggles (Michael 2026-11-28): WR and TE only (RB receiving Unders were flat in wind), receptions and receiving yards Under, open-air games.
+    // Both cut-offs were chosen after seeing the results (wind 18+ beat 15-17; rain 0.3 in was set on four 2026 games). Tracked forward from Wk 13. ----
+    { id: "wx18", hid: true, n: 36, page: "ind", side: "under", label: "WX-W18", short: () => "Outdoor game, wind 18+ mph at 20 min before kickoff (WR/TE)",
+      title: "Outdoor game, wind 18+ mph (read 20 min before kickoff) → WR/TE receptions or rec yds Under", why: "Strong wind may hold down the passing game, and the line may not price it in.",
+      desc: () => `Bet a WR's or TE's <b>receptions Under</b> or <b>receiving yards Under</b> when both are true:<ul class="sg-ul"><li>The game is <b>outdoors</b> (an open-air stadium; domes and retractable roofs are left out).</li><li>The <b>wind is 18 mph or more</b>, read about <b>20 minutes before kickoff</b>.</li></ul>${WX_HOW}<div class="sg-sub"><b>Overlap:</b> a game that also has 0.3 in or more of rain shows under both toggles; the two records are not additive. QBs and RBs are left out.</div>` },
+    { id: "wxr3", hid: true, n: 36, page: "ind", side: "under", label: "WX-R0.3", short: () => "Outdoor game, 0.3+ in of rain over the game window (WR/TE)",
+      title: "Outdoor game, 0.3+ inches of rain over the game window → WR/TE receptions or rec yds Under", why: "Heavy rain may hurt catching and the deep passing game, and the line may not price it in.",
+      desc: () => `Bet a WR's or TE's <b>receptions Under</b> or <b>receiving yards Under</b> when both are true:<ul class="sg-ul"><li>The game is <b>outdoors</b> (an open-air stadium; domes and retractable roofs are left out).</li><li>The <b>precipitation is 0.3 in or more</b>, summed over the kickoff hour and the next 3 hours, read about <b>20 minutes before kickoff</b>. Wind does not matter for this toggle.</li></ul>${WX_HOW}<div class="sg-sub"><b>Provisional:</b> the 0.3 in bar was set after seeing only four 2026 games (all four went Under), and 2024 and 2025 have no rain data, so there is no real test yet. Lighter rain (under 0.3 in) showed no edge. Snow counts as its water amount.</div>` },
     // ---- Pooled-split indicators (2026-11-24, Michael): found in the all-player situational-splits study on 2024 + 2025 + 2026 wk 1-11 props.
     // Picked after seeing all three seasons, so none of them is a clean out-of-sample test; tracked forward from the day they were added. Definitions are frozen. ----
     { id: "gr1", n: 39, page: "ind", side: "under", label: "GR1", short: () => "Rushing Under on a natural grass field",
@@ -181,7 +191,8 @@
       title: "Receptions Under priced −130 to −149 → receptions Under", why: "At this price the book already leans Under; the replay says it still paid, while heavier juice (−150 or worse) did not.",
       desc: () => `Bet a WR's, TE's or RB's <b>receptions Under</b> when the <b>Under price is between −130 and −149</b> (both ends included).<ul class="sg-ul"><li>The price is the Under price on the line being scored (the graded pre-game line, about 3 hours before kickoff). Until that line is captured, the list uses the latest price showing, so a player can join or leave the list when the price moves across the band.</li><li>No line-move, game or player-type condition. The odds are the only trigger.</li></ul><div class="sg-sub"><b>Where it comes from:</b> a price-bucket split of every receptions prop on 2025 and 2026 weeks 1 to 11 (no 2024 receptions lines exist). The band was chosen <b>after</b> seeing that split, so those weeks are discovery, not a clean test. The neighbors in the same replay: Unders priced −115 to −129 returned about +3.5% and −150 to −164 about −1.7%, so the edge is not smooth across prices and part of it is probably noise. <b>Break-even:</b> 56.5% at −130 up to 59.8% at −149. <b>By position (also seen after the fact):</b> WR did the work (+13.6%), TE about +1.6% and RB about −0.5%. <b>Overlap:</b> a bet can also be a Rec Up, SP2 or WX1 bet.</div>` },
   ];
-  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
+  const WX_HOW = `<div class="sg-sub"><b>How it works:</b> before the reading exists, players in an open-air game show here as <b>Projected</b> from the stadium's forecast (refreshed about every 3 hours). About 20 minutes before each kickoff the app takes one reading for the stadium (a weather-model forecast) and keeps it. If that reading meets the bar the players are <b>locked in</b> and the record is scored on it; if not, they drop off. Projected players are never scored, and a game with no reading does not count. The phone alert still fires at 15+ mph wind (the old WX1 bar).</div>`;
+  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1, wx: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
   // Rules 1–3 for everyone; 4–8 only for people signed in to a Stix account (Google), Michael 2026-10-29.
   // Front-end gate only: the data behind every rule is in data.json, which anyone can download.
   const FREE_RULES = 3;
@@ -413,6 +424,31 @@
     const v = +raw;
     return Number.isFinite(v) ? v : null;
   }
+  // WX toggles (Michael 2026-11-28): same reading as WX1. wxNum = the stored ~20-minute pre-kickoff value (the only one that scores);
+  // wxProj = the 3-hour forecast value for an upcoming open-air game with no reading yet (listed as Projected, never scored).
+  function wxNum(gid, k) {
+    const w = D.games[gid] && D.games[gid].wx, raw = w && w["pre_" + k];
+    if (!w || w.roof !== "open" || raw == null || raw === "") return null;
+    const v = +raw;
+    return Number.isFinite(v) ? v : null;
+  }
+  function wxProj(gid, ko, k) {
+    const w = D.games[gid] && D.games[gid].wx;
+    if (!w || w.roof !== "open" || (w.pre_fetched_utc != null && w.pre_fetched_utc !== "") || !(new Date(ko).getTime() > Date.now())) return null;
+    const raw = w["fc_" + k];
+    if (raw == null || raw === "") return null;
+    const v = +raw;
+    return Number.isFinite(v) ? v : null;
+  }
+  const WX_BAR = { wx18: ["wind_mph", 18], wxr3: ["precip_in", 0.3] };
+  // {v, proj} for a WX toggle in this game, or null. A locked reading wins; a projection only for an upcoming game with no reading.
+  function wxVal(id, r) {
+    const [k] = WX_BAR[id], v = wxNum(r.gid, k);
+    if (v != null) return { v, proj: false };
+    const pv = r.final ? null : wxProj(r.gid, r.ko, k);
+    return pv != null ? { v: pv, proj: true } : null;
+  }
+  const wxTxt = (id, v) => (id === "wx18" ? `${num(v, 0)} mph` : `${(+v).toFixed(2)} in`);
   // GR1 surface (Michael 2026-11-24): set by the home team's stadium (nflverse's surface field is stale for several stadiums). 2026: the 7 World Cup stadiums
   // went back to turf; Buffalo's new stadium is natural grass. Neutral-site games have no fixed surface and never fire.
   const TURF26 = new Set(["ATL", "CAR", "CIN", "DAL", "DET", "HOU", "IND", "LAC", "LA", "LAR", "MIN", "NE", "NO", "NYG", "NYJ", "SEA", "TEN"]);
@@ -452,6 +488,10 @@
         const wd = obsWind(c.r.gid), pw = wd == null ? projWind(c.r.gid, c.r.ko) : null;
         cells = pw != null ? [`<b>${num(line)}</b>`, `${num(pw, 0)} mph <span class="muted">proj.</span>`] : [`<b>${num(line)}</b>`, `${num(wd, 0)} mph`];
         note = pw != null ? `Projected: forecast wind ${num(pw, 0)} mph. Locks in or drops at the reading ~20 min before kickoff; only a locked player is scored.` : `Locked: wind ${num(wd, 0)} mph (~20 min before kickoff)`;
+      } else if (ind && (tab === "wx18" || tab === "wxr3")) {
+        const x = wxVal(tab, c.r), nm2 = tab === "wx18" ? "wind" : "rain";
+        cells = [`<b>${num(line)}</b>`, x ? `${wxTxt(tab, x.v)}${x.proj ? ' <span class="muted">proj.</span>' : ""}` : "—"];
+        note = !x ? "" : x.proj ? `Projected: forecast ${nm2} ${wxTxt(tab, x.v)}. Locks in or drops at the reading ~20 min before kickoff; only a locked player is scored.` : `Locked: ${nm2} ${wxTxt(tab, x.v)} (~20 min before kickoff)`;
       } else if (ind && tab === "rp1") {
         cells = [`<b>${num(line)}</b>`, `Under ${odds(c.cur.up)}`];
         note = `Under priced ${odds(c.cur.up)} (${c.cur.label})`;
@@ -486,7 +526,7 @@
     sp1: ["Line", "Spread"], sp2: ["Line", "Spread"], sp3: ["Line", "Spread"], sp4: ["Line", "Spread"], sp5: ["Line", "Spread"],
     sy25: ["Line (last game → now)", "Last game"], synl: ["Line (last game → now)", "Last game"], syc40: ["Line (last game → now)", "Last game"], syl45: ["Line (last game → now)", "Last game"], syypc: ["Line (last game → now)", "Last game"],
     fhr30: ["Line (last game → now)", "Last game"], fhnl: ["Line (last game → now)", "Last game"], bl200: ["Line (last game → now)", "Last game"], nlu20: ["Line (last game → now)", "Last game"],
-    wx1: ["Line", "Wind"], gr1: ["Line", "Stadium"], gr1d: ["Line", "Stadium"], sp6: ["Line", "Spread"], rrwt: ["Line (last game → now)", "Last game"], rp1: ["Line", "Under price"],
+    wx1: ["Line", "Wind"], wx18: ["Line", "Wind"], wxr3: ["Line", "Rain"], gr1: ["Line", "Stadium"], gr1d: ["Line", "Stadium"], sp6: ["Line", "Spread"], rrwt: ["Line (last game → now)", "Last game"], rp1: ["Line", "Under price"],
   };
   const sideChip = (t) => `<span class="chip rl-side ${t.side}">${t.side === "model" ? "Over / Under" : `Bet ${t.side === "over" ? "Over" : "Under"}`}</span>`;
   // Season record for original leads 1–8: every graded week so far (weeks 1 through the latest week with a final game),
@@ -754,6 +794,11 @@
   // The wind is the one measured AFTER the game (nflverse), so this is a replay, not a bet that could be placed. The tile's own record uses only the
   // stored ~20-minute pre-kickoff reading and starts empty.
   STUDY.wx1 = { rec: "225–160", roi: 10.2, lo: 0.1, hi: 19.9, yr: [6.5, 13.5], yrl: ["2024", "2025"], win: "2024 + 2025 · receiving yards · wind measured after the game (replay)" };
+  // WX replays (2026-11-28, claude/weather-wx-real-odds-2026-11-28.md): WR + TE receptions and receiving yards Under, DraftKings main line (FanDuel fallback), 1 unit at the saved
+  // Under price, pushes refunded, week-cluster 95% interval (20,000 resamples of weeks). Wind 18+: 2024 + 2025 use the wind nflverse reports after the game (2024 has receiving yards
+  // only), 2026 the stored reading; 11 games. Rain 0.3+: 2026 only (no rain data before), mostly the archive rain measured after the game, 4 games; too few for an interval.
+  STUDY.wx18 = { rec: "106–50", roi: 28.3, lo: 5.3, hi: 50.3, yr: [34.7, 23.0, 49.9], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–12 · WR + TE receptions + rec yds · 11 games (2024 yards only; 2024–25 wind measured after the game)", found: "The 18 mph bar was picked after seeing that 18+ beat 15–17 mph on these same seasons, so no season is a clean test. Only 11 games." };
+  STUDY.wxr3 = { rec: "55–19", roi: 35.8, lo: null, hi: null, yr: [35.8], yrl: ["2026"], win: "2026 wk 1–12 · WR + TE receptions + rec yds · 4 games · rain mostly measured after the game", found: "Four games, and the 0.3 in bar was set after seeing them, so this is the best case, not a test. No interval: four games are too few." };
   // GR1 / SP6 replay (2026-11-24, situational-splits study): data/history_graded props_2024.csv + props_2025.csv + the app's 2026 wk 1-11 lines, DraftKings main line (FanDuel
   // fallback), 1 unit at the saved Under price, pushes refunded, week-cluster 95% interval (20,000 resamples of weeks). Both rules were found on these same three seasons.
   const F_SPLIT = "Found in the situational-splits study on all three seasons, so no season is a clean out-of-sample test.";
@@ -809,6 +854,7 @@
   function auditLine(t) {
     const st = STUDY[t.id] || r3(t);
     if (st && t.id === "wx1") return `<b>Replay on wind measured after the game</b><br>2024 + 2025, receiving yards Under (WR/TE/RB): <b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI, 95% interval <b>${pc(st.lo)} to ${pc(st.hi)}</b>. 2024 alone: ${pc(st.yr[0])} (interval spans zero); 2025 alone: ${pc(st.yr[1])}.<br>Receptions and passing yards have no 2024 lines (2025 alone, all three markets: 270–170, +15.5%). This is not a test of the 20-minute reading, which has no record yet. Picked after seeing results.`;
+    if (st && t.id === "wxr3") return `<b>2026 replay, rain mostly measured after the game</b><br>WR + TE receptions + rec yds Under in the four games with 0.3+ in of rain: <b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI. ${st.found}`;
     if (st && st.yrl) return `<b>Three-season replay</b> (${st.win})<br>${st.yrl.map((y, i) => `${y}: <b>${pc(st.yr[i])}</b> ROI`).join("<br>")}<br>All seasons: <b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI, 95% interval <b>${pc(st.lo)} to ${pc(st.hi)}</b>.<br>${st.found || "Found on 2025 and 2026 weeks 1–10, so 2024 is the only season not used to find it."}${st.approx || ""} Picked after seeing results; the interval does not account for the many versions tried.`;
     if (st) return `<b>Late-yardage study replay</b> (2025 weeks 1–18 + 2026 weeks 1–10)<br>2025: <b>${pc(st.yr[0])}</b> ROI<br>2026: <b>${pc(st.yr[1])}</b> ROI<br>Both seasons: <b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI, 95% interval <b>${pc(st.lo)} to ${pc(st.hi)}</b>.`;
     const a = AUDIT[t.id], x = a && (t.opts ? a[RL.opt[t.id]] : a);
@@ -846,6 +892,7 @@
 <symbol id="sgi-half" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="15"/><path d="M24 24V9A15 15 0 0 0 24 39Z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M24 15v9l6 4"/></g></symbol>
 <symbol id="sgi-beat" viewBox="0 0 48 48"><line x1="4" y1="34" x2="44" y2="34" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="25" y="8" width="17" height="32" rx="2.5" fill="currentColor"/><rect x="6" y="28" width="10" height="12" rx="2" fill="currentColor" fill-opacity=".4"/><path d="M20.5 10v22M17.5 13l3-3 3 3M17.5 29l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text x="33.5" y="28" text-anchor="middle" font-size="12" font-weight="500" style="fill:var(--sgi-bg)">3x</text></symbol>
 <symbol id="sgi-u20" viewBox="0 0 48 48"><line x1="4" y1="38" x2="44" y2="38" stroke="currentColor" stroke-width="1.5" stroke-opacity=".5"/><line x1="35" y1="10" x2="35" y2="38" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="4" y="19" width="27" height="15" rx="2.5" fill="currentColor"/><text x="17.5" y="30" text-anchor="middle" font-size="11" font-weight="500" style="fill:var(--sgi-bg)">&lt;20</text></symbol>
+<symbol id="sgi-rain" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 27a8 8 0 1 1 3-15.4A10 10 0 0 1 36 15a6 6 0 0 1-1 12H14z"/><path d="M16 33l-2 6M24 33l-2 6M32 33l-2 6"/></g></symbol>
 <symbol id="sgi-wind" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h22a5 5 0 1 0-5-5"/><path d="M6 26h31a5 5 0 1 1-5 5"/><path d="M6 35h14"/></g></symbol>
 <symbol id="sgi-startn" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="11" height="22" rx="2.5" fill="currentColor"/><rect x="18.5" y="13" width="11" height="22" rx="2.5" fill="currentColor" fill-opacity=".38"/><rect x="33" y="13" width="11" height="22" rx="2.5" stroke-opacity=".4" stroke-dasharray="3 3"/></g></symbol>
 <symbol id="sgi-exp" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="15" r="4.5" fill="currentColor"/><circle cx="24" cy="15" r="4.5" fill="currentColor"/><circle cx="37" cy="15" r="4.5" fill="currentColor"/><circle cx="11" cy="33" r="4.5" stroke-opacity=".4"/><circle cx="24" cy="33" r="4.5" stroke-opacity=".4"/><circle cx="37" cy="33" r="4.5" stroke-opacity=".4"/></g></symbol>
@@ -905,6 +952,8 @@
     rp1: { bet: "Under · receptions · WR TE RB", g: () => [{ i: "rprice", c: "pu", l: "Under priced −130 to −149", s: "Under price on this line, both ends included" }] },
     rrwt: { bet: "Under · receptions · WR TE", g: () => [{ i: "up", c: "pu", l: "Catches line raised", s: "Higher than his receptions line at his previous game played" }] },
     sp6: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "sdog65", c: "gr", l: "Team underdog by 6.5+", s: "Opponent favored by 6.5 or more" }] },
+    wx18: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadium (domes and retractable roofs left out)" }, { i: "wind", c: "am", t: "18+", tp: "br", l: "Wind 18+ mph", s: "Forecast lists players as Projected; the reading about 20 minutes before kickoff locks them in (scored)" }] },
+    wxr3: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadium (domes and retractable roofs left out)" }, { i: "rain", c: "bl", t: "0.3+", tp: "br", l: "Rain 0.3+ in", s: "Kickoff hour + next 3 hours; forecast lists players as Projected, the reading about 20 minutes before kickoff locks them in (scored)" }] },
     wx1: { bet: "Under · pass yds QB · receptions, rec yds WR TE RB", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadium (domes and retractable roofs left out)" }, { i: "wind", c: "am", t: "15+", tp: "br", l: "Wind 15+ mph", s: "Forecast lists players as Projected; the reading about 20 minutes before kickoff locks them in (scored)" }] },
   };
   // Positions in the popup header, best ROI first (Michael 2026-11-18). The last one is the position to drop first and is not bold.
@@ -913,7 +962,7 @@
   const POS_ORDER = {
     sy25: ["TE", "RB", "WR"], synl: ["WR", "TE", "RB"], syc40: ["TE", "RB", "WR"], syl45: ["TE", "WR", "RB"], syypc: ["WR", "TE", "RB"], fhr30: ["RB", "TE", "WR"], fhnl: ["WR", "TE", "RB"],
     bl200: ["TE", "WR", "RB"], nlu20: ["RB", "TE", "WR"],
-    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], rp1: ["WR", "TE", "RB"],
+    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], rp1: ["WR", "TE", "RB"], wx18: ["TE", "WR"], wxr3: ["WR", "TE"],
   };
   function betText(id, sg) {
     const rest = sg.bet.slice(sg.bet.indexOf(" ") + 1), po = POS_ORDER[id];
@@ -930,11 +979,13 @@
     const y = AUDIT_YR[t.id], yr = y && (t.opts ? y[RL.opt[t.id]] : y);
     return { win: "2025 wk 1–18 + 2026 wk 1–9", rec: x.rec, roi: x.roi, lo: x.lo, hi: x.hi, yr: yr || null, note: x.note };
   }
+  const col0 = (v) => (v >= 0 ? "var(--over)" : "var(--under)");
   // Results chart: one shared, zero-centered axis (±40, widened in steps of 20 only if a value needs it).
   function sgpResults(t) {
     const d = sgpData(t);
     if (!d && t.id === "wx1") return `<div class="sgp-res"><p class="small muted">${NO_REPLAY}</p></div>`;
     if (!d) return `<div class="sgp-res"><p class="small muted">${esc(`The audit did not test this setting (${t.optFmt ? t.optFmt(RL.opt[t.id]) : ""}), so there is no interval for it.`)}</p></div>`;
+    if (d.lo == null || d.hi == null) return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col0(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div><p class="small muted">Too few games for an interval.</p></div>`;
     const vals = [d.roi, d.lo, d.hi].concat(d.yr || []);
     const A = Math.max(40, Math.ceil(Math.max(...vals.map((v) => Math.abs(v))) / 20) * 20);
     const P = (v) => ((v + A) / (2 * A)) * 100;
@@ -966,7 +1017,7 @@
     return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
-  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch", "Pass"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]] };
+  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch", "Pass"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]] };
   const popLabel = (t) => { const e = t && POPN[t.id]; if (!e) return null; const v = RL.opt[t.id], o = e[1] ? (Array.isArray(e[1]) ? e[1][v - 1] : e[1][v]) : null; return o ? `${e[0]} · ${o}` : e[0]; };
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
@@ -1050,12 +1101,12 @@
   // "Since freeze" view (Michael 2026-11-27): swipe right on the Signals heading to switch every tile to the record counted from the week each signal was frozen.
   // Display only: no rule, list, score or stored data changes, and the tile order does not move. A freeze week is the first week whose bets are forward;
   // FWD_WK is from claude/frozen-signal-register.md and the CHANGELOG (Wk 10 is a transition week, left out). tr3 (merged Thu 2026-11-26) starts Wk 13 to be safe.
-  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, rrwt: 13, rp1: 13, nqb2: 13, nqb1: 13 };
+  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, rrwt: 13, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
   const fwdId = (t) => (t.members ? t.members[RL.opt[t.id]] : t.id);
   const fwdWk = (t) => FWD_WK[fwdId(t)] ?? FWD_WK0;
   // Michael 2026-11-28: Week 12 Sunday/Monday games count as forward for the signals frozen during Week 12 (GR1-D, NQB). Week 12 Thursday/Friday games stay out.
   // FWD_KO is a kickoff cutoff (Sunday 2026-11-29 00:00 Central) that adds those games to the week filter; display only.
-  const FWD_KO_T = Date.parse("2026-11-29T06:00:00Z"), FWD_KO = { gr1d: FWD_KO_T, nqb2: FWD_KO_T, nqb1: FWD_KO_T };
+  const FWD_KO_T = Date.parse("2026-11-29T06:00:00Z"), FWD_KO = { gr1d: FWD_KO_T, nqb2: FWD_KO_T, nqb1: FWD_KO_T, wx18: FWD_KO_T, wxr3: FWD_KO_T };
   const fwdList = (t, list) => {
     if (!RL.fwd) return list;
     const w = fwdWk(t), cut = FWD_KO[fwdId(t)];
@@ -1118,7 +1169,7 @@
   }
   const seasonTally = (t) => tally(sigRec(t).all);
   // Toggles that keep their OPT0 default instead of auto-picking the best season setting (Michael 2026-11-16: QB-R4 opens on 25+, not 40+).
-  const PINNED_OPT = { qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true, nqb: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
+  const PINNED_OPT = { qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true, nqb: true, wx: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
   function initOpts(tabs) {
     RL.optInit = RL.optInit || {};
     if (RL.optInit[SGPAGE] || !laWeeks().length) return;
@@ -1131,7 +1182,7 @@
   function rankStat(t) { return t.opts ? withOpt(t, bestOpt(t, rankTally), () => rankTally(t)) : rankTally(t); }
   const IND_GROUPS = [
     ["Spread-based · timing unverified", "The spread is nflverse's closing-type number, which may differ from the one posted 3 hours before kickoff.", ["sp3", "sp6", "gr1d"]],
-    ["Found on all three seasons · no clean test", "Picked after seeing 2024, 2025 and 2026 (Price 130-149 has only 2025 and 2026, and New QB's 2024 is receiving yards only: there are no 2024 receptions lines), so no season is a held-out test. Forward records only.", ["tr3", "gr1", "wx1", "rp1", "nqb"]],
+    ["Found on all three seasons · no clean test", "Picked after seeing 2024, 2025 and 2026 (Price 130-149 has only 2025 and 2026, and New QB's 2024 is receiving yards only: there are no 2024 receptions lines), so no season is a held-out test. Forward records only.", ["tr3", "gr1", "wx", "rp1", "nqb"]],
     ["Fading", "Much smaller on the 2024 hold-out than when found (L9 +4.5%, S03 −1%).", ["l9", "s03"]],
     ["Did not hold up on 2024", "Negative on 2024, the season held out when these were found. Definitions stay frozen and forward logging continues.", ["gs", "qbch", "fh", "bl200", "nlu20", "sy25", "synl"], "fold"], // "fold": starts closed, opened with its header button (Michael 2026-11-27)
   ];
@@ -1280,7 +1331,7 @@
   const togsOf = (t, picked) => (!t.opts ? [null] : picked.some((q) => q.id === t.id) ? (anyTog(t.id) ? t.opts : [RL.opt[t.id]]) : t.opts);
   const chipTxt = (t) => esc(t.label) + (t.tog && t.tog.length ? ` · ${t.tog.map(esc).join(", ")}` : "");
   // WX1 chip on an upcoming row says Projected while only the forecast wind is behind it (display only).
-  const chipRow = (t, x) => chipTxt(t) + (t.id === "wx1" && x.c && obsWind(x.c.r.gid) == null && projWind(x.c.r.gid, x.c.r.ko) != null ? " · Projected" : "");
+  const chipRow = (t, x) => chipTxt(t) + ((t.id === "wx1" && x.c && obsWind(x.c.r.gid) == null && projWind(x.c.r.gid, x.c.r.ko) != null) || (t.id === "wx" && x.c && ["wx18", "wxr3"].some((id) => { const w = wxVal(id, x.c.r); return w && w.proj && w.v >= WX_BAR[id][1]; })) ? " · Projected" : "");
   const atToggle = (t, v, fn) => (v == null ? fn() : withOpt(t, v, fn));
   function addSig(entry, t, v) {
     let g = entry.sigs.find((y) => y.id === t.id);
@@ -1599,6 +1650,8 @@
     // which never have a projection because a projection needs a kickoff in the future).
     const wind = obsWind(r.gid), pwind = wind == null && !r.final ? projWind(r.gid, r.ko) : null;
     if (((wind != null && wind >= 15) || (pwind != null && pwind >= 15)) && ((p.pos === "QB" && mid === "pass_yds") || (["WR", "TE", "RB"].includes(p.pos) && (mid === "rec" || mid === "rec_yds")))) hits.push("wx1");
+    // WX toggles (2026-11-28): WR/TE receptions and receiving yards Under; wind 18+ mph or rain 0.3+ in (locked = ~20-minute reading, Projected = forecast, list only).
+    if (["WR", "TE"].includes(p.pos) && (mid === "rec" || mid === "rec_yds")) for (const id of ["wx18", "wxr3"]) { const x = wxVal(id, r); if (x && x.v >= WX_BAR[id][1]) hits.push(id); }
     // Late-yardage indicators: receiving yards Under for WR/TE/RB after an Over of 40+ yards with a higher line this week.
     // Needs his previous game's play-by-play detail (prev.rd, from data/rec_detail.json); no detail yet = no signal, never a guess.
     if (mid === "rec_yds" && ["WR", "TE", "RB"].includes(p.pos) && pm && pm.res === "over" && pl != null && line > pl && prev.rd && prev.rd.tot >= 40) {
@@ -1867,6 +1920,7 @@
       case "rrwt": return `Line ${num(x.lpl)} → ${line}`;
       case "qbr2": case "sc1": case "sc2": case "sy25": case "synl": case "syc40": case "syl45": case "syypc": case "fhr30": case "fhnl": case "bl200": case "nlu20": return `Line ${num(x.pl)} → ${line}`;
       case "wx1": { const wd = obsWind(x.r.gid); if (wd != null) return `Wind ${num(wd, 0)} mph`; const pw = projWind(x.r.gid, x.r.ko); return pw == null ? "" : `Projected wind ${num(pw, 0)} mph`; }
+      case "wx18": case "wxr3": { const w = wxVal(x.rule.id, x.r); return !w ? "" : `${w.proj ? "Projected " : ""}${x.rule.id === "wx18" ? "wind" : "rain"} ${wxTxt(x.rule.id, w.v)}`; }
       case "qbch": case "nqb1": case "nqb2": return esc(x.note);
       case "gr1d": { const st = D.games[x.r.gid] && D.games[x.r.gid].stadium, fb = favBy(x.r); return `Grass${st ? " · " + esc(st) : ""}${fb != null ? " · team " + spreadTxt(fb) : ""}`; }
       case "gr1": { const st = D.games[x.r.gid] && D.games[x.r.gid].stadium; return st ? `Grass · ${esc(st)}` : "Grass"; }
