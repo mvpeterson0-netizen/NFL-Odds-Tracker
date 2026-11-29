@@ -274,8 +274,8 @@
       const rs = P.results[p.gid];
       if (!rs || !rs.n) return { st: "locked", why: "waiting for stats" };
       const x = (p.aid && rs.byId[p.aid]) || rs.byName[norm(p.name)];
-      if (!x) return { st: "void", why: "did not play" };
-      const v = x[MK[p.mk].stat], act = v == null ? 0 : Number(v); // in the box score with no entry for this stat = 0
+      if (!x && !playedInPlays(p, P.live.box[p.gid])) return { st: "void", why: "did not play" }; // not in the box score and never named in a play
+      const v = x ? x[MK[p.mk].stat] : null, act = v == null ? 0 : Number(v); // in the box score with no entry for this stat = 0; named in a play with no stat = 0
       if (act === p.line) return { st: "push", act };
       return { st: (p.side === "o") === act > p.line ? "hit" : "miss", act };
     }
@@ -318,14 +318,31 @@
     }
     const byName = {};
     for (const [id, p] of Object.entries(players)) { const k = norm(p.name); byName[k] = byName[k] ? null : id; } // a name that matches two players is never guessed
-    return { players, byName };
+    // Who was on the field for a play (Michael, 2026-11-29): the box score only lists players with a stat, so a player who got snaps but no
+    // stat is not in `players`. ESPN's play-by-play names the players involved in each play; anyone named there played.
+    const plays = [].concat(doc.plays || [], ...((((doc.drives || {}).previous) || []).map((d) => d.plays || [])), ((doc.drives || {}).current || {}).plays || []);
+    const playedIds = new Set(), playTxt = [];
+    for (const pl of plays) {
+      for (const pt of pl.participants || []) { const id = (pt.athlete && pt.athlete.id) || ((JSON.stringify(pt).match(/athletes\/(\d+)/) || [])[1]); if (id) playedIds.add(String(id)); }
+      const t = norm(`${pl.text || ""} ${pl.shortText || ""}`); if (t) playTxt.push(` ${t} `);
+    }
+    return { players, byName, playedIds, playTxt };
+  }
+  // true when the play-by-play shows the pick's player in at least one play (by ESPN id, else full name)
+  function playedInPlays(p, b) {
+    if (!b || !b.playTxt) return false;
+    if (p.aid && b.playedIds && b.playedIds.has(String(p.aid))) return true;
+    const n = ` ${norm(p.name)} `;
+    return n.trim().includes(" ") && b.playTxt.some((t) => t.includes(n));
   }
   async function getJson(url) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), FETCH_MS);
     try { const r = await fetch(url, { signal: c.signal, cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
     finally { clearTimeout(t); }
   }
-  const liveGames = () => [...new Set(P.picks.map((p) => p.gid))].filter((g) => { const x = P.games[g]; return x && started(x) && !(x.status === "final" && P.results[g]); });
+  // a finished game whose saved box score is missing one of our players is read once from ESPN so the play-by-play can show he played
+  const missingFromBox = (g) => { const rs = P.results[g]; return !!rs && P.picks.some((p) => p.gid === g && !((p.aid && rs.byId[p.aid]) || rs.byName[norm(p.name)])); };
+  const liveGames = () => [...new Set(P.picks.map((p) => p.gid))].filter((g) => { const x = P.games[g]; return x && started(x) && (!(x.status === "final" && P.results[g]) || (!P.live.box[g] && missingFromBox(g))); });
   async function poll() {
     const L = P.live;
     if (L.busy || !ready() || document.hidden) return;
@@ -358,7 +375,7 @@
     if (!b) return null;
     const id = p.aid && b.players[p.aid] ? p.aid : b.byName[norm(p.name)];
     const pl = id ? b.players[id] : null;
-    if (!pl) return { v: 0, inBox: false };
+    if (!pl) return playedInPlays(p, b) ? { v: 0, inBox: true, noStat: true } : { v: 0, inBox: false }; // played but no stat yet = 0
     const v = pl.s[MK[p.mk].espn];
     return { v: v == null ? 0 : v, inBox: true };
   }
@@ -394,7 +411,7 @@
       return { ...base, cur, status: st, chip: { hit: "Hit", dead: over ? "Miss" : "Dead", push: "Push", void: "Void" }[st], room, units, locked: true, clock: "Final",
         pct: cur == null ? 0 : Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, unitsTxt: units == null ? "no odds saved" : uTxt(units) + " locked" };
     }
-    if (!ls || !ls.inBox) return base;
+    if (!ls || !ls.inBox) return ev && ev.state === "in" ? { ...base, chip: "In progress", room: "No stat yet", unitsTxt: "" } : base;
     const cur = ls.v, out = { ...base, cur, pct: Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, pace: f == null ? null : f * 0.8 * 100 };
     const final = ev && ev.state === "post";
     let pr, status, locked = false;
@@ -482,7 +499,7 @@
     h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player's card or the Signals page and tap Over or Under.");
     h += sec("Locked · game started", locked, "Picks move here at kickoff. They can't be changed or removed after that.");
     h += `<details class="panel pk-graded" ${P.gradedOpen ? "open" : ""}><summary><b>Graded (${graded.length})</b> <span class="muted small">· tap to show${nHeld ? ` · ${nHeld} from this week move here Tuesday` : ""}</span></summary><div class="body">${graded.length ? graded.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">Graded picks appear here after the final box score is saved.</p>`}</div></details>`;
-    return h + `<p class="muted small">College picks are separate from your NFL picks. Graded against the line and odds saved when you picked (the book's line, not the Board's graded line). Over hits when the actual is above that line; equal = push; a player not in the box score = void. 1 unit per pick. Locks are enforced by the Stix server at kickoff. Research tool only.</p>`;
+    return h + `<p class="muted small">College picks are separate from your NFL picks. Graded against the line and odds saved when you picked (the book's line, not the Board's graded line). Over hits when the actual is above that line; equal = push; a player not in the box score is void unless ESPN's play-by-play names him in a play (then he played with 0 and the pick grades as usual). 1 unit per pick. Locks are enforced by the Stix server at kickoff. Research tool only.</p>`;
   }
   function bind() {
     const $ = (id) => document.getElementById(id);
