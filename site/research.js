@@ -448,6 +448,19 @@
     const pv = r.final ? null : wxProj(r.gid, r.ko, k);
     return pv != null ? { v: pv, proj: true } : null;
   }
+  // WX popup list (Michael 2026-11-28): games in the signal week that meet this toggle's bar, with the reading behind it (locked ~20-minute reading, else the latest forecast).
+  function wxWeekHtml(id) {
+    const wk = sigWeek(), out = [];
+    for (const [gid, g] of Object.entries(D.games)) {
+      if (g.wk !== wk) continue;
+      const x = wxVal(id, { gid, ko: g.ko, final: g.final });
+      if (x && x.v >= WX_BAR[id][1]) out.push({ g, x, fc: (g.wx && g.wx.fc_fetched_utc) || "" });
+    }
+    out.sort((a, b) => new Date(a.g.ko) - new Date(b.g.ko));
+    const what = id === "wx18" ? "wind" : "rain";
+    const rows = out.map(({ g, x, fc }) => `<li><b>${esc(g.away)} @ ${esc(g.home)}</b> · ${fmtTime(g.ko)}<br><b>${wxTxt(id, x.v)}</b> <span class="muted">${x.proj ? `forecast${fc ? ", updated " + ago(fc) : ""}` : g.final ? "reading before kickoff · final" : "locked reading before kickoff"}</span></li>`).join("");
+    return `<div class="sgp-res"><div class="small"><b>Week ${wk} games that qualify</b></div>${rows ? `<ul class="sg-ul small">${rows}</ul>` : `<p class="small muted">No game has a ${what} ${id === "wx18" ? "forecast of 18+ mph" : "forecast of 0.3+ in"} this week yet.</p>`}<p class="small muted">Forecasts update about every 3 hours until the reading about 20 minutes before kickoff.</p></div>`;
+  }
   const wxTxt = (id, v) => (id === "wx18" ? `${num(v, 0)} mph` : `${(+v).toFixed(2)} in`);
   // GR1 surface (Michael 2026-11-24): set by the home team's stadium (nflverse's surface field is stale for several stadiums). 2026: the 7 World Cup stadiums
   // went back to turf; Buffalo's new stadium is natural grass. Neutral-site games have no fixed surface and never fire.
@@ -1045,6 +1058,7 @@
       ${id === "syc40" ? `<div class="small muted sgp-why">${bulb}<span>A receiver with a long record of short catches who just had a big game may be priced for a repeat.</span></div>` : ""}
       ${id === "syl45" ? `<div class="small muted sgp-why">${bulb}<span>A big line after a big game for a short-catch receiver may overshoot.</span></div>` : ""}
       ${id === "syc40" || id === "syl45" || id === "syypc" ? `<div class="small muted">These three signals overlap: in the replay, about 70% of Spike and 45+ bets were also 40+ catches bets.</div>` : ""}
+      ${id === "wx18" || id === "wxr3" ? wxWeekHtml(id) : ""}
       ${sgpResults(t)}
       <details class="sgp-how"><summary>How we measured this</summary><p class="small">${auditLine(t)}</p>
       <p class="small"><b>What the interval means:</b> the range of ROI you would plausibly get if the same rule were run on other weeks (made by resampling whole weeks 4,000 times). If it reaches below 0%, the result could be luck.${STUDY[t.id] || r3(t) ? "" : " It does not account for picking the best rules out of many tried, so it is likely optimistic."}</p></details></div>`;
