@@ -7,7 +7,7 @@
 //    no SLA, may change. Numbers are provisional; grading still uses nflverse / the pipeline's ESPN box score once final.
 //  • Estimate: a rough model, NOT validated against past results. Final stat ≈ stat so far + the rest of the game at a pace that
 //    blends the pre-game line (early) with the pace so far (later); win chance from a normal curve whose spread shrinks as the
-//    game goes on; units = chance × payout − (1 − chance) × 1 at the odds saved with a pick (a signal's own quote, else −110).
+//    game goes on; units = a credit/debit curve of how far on or off track the play is (small near the line, non-linear further out) at the odds saved with a pick (a signal's own quote, else −110).
 //    A play already decided is shown as locked (+payout / −1). Picks with no saved odds show no units (never guessed).
 (function () {
   const SB = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -149,6 +149,17 @@
   const uTxt = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}u`;
   const UNIT = { pass_yds: "yds", rush_yds: "yds", rec_yds: "yds", rec: "rec", pass_att: "att", pass_cmp: "cmp", rush_att: "car" };
 
+  // Live unit estimate (not validated). zl = how far on/off track this side is, in standard deviations (see evalPlay).
+  // On track: a small credit near the line that grows faster the further ahead, capped below a full win (only a settled play is a full win).
+  // Off track: only a tiny debit when slightly off, then an S-shaped (bell-curve style) ramp toward a full loss when far off.
+  const CR_Z = 2.5, DB_Z = 2, CR_MAX = 0.9;
+  const sstep = (t) => t * t * (3 - 2 * t);
+  function curveUnits(zl, w) {
+    if (zl >= 0) { const t = Math.min(zl / CR_Z, 1); return CR_MAX * w * t * t; }
+    const t = Math.min(-zl / DB_Z, 1);
+    return -sstep(sstep(t));
+  }
+
   // One play → what to show. status: ok / risk / dead / hit / push / wait
   function evalPlay(x) {
     const ev = FEED.ev[x.gid], bx = FEED.box[x.gid], f = frac(ev);
@@ -177,7 +188,7 @@
     }
     const out = { ...base, cur, pct: Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, pace: f == null ? null : f * 0.8 * 100 };
     const final = ev && ev.state === "post";
-    let p, status, locked = false;
+    let p, status, locked = false, zLean = 0;
     if (over ? cur > line : false) { status = "hit"; p = 1; locked = true; }
     else if (!over && cur > line) { status = "dead"; p = 0; locked = true; }
     else if (final) {
@@ -191,10 +202,12 @@
       const pu = cdf((line - exp) / sd);
       p = over ? 1 - pu : pu;
       status = p >= 0.5 ? "ok" : "risk";
+      zLean = (over ? exp - line : line - exp) / sd; // >0 = on track for this side, <0 = off track (in standard deviations of the rest-of-game spread)
     }
     const odds = x.odds;
     let units = null;
     if (status === "push") units = 0;
+    else if (odds != null && isFinite(odds) && odds !== 0 && !locked) units = curveUnits(zLean, win(odds));
     else if (odds != null && isFinite(odds) && odds !== 0) units = p * win(odds) - (1 - p);
     const chips = { ok: "On track", risk: "At risk", dead: over && final ? "Miss" : "Dead", hit: "Hit", push: "Push" };
     const unitWord = out.word;
