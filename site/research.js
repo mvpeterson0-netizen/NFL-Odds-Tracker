@@ -1076,7 +1076,7 @@
   // ---------- Signals (Michael 2026-11-10): the old Leads + Leads Analysis, redone as one page ----------
   // Top: how every signal is doing (Last week / Last month / This season), ranked by ROI, each with a run chart of units.
   // Tap a signal (or several) to see its run chart and week-by-week record, and to narrow the players below to those who fit
-  // ALL the picked signals. Below: this week's players ranked by how many signals fit them, with FanDuel checkboxes.
+  // ANY of the picked signals (Indicators page, 2026-11-29; each player once). Below: this week's players ranked by how many signals fit them, with FanDuel checkboxes.
   // Week is the smallest level shown (no per-game split). Scoring is unchanged: same analyze() as before.
   // Multi-select (Michael 2026-11-12): off on the Signals page, since those signals are already combinations; still on for the Indicators page.
   const multiSelect = () => SGPAGE === "ind";
@@ -1126,13 +1126,12 @@
     const w = fwdWk(t), cut = FWD_KO[fwdId(t)];
     return list.filter((x) => x.r.wk >= w || (cut && x.r.ko && Date.parse(x.r.ko) >= cut));
   };
-  // bets for the picked signals: one signal = its bets; several = only bets that fit every picked signal (same player, stat, game, side)
+  // bets for the picked signals: one signal = its bets; several = bets that fit any picked signal, each counted once (same player, stat, game, side)
   function betsFor(ts) {
     const lists = ts.map((t) => fwdList(t, sigRec(t).all));
     if (lists.length === 1) return lists[0];
-    let keep = new Set(lists[0].map(bkey));
-    for (const l of lists.slice(1)) { const k2 = new Set(l.map(bkey)); keep = new Set([...keep].filter((k) => k2.has(k))); }
-    return lists[0].filter((x) => keep.has(bkey(x)));
+    const seen = new Set(); // Michael 2026-11-29: several picked signals = a bet that fits ANY of them, each bet counted once (same player, stat, game, side)
+    return lists.flat().filter((x) => { const k = bkey(x); if (seen.has(k)) return false; seen.add(k); return true; });
   }
   const byWeek = (bets) => laWeeks().slice().reverse().map((w) => ({ w, list: bets.filter((x) => x.r.wk === w) }));
   // Tile chart (Michael 2026-11-12): a dot for each week's ROI plus a line for the running (cumulative) ROI, with real axes:
@@ -1272,8 +1271,8 @@
   function recordPanel(ts) {
     const bets = betsFor(ts), by = byWeek(bets), key0 = ts.map((t) => t.id).join("+");
     const many = ts.length > 1;
-    let h = `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t">${many ? `<b>Fits all of:</b>` : tileHead(ts[0])}</span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div>${many ? ts.map((t) => `<p class="muted small sg-rec-s"><span class="sg-rec-t">${tileHead(t)}</span> ${esc(tileOne(t))}</p>`).join("") : `<p class="muted small sg-rec-s">${esc(tileOne(ts[0]))}</p>`}`;
-    if (!bets.length) return h + `<p class="muted small">${many ? "No graded bets fit all of these signals (or they point opposite ways)." : "No graded bets yet."}</p></div></div>`;
+    let h = `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t">${many ? `<b>Fits any of:</b>` : tileHead(ts[0])}</span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div>${many ? ts.map((t) => `<p class="muted small sg-rec-s"><span class="sg-rec-t">${tileHead(t)}</span> ${esc(tileOne(t))}</p>`).join("") : `<p class="muted small sg-rec-s">${esc(tileOne(ts[0]))}</p>`}`;
+    if (!bets.length) return h + `<p class="muted small">${many ? "No graded bets fit any of these signals." : "No graded bets yet."}</p></div></div>`;
     const s = tally(bets), cls = s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : "";
     const gapSort = ts.length === 1 && ts[0].cm;
     const sortK = (a, b) => (gapSort ? (b.gap ?? -1e9) - (a.gap ?? -1e9) : 0) || (a.r.ko || "").localeCompare(b.r.ko || "") || a.r.gid.localeCompare(b.r.gid) || a.p.name.localeCompare(b.p.name) || a.mid.localeCompare(b.mid);
@@ -1371,7 +1370,7 @@
       }
     } finally { LIVE_PASS = false; }
     let rows = [...map.values()];
-    if (picked.length) rows = rows.filter((x) => picked.every((t) => x.sigs.some((y) => y.id === t.id)));
+    if (picked.length) rows = rows.filter((x) => picked.some((t) => x.sigs.some((y) => y.id === t.id)));
     const byGap = picked.length === 1 && picked[0].cm;
     rows.sort((a, b) => (byGap ? (b.gap ?? -1e9) - (a.gap ?? -1e9) : 0) || b.sigs.length - a.sigs.length || (b.gap ?? -1e9) - (a.gap ?? -1e9) || koMs(a.c) - koMs(b.c) || a.c.p.name.localeCompare(b.c.p.name));
     return rows;
@@ -1426,7 +1425,7 @@
       }
     }
     let rows = [...map.values()];
-    if (picked.length) rows = rows.filter((x) => picked.every((t) => x.sigs.some((y) => y.id === t.id)));
+    if (picked.length) rows = rows.filter((x) => picked.some((t) => x.sigs.some((y) => y.id === t.id)));
     if (!rows.length) return "";
     const ord = { hit: 0, miss: 1, push: 2 };
     rows.sort((a, b) => ord[a.out] - ord[b.out] || b.sigs.length - a.sigs.length || new Date(a.r.ko) - new Date(b.r.ko) || a.p.name.localeCompare(b.p.name));
@@ -1443,8 +1442,8 @@
   function playersHtml(tabs, picked) {
     const rows = playerRows(tabs, picked, false), live = liveHtml(tabs, picked) + doneHtml(tabs, picked);
     const lastV = sgView() === "last";
-    const head = `<h3 class="sg-sec">${lastV ? `Still to play, week ${sgWk()}${picked.length ? ` · ${picked.length > 1 ? "fit all " + picked.length + " picked signals" : "fit this signal"}` : ""} (${rows.length})` : picked.length ? `Players who fit ${picked.length > 1 ? "all " + picked.length + " picked signals" : "this signal"} (${rows.length})` : `Players hitting the most signals (${rows.length})`}</h3>`;
-    if (!rows.length) return head + `<p class="muted">${lastV ? "No players left to play from last week's games." : picked.length > 1 ? "No upcoming player fits all of those signals (they may also point opposite ways)." : picked.length === 1 && picked[0] && picked[0].id === "wx1" ? "No open-air game has a forecast or locked wind of 15+ mph right now. Players show as Projected while the forecast is 15+ mph, then lock in or drop at the wind reading about 20 minutes before kickoff (you get an alert when it locks in)." : "No upcoming players right now. Lines for most games arrive Monday night to Tuesday; this fills in as they do."}</p>` + live;
+    const head = `<h3 class="sg-sec">${lastV ? `Still to play, week ${sgWk()}${picked.length ? ` · ${picked.length > 1 ? "fit any of " + picked.length + " picked signals" : "fit this signal"}` : ""} (${rows.length})` : picked.length ? `Players who fit ${picked.length > 1 ? "any of " + picked.length + " picked signals" : "this signal"} (${rows.length})` : `Players hitting the most signals (${rows.length})`}</h3>`;
+    if (!rows.length) return head + `<p class="muted">${lastV ? "No players left to play from last week's games." : picked.length > 1 ? "No upcoming player fits any of those signals." : picked.length === 1 && picked[0] && picked[0].id === "wx1" ? "No open-air game has a forecast or locked wind of 15+ mph right now. Players show as Projected while the forecast is 15+ mph, then lock in or drop at the wind reading about 20 minutes before kickoff (you get an alert when it locks in)." : "No upcoming players right now. Lines for most games arrive Monday night to Tuesday; this fills in as they do."}</p>` + live;
     const pages = Math.ceil(rows.length / PAGE), key = `bp|${sgWk() ?? ""}|${picked.map((t) => t.id).join("+")}|${RL.gid || ""}|${RL.mk || ""}|${RL.q}|${tnfOn() ? "today" : ""}`, pg = Math.min(Math.max(+(RL.pg || {})[key] || 0, 0), pages - 1);
     (RL.pg = RL.pg || {})[key] = pg; RL.curKey = key;
     let h = head + fdSlipBox(BP, rows) + `<div class="panel rlist">`;
