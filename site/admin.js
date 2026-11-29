@@ -145,8 +145,11 @@
     const avg = t.views ? t.view_secs / t.views : 0;
     const chips = [7, 30, 90].map((d) => `<button class="gchip ${AD.days === d ? "on" : ""}" data-addays="${d}">${d} days</button>`).join("");
     const screens = (t.screens || []).map((s) => `<tr><td>${esc(SCREEN[s.name] || s.name)}</td><td class="num">${fmtN(s.views)}</td><td class="num">${fmtN(s.devices)}</td><td class="num">${dur(s.secs)}</td><td class="num">${dur(s.views ? s.secs / s.views : 0)}</td></tr>`);
-    const taps = (t.taps_by_name || []).map((s) => `<tr><td>${esc(TAP[s.name] || s.name)}</td><td class="num">${fmtN(s.count)}</td><td class="num">${fmtN(s.devices)}</td></tr>`);
-    const players = (t.players || []).map((s) => `<tr><td><a href="#/player/${esc(s.id)}">${esc(playerName(s.id))}</a></td><td class="num">${fmtN(s.visitors)}</td><td class="num">${fmtN(s.visits ?? s.views)}</td><td class="num">${dur(s.secs)}</td></tr>`);
+    // "Seen:" rows are impressions (something appeared on screen), not button presses, so they get their own table.
+    const isSeen = (n) => /^Seen: /.test(TAP[n] || "");
+    const taps = (t.taps_by_name || []).filter((s) => !isSeen(s.name)).map((s) => `<tr><td>${esc(TAP[s.name] || s.name)}</td><td class="num">${fmtN(s.count)}</td><td class="num">${fmtN(s.devices)}</td></tr>`);
+    const seen = (t.taps_by_name || []).filter((s) => isSeen(s.name)).map((s) => `<tr><td>${esc((TAP[s.name] || s.name).replace(/^Seen: /, ""))}</td><td class="num">${fmtN(s.count)}</td><td class="num">${fmtN(s.devices)}</td></tr>`);
+    const players = (t.players || []).map((s) => `<tr><td><a href="#/player/${esc(s.id)}">${esc(playerName(s.id))}</a></td><td class="num">${s.visitors == null ? "—" : fmtN(s.visitors)}</td><td class="num">${fmtN(s.visits ?? s.views)}</td><td class="num">${dur(s.secs)}</td></tr>`);
     const plats = (t.platforms || []).map((s) => `<tr><td>${esc(s.platform)}${s.home_screen ? " · home-screen app" : ""}</td><td class="num">${fmtN(s.devices)}</td></tr>`);
     const urows = users.map((u) => `<tr class="ad-u ${AD.sel === u.user_id ? "on" : ""}" data-aduser="${esc(u.user_id)}" tabindex="0">
       <td>${esc(u.email)}</td><td>${esc(u.provider)}</td><td>${day(u.created_at)}</td><td>${when(u.last_active || u.last_sign_in_at)}</td>
@@ -173,17 +176,18 @@
         ${card("Taps", fmtN(t.taps), "tracked buttons")}
       </div>
       <div class="panel"><h3>Visitors per day</h3><div class="body">${bars(t.per_day || [])}</div></div>
-      <div class="ad-grid">
-        <div class="panel"><h3>Screens</h3><div class="body">${table(["Screen", "Views", "Visitors", "Total time", "Avg"], screens)}</div></div>
-        <div class="panel"><h3>Taps</h3><div class="body">${table(["Button", "Taps", "Visitors"], taps)}</div></div>
-        <div class="panel"><h3>Most-viewed players</h3><div class="body">${table(["Player", "Visitors", "Visits", "Time"], players)}<p class="muted small">Ranked by visitors (devices), then visits. A visit = a look at the player 30+ min after the last one on the same device, so switching apps and back isn't counted again.</p></div></div>
-        <div class="panel"><h3>Devices</h3><div class="body">${table(["Device", "Visitors"], plats)}</div></div>
-      </div>
-      ${funnelsHtml(t)}
+      <div class="panel"><h3>Devices</h3><div class="body">${table(["Device", "Visitors"], plats)}</div></div>
       <div class="panel"><h3>Users (${fmtN(users.length)})</h3><div class="body">
         ${table(["Email", "Sign-in", "Joined", "Last active", "Picks", "Views", "Time", "Taps", "21+"], urows)}
         <p class="muted small">Tap a user to see their recent activity. Views, time and taps are all-time (kept 6 months).</p></div></div>
       ${act}
+      <div class="ad-grid">
+        <div class="panel"><h3>Screens</h3><div class="body">${table(["Screen", "Views", "Visitors", "Total time", "Avg"], screens)}</div></div>
+        <div class="panel"><h3>Taps (buttons pressed)</h3><div class="body">${table(["Button", "Taps", "Visitors"], taps)}</div></div>
+        <div class="panel"><h3>Seen (shown on screen, not tapped)</h3><div class="body">${table(["What appeared", "Times shown", "Visitors"], seen)}<p class="muted small">Compare with Taps above: shown but not tapped means people saw it and skipped it.</p></div></div>
+        <div class="panel"><h3>Most-viewed players</h3><div class="body">${table(["Player", "Visitors", "Visits", "Time"], players)}<p class="muted small">Ranked by visitors (devices), then visits. A visit = a look at the player 30+ min after the last one on the same device, so switching apps and back isn't counted again.</p></div></div>
+      </div>
+      ${funnelsHtml(t)}
       <p class="muted small">Last ${AD.days} days, Central time. Time on screen counts only while Stix is visible and can be undercounted when an iPhone app is closed. Browsers opened once with <code>?me=1</code> aren't tracked.
         Anonymous page counts are also in <a href="https://sharpstix.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>.</p>
     </div>`;
