@@ -1053,7 +1053,14 @@
   const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, rrwt: 13, rp1: 13, nqb2: 13, nqb1: 13 };
   const fwdId = (t) => (t.members ? t.members[RL.opt[t.id]] : t.id);
   const fwdWk = (t) => FWD_WK[fwdId(t)] ?? FWD_WK0;
-  const fwdList = (t, list) => (RL.fwd ? list.filter((x) => x.r.wk >= fwdWk(t)) : list);
+  // Michael 2026-11-28: Week 12 Sunday/Monday games count as forward for the signals frozen during Week 12 (GR1-D, NQB). Week 12 Thursday/Friday games stay out.
+  // FWD_KO is a kickoff cutoff (Sunday 2026-11-29 00:00 Central) that adds those games to the week filter; display only.
+  const FWD_KO_T = Date.parse("2026-11-29T06:00:00Z"), FWD_KO = { gr1d: FWD_KO_T, nqb2: FWD_KO_T, nqb1: FWD_KO_T };
+  const fwdList = (t, list) => {
+    if (!RL.fwd) return list;
+    const w = fwdWk(t), cut = FWD_KO[fwdId(t)];
+    return list.filter((x) => x.r.wk >= w || (cut && x.r.ko && Date.parse(x.r.ko) >= cut));
+  };
   // bets for the picked signals: one signal = its bets; several = only bets that fit every picked signal (same player, stat, game, side)
   function betsFor(ts) {
     const lists = ts.map((t) => fwdList(t, sigRec(t).all));
@@ -1421,7 +1428,7 @@
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
     const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Six tiles live on Signals: Low YPC, QB Rush, Line Lag, Big Dog, Lil Dog and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
-    const fwdNote = RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
+    const fwdNote = RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
     return `<section id="rl" data-page="${SGPAGE}">${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
   }
   function redraw() {
