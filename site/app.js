@@ -10,14 +10,23 @@ const app = document.getElementById("app");
 // ---------- formatting ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NA = (t = "no data") => `<span class="na">${esc(t)}</span>`;
+// Same text as d.toLocaleString(undefined, {...}), but the formatter is made once (making one is slow: the Board called
+// this thousands of times per draw) and each timestamp's text is remembered.
+const FMT_TIME = {}, FMT_MEMO = new Map();
 function fmtTime(iso, withDay = true) {
   if (!iso) return "";
+  const k = (withDay ? "d" : "n") + iso, hit = FMT_MEMO.get(k);
+  if (hit !== undefined) return hit;
   const d = new Date(iso);
   if (isNaN(d)) return esc(iso);
-  return d.toLocaleString(undefined, {
+  const f = FMT_TIME[k[0]] || (FMT_TIME[k[0]] = new Intl.DateTimeFormat(undefined, {
     weekday: withDay ? "short" : undefined, month: "numeric", day: "numeric",
     hour: "numeric", minute: "2-digit", timeZoneName: "short",
-  });
+  }));
+  const out = f.format(d);
+  if (FMT_MEMO.size > 20000) FMT_MEMO.clear();
+  FMT_MEMO.set(k, out);
+  return out;
 }
 function ago(iso) {
   const m = (Date.now() - new Date(iso).getTime()) / 60000;
