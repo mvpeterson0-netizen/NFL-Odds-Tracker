@@ -11,7 +11,7 @@
 //    after which the count starts over. sharpstix.com/?install=1 opens the sheet right away (for posts, QR codes).
 //  • A "Add to Home Screen" item is added under Guide in the More+ menu (iPhone/iPad, not installed).
 (function () {
-  const SHOW_AFTER_S = 15, HIDE_HOURS = 12, KEY = "stix_install_hide", XKEY = "stix_install_x", MAX_X = 3, RESHOW_MIN_S = 10, RESHOW_MAX_S = 15;
+  const SHOW_AFTER_S = 15, HIDE_HOURS = 3, KEY = "stix_install_hide", XKEY = "stix_install_x", MAX_X = 3, RESHOW_MIN_S = 10, RESHOW_MAX_S = 15;
   const ua = navigator.userAgent || "";
   const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
@@ -38,7 +38,14 @@
   };
   const logo = '<img src="icons/icon-64.png" alt="" width="34" height="34" class="ig-logo">';
 
-  function hidden() { try { return Number(localStorage.getItem(KEY) || 0) > Date.now(); } catch (e) { return !!window.__stixIgHide; } }
+  function hidden() {
+    try {
+      // A hide saved under an older, longer setting (14 days) is cut down to the current length.
+      const v = Number(localStorage.getItem(KEY) || 0), cap = Date.now() + HIDE_HOURS * 36e5;
+      if (v > cap) { localStorage.setItem(KEY, String(cap)); return true; }
+      return v > Date.now();
+    } catch (e) { return !!window.__stixIgHide; }
+  }
   const xCount = () => { try { return Number(localStorage.getItem(XKEY)) || 0; } catch (e) { return window.__stixIgX || 0; } };
   const setX = (n) => { window.__stixIgX = n; try { localStorage.setItem(XKEY, String(n)); } catch (e) { /* storage blocked: counted for this page load */ } };
   function hideFor() { window.__stixIgHide = true; try { localStorage.setItem(KEY, String(Date.now() + HIDE_HOURS * 36e5)); } catch (e) { /* storage blocked: hidden for this page load */ } }
@@ -179,7 +186,7 @@
       return;
     }
     if (!isIOS) return;
-    if (!hidden() && xCount() >= MAX_X) setX(0); // the 12 hours are over: start counting ✕ again
+    if (!hidden() && xCount() >= MAX_X) setX(0); // the 3 hours are over: start counting ✕ again
     if (hidden()) return;
     // Visible seconds on a non-Welcome page; wait out any open pop-up.
     let secs = 0;
