@@ -102,7 +102,8 @@
 
   // ---------- which plays are tracked ----------
   const koPast = (ko) => !!ko && new Date(ko).getTime() <= Date.now();
-  function plays() {
+  // all=true ignores the Picks tab's Today filter (used for polling and for which picks the Live panel owns); the panel and totals honor it.
+  function plays(all) {
     if (typeof D === "undefined" || !D || !D.games) return [];
     const P = window.STIX_PICKS, out = new Map();
     const key = (x) => `${x.pid}|${x.mid}|${x.gid}|${x.side}`;
@@ -120,7 +121,8 @@
     if (window.STIX_RESEARCH && STIX_RESEARCH.livePlays && acc && acc.signedIn()) {
       for (const s of STIX_RESEARCH.livePlays()) { const have = out.get(key(s)); if (have) have.codes = s.codes; }
     }
-    return [...out.values()].filter((x) => x.line != null && mkt[x.mid]);
+    const todayOnly = !all && P && P.todayOnly && P.todayOnly();
+    return [...out.values()].filter((x) => x.line != null && mkt[x.mid] && (!todayOnly || (D.games[x.gid] && P.isToday(D.games[x.gid].ko))));
   }
 
   // ---------- numbers ----------
@@ -238,7 +240,16 @@
       <div class="lv-sum lv-wl"><span>Settled <b>${sAll.txt}</b></span><span>On pace <b>${pAll.txt}</b></span></div>` : ""}${h}
       <details class="lv-how small muted"><summary>How to read this</summary><p>Bar = stat so far against the line (white mark); grey tick = where an even pace would be. Live numbers come from ESPN and are provisional until the game is final. Units are a rough estimate (not validated): chance of winning from the stat so far and time left, at the odds saved with the pick. Decided plays show the real result. Est. net, Settled and On pace count every play you saved to My picks, whether or not it is also a signal; signals you have not saved are not shown. Settled = plays already won or lost (a push is listed last); On pace also counts live plays by their current lean (On track as a win, At risk as a loss).${noOdds ? ` ${noOdds} play${noOdds === 1 ? "" : "s"} without saved odds show no units.` : ""}</p></details></div></div>`;
   }
-  const pickIds = () => { try { return new Set(plays().filter((x) => x.pickId).map((x) => x.pickId)); } catch (e) { return new Set(); } };
+  // Decided plays among the saved picks currently shown (Today filter applies): feeds the Record / Hit rate / Profit cards on the Picks tab.
+  // Same decided plays and locked units as the Settled line in the Live panel.
+  function settled() {
+    const rows = plays().filter((x) => x.pickId).map(evalPlay).filter((r) => r.locked);
+    let w = 0, l = 0, ps = 0, pl = 0, noOdds = 0;
+    rows.forEach((r) => { if (r.status === "hit") { w++; if (r.units == null) noOdds++; } else if (r.status === "dead") l++; else if (r.status === "push") ps++; pl += r.units || 0; });
+    const n = w + l;
+    return { txt: `${w}–${l}–${ps}`, pct: n ? `${Math.round((w / n) * 100)}%` : "—", pl, noOdds, bets: rows.length };
+  }
+  const pickIds = () => { try { return new Set(plays(true).filter((x) => x.pickId).map((x) => x.pickId)); } catch (e) { return new Set(); } };
   function redraw() {
     const el = document.getElementById("lv-panel");
     if (!el || !(location.hash || "").startsWith("#/picks")) return;
@@ -255,7 +266,7 @@
     if (FEED.busy || typeof D === "undefined" || !D) return;
     FEED.busy = true;
     try {
-      const ps = plays();
+      const ps = plays(true);
       if (!ps.length) return;
       const gids = [...new Set(ps.map((p) => p.gid))];
       if (gids.some((g) => !FEED.ev[g] || FEED.ev[g].state === "pre") && Date.now() - FEED.mapAt > MAP_MS) {
@@ -290,5 +301,5 @@
   }
   // Age text ticks every 5 s without refetching
   setInterval(() => { const a = document.getElementById("lv-age"); if (a && active() && FEED.at && !FEED.err) a.textContent = `updated ${Math.max(0, Math.round((Date.now() - FEED.at) / 1000))}s ago`; }, 5000);
-  window.STIX_LIVE = { panel, bind, pickIds, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf } };
+  window.STIX_LIVE = { panel, bind, pickIds, settled, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf } };
 })();
