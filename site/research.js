@@ -59,7 +59,7 @@
       ["gs", 2, "GS", ["sc2", "sc1"], ["RB", "WR/TE"], "Over after a lopsided game script", "Game Script", null, "ind"],
       ["sy", 29, "↓YPC", ["syc40", "syl45", "syypc"], ["N=40", "45+", "Spike"], "Short-yardage receiver after a big Over", "Low YPC"],
       ["fh", 32, "1H", ["fhr30", "fhnl"], ["+30%", "No Long"], "First-half Over, line raised", "1st Half", null, "ind"],
-      ["su", 41, "DOG", ["sp1", "sp2", "sp4"], ["Yds", "Catch", "Pass"], "Team a 10+ point underdog", "Big Dog", null, null, true],
+      ["su", 41, "DOG", ["sp1", "sp2"], ["Yds", "Catch"], "Team a 10+ point underdog", "Big Dog", null, null, true],
       ["nqb", 44, "NQB", ["nqb2", "nqb1"], ["Start 1–2", "Start 1"], "Starting QB with few starts", "New QB", null, "ind"],
       // WX tile (Michael 2026-11-28): replaces WX1 on the page. Two toggles, each its own signal and record; a player in a game with both shows under both.
       ["wx", 36, "WX", ["wx18", "wxr3"], ["Wind 18+", "Rain 0.3+"], "Outdoor game with strong wind or heavy rain", "WX", null, "ind"],
@@ -102,7 +102,7 @@
     { id: "l9", n: 21, page: "ind", side: "under", label: "3 Overs",
       title: "WR rec yds Under after three straight Overs", why: "A run of Overs may be priced into the next line.",
       desc: () => `Bet a WR's <b>receiving yards Under</b> when each of his <b>last 3 games played</b> finished <b>Over</b> that game's graded pre-game receiving-yards line (a push or a missing line breaks the run).` },
-    { id: "tr3", n: 22, page: "ind", side: "under", label: "TR-UP3", short: () => "Targets per snap jumped over his last 3 games",
+    { id: "tr3", front: true, n: 22, page: "ind", side: "under", label: "TR-UP3", short: () => "Targets per snap jumped over his last 3 games",
       title: "Target rate jumped over his last 3 games → receptions / rec yds Under", why: "A sharp, sustained jump in targets per snap tends to fade, while the line is raised to match it.",
       desc: () => `Bet a WR's, TE's or RB's <b>receptions Under</b> or <b>receiving yards Under</b> when both are true:<ul class="sg-ul"><li>His <b>targets per offensive snap</b> over his <b>last 3 games played</b> is well above his rate in his earlier games this season (a gap of at least <b>2 standard errors</b>: z = (targets in the last 3 − earlier rate × snaps in the last 3) ÷ √(earlier rate × (1 − earlier rate) × snaps in the last 3)).</li><li>He has at least <b>2 earlier games</b> this season and averaged <b>15+ offensive snaps</b> a game over the last 3.</li></ul><div class="sg-sub">The idea is that a short run of extra targets per snap usually fades (about 43% of the jump carried into the next game in the replay) while the book raises the line about 18% to match. Snap counts are nflverse offensive snaps, so the rule only fires once those are posted for his earlier games.</div>` },
     { id: "s03", n: 23, page: "ind", side: "under", label: "Rising 3",
@@ -123,7 +123,7 @@
       short: () => "QB passing yards Under when his team is a 10+ point underdog",
       title: "Team a 10+ point underdog → QB pass yds Under", why: "The opposite of the trailing-teams-throw-more belief; it flips sign between seasons in the audit.",
       desc: () => `Bet a QB's <b>passing yards Under</b> when his team is a <b>10+ point underdog</b>. ${SPREAD_NOTE}` },
-    { id: "sp5", front: true, spread: true, n: 28, page: "ind", side: "under", label: "SP5", tile: "Lil Dog",
+    { id: "sp5", spread: true, n: 28, page: "ind", side: "under", label: "SP5", tile: "Lil Dog",
       title: "Team a 3 to 6.5 point underdog → rushing Under", why: "Small underdogs play from slightly behind and may run less.",
       desc: () => `Bet a QB's or RB's <b>rushing yards Under</b> when his team is a <b>3 to 6.5 point underdog</b>. ${SPREAD_NOTE}` },
     // ---- Catches Raised (2026-11-27): WR/TE receptions Under when this week's line is higher than his line at his previous game PLAYED. Slotted players (as in the replay). ----
@@ -1036,7 +1036,7 @@
     return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
-  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch", "Pass"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]] };
+  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]] };
   const popLabel = (t) => { const e = t && POPN[t.id]; if (!e) return null; const v = RL.opt[t.id], o = e[1] ? (Array.isArray(e[1]) ? e[1][v - 1] : e[1][v]) : null; return o ? `${e[0]} · ${o}` : e[0]; };
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
@@ -1200,8 +1200,8 @@
   const rankTally = (t) => tally(sigRec(t).all.filter((x) => x.r.wk < curWk()));
   function rankStat(t) { return t.opts ? withOpt(t, bestOpt(t, rankTally), () => rankTally(t)) : rankTally(t); }
   const IND_GROUPS = [
-    ["Spread-based · timing unverified", "The spread is nflverse's closing-type number, which may differ from the one posted 3 hours before kickoff.", ["sp3", "sp6", "gr1d"]],
-    ["Found on all three seasons · no clean test", "Picked after seeing 2024, 2025 and 2026 (Price 130-149 has only 2025 and 2026, and New QB's 2024 is receiving yards only: there are no 2024 receptions lines), so no season is a held-out test. Forward records only.", ["tr3", "gr1", "wx", "rp1", "nqb"]],
+    ["Spread-based · timing unverified", "The spread is nflverse's closing-type number, which may differ from the one posted 3 hours before kickoff.", ["sp3", "sp6", "gr1d", "sp5"]],
+    ["Found on all three seasons · no clean test", "Picked after seeing 2024, 2025 and 2026 (Price 130-149 has only 2025 and 2026, and New QB's 2024 is receiving yards only: there are no 2024 receptions lines), so no season is a held-out test. Forward records only.", ["gr1", "wx", "rp1", "nqb"]],
     ["Fading", "Much smaller on the 2024 hold-out than when found (L9 +4.5%, S03 −1%).", ["l9", "s03"]],
     ["Did not hold up on 2024", "Negative on 2024, the season held out when these were found. Definitions stay frozen and forward logging continues.", ["gs", "qbch", "fh", "bl200", "nlu20", "sy25", "synl"], "fold"], // "fold": starts closed, opened with its header button (Michael 2026-11-27)
   ];
@@ -1508,7 +1508,7 @@
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Signals + Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
-    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Six tiles live on Signals: Low YPC, QB Rush, Line Lag, Big Dog, Lil Dog and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
+    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Six tiles live on Signals: Low YPC, QB Rush, Line Lag, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
     const fwdNote = RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
     return `<section id="rl" data-page="${SGPAGE}">${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
   }
