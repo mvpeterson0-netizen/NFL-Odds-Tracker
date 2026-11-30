@@ -13,7 +13,7 @@
   ];
   const BOOK = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", fanatics: "Fanatics", betrivers: "BetRivers", espnbet: "ESPN BET", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff" };
   const BOOK_RANK = ["draftkings", "fanduel"];
-  const C = { games: null, wk: null, weekData: {}, loading: false, err: "", mk: "player_pass_yds", q: "", game: "", note: "",
+  const C = { rulings: {}, rulingsAt: 0, games: null, wk: null, weekData: {}, loading: false, err: "", mk: "player_pass_yds", q: "", game: "", note: "",
     rWk: "", rMk: "", rPos: "", rBy: "week", rGame: "", open: {}, pMk: "", pos: {}, gen: 0, marks: null };
 
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "")
@@ -46,6 +46,17 @@
   const weeksList = () => [...new Set(C.games.map((g) => g.week).filter((w) => w != null))].sort((a, b) => a - b);
 
   async function loadGames() { C.games = await getAll("/rest/v1/cfb_games?select=*&order=kickoff.asc,game_id.asc"); }
+  // Admin rulings (supabase/021_prop_rulings.sql): when a finished game has no box-score result for a prop, an admin can rule it Over or Under.
+  // Used only where the box score gives no result; a real stat always wins. Key: game id | normalized player name | market.
+  const ruleKey = (gid, key, mk) => `${gid}|${key}|${mk}`;
+  async function loadRulings(force) {
+    if (C.rulingsAt && !force) return;
+    try {
+      const r = await ACC().db("/rest/v1/prop_rulings?select=game_id,player_id,market,outcome&sport=eq.cfb&limit=5000");
+      if (r.ok && Array.isArray(r.data)) { const m = {}; for (const x of r.data) m[ruleKey(x.game_id, x.player_id, x.market)] = x.outcome; C.rulings = m; C.rulingsAt = Date.now(); }
+    } catch { /* no rulings shown; results are unchanged */ }
+  }
+  function setRuling(gid, key, mk, outcome) { const m = { ...C.rulings }; if (outcome) m[ruleKey(gid, key, mk)] = outcome; else delete m[ruleKey(gid, key, mk)]; C.rulings = m; }
 
   // ---------- this device's copy of each week (signed-in users only) ----------
   // A week's board rows and results are kept on the device with a "signature": for each of its games, when the pipeline last
@@ -148,9 +159,9 @@
   function rowsFor(wk) {
     const d = C.weekData[wk]; if (!d) return [];
     const hit = RC.get(wk);
-    if (hit && hit.d === d && hit.g === C.games) return hit.rows;
+    if (hit && hit.d === d && hit.g === C.games && hit.ru === C.rulings) return hit.rows;
     const rows = buildRows(wk, d);
-    RC.set(wk, { d, g: C.games, rows });
+    RC.set(wk, { d, g: C.games, ru: C.rulings, rows });
     return rows;
   }
   function buildRows(wk, d) {
@@ -190,9 +201,11 @@
           outcome = act > line ? "over" : act < line ? "under" : "push";
         } else outcome = "nomatch";
       }
+      let ruled = false;
+      if (outcome === "nomatch") { const ru = C.rulings[ruleKey(g.game_id, norm(main.player_name), main.market)]; if (ru === "over" || ru === "under") { outcome = ru; ruled = true; } } // admin ruling: only where the box score has no result
       const side = res ? sideOf(g, res.team_name) : null;
       rows.push({ g, wk, mk, name: main.player_name, key: norm(main.player_name), team: res ? res.team_name : "", side, pos: res ? res.pos : "",
-        main, books, kind, act, outcome });
+        main, books, kind, act, outcome, ruled });
     }
     rows.sort((a, b) => a.g.kickoff.localeCompare(b.g.kickoff) || a.g.game_id.localeCompare(b.g.game_id) || (a.side || "").localeCompare(b.side || "") || a.name.localeCompare(b.name) || MK.indexOf(a.mk) - MK.indexOf(b.mk)); // same player, same game: Passing, Rushing, Receiving
     return rows;
@@ -205,7 +218,8 @@
     if (C.loading) return;
     C.loading = true; C.err = "";
     try {
-      if (!C.games) await Promise.all([loadGames(), loadMarks()]);
+      if (!C.games) await Promise.all([loadGames(), loadMarks(), loadRulings()]);
+      else await loadRulings();
       if (/^#\/cfb\/(results|signals|player-)/.test(location.hash || "")) await loadAllWeeks();
       if (C.wk == null && C.games.length) {
         const weeks = weeksList();
@@ -227,7 +241,7 @@
 
   // ---------- shared bits ----------
   const resCell = (r) => (r.outcome === "nomatch" ? `<span class="muted small" title="No player with this name in the box score (did not play, or the name is written differently)">no match</span>`
-    : r.outcome ? `<span class="res ${r.outcome}">${r.outcome}</span>` : "");
+    : r.outcome ? `<span class="res ${r.outcome}">${r.outcome}</span>${r.ruled ? ` <span class="muted small" title="Ruled by an admin: the box score had no result">ruled</span>` : ""}` : "");
   const pLink = (r) => `<a class="pname" href="#/cfb/player-${esc(r.key.replace(/ /g, "_"))}"><b>${esc(r.name)}</b></a>`;
   const mkTabs = (cur, attr, withAll) => `<span class="mtabs">${withAll ? `<button class="gchip ${cur === "" ? "on" : ""}" ${attr}=""><b>All</b></button>` : ""}${MK.map((m) => `<button class="gchip ${cur === m.id ? "on" : ""}" ${attr}="${m.id}"><b>${m.short}</b></button>`).join("")}</span>`;
   const foot = `<p class="muted small">Power 4 games (ACC, Big Ten, Big 12, SEC, Notre Dame). Lines: The Odds API, graded on the line captured about 1 hour before kickoff (DraftKings first, then FanDuel; every book is on the player's card). Results: ESPN box scores; a player in the box score with no entry for a stat counts as 0. Research tool only.</p>`;
@@ -434,7 +448,7 @@
     const pg = PGRP[(all.find((r) => r.pos) || {}).pos || ""] || null; // QB / RB / WR / TE
     const gr = rs.filter(graded), t = tally(gr);
     const mkObj = MK.find((m) => m.id === mid);
-    const avgAct = gr.length ? gr.reduce((s, r) => s + r.act, 0) / gr.length : null, avgLine = rs.reduce((s, r) => s + Number(r.main.line), 0) / rs.length;
+    const grA = gr.filter((r) => r.act != null), avgAct = grA.length ? grA.reduce((s, r) => s + r.act, 0) / grA.length : null, avgLine = rs.reduce((s, r) => s + Number(r.main.line), 0) / rs.length;
     let h = back + `<div class="ph"><h2>${esc(latest.name)}</h2><span class="chip">${esc(teamSchool(latest) || "–")}${latest.pos ? ` · ${esc(latest.pos)}` : ""}</span></div>
       <div class="mtabs">${mks.map((m) => `<button data-pm="${m.id}" class="${m.id === mid ? "on" : ""}">${esc(m.label)}</button>`).join("")}</div>
       <div class="c-sum"><div><b>${rs.length}</b><span>games with a line</span></div><div><b>${num(avgLine)}</b><span>avg line</span></div>${gr.length ? `<div><b>${num(avgAct)}</b><span>avg actual</span></div><div class="over"><b>${gr.filter((r) => r.outcome === "over").length}</b><span>Over</span></div><div class="under"><b>${gr.filter((r) => r.outcome === "under").length}</b><span>Under</span></div>` : ""}</div>`;
@@ -599,7 +613,7 @@
     const r = b.r, c = b.c, opp = abbr(r.g, c.side === "home" ? "away" : "home"), L = Number(r.main.line);
     const why = r.mk.id === "player_pass_yds" ? `Line ${num(L)} vs ${num(c.pl)} last game (${sgn(100 * (L / c.pl - 1))}%)`
       : c.pact != null ? `Last game: ${num(c.pact)} yds vs ${num(c.pl)} line` : c.pl != null ? `Line ${num(L)} vs ${num(c.pl)} last game` : "";
-    const res = b.counts ? `<span class="pk-res ${b.out}">${b.out === "hit" ? "Hit" : b.out === "miss" ? "Miss" : "Push"} · ${num(r.act)}</span>`
+    const res = b.counts ? `<span class="pk-res ${b.out}">${b.out === "hit" ? "Hit" : b.out === "miss" ? "Miss" : "Push"} · ${r.act == null ? "ruled" : num(r.act)}</span>`
       : r.g.status === "final" && r.act != null ? `<span class="pk-res" title="Graded on the first-posted line, so it is not counted in the record">Act ${num(r.act)} · uncounted</span>` : "";
     const first = r.kind === "first" ? ` · <span title="First-posted line: the line about 1 hour before kickoff wasn't captured, so this bet doesn't count in the record">1st line</span>` : "";
     const meta = `<span class="muted small">${c.pos ? esc(c.pos) + " · " : ""}${esc(abbr(r.g, c.side))} ${c.side === "home" ? "vs" : "@"} ${esc(opp)} · ${r.g.status === "final" ? `Final ${esc(abbr(r.g, "away"))} ${r.g.away_score}–${r.g.home_score} ${esc(abbr(r.g, "home"))}` : esc(fmtKo(r.g.kickoff))}${first}</span>`;
@@ -700,7 +714,7 @@
   // remember which groups are open across redraws (toggle doesn't bubble, so listen in the capture phase)
   document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.classList && d.classList.contains("la-wk") && d.dataset.cwk) { if (d.open) C.open[d.dataset.cwk] = true; else delete C.open[d.dataset.cwk]; } }, true);
   if (ACC()) ACC().onChange(() => {
-    if (!ACC().signedIn()) { WC.wipe(); C.marks = null; C.games = null; C.wk = null; C.weekData = {}; C.pos = {}; C.gen++; RC.clear(); DEF.key = ""; SG.key = ""; SG.idx = null; C.err = ""; C.note = ""; }
+    if (!ACC().signedIn()) { WC.wipe(); C.marks = null; C.rulings = {}; C.rulingsAt = 0; C.games = null; C.wk = null; C.weekData = {}; C.pos = {}; C.gen++; RC.clear(); DEF.key = ""; SG.key = ""; SG.idx = null; C.err = ""; C.note = ""; }
     rerender();
   });
   try { if (ACC() && !ACC().signedIn()) WC.wipe(); } catch { /* ignore */ } // opened signed out: no CFB copy stays on this device
@@ -716,5 +730,5 @@
       return null;
     },
   };
-  window.STIX_CFB = { view, bind, norm, rowsFor, api, _state: C };
+  window.STIX_CFB = { view, bind, norm, rowsFor, api, _state: C, rulings: { key: ruleKey, get: (gid, key, mk) => C.rulings[ruleKey(gid, key, mk)] || null, load: loadRulings, set: setRuling } };
 })();
