@@ -11,7 +11,7 @@
   const OPEN_SIGNUP = true; // Picks tab for everyone (Michael, 2026-10-27); visitors see the sign-in screen until signed in
   const LS_CFG = "stix_picks_cfg", LS_CACHE = "stix_picks_cache", FILE = "picks.json";
   const ST = { picks: [], dirty: false, syncing: false, synced: null, err: "", sha: null };          // GitHub mode
-  const AC = { picks: [], loaded: false, loading: false, err: "", saving: 0, uid: null, at: 0 };          // account mode
+  const AC = { picks: [], loaded: false, loading: false, err: "", saving: 0, uid: null, at: 0, rulings: {}, admin: null };          // account mode
   const ACC = () => window.STIX_ACCOUNT;
 
   // ---------- browser storage (always wrapped: it can be blocked or empty) ----------
@@ -76,8 +76,8 @@
       const over = act > p.line;
       return { st: (p.side === "o") === over ? "hit" : "miss", act };
     }
-    if (r && r.final && r.played === false) return { st: "void", why: "did not play" };
-    if (r && r.final) return { st: "locked", why: "waiting for stats" };
+    if (r && r.final && r.played === false) return ruled(p, { st: "void", why: "did not play" });
+    if (r && r.final) return ruled(p, { st: "locked", why: "waiting for stats" });
     return { st: "locked", why: "in progress" };
   }
   function rerender() {
@@ -106,13 +106,27 @@
       side: p.side, line: p.line, odds: p.odds == null ? null : Math.round(p.odds), book: p.book || null, source,
       line_label: p.src || null, line_captured_at: p.cap || null };
   }
+  // Admin rulings (supabase/021_prop_rulings.sql): when a finished game has no stat result for a prop, an admin can rule it Over or Under.
+  // The ruling is about the prop, so it decides every user's pick on it; it is used only where there is no stat-based result.
+  const ruleKey = (gid, pid, mid) => `${gid}|${pid}|${mid}`;
+  async function loadRulings() {
+    try {
+      const r = await ACC().db("/rest/v1/prop_rulings?select=game_id,player_id,market,outcome&sport=eq.nfl&limit=5000");
+      if (r.ok && Array.isArray(r.data)) { const m = {}; for (const x of r.data) m[ruleKey(x.game_id, x.player_id, x.market)] = x.outcome; AC.rulings = m; }
+      if (AC.admin === null) { const a = await ACC().db("/rest/v1/rpc/is_admin", { method: "POST", body: {} }); if (a.ok) AC.admin = a.data === true; }
+    } catch { /* rulings are optional; picks grade as before */ }
+  }
+  const ruled = (p, base) => {
+    const ru = AC.rulings[ruleKey(p.gid, p.pid, p.mid)];
+    return ru === "over" || ru === "under" ? { st: (p.side === "o") === (ru === "over") ? "hit" : "miss", act: null, ruled: true } : base;
+  };
   async function acLoad() {
     if (mode() !== "acct" || AC.loading) return;
     AC.loading = true;
     const uid = ACC().user().id;
     const r = await ACC().db("/rest/v1/picks?select=*&order=picked_at.asc");
     AC.loading = false;
-    if (r.ok && Array.isArray(r.data)) { AC.picks = r.data.map(fromRow); AC.loaded = true; AC.err = ""; AC.uid = uid; AC.at = Date.now(); }
+    if (r.ok && Array.isArray(r.data)) { AC.picks = r.data.map(fromRow); AC.loaded = true; AC.err = ""; AC.uid = uid; AC.at = Date.now(); await loadRulings(); }
     else if (r.status !== 401) AC.err = `Couldn't load your picks: ${r.error}`;
     rerender();
     applyWanted();
@@ -408,6 +422,31 @@
   const units = (v) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)} u`);
   const money = (v) => (v == null ? "" : `${v > 0 ? "+" : v < 0 ? "−" : ""}$${Math.abs(v * unit()).toFixed(2)}`);
   const both = (v) => (v == null ? "—" : `${units(v)} (${money(v)})`);
+  // Admin only: when a game is over and a pick has no Hit or Miss, rule it (the same buttons as the CFB side). Hit/Miss is for THIS pick's side.
+  function ruleBtns(p, g) {
+    if (mode() !== "acct" || AC.admin !== true || !g) return "";
+    const d = `data-pkrule-gid="${esc(p.gid)}" data-pkrule-pid="${esc(p.pid)}" data-pkrule-name="${esc(p.name)}" data-pkrule-mid="${esc(p.mid)}" data-pkrule-side="${esc(p.side)}"`;
+    if (g.ruled) return `<div class="small pk-rule"><button class="gchip" data-pkrule="clear" ${d}>Clear ruling</button></div>`;
+    if (g.st === "void" || (g.st === "locked" && g.why === "waiting for stats")) return `<div class="small pk-rule"><span class="muted">Admin:</span> <button class="gchip" data-pkrule="hit" ${d}>Rule Hit</button> <button class="gchip" data-pkrule="miss" ${d}>Rule Miss</button></div>`;
+    return "";
+  }
+  async function ruleClick(b) {
+    const gid = b.dataset.pkruleGid, pid = b.dataset.pkrulePid, name = b.dataset.pkruleName, mid = b.dataset.pkruleMid, side = b.dataset.pkruleSide, what = b.dataset.pkrule;
+    if (b.disabled) return;
+    const lbl = mkt[mid] ? mkt[mid].label.toLowerCase() : mid;
+    let outcome = null;
+    if (what !== "clear") {
+      outcome = (what === "hit") === (side === "o") ? "over" : "under"; // Hit on an Over = the Over hit; Miss on an Over = the Under hit; and so on
+      if (!window.confirm(`Rule ${name}'s ${lbl} prop: the ${outcome === "over" ? "Over" : "Under"} hit? This decides every user's pick on it (${outcome === "over" ? "Overs hit, Unders miss" : "Unders hit, Overs miss"}). You can clear it later.`)) return;
+    } else if (!window.confirm(`Clear the ruling on ${name}? Their picks go back to Void / waiting for stats.`)) return;
+    b.disabled = true;
+    const r = await ACC().db(`/rest/v1/rpc/${what === "clear" ? "admin_clear_ruling" : "admin_rule_prop"}`, { method: "POST",
+      body: what === "clear" ? { p_sport: "nfl", p_game: gid, p_player: pid, p_market: mid } : { p_sport: "nfl", p_game: gid, p_player: pid, p_market: mid, p_outcome: outcome } });
+    if (r.ok) { const m = { ...AC.rulings }; if (outcome) m[ruleKey(gid, pid, mid)] = outcome; else delete m[ruleKey(gid, pid, mid)]; AC.rulings = m; }
+    else window.alert(`Couldn't save the ruling: ${r.error || "try again"}`);
+    rerender();
+  }
+  document.addEventListener("click", (e) => { const b = e.target && e.target.closest ? e.target.closest("[data-pkrule]") : null; if (b) ruleClick(b); });
   function row(p, g, readOnly) {
     const mk = mkt[p.mid];
     const gm = D.games[p.gid];
@@ -416,7 +455,7 @@
     const right = g.st === "open" && !readOnly ? `<button class="pk-del" data-del="${esc(p.id)}" aria-label="Remove pick" title="Remove" ${p.saving ? "disabled" : ""}>✕</button>` : chip || `<span class="muted small">${esc(g.why || (g.st === "open" ? "open" : ""))}</span>`;
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/player/${esc(p.pid)}">${esc(p.name)}</a> · ${esc(mk ? mk.label : p.mid)} <span class="muted small">W${p.wk} ${esc(vs)} · ${fmtTime(p.ko)}</span>
-      <div class="small"><b>${sideWord(p.side)} ${lineNum(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span>${g.act != null ? ` · actual <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl)}</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div></div>${right}</div>`;
+      <div class="small"><b>${sideWord(p.side)} ${lineNum(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span>${g.act != null ? ` · actual <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl)}</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
   }
   function rec(list) {
     const c = { hit: 0, miss: 0, push: 0 };
@@ -588,7 +627,7 @@
   }
   const pickFor = (key) => (mode() === "acct" ? AC.picks.find((p) => p.id === key) || null : null);
   const acctReady = () => mode() === "acct" && AC.loaded;
-  window.STIX_PICKS = { list: live, held, grade, todayOnly: () => TD.on, isToday, enabled, box, view: viewOuter, bind: bindOuter, sync, recordBet, recordBets, fdOptions, offer, wantedLabel, clearWanted, savePick, pickFor, acctReady, lineNow, nextRow };
+  window.STIX_PICKS = { _t: { AC, ruleKey }, ruleBtns, list: live, held, grade, todayOnly: () => TD.on, isToday, enabled, box, view: viewOuter, bind: bindOuter, sync, recordBet, recordBets, fdOptions, offer, wantedLabel, clearWanted, savePick, pickFor, acctReady, lineNow, nextRow };
   // Account changes (signed in / out, 21+ confirmed, unit size): reload picks and redraw.
   if (ACC()) ACC().onChange(() => {
     if (!ACC().signedIn()) { AC.picks = []; AC.loaded = false; AC.uid = null; }

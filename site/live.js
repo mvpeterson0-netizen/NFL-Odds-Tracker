@@ -169,7 +169,7 @@
     if (gr && (gr.st === "hit" || gr.st === "miss" || gr.st === "push" || gr.st === "void")) {
       const win_ = gr.st === "hit", st = gr.st === "miss" ? "dead" : gr.st === "hit" ? "hit" : gr.st, cur = gr.act == null ? null : gr.act, odds = x.odds;
       const units = st === "push" || st === "void" ? 0 : odds != null && isFinite(odds) && odds !== 0 ? (win_ ? win(odds) : -1) : null;
-      const room = st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${fmt(cur - line)}` : `Short by ${fmt(line - cur)}`) : (win_ ? `Under by ${fmt(line - cur)}` : `Over by ${fmt(cur - line)}`);
+      const room = gr.ruled ? "Ruled by admin" : st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${fmt(cur - line)}` : `Short by ${fmt(line - cur)}`) : (win_ ? `Under by ${fmt(line - cur)}` : `Over by ${fmt(cur - line)}`);
       const pl0 = bx && bx.idx[`${x.team}|${normName(x.name)}`], pl1 = pl0 ? bx.players[pl0] : null;
       let tg = null, share = null;
       if (pl1 && (stat === "receptions" || stat === "receiving_yards") && pl1.s.targets != null) { tg = pl1.s.targets; share = bx.tt[x.team] ? Math.round((100 * tg) / bx.tt[x.team]) : null; }
@@ -227,7 +227,7 @@
     const now = r.cur == null ? `<span class="muted">Waiting for live stats</span>` : `<b>${fmt(r.cur)}</b> now`;
     return `<div class="lv-row"><div class="lv-top"><div class="lv-who">${tag}${sg}<a class="pname" href="#/player/${esc(x.pid)}">${esc(x.name)}</a> <span class="muted small">${esc(x.pos || "")} · ${esc(x.team || "")}</span></div><span class="lv-chip lv-${r.status}">${esc(r.chip)}</span></div>
       <div class="lv-l2 small muted"><span>${x.side === "o" ? "Over" : "Under"} ${fmt(x.line)} ${esc(mkt[x.mid].label.toLowerCase())}${codes}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
-      <div class="lv-l2 small muted"><span>${now} · ${esc(vs)} ${esc(r.clock)}${tgt}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div></div>`;
+      <div class="lv-l2 small muted"><span>${now} · ${esc(vs)} ${esc(r.clock)}${tgt}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div>${window.STIX_PICKS && window.STIX_PICKS.ruleBtns ? window.STIX_PICKS.ruleBtns(x, x.gr) : ""}</div>`;
   }
   function panel() {
     let rows;
