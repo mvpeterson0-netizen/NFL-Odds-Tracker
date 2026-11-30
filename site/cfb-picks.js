@@ -469,7 +469,7 @@
     const noOdds = rows.filter((r) => r.units == null && r.status !== "wait").length;
     const age = P.live.at ? Math.max(0, Math.round((Date.now() - P.live.at) / 1000)) : null;
     const stale = !!P.live.err || (age != null && age > 120);
-    const h = secs.filter((s) => s[1].length).map(([t, l]) => `<h4 class="lv-h">${t}</h4>${l.map(liveRowHtml).join("")}`).join("");
+    const h = secs.filter((s) => s[1].length).map(([t, l]) => `<h4 class="lv-h">${t} <span class="muted small">(${l.length})</span></h4>${l.map(liveRowHtml).join("")}`).join("");
     return `<div class="panel lv" id="cpk-lv"><h3><span class="lv-dot${stale ? " stale" : ""}"></span>${alive.length || wait.length ? "Live" : "Current week"} <span class="muted small">(${rows.length}) · ${P.live.err ? esc(P.live.err) : age == null ? (!alive.length && !wait.length ? "No games in-progress" : "loading…") : `<span id="cpk-lv-age">updated ${age}s ago</span>`}</span></h3><div class="body">
       <div class="lv-sum"><span>Est. net <b>${uTxt(sum)}</b></span></div>
       <div class="lv-sum lv-wl"><span>Settled <b>${wl(false).txt}</b></span><span>On pace <b>${wl(true).txt}</b></span></div>${h}
