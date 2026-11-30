@@ -60,6 +60,8 @@
       ["sy", 29, "↓YPC", ["syc40", "syl45", "syypc"], ["N=40", "45+", "Spike"], "Short-yardage receiver after a big Over", "Low YPC"],
       ["fh", 32, "1H", ["fhr30", "fhnl"], ["+30%", "No Long"], "First-half Over, line raised", "1st Half", null, "ind"],
       ["su", 41, "DOG", ["sp1", "sp2"], ["Yds", "Catch"], "Team a 10+ point underdog", "Big Dog", null, null, true],
+      // TR (Michael 2026-11-29): the TR-UP3 tile now shows the line-raised version first; the original (no line condition) is the "All" toggle. Both keep their own record.
+      ["tr", 22, "TR-UP3", ["tr3r", "tr3"], ["Line +10%", "All"], "Target rate jumped over his last 3 games", "TR-UP3", null, null],
       ["nqb", 44, "NQB", ["nqb2", "nqb1"], ["Start 1–2", "Start 1"], "Starting QB with few starts", "New QB", null, "ind"],
       // WX tile (Michael 2026-11-28): replaces WX1 on the page. Two toggles, each its own signal and record; a player in a game with both shows under both.
       ["wx", 36, "WX", ["wx18", "wxr3"], ["Wind 18+", "Rain 0.3+"], "Outdoor game with strong wind or heavy rain", "WX", null, "ind"],
@@ -102,9 +104,12 @@
     { id: "l9", n: 21, page: "ind", side: "under", label: "3 Overs",
       title: "WR rec yds Under after three straight Overs", why: "A run of Overs may be priced into the next line.",
       desc: () => `Bet a WR's <b>receiving yards Under</b> when each of his <b>last 3 games played</b> finished <b>Over</b> that game's graded pre-game receiving-yards line (a push or a missing line breaks the run).` },
-    { id: "tr3", front: true, n: 22, page: "ind", side: "under", label: "TR-UP3", short: () => "Targets per snap jumped over his last 3 games",
+    { id: "tr3", hid: true, n: 22, page: "ind", side: "under", label: "TR-UP3", short: () => "Targets per snap jumped over his last 3 games",
       title: "Target rate jumped over his last 3 games → receptions / rec yds Under", why: "A sharp, sustained jump in targets per snap tends to fade, while the line is raised to match it.",
       desc: () => `Bet a WR's, TE's or RB's <b>receptions Under</b> or <b>receiving yards Under</b> when both are true:<ul class="sg-ul"><li>His <b>targets per offensive snap</b> over his <b>last 3 games played</b> is well above his rate in his earlier games this season (a gap of at least <b>2 standard errors</b>: z = (targets in the last 3 − earlier rate × snaps in the last 3) ÷ √(earlier rate × (1 − earlier rate) × snaps in the last 3)).</li><li>He has at least <b>2 earlier games</b> this season and averaged <b>15+ offensive snaps</b> a game over the last 3.</li></ul><div class="sg-sub">The idea is that a short run of extra targets per snap usually fades (about 43% of the jump carried into the next game in the replay) while the book raises the line about 18% to match. Snap counts are nflverse offensive snaps, so the rule only fires once those are posted for his earlier games.</div>` },
+    { id: "tr3r", hid: true, n: 46, page: "ind", side: "under", label: "TR-UP3-R", short: () => "Targets per snap jumped over his last 3 games and the line is up 10%+",
+      title: "Target rate jumped over his last 3 games and the line is raised 10%+ → receptions / rec yds Under", why: "The same target-rate jump as TR-UP3, but only when the book has already raised the line 10%+ over his earlier lines.",
+      desc: () => `Bet a WR's, TE's or RB's <b>receptions Under</b> or <b>receiving yards Under</b> when all of these are true:<ul class="sg-ul"><li>His <b>targets per offensive snap</b> over his <b>last 3 games played</b> is well above his rate in his earlier games this season (a gap of at least <b>2 standard errors</b>: z = (targets in the last 3 − earlier rate × snaps in the last 3) ÷ √(earlier rate × (1 − earlier rate) × snaps in the last 3)).</li><li>He has at least <b>2 earlier games</b> this season and averaged <b>15+ offensive snaps</b> a game over the last 3.</li><li>This week's line (same market) is at least <b>10% higher</b> than the average of his lines in those earlier games (the games before his last 3; games without a saved line are skipped).</li></ul><div class="sg-sub">It is the "All" version of TR-UP3 narrowed to the bets where the book has already raised the line. The idea is that a short run of extra targets per snap fades while the line is raised to match it. In the replay the raised-line bets did better than the rest (+17.7% vs +5.7%), but that split was chosen after seeing the results.</div>` },
     { id: "s03", n: 23, page: "ind", side: "under", label: "Rising 3",
       title: "WR rec yds Under after three rising games", why: "Rising yardage may overshoot his true level.",
       desc: () => `Bet a WR's <b>receiving yards Under</b> when his receiving yards rose in each of his <b>last 3 games played</b> (strictly higher each game).` },
@@ -192,7 +197,7 @@
       desc: () => `Bet a WR's, TE's or RB's <b>receptions Under</b> when the <b>Under price is between −130 and −149</b> (both ends included).<ul class="sg-ul"><li>The price is the Under price on the line being scored (the graded pre-game line, about 3 hours before kickoff). Until that line is captured, the list uses the latest price showing, so a player can join or leave the list when the price moves across the band.</li><li>No line-move, game or player-type condition. The odds are the only trigger.</li></ul><div class="sg-sub"><b>Where it comes from:</b> a price-bucket split of every receptions prop on 2025 and 2026 weeks 1 to 11 (no 2024 receptions lines exist). The band was chosen <b>after</b> seeing that split, so those weeks are discovery, not a clean test. The neighbors in the same replay: Unders priced −115 to −129 returned about +3.5% and −150 to −164 about −1.7%, so the edge is not smooth across prices and part of it is probably noise. <b>Break-even:</b> 56.5% at −130 up to 59.8% at −149. <b>By position (also seen after the fact):</b> WR did the work (+13.6%), TE about +1.6% and RB about −0.5%. <b>Overlap:</b> a bet can also be a Rec Up, SP2 or WX1 bet.</div>` },
   ];
   const WX_HOW = `<div class="sg-sub">Checked about 20 minutes before kickoff. Before that, players show as Projected and don\'t count.</div>`;
-  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1, wx: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
+  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1, wx: 1, tr: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
   // Rules 1–3 for everyone; 4–8 only for people signed in to a Stix account (Google), Michael 2026-10-29.
   // Front-end gate only: the data behind every rule is in data.json, which anyone can download.
   const FREE_RULES = 3;
@@ -508,10 +513,10 @@
       } else if (ind && tab === "rp1") {
         cells = [`<b>${num(line)}</b>`, `Under ${odds(c.cur.up)}`];
         note = `Under priced ${odds(c.cur.up)} (${c.cur.label})`;
-      } else if (ind && tab === "tr3") {
-        const tr = targetRate(c.played);
+      } else if (ind && (tab === "tr3" || tab === "tr3r")) {
+        const tr = targetRate(c.played), tl = tr ? trBaseLine(tr, c.mid) : null;
         cells = [`<b>${num(line)}</b>`, tr ? `${(100 * tr.rec).toFixed(1)}% vs ${(100 * tr.base).toFixed(1)}%` : "—"];
-        note = tr ? `Targets per snap: ${(100 * tr.rec).toFixed(1)}% in his last 3 games (${num(tr.ro, 0)} on ${num(tr.rs, 0)} snaps) vs ${(100 * tr.base).toFixed(1)}% before · z ${tr.z.toFixed(1)}` : "";
+        note = tr ? `Targets per snap: ${(100 * tr.rec).toFixed(1)}% in his last 3 games (${num(tr.ro, 0)} on ${num(tr.rs, 0)} snaps) vs ${(100 * tr.base).toFixed(1)}% before · z ${tr.z.toFixed(1)}${tab === "tr3r" && tl != null ? ` · line ${num(line)} vs his earlier average ${num(tl)} (${signed(100 * (line / tl - 1))}%)` : ""}` : "";
       } else if (ind) {
         const fb = favBy(c.r), last = c.played.slice(-3).map((x) => (x.m && x.m[c.mid] ? x.m[c.mid].act : null)).filter((v) => v != null).map((v) => num(v, 0)).join(", ");
         cells = [`<b>${num(line)}</b>`, fb != null && tab.startsWith("sp") ? esc(spreadTxt(fb)) : esc(last || "—")];
@@ -535,7 +540,7 @@
     cm1te: ["Line (last week → now)", "QB vs receivers"], cm120: ["Line (last week → now)", "QB vs receivers"],
     qbch: ["Line", "QB"], nqb2: ["Line", "QB"], nqb1: ["Line", "QB"],
     sc1: ["Line (last game → now)", "Last game"], sc2: ["Line (last game → now)", "Last game"],
-    l9: ["Line", "Last 3"], tr3: ["Line", "Target rate"], s03: ["Line", "Last 3"],
+    l9: ["Line", "Last 3"], tr3: ["Line", "Target rate"], tr3r: ["Line", "Target rate"], s03: ["Line", "Last 3"],
     sp1: ["Line", "Spread"], sp2: ["Line", "Spread"], sp3: ["Line", "Spread"], sp4: ["Line", "Spread"], sp5: ["Line", "Spread"],
     sy25: ["Line (last game → now)", "Last game"], synl: ["Line (last game → now)", "Last game"], syc40: ["Line (last game → now)", "Last game"], syl45: ["Line (last game → now)", "Last game"], syypc: ["Line (last game → now)", "Last game"],
     fhr30: ["Line (last game → now)", "Last game"], fhnl: ["Line (last game → now)", "Last game"], bl200: ["Line (last game → now)", "Last game"], nlu20: ["Line (last game → now)", "Last game"],
@@ -824,6 +829,8 @@
   STUDY.gr1 = { rec: "953–757", roi: 4.8, lo: 0.5, hi: 9.0, yr: [5.3, 1.6, 8.8], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · QB + RB rushing yards · neutral sites left out", found: F_SPLIT };
   // TR-UP3 replay (2026-11-26, claude/snap-rate-shift-study-2026-11-26.md): WR/TE/RB receptions + receiving yards, DraftKings main line (FanDuel fallback), 1 unit at the saved Under price,
   // pushes refunded, 2024 + 2025 + 2026 wk 1-11, week-cluster 95% interval (2,000 resamples of weeks). Found on all three seasons, so no season is a clean out-of-sample test.
+  // TR-UP3-R replay (2026-11-29, claude/snap-rate-shift-study-2026-11-26.md): the TR-UP3 bets where this week's line is 10%+ above the average of his lines in his earlier games (needs at least one earlier line). Same bets, prices and interval method as TR-UP3.
+  STUDY.tr3r = { rec: "293–171", roi: 17.7, lo: 9.0, hi: 26.0, yr: [12.0, 15.0, 34.0], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · WR + TE + RB receptions + receiving yards (receptions 2025–26 only)", found: "The 10% line condition was chosen after seeing the TR-UP3 results on these same three seasons (the flagged bets without it were +5.7%), so no season is a clean test. Raising the cut to 5%, 15% or 20% gave about the same (+17% to +19%)." };
   STUDY.tr3 = { rec: "509–357", roi: 10.1, lo: 3.0, hi: 17.0, yr: [4.0, 12.0, 14.0], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · WR + TE + RB receptions + receiving yards (receptions 2025–26 only)", found: "Found in the 2026-11-26 snap-rate study on all three seasons, so no season is a clean out-of-sample test." };
   // RR (Catches Raised) replay (2026-11-27): WR + TE receptions Under, slotted players, DraftKings main line (FanDuel fallback), 1 unit at the saved Under price, pushes refunded,
   // 2025 + 2026 wk 1-11 (no 2024 receptions lines), week-cluster 95% interval (4,000 resamples of weeks). The WR + TE cut was chosen after seeing the results (RBs were the weak group).
@@ -950,6 +957,7 @@
     cm1te: { bet: "Under · rec yds · TE", g: () => [{ i: "down", c: "pu", t: "15+", tp: "tr", l: "QB pass line cut 15+", s: "vs last week" }, { i: "lag", c: "am", l: "Receiver lines lag 10+", s: "QB's line fell 10+ more than the receivers' lines combined" }] },
     cm120: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "down", c: "pu", t: "20+", tp: "tr", l: "QB pass line cut 20+", s: "vs last week" }, { i: "lag", c: "am", l: "Receiver lines lag 10+", s: "QB's line fell 10+ more than the receivers' lines combined" }] },
     l9: { bet: "Under · rec yds · WR", g: () => [{ i: "streak", c: "bl", l: "Three straight Overs", s: "His last 3 games played, receiving yards" }] },
+    tr3r: { bet: "Under · receptions + rec yds · WR TE RB", g: () => [{ i: "rise", c: "bl", l: "Target rate jumped", s: "Targets per snap, last 3 games played vs his earlier games (z ≥ 2)" }, { i: "up", c: "pu", t: "10%+", tp: "br", l: "Line up 10%+", s: "vs the average of his lines in his earlier games" }] },
     tr3: { bet: "Under · receptions + rec yds · WR TE RB", g: () => [{ i: "rise", c: "bl", l: "Target rate jumped", s: "Targets per snap, last 3 games played vs his earlier games (z ≥ 2)" }] },
     s03: { bet: "Under · rec yds · WR", g: () => [{ i: "risef", c: "bl", l: "Yards rising", s: "Strictly higher in each of his last 3 games played" }] },
     sp1: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "sdog", c: "gr", l: "Team underdog by 10+", s: "Opponent favored by 10 or more" }] },
@@ -981,7 +989,7 @@
   const POS_ORDER = {
     sy25: ["TE", "RB", "WR"], synl: ["WR", "TE", "RB"], syc40: ["TE", "RB", "WR"], syl45: ["TE", "WR", "RB"], syypc: ["WR", "TE", "RB"], fhr30: ["RB", "TE", "WR"], fhnl: ["WR", "TE", "RB"],
     bl200: ["TE", "WR", "RB"], nlu20: ["RB", "TE", "WR"],
-    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], rp1: ["WR", "TE", "RB"], wx18: ["TE", "WR"], wxr3: ["WR", "TE"],
+    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], tr3r: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], rp1: ["WR", "TE", "RB"], wx18: ["TE", "WR"], wxr3: ["WR", "TE"],
   };
   function betText(id, sg) {
     const rest = sg.bet.slice(sg.bet.indexOf(" ") + 1), po = POS_ORDER[id];
@@ -1036,7 +1044,7 @@
     return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
-  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]] };
+  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
   const popLabel = (t) => { const e = t && POPN[t.id]; if (!e) return null; const v = RL.opt[t.id], o = e[1] ? (Array.isArray(e[1]) ? e[1][v - 1] : e[1][v]) : null; return o ? `${e[0]} · ${o}` : e[0]; };
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
@@ -1121,7 +1129,7 @@
   // "Since freeze" view (Michael 2026-11-27): swipe right on the Signals heading to switch every tile to the record counted from the week each signal was frozen.
   // Display only: no rule, list, score or stored data changes, and the tile order does not move. A freeze week is the first week whose bets are forward;
   // FWD_WK is from claude/frozen-signal-register.md and the CHANGELOG (Wk 10 is a transition week, left out). tr3 (merged Thu 2026-11-26) starts Wk 13 to be safe.
-  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, rrwt: 13, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
+  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, tr3r: 13, rrwt: 13, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
   const fwdId = (t) => (t.members ? t.members[RL.opt[t.id]] : t.id);
   const fwdWk = (t) => FWD_WK[fwdId(t)] ?? FWD_WK0;
   // Michael 2026-11-28: Week 12 Sunday/Monday games count as forward for the signals frozen during Week 12 (GR1-D, NQB). Week 12 Thursday/Friday games stay out.
@@ -1188,7 +1196,7 @@
   }
   const seasonTally = (t) => tally(sigRec(t).all);
   // Toggles that keep their OPT0 default instead of auto-picking the best season setting (Michael 2026-11-16: QB-R4 opens on 25+, not 40+).
-  const PINNED_OPT = { qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true, nqb: true, wx: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
+  const PINNED_OPT = { qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true, nqb: true, wx: true, tr: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
   function initOpts(tabs) {
     RL.optInit = RL.optInit || {};
     if (RL.optInit[SGPAGE] || !laWeeks().length) return;
@@ -1628,8 +1636,10 @@
     const rs = sum(rec, "sn"), ro = sum(rec, "tgt"), bs = sum(base, "sn"), bo = sum(base, "tgt");
     if (bs <= 0 || rs / 3 < 15) return null;
     const br = bo / bs, v = br * (1 - br) * rs;
-    return v > 0 ? { z: (ro - br * rs) / Math.sqrt(v), rec: ro / rs, base: br, ro, rs } : null;
+    return v > 0 ? { z: (ro - br * rs) / Math.sqrt(v), rec: ro / rs, base: br, ro, rs, baseRows: base } : null;
   }
+  // Average of his saved lines (same market) in the games before his last 3 played (TR-UP3-R); null if none of those games has a line.
+  const trBaseLine = (tr, mid) => { const v = tr.baseRows.map((x) => (x.m && x.m[mid] && x.m[mid].lstat === "ok" && x.m[mid].line != null ? x.m[mid].line : null)).filter((y) => y != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const lastPlayedLine = (played, mid) => { const g = played.length ? played[played.length - 1] : null, x = g && g.m ? g.m[mid] : null; return x && x.lstat === "ok" && x.line != null ? x.line : null; };
   function ruleHits(r, mid, m, p, past, played, prev) {
     const pm = prev && prev.m ? prev.m[mid] : null;
@@ -1658,7 +1668,10 @@
     }
     // TR-UP3 (replaces L10, 2026-11-26): WR/TE/RB receptions or receiving yards Under when his targets per offensive snap over his last 3 games played is
     // z >= 2 above his rate in his earlier games this season (needs 2+ earlier games, 15+ snaps a game over the last 3). Snap counts come from data.json row.sn.
-    if (["WR", "TE", "RB"].includes(p.pos) && (mid === "rec" || mid === "rec_yds")) { const tr = targetRate(played); if (tr && tr.z >= 2) hits.push("tr3"); }
+    if (["WR", "TE", "RB"].includes(p.pos) && (mid === "rec" || mid === "rec_yds")) {
+      const tr = targetRate(played);
+      if (tr && tr.z >= 2) { hits.push("tr3"); const bl = trBaseLine(tr, mid); if (bl != null && bl > 0 && line / bl - 1 >= 0.1) hits.push("tr3r"); } // TR-UP3-R (2026-11-29): same, and the line is 10%+ above his earlier lines
+    }
     // RR (Catches Raised): WR/TE receptions Under when this week's line is higher than his line at his previous game PLAYED.
     const lpl = lastPlayedLine(played, mid);
     if ((p.pos === "WR" || p.pos === "TE") && mid === "rec" && lpl != null && line > lpl) hits.push("rrwt");
