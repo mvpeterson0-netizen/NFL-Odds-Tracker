@@ -18,7 +18,7 @@ from .weather import load as load_weather
 from .nflverse import PRIOR_STARTS_PATH, Data, load_sources
 from .odds import CAPTURES_PATH, LINKS_PATH, PULL_LOG_PATH, SNAPSHOTS, TRACK_DIR, WINDOW_CLOSE, WINDOW_OPEN, ptype
 from .slots import update_slots
-from . import espn_box
+from . import espn_box, supa
 from .rec_detail import RecDetail
 
 MARKETS = [
@@ -396,6 +396,7 @@ def stat_value(row, col):
 
 def build(log):
     d = Data()
+    rulings = supa.read_rulings("nfl", log)  # admin rulings (supabase/021): used only where a finished game has no stat result
     try:  # ESPN box scores fill in finished games nflverse hasn't published; never stops a build
         d.espn_games = espn_box.merge_into(d, log)
     except Exception as ex:
@@ -674,6 +675,11 @@ def build(log):
                         m["rnote"] = dnp_reason
                     else:
                         m["res"] = "pending"
+                    # An admin ruling never changes "res" (so the frozen signal features see exactly what they saw before); records read "rr".
+                    rr = rulings.get((gid, pid, mid)) if final and m["res"] in ("void", "pending") else None
+                    if rr:
+                        m["rr"] = rr
+                        m["rnote"] = f"Ruled by admin: the {rr.capitalize()} hit. " + (m.get("rnote") or "")
                 r["m"][mid] = m
             prow.append(r)
 

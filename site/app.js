@@ -112,6 +112,8 @@ function actualCell(r, m) {
   if (!r.final) return NA("not played");
   return NA("stats pending");
 }
+// Result used by the signal records: a game with no stat result (void / pending) can have an admin ruling in m.rr (pipeline/build.py).
+function recRes(m) { return (m.res === "void" || m.res === "pending") && (m.rr === "over" || m.rr === "under") ? m.rr : m.res; }
 function resultCell(m) {
   if (!m || !m.res) return "";
   return `<span class="res ${m.res}">${m.res === "pending" ? "pending" : m.res}</span>`;
