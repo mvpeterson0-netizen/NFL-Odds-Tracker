@@ -22,7 +22,7 @@
   const SUM = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=";
   const POLL_MS = 30000, FETCH_MS = 12000, LINKS_TTL = 3 * 60000, GAMES_TTL = 2 * 60000;
   const P = { picks: [], loaded: false, loading: false, err: "", saving: 0, at: 0, games: {}, gamesAt: 0, results: {}, resultsFor: new Set(),
-    links: {}, linksAt: {}, live: { ev: {}, box: {}, at: 0, err: "", busy: false }, timer: null, gradedOpen: false, howOpen: false };
+    links: {}, linksAt: {}, admin: null, live: { ev: {}, box: {}, at: 0, err: "", busy: false }, timer: null, gradedOpen: false, howOpen: false };
 
   // ---------- helpers ----------
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "")
@@ -74,6 +74,8 @@
     const gs = await getAll(`/rest/v1/cfb_games?select=*&game_id=in.${inList(gids)}&order=kickoff.asc`);
     P.games = {}; for (const g of gs) P.games[g.game_id] = g;
     P.gamesAt = Date.now();
+    try { if (CFB() && CFB().rulings) await CFB().rulings.load(true); } catch { /* rulings are optional */ }
+    if (P.admin === null) { try { const a = await ACC().db("/rest/v1/rpc/is_admin", { method: "POST", body: {} }); if (a.ok) P.admin = a.data === true; } catch { /* not an admin view */ } }
     const finals = gids.filter((g) => P.games[g] && P.games[g].status === "final" && !P.resultsFor.has(g + "|done"));
     if (finals.length) {
       const rs = await getAll(`/rest/v1/cfb_results?select=game_id,athlete_id,player_name,team_name,pass_yds,rush_yds,rec_yds&game_id=in.${inList(finals)}&order=game_id.asc,athlete_id.asc`);
@@ -266,15 +268,21 @@
   });
 
   // ---------- grading ----------
+  // Admin ruling (supabase/021): applies to the prop, so a Hit for an Under is a Miss for an Over. Used only when the box score gives no result.
+  function ruled(p, base) {
+    const ru = CFB() && CFB().rulings ? CFB().rulings.get(p.gid, norm(p.name), p.mk) : null;
+    if (!ru) return base;
+    return { st: (p.side === "o") === (ru === "over") ? "hit" : "miss", act: null, ruled: true };
+  }
   function grade(p) {
     const g = P.games[p.gid];
     if (!g) return { st: "locked", why: "game not found" };
     if (!started(g) && g.status === "scheduled") return { st: "open" };
     if (g.status === "final") {
       const rs = P.results[p.gid];
-      if (!rs || !rs.n) return { st: "locked", why: "waiting for stats" };
+      if (!rs || !rs.n) return ruled(p, { st: "locked", why: "waiting for stats" });
       const x = (p.aid && rs.byId[p.aid]) || rs.byName[norm(p.name)];
-      if (!x && !playedInPlays(p, P.live.box[p.gid])) return { st: "void", why: "did not play" }; // not in the box score and never named in a play
+      if (!x && !playedInPlays(p, P.live.box[p.gid])) return ruled(p, { st: "void", why: "did not play" }); // not in the box score and never named in a play (an admin ruling can still decide it)
       const v = x ? x[MK[p.mk].stat] : null, act = v == null ? 0 : Number(v); // in the box score with no entry for this stat = 0; named in a play with no stat = 0
       if (act === p.line) return { st: "push", act };
       return { st: (p.side === "o") === act > p.line ? "hit" : "miss", act };
@@ -403,11 +411,11 @@
   // One pick → what to show. status: ok / risk / dead / hit / push / void / wait
   function evalPlay(x) {
     const p = x.p, gr = x.g, ev = P.live.ev[p.gid], ls = liveStat(p), f = frac(ev), over = p.side === "o", line = p.line;
-    const base = { p, ev, clock: clockTxt(ev), cur: null, status: "wait", chip: "No stats yet", room: "", units: null, unitsTxt: "", locked: false, pct: 0, pace: null };
+    const base = { gr, p, ev, clock: clockTxt(ev), cur: null, status: "wait", chip: "No stats yet", room: "", units: null, unitsTxt: "", locked: false, pct: 0, pace: null };
     if (gr && ["hit", "miss", "push", "void"].includes(gr.st)) { // the official grade (final box score saved by the pipeline) wins once it exists
       const win_ = gr.st === "hit", st = gr.st === "miss" ? "dead" : gr.st === "hit" ? "hit" : gr.st, cur = gr.act == null ? null : gr.act;
       const units = st === "push" || st === "void" ? 0 : p.odds != null && isFinite(p.odds) && p.odds !== 0 ? (win_ ? payout(p.odds) : -1) : null;
-      const room = st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${num(cur - line)}` : `Short by ${num(line - cur)}`) : (win_ ? `Under by ${num(line - cur)}` : `Over by ${num(cur - line)}`);
+      const room = gr.ruled ? "Ruled by admin" : st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${num(cur - line)}` : `Short by ${num(line - cur)}`) : (win_ ? `Under by ${num(line - cur)}` : `Over by ${num(cur - line)}`);
       return { ...base, cur, status: st, chip: { hit: "Hit", dead: over ? "Miss" : "Dead", push: "Push", void: "Void" }[st], room, units, locked: true, clock: "Final",
         pct: cur == null ? 0 : Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, unitsTxt: units == null ? "no odds saved" : uTxt(units) + " locked" };
     }
@@ -444,7 +452,7 @@
     const now = r.cur == null ? `<span class="muted">Waiting for live stats</span>` : `<b>${num(r.cur)}</b> now`;
     return `<div class="lv-row"><div class="lv-top"><div class="lv-who"><span class="lv-tag pick">Pick</span><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> <span class="muted small">${esc(p.pos || "")}${p.pos && p.team ? " · " : ""}${esc(p.team || "")}</span></div><span class="lv-chip lv-${r.status}">${esc(r.chip)}</span></div>
       <div class="lv-l2 small muted"><span>${sideWord(p.side)} ${num(p.line)} ${esc(mk.short.toLowerCase())}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
-      <div class="lv-l2 small muted"><span>${now} · ${esc(matchupOf(g))} ${esc(r.clock)}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div></div>`;
+      <div class="lv-l2 small muted"><span>${now} · ${esc(matchupOf(g))} ${esc(r.clock)}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div>${ruleBtns(p, r.gr)}</div>`;
   }
   function livePanel(tracked) {
     const rows = tracked.map(evalPlay);
@@ -477,7 +485,7 @@
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> · ${esc(mk.label)}
       <span class="muted small">${gm ? `Wk ${esc(gm.week)} ${esc(matchupOf(gm))} · ${esc(fmtKo(gm.kickoff))}` : esc(p.gid)}</span>
-      <div class="small"><b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}</span>` : ""}</div></div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
+      <div class="small"><b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
   }
   function view() {
     if (!ready()) return `<p class="muted pad">Sign in to see your college picks.</p>`;
@@ -501,8 +509,34 @@
     h += `<details class="panel pk-graded" ${P.gradedOpen ? "open" : ""}><summary><b>Graded (${graded.length})</b> <span class="muted small">· tap to show${nHeld ? ` · ${nHeld} from this week move here Tuesday` : ""}</span></summary><div class="body">${graded.length ? graded.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">Graded picks appear here after the final box score is saved.</p>`}</div></details>`;
     return h + `<p class="muted small">College picks are separate from your NFL picks. Graded against the line and odds saved when you picked (the book's line, not the Board's graded line). Over hits when the actual is above that line; equal = push; a player not in the box score is void unless ESPN's play-by-play names him in a play (then he played with 0 and the pick grades as usual). 1 unit per pick. Locks are enforced by the Stix server at kickoff. Research tool only.</p>`;
   }
+  // Admin only: when a game is over and a pick has no Hit or Miss, rule it. The ruling is about the prop (supabase/021_prop_rulings.sql), so it
+  // decides every user's pick on it. Hit/Miss here is for THIS pick's side; "Under hit" means Overs miss.
+  function ruleBtns(p, g) {
+    const gm = P.games[p.gid];
+    if (P.admin !== true || !g || !gm || gm.status !== "final") return "";
+    const d = `data-cpkrule-gid="${esc(p.gid)}" data-cpkrule-name="${esc(p.name)}" data-cpkrule-mk="${esc(p.mk)}" data-cpkrule-side="${esc(p.side)}"`;
+    if (g.ruled) return `<div class="small pk-rule"><button class="gchip" data-cpkrule="clear" ${d}>Clear ruling</button></div>`;
+    if (g.st === "void" || (g.st === "locked" && g.why === "waiting for stats")) return `<div class="small pk-rule"><span class="muted">Admin:</span> <button class="gchip" data-cpkrule="hit" ${d}>Rule Hit</button> <button class="gchip" data-cpkrule="miss" ${d}>Rule Miss</button></div>`;
+    return "";
+  }
+  async function ruleClick(b) {
+    const gid = b.dataset.cpkruleGid, name = b.dataset.cpkruleName, mk = b.dataset.cpkruleMk, side = b.dataset.cpkruleSide, what = b.dataset.cpkrule;
+    const key = norm(name), R = CFB() && CFB().rulings;
+    if (!R || b.disabled) return;
+    let outcome = null;
+    if (what !== "clear") {
+      outcome = (what === "hit") === (side === "o") ? "over" : "under"; // Hit on an Over = the Over hit; Miss on an Over = the Under hit; and so on
+      if (!window.confirm(`Rule ${name}'s ${MK[mk] ? MK[mk].short.toLowerCase() : mk} prop: the ${outcome === "over" ? "Over" : "Under"} hit? This decides every user's pick on it (${outcome === "over" ? "Overs hit, Unders miss" : "Unders hit, Overs miss"}). You can clear it later.`)) return;
+    } else if (!window.confirm(`Clear the ruling on ${name}? Their picks go back to Void / waiting for stats.`)) return;
+    b.disabled = true;
+    const r = await ACC().db(`/rest/v1/rpc/${what === "clear" ? "admin_clear_ruling" : "admin_rule_prop"}`, { method: "POST",
+      body: what === "clear" ? { p_sport: "cfb", p_game: gid, p_player: key, p_market: mk } : { p_sport: "cfb", p_game: gid, p_player: key, p_market: mk, p_outcome: outcome } });
+    if (r.ok) R.set(gid, key, mk, outcome); else window.alert(`Couldn't save the ruling: ${r.error || "try again"}`);
+    rerender();
+  }
   function bind() {
     const $ = (id) => document.getElementById(id);
+    document.querySelectorAll("[data-cpkrule]").forEach((b) => b.addEventListener("click", () => ruleClick(b)));
     const rt = $("cpk-retry"); if (rt) rt.addEventListener("click", () => { P.err = ""; load(true); rerender(); });
     document.querySelectorAll("[data-cpk-del]").forEach((b) => b.addEventListener("click", () => remove(b.dataset.cpkDel)));
     document.querySelectorAll(".lv-how").forEach((d) => d.addEventListener("toggle", () => { P.howOpen = d.open; }));
@@ -512,5 +546,5 @@
   function prepare(gids) { if (ready()) { if (!P.loaded && !P.loading && !P.err) setTimeout(load, 0); if (gids && gids.length) ensureLinks(gids); } }
 
   if (ACC()) ACC().onChange(() => { if (!ACC().signedIn()) { P.picks = []; P.loaded = false; P.err = ""; P.games = {}; P.results = {}; P.resultsFor = new Set(); P.links = {}; P.linksAt = {}; P.live = { ev: {}, box: {}, at: 0, err: "", busy: false }; } });
-  window.STIX_CFB_PICKS = { view, bind: () => { bind(); refreshSlip(); }, check, picked, slot, playerBox, prepare, ready, _t: { slipHtml, slipState, SEL, SLIP, saveMany, grade, rec, parseBox, parseStatus, pickKey, linkFor, profit, state: P, setGames: (g) => { P.games = g; } } };
+  window.STIX_CFB_PICKS = { view, bind: () => { bind(); refreshSlip(); }, check, picked, slot, playerBox, prepare, ready, _t: { ruleBtns, ruled, slipHtml, slipState, SEL, SLIP, saveMany, grade, rec, parseBox, parseStatus, pickKey, linkFor, profit, state: P, setGames: (g) => { P.games = g; } } };
 })();
