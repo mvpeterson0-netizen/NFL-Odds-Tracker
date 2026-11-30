@@ -86,3 +86,20 @@ def read_signal_research(row_id: str):
     except Exception:
         return "error", None
     return ("ok", rows[0]["body"]) if rows else ("absent", None)
+
+
+def read_rulings(sport: str, log: list[str]):
+    """Admin rulings (table `prop_rulings`, supabase/021_prop_rulings.sql): {(game_id, player_id, market): "over" | "under"}.
+    Needs SUPABASE_SERVICE_KEY; returns {} without it (local runs) and {} on any failure (logged), so a build is never stopped."""
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not key:
+        return {}
+    h = _headers(key); h.pop("Prefer", None)
+    req = urllib.request.Request(f"{SUPABASE_URL}/rest/v1/prop_rulings?sport=eq.{sport}&select=game_id,player_id,market,outcome&limit=5000", headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.loads(r.read().decode())
+    except Exception as e:
+        log.append(f"rulings: could not read admin rulings ({type(e).__name__}: {e})"[:300])
+        return {}
+    return {(x["game_id"], x["player_id"], x["market"]): x["outcome"] for x in rows if x.get("outcome") in ("over", "under")}

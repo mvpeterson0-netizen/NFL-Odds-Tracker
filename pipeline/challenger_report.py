@@ -12,11 +12,11 @@ NAMES={'t9':'WR yardage streak','t10':'WR rising receptions','t11':'Frozen basic
 def grade(entry,decision,rows):
     r=rows.get((entry['pid'],entry['gid']))
     if not r or not r.get('final'):return None
-    if r.get('played') is False:return 'void'
-    if r.get('played') is not True:return None
-    act=r.get('m',{}).get(entry['mid'],{}).get('act')
-    if act is None:return None
+    mm=r.get('m',{}).get(entry['mid'],{});act=mm.get('act')
     q=entry['quote'];side=decision['side'];odds=q['op' if side=='over' else 'up']
+    if r.get('played') is not True or act is None:   # no stat result: an admin ruling (data 'rr') decides it, else void / not graded yet
+        if mm.get('rr') in ('over','under'):return payout(odds) if mm['rr']==side else -1.
+        return 'void' if r.get('played') is False else None
     return 0. if act==q['line'] else payout(odds) if (act>q['line'])==(side=='over') else -1.
 
 def stats(bets):

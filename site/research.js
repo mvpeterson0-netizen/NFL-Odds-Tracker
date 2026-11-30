@@ -1752,8 +1752,8 @@
     const out = [];
     for (const { g, e } of cmBets(t, true)) {
       const { p, r, mid, m } = e;
-      if (r.wk !== wk || m.op == null || m.up == null || !["over", "under", "push"].includes(m.res)) continue;
-      const o = m.res === "push" ? "push" : m.res === "under" ? "hit" : "miss";
+      if (r.wk !== wk || m.op == null || m.up == null || !["over", "under", "push"].includes(recRes(m))) continue;
+      const o = recRes(m) === "push" ? "push" : recRes(m) === "under" ? "hit" : "miss";
       out.push({ p, r, mid, m, rule: t, side: "under", out: o, u: o === "hit" ? payout(m.up) : o === "miss" ? -1 : 0, odds: m.up, pl: e.pl, pm: e.pm, f: null, gap: g.gap, note: cmNote(g) });
     }
     return out;
@@ -1821,8 +1821,8 @@
     const out = [];
     for (const e of qbchBets(true)) {
       const { p, r, m } = e;
-      if (r.wk !== wk || m.op == null || m.up == null || !["over", "under", "push"].includes(m.res)) continue;
-      const o = m.res === "push" ? "push" : m.res === "under" ? "hit" : "miss";
+      if (r.wk !== wk || m.op == null || m.up == null || !["over", "under", "push"].includes(recRes(m))) continue;
+      const o = recRes(m) === "push" ? "push" : recRes(m) === "under" ? "hit" : "miss";
       out.push({ p, r, mid: "rec_yds", m, rule: t, side: "under", out: o, u: o === "hit" ? payout(m.up) : o === "miss" ? -1 : 0, odds: m.up, pl: null, pm: null, f: null, note: e.note });
     }
     return out;
@@ -1889,8 +1889,8 @@
     const out = [];
     for (const e of nqbBets(true, t)) {
       const { p, r, mid, m } = e;
-      if (r.wk !== wk || m.op == null || m.up == null || !["over", "under", "push"].includes(m.res)) continue;
-      const o = m.res === "push" ? "push" : m.res === "under" ? "hit" : "miss";
+      if (r.wk !== wk || m.op == null || m.up == null || !["over", "under", "push"].includes(recRes(m))) continue;
+      const o = recRes(m) === "push" ? "push" : recRes(m) === "under" ? "hit" : "miss";
       out.push({ p, r, mid, m, rule: t, side: "under", out: o, u: o === "hit" ? payout(m.up) : o === "miss" ? -1 : 0, odds: m.up, pl: null, pm: null, f: null, note: e.note });
     }
     return out;
@@ -1922,11 +1922,11 @@
         if (r.wk !== wk || !r.final) continue;
         const past = rows.filter((x) => x.wk < r.wk && x.final), played = past.filter((x) => x.played === true), prev = past[past.length - 1] || null;
         for (const [mid, m] of Object.entries(r.m || {})) {
-          if (m.lstat !== "ok" || m.op == null || m.up == null || !["over", "under", "push"].includes(m.res)) continue;
+          if (m.lstat !== "ok" || m.op == null || m.up == null || !["over", "under", "push"].includes(recRes(m))) continue;
           const x = ruleHits(r, mid, m, p, past, played, prev);
           if (!x.hits.includes(tab)) continue;
           const odds = t.side === "under" ? m.up : m.op;
-          const o = m.res === "push" ? "push" : m.res === t.side ? "hit" : "miss";
+          const o = recRes(m) === "push" ? "push" : recRes(m) === t.side ? "hit" : "miss";
           out.push({ p, r, mid, m, rule: t, side: t.side, out: o, u: o === "hit" ? payout(odds) : o === "miss" ? -1 : 0, odds, ...x });
         }
       }
