@@ -781,3 +781,7 @@ textarea.tp-in { resize: vertical; }
 .rl-dksets { display: flex; flex-wrap: wrap; gap: 8px; } .rl-dkpop .rl-dkset { flex: 1 1 45%; min-width: 0; white-space: nowrap; } .rl-dkl { list-style: none; padding-left: 0; }
 .rl-dkl .rl-dkh { font-weight: 700; margin-top: 10px; padding: 2px 8px; border-left: 3px solid var(--accent); background: var(--panel); }
 .pk-rule { margin-top: 6px; }
+
+/* Tile flag (2026-12-01): small corner mark in the tile's top-left corner. Dim = Promising, solid = Must-play. Display only; the selected-tile border is untouched. */
+.sg-tile { position: relative; } .sg-tile.sg-flag-prom::before, .sg-tile.sg-flag-must::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-top-left-radius: 10px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 0 100%); pointer-events: none; }
+.sg-tile.sg-flag-prom::before { opacity: .4; } .sg-tile.sg-flag-must::before { opacity: 1; }
