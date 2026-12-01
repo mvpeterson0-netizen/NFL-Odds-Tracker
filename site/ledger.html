@@ -69,7 +69,7 @@ tfoot tr.sep th,tfoot tr.sep td{border-top:2px solid var(--line)}
 <div class="bar">
 <label><input type="checkbox" id="nobets" checked> Rules with no forward bets</label>
 <label>Sort <select id="sort"><option value="freeze">Oldest freeze first</option><option value="units">Forward units, high to low</option><option value="unitsasc">Forward units, low to high</option><option value="p">p-value, lowest first</option><option value="verdict">Verdict, best first</option><option value="bets">Forward bets, most first</option></select></label>
-<span class="zoom"><button id="zo" aria-label="Zoom out">A&minus;</button><button id="zf">Fit width</button><button id="zr">100%</button><button id="zi" aria-label="Zoom in">A+</button></span>
+<button id="exp" title="Save the whole table as a picture you can send">Export as image</button><span class="zoom"><button id="zo" aria-label="Zoom out">A&minus;</button><button id="zf">Fit width</button><button id="zr">100%</button><button id="zi" aria-label="Zoom in">A+</button></span>
 </div>
 <div class="scroll" id="sc"><table id="t"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
 <details class="how" open><summary>How to read the verdict columns</summary>
@@ -206,6 +206,71 @@ $('copy').onclick=function(){var L=['Stix frozen rules, Week '+sel+' (forward re
  L.push('Small samples; only forward results count.');var t=L.join('\n');
  function done(m){$('copied').textContent=m}
  try{navigator.clipboard.writeText(t).then(function(){done('Copied')},function(){done('Copy blocked: select the cards instead')})}catch(e){done('Copy blocked: select the cards instead')}};
+
+/* ---- export the whole table as one image (drawn on a canvas: no libraries, and it works in Safari) ---- */
+var PAL={pos:'#16794a',neg:'#b3321f',mute:'#66706a',fg:'#1c2420',line:'#dde2dc',head:'#e9eee8',pre:'#f1f3ef',bg:'#ffffff',pill:'#eef1ec','v-must':'#0f6b3e','v-strong':'#2f7d57','v-prom':'#7a6a12','v-trk':'#55605a','v-early':'#66706a','v-bad':'#b3321f','v-fail':'#8f1d10'};
+var FF='Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif';
+function cellRuns(cell){var out=[];var walk=function(n,st){
+ if(n.nodeType===3){var t=n.textContent.replace(/\s+/g,' ');if(t.trim()||t===' ')var up=n.parentNode&&st.sz===10.5&&cell.tagName==='TH'&&cell.parentNode.parentNode.tagName==='THEAD';out.push({t:up?t.toUpperCase():t,c:st.c,sz:st.sz,w:st.w,pill:st.pill});return}
+ if(n.nodeType!==1)return;var cl=n.classList,c=st.c,sz=st.sz,w=st.w,pill=st.pill;
+ if(cl.contains('pos'))c=PAL.pos;if(cl.contains('neg'))c=PAL.neg;if(cl.contains('mute')||cl.contains('nb')||cl.contains('na')||cl.contains('zero'))c=PAL.mute;
+ if(cl.contains('rid')){c=PAL.mute;sz=11;w=400}if(cl.contains('u'))sz=Math.max(11,st.sz-1);
+ if(cl.contains('sm')||n.tagName==='SMALL'){out.push({nl:1});c=PAL.mute;sz=11;w=400}
+ if(cl.contains('pill')){pill=1;w=600;sz=11.5;for(var k in PAL)if(k.indexOf('v-')===0&&cl.contains(k))c=PAL[k]}
+ if(n.tagName==='SUP'){sz=9}
+ if(cl.contains('rid'))out.push({t:'  ',c:c,sz:sz,w:w});
+ [].forEach.call(n.childNodes,function(ch){walk(ch,{c:c,sz:sz,w:w,pill:pill})});
+ if(cl.contains('wl')||cl.contains('u'))out.push({t:' ',c:c,sz:sz,w:w});
+ };walk(cell,{c:PAL.fg,sz:cell.tagName==='TH'&&cell.parentNode.parentNode.tagName==='THEAD'?10.5:13,w:cell.tagName==='TH'&&cell.parentNode.parentNode.tagName==='THEAD'?600:(cell.classList.contains('tot')||cell.tagName==='TH'?600:400)});return out}
+function exportImage(){
+ var btn=$('exp'),old=btn.textContent;btn.textContent='Making image...';btn.disabled=true;
+ setTimeout(function(){try{doExport()}catch(e){alert('Could not make the image: '+e.message)}btn.textContent=old;btn.disabled=false},30)}
+function doExport(){
+ var cv=document.createElement('canvas'),x=cv.getContext('2d');
+ function font(r){return (r.w||400)+' '+(r.sz||13)+'px '+FF}
+ function tw(r,t){x.font=font(r);return x.measureText(t).width}
+ var rows=[];[].forEach.call(document.querySelectorAll('#t thead tr, #t tbody tr:not(.hidden), #t tfoot tr'),function(tr){rows.push({tr:tr,kind:tr.parentNode.tagName,cells:[].map.call(tr.cells,function(c){return {el:c,runs:cellRuns(c),span:c.colSpan||1}})})});
+ var ncol=rows[0].cells.length,PADX=10,PADY=7,LH=1.35,wrapMax=250;
+ /* lay each cell out into lines; wrap-column cells wrap at wrapMax */
+ function layout(cell,maxW){var lines=[[]],cur=lines[0],lw=0,cw=0;
+  cell.runs.forEach(function(r){if(r.nl){if(cur.length){cur=[];lines.push(cur);lw=0}return}
+   var words=(maxW&&!r.pill)?r.t.split(/(?<= )/):[r.t];
+   words.forEach(function(wd){var w=tw(r,wd);if(maxW&&lw+w>maxW&&cur.length&&wd.trim()){cur=[];lines.push(cur);lw=0;wd=wd.replace(/^\s+/,'');w=tw(r,wd)}
+    cur.push({r:r,t:wd,w:w});lw+=w;cw=Math.max(cw,lw)})});
+  lines=lines.filter(function(l){return l.length});return {lines:lines,w:cw}}
+ var colW=[];for(var i=0;i<ncol;i++)colW[i]=40;
+ rows.forEach(function(row){var ci=0;row.cells.forEach(function(c){var wrap=c.el.classList.contains('wrapc');c.lay=layout(c,wrap?wrapMax:0);
+   if(c.span===1)colW[ci]=Math.max(colW[ci],Math.ceil(c.lay.w)+PADX*2);ci+=c.span})});
+ /* first column of the footer rows carries a long label: widen to fit it */
+ var tableW=colW.reduce(function(a,b){return a+b},0);
+ rows.forEach(function(row){var h=0;row.cells.forEach(function(c){var n=c.lay.lines.length,lh=0;c.lay.lines.forEach(function(l){var m=0;l.forEach(function(p){m=Math.max(m,p.r.sz||13)});lh+=m*LH});h=Math.max(h,lh)});row.h=Math.max(h+PADY*2,28)});
+ var M=24,titleH=64,noteH=54,W=tableW+M*2,H=M+titleH+rows.reduce(function(a,r){return a+r.h},0)+noteH+M;
+ var sc=Math.min(2,Math.sqrt(14e6/(W*H)));cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);x=cv.getContext('2d');x.scale(sc,sc);x.textBaseline='alphabetic';
+ x.fillStyle=PAL.bg;x.fillRect(0,0,W,H);
+ x.fillStyle=PAL.fg;x.font='600 20px '+FF;x.fillText('Stix · Frozen rule ledger',M,M+20);
+ x.fillStyle=PAL.mute;x.font='400 12px '+FF;x.fillText(($('sub').textContent||'').replace(/^.*?(Updated)/,'$1'),M,M+42);
+ var y=M+titleH;
+ rows.forEach(function(row){var ci=0,cx=M;
+  row.cells.forEach(function(c){var w=0;for(var k=0;k<c.span;k++)w+=colW[ci+k];
+   var bg=row.kind==='THEAD'||row.kind==='TFOOT'?PAL.head:(c.el.classList.contains('pre')?PAL.pre:PAL.bg);
+   x.fillStyle=bg;x.fillRect(cx,y,w,row.h);
+   x.strokeStyle=PAL.line;x.lineWidth=1;x.beginPath();x.moveTo(cx,y+row.h-.5);x.lineTo(cx+w,y+row.h-.5);x.stroke();
+   if(c.el.classList.contains('first-tot')){x.lineWidth=2;x.beginPath();x.moveTo(cx+1,y);x.lineTo(cx+1,y+row.h);x.stroke()}
+   var ty=y+PADY;c.lay.lines.forEach(function(l){var m=0;l.forEach(function(p){m=Math.max(m,p.r.sz||13)});var base=ty+m*1.0,px=cx+PADX;
+    l.forEach(function(p){var r=p.r,t=p.t;
+     if(r.pill){x.fillStyle=PAL.pill;var pw=p.w+14;x.beginPath();if(x.roundRect)x.roundRect(px,base-m,pw,m+6,9);else x.rect(px,base-m,pw,m+6);x.fill();x.strokeStyle=PAL.line;x.stroke();x.fillStyle=r.c;x.font=font(r);x.fillText(t,px+7,base+1);px+=pw}
+     else{x.fillStyle=r.c;x.font=font(r);x.fillText(t,px,base);px+=p.w}});
+    ty+=m*LH});
+   cx+=w;ci+=c.span});y+=row.h});
+ x.strokeStyle=PAL.line;x.lineWidth=1;x.strokeRect(M+.5,M+titleH+.5,tableW-1,y-M-titleH-1);
+ x.fillStyle=PAL.mute;x.font='400 11.5px '+FF;
+ x.fillText('Forward results only (shaded column = before the forward window). Small samples: verdicts change. Bets are not independent, so p-values are optimistic.',M,y+22);
+ x.fillText('sharpstix.com/ledger.html',M,y+40);
+ cv.toBlob(function(b){if(!b){alert('Could not make the image on this device.');return}
+  var f=new File([b],'stix-frozen-rule-ledger.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Stix frozen rule ledger'}).catch(function(){})}
+  else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}},'image/png')}
+$('exp').onclick=exportImage;
 /* zoom */
 var z=1,sc=$('sc');function setZ(v){z=Math.max(.25,Math.min(1.8,v));document.documentElement.style.setProperty('--z',z)}
 $('zi').onclick=function(){setZ(z+.1)};$('zo').onclick=function(){setZ(z-.1)};$('zr').onclick=function(){setZ(1)};
