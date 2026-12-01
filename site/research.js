@@ -2453,5 +2453,10 @@
   // Frozen-ledger export (tools/ledger_export.js reads this in a headless browser; nothing on screen uses it): one graded bet as a plain row.
   const ledgerRow = (x) => { const { p, r, mid, m } = x, w = why(x);
     return [p.id, mid, p.name, mkt[mid].label, `${r.team} ${r.ha === "home" ? "vs" : "@"} ${r.opp}`, `${p.pos} · ${r.slot || ""}`, x.side === "over" ? "Over" : "Under", String(num(m.line)), String(odds(x.odds)), String(num(m.act)), x.out === "push" ? 0 : x.u, x.out === "hit" ? 1 : 0, String(w || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim(), r.ko || "", r.wk, x.out]; };
-  window.STIX_RESEARCH = { ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return html(pg); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
+  // Frozen-ledger page (site/ledger.html, inside the More+ tab): open the Signals page's own info popup for one signal, set to that signal's toggle without leaving it changed.
+  const ledgerInfo = (id) => { const par = TABS.find((x) => x.members && Object.values(x.members).includes(id));
+    if (!par) return openInfo(id);
+    const k = Object.keys(par.members).find((q) => par.members[q] === id), old = RL.opt[par.id];
+    RL.opt[par.id] = +k; try { openInfo(par.id); } finally { RL.opt[par.id] = old; } };
+  window.STIX_RESEARCH = { ledgerInfo, ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return html(pg); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
 })();

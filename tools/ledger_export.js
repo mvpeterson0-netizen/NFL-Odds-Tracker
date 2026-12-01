@@ -88,7 +88,7 @@ function serve() {
         if (fwd) (bets[wk] = bets[wk] || []).push([pid, mid, nm, stat, game, pos, side, line, price, act, +u.toFixed(4), win, note]);
         else { pre[win ? 0 : 1]++; pre[2] += u; }
       }
-      return { id, name, frozen, frozenAt, fwdFrom, grp: raw.grp[app], pre: [pre[0], pre[1], +pre[2].toFixed(2)], bets, partial: cut ? [fwdFrom - 1] : [] };
+      return { id, app, name, frozen, frozenAt, fwdFrom, grp: raw.grp[app], pre: [pre[0], pre[1], +pre[2].toFixed(2)], bets, partial: cut ? [fwdFrom - 1] : [] };
     });
     const last = raw.weeks[raw.weeks.length - 1];
     const out = { generated_utc: raw.gen || null, reportWeek: last, weeks: raw.weeks.filter((w) => w >= 11), rules, notShown: ["L10", "SP4"] };
