@@ -1174,24 +1174,36 @@
       <path d="${cp.map(([i, q], k) => `${k ? "L" : "M"}${X(i).toFixed(1)},${Y(q.cum).toFixed(1)}`).join(" ")}" fill="none" style="stroke:var(${col})" stroke-width="1.6" stroke-linejoin="round"/>
       ${pts.filter((q) => q.n).map((q) => `<circle cx="${X(pts.indexOf(q)).toFixed(1)}" cy="${Y(q.roi).toFixed(1)}" r="2.3" style="fill:var(${q.roi >= 0 ? "--over" : "--under"})"><title>Week ${q.w}: ${fmt(q.roi)} ROI (${q.n} bets) · running ${fmt(q.cum)}</title></circle>`).join("")}</svg>`;
   }
-  // Tile flag (Michael 2026-12-01, "option 2"): a thin stripe on the tile's left edge. Dim = Promising, solid = Must-play, nothing otherwise.
-  // Display only. Same verdict rules and maths as site/ledger.html (forward bets only, completed weeks only, pushes left out, one-sided t-test,
-  // Bonferroni K = 34 rules as in the ledger spec). Tiles with a toggle are judged on the toggle showing. p-values are optimistic (bets overlap).
-  const FLAG_K = 34;
+  // Tile flag (Michael 2026-12-01): a small mark in the tile's top-left corner. Dim = Promising (the Ledger's Promising or Strong lead), solid = Must-play.
+  // Display only. The verdict comes from the Ledger page's own data (data/ledger.json, its forward windows and bets) with the same rules and maths as
+  // site/ledger.html (pushes already left out, one-sided t-test, K = number of rules), so the two pages cannot disagree. A tile with toggles gets the best
+  // verdict among its toggle settings. p-values are optimistic (bets overlap).
   function lgam(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,t=x+5.5;t-=(x+.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++){y+=1;s+=c[j]/y}return -t+Math.log(2.5066282746310005*s/x)}
   function betacf(a,b,x){var m,m2,aa,c=1,d=1-(a+b)*x/(a+1),h;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;h=d;for(m=1;m<=200;m++){m2=2*m;aa=m*(b-m)*x/((a+m2-1)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(a+b+m)*x/((a+m2)*(a+m2+1));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;var del=d*c;h*=del;if(Math.abs(del-1)<3e-9)break}return h}
   function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
   function tUpper(t,df){var x=df/(df+t*t),p=0.5*ibeta(df/2,0.5,x);return t>=0?p:1-p}
+  const FLAG_MEMBERS = { qbru: ["qbr4", "qbr1", "qbr2"] }; // QBRu toggle 1 / 2 / 3 = QB-R4 25+, QB-R1, QB-R2 +5; every other toggle tile lists its own members
+  let FLAG_BY = null, FLAG_ASKED = false; // ledger app id -> "prom" | "must"
+  function flagLoad() {
+    fetch(`data/ledger.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((L) => {
+      if (!L || !Array.isArray(L.rules)) return;
+      const K = L.rules.length, by = {};
+      for (const r of L.rules) {
+        const xs = Object.keys(r.bets || {}).flatMap((w) => r.bets[w]).map((b) => b[10]), n = xs.length; if (n < 20) continue;
+        const m = xs.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (n - 1));
+        if (!(sd > 0) || !(m > 0)) continue;
+        const p = tUpper(m / (sd / Math.sqrt(n)), n - 1);
+        if (Math.min(1, p * K) < 0.05 && n >= 100) by[r.app] = "must";
+        else if (p < 0.05 && n >= 30 || p < 0.25) by[r.app] = "prom";
+      }
+      FLAG_BY = by;
+      if (document.getElementById("rl")) redraw();
+    }).catch(() => {});
+  }
   function flagOf(t) {
-    const w = fwdWk(t), cut = FWD_KO[fwdId(t)], cw = curWk();
-    const xs = sigRec(t).all.filter((x) => x.out !== "push" && x.r.wk < cw && (x.r.wk >= w || (cut && x.r.ko && Date.parse(x.r.ko) >= cut))).map((x) => x.u);
-    const n = xs.length; if (n < 20) return "";
-    const m = xs.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (n - 1));
-    if (!(sd > 0) || !(m > 0)) return "";
-    const p = tUpper(m / (sd / Math.sqrt(n)), n - 1);
-    if (Math.min(1, p * FLAG_K) < 0.05 && n >= 100) return "must";
-    if (p < 0.25 || (p < 0.05 && n >= 30)) return "prom"; // "Strong lead" (p < .05, n >= 30) is shown as Promising here: only two levels on the tile
-    return "";
+    if (!FLAG_BY) return "";
+    const ids = FLAG_MEMBERS[t.id] || (t.members ? Object.values(t.members) : [t.id]);
+    return ids.some((i) => FLAG_BY[i] === "must") ? "must" : ids.some((i) => FLAG_BY[i] === "prom") ? "prom" : "";
   }
   function tileHtml(t, st, locked) {
     const on = RL.sigs.includes(t.id), s = st.s, cls = s.n ? (s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : "") : "";
@@ -1521,6 +1533,7 @@
     }
   }
   function html(page) {
+    if (!FLAG_ASKED) { FLAG_ASKED = true; flagLoad(); }
     if (page === "ps") { SGPAGE = "ps"; return psHtml(); }
     if (page === undefined && SGPAGE === "ps") return psHtml();
     if (page !== undefined && page !== SGPAGE) { SGPAGE = page === "ind" ? "ind" : "main"; RL.sigs = []; }
