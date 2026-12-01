@@ -85,6 +85,15 @@ jobs:
           FORCE_BUILD: ${{ (inputs.force_build || github.event_name == 'push') && '1' || '0' }}
         run: python -m pipeline.run
 
+      - name: Export frozen rule ledger (More+ > Frozen rules page)
+        # Added 2026-12-01. Loads the built site in the runner's Chrome, asks the app's own rule code for every frozen rule's bets and writes
+        # site/data/ledger.json for site/ledger.html. Display data only; if anything fails the page keeps showing the last committed file.
+        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core@1.49.1
+          LEDGER_CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)" node tools/ledger_export.js site site/data/ledger.json
+
       - name: Commit data and run log
         if: always()
         run: |
