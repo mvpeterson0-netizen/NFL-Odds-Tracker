@@ -394,6 +394,12 @@ def stat_value(row, col):
     return v
 
 
+def ypt_value(row):
+    """Yards per target = receiving yards / targets from the same stat line; None if there are no targets (never filled in)."""
+    y, t = stat_value(row, "receiving_yards"), stat_value(row, "targets")
+    return round(y / t, 2) if y is not None and t else None
+
+
 def build(log):
     d = Data()
     rulings = supa.read_rulings("nfl", log)  # admin rulings (supabase/021): used only where a finished game has no stat result
@@ -581,9 +587,11 @@ def build(log):
                  "tgt": stat_value(st, "targets"),
                  "tshare": round(stat_value(st, "target_share"), 3) if stat_value(st, "target_share") is not None else None,
                  "car": stat_value(st, "carries"), "inj": inj_txt,
+                 "ay": stat_value(st, "receiving_air_yards"),  # air yards on his targets (nflverse weekly stats; None for ESPN-box-only games)
+                 "ypt": ypt_value(st),  # receiving yards / targets (None when no targets or no stat line)
                  "played": played, "dnp": dnp_reason, "m": {}}
             if played is True and not st:
-                r["tgt"], r["car"] = 0.0, 0.0
+                r["tgt"], r["car"], r["ay"] = 0.0, 0.0, 0.0
                 r["note"] = f"Played {int(off_snaps or 0)} offensive snaps; no stat line recorded (counted as 0)"
             if played is True and info.get("pos") in ("WR", "TE", "RB"):
                 rd = recd.fields(pid, gid, wk)  # None until nflverse publishes that game's play-by-play
