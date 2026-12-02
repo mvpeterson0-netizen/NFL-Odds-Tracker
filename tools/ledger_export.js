@@ -48,6 +48,8 @@ const RULES = [
   ["NQB-1", "nqb1", "New QB · Start 1", "Nov 28", "2026-11-28 19:43", 13, SUN],
   ["WX-W", "wx18", "WX · Wind 18+", "Nov 28", "2026-11-28 20:55", 13, SUN],
   ["WX-R", "wxr3", "WX · Rain 0.3+", "Nov 28", "2026-11-28 20:55", 13, SUN],
+  ["CU-aDOT", "cuadot", "Catch ↑+ · aDOT", "Dec 1", "2026-12-01 21:14", 13, null],
+  ["CU-WOPR", "cuwopr", "Catch ↑+ · WOPR", "Dec 1", "2026-12-01 21:14", 13, null],
 ];
 // A rule is on the front page when its tile is on the Signals page, otherwise an indicator. Read from the app's own tile list each run.
 const QBR = new Set(["qbr4", "qbr1", "qbr2"]);
