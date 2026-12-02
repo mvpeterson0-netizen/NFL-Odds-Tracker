@@ -283,6 +283,30 @@ for m_ in ("rec_yds", "rec", "rush_yds", "pass_yds"):
     add(f"PRICE-{m_}-Ujuiced-U", "PRICE", "U", mm & (UP <= -130), f"{m_}: Under juiced to -130 or worse -> Under", "new 2026-11-22")
     add(f"PRICE-{m_}-Ojuiced-O", "PRICE", "O", mm & (OP <= -130), f"{m_}: Over juiced to -130 or worse -> Over", "new 2026-11-22")
 
+# ================================================================= frozen rules added after the 2026-11-22 run (added 2026-12-02)
+# Definitions copied from site/research.js (the frozen rule code), scored on the same three seasons. Family "FRZ": all were found on the seasons they are
+# scored on, so none has a clean held-out window (see oos_mask). Inputs not available for a season simply leave that season empty (2024 has no receptions
+# or passing lines).
+FRZ_O = "frozen rule added after 11-22"
+WRTERB = isin(POS, ("WR", "TE", "RB"))
+add("SP6", "FRZ", "U", WRTERB & eq(MID, "rec_yds") & (ts >= 6.5), "Team a 6.5+ pt underdog -> WR/TE/RB receiving yards Under (SP1 is the 10+ subset)", FRZ_O)
+add("GR1", "FRZ", "U", isin(POS, ("QB", "RB")) & eq(MID, "rush_yds") & f["grass"], "Natural grass (home team's stadium; neutral sites left out) -> QB/RB rushing yards Under", FRZ_O)
+add("GR1-D", "FRZ", "U", isin(POS, ("QB", "RB")) & eq(MID, "rush_yds") & f["grass"] & ~nan(ts) & (ts > 0), "GR1 with his team an underdog (pick'em never fires)", FRZ_O)
+trok = WRTERB & isin(MID, ("rec", "rec_yds")) & ~nan(f["tr_z"]) & (f["tr_z"] >= 2)
+add("TR-UP3", "FRZ", "U", trok, "WR/TE/RB rec or rec yds Under when targets per snap over his last 3 games is z >= 2 above his earlier games this season", FRZ_O)
+add("TR-UP3-R", "FRZ", "U", trok & ~nan(f["tr_baseline"]) & (f["tr_baseline"] > 0) & (L / f["tr_baseline"] - 1 >= 0.1), "TR-UP3 and this week's line 10%+ above the average of his lines in his earlier games", FRZ_O)
+cu = isin(POS, ("WR", "TE")) & eq(MID, "rec") & ~nan(f["lpl"]) & (L > f["lpl"])
+add("Catch Up", "FRZ", "U", cu, "WR/TE receptions Under when the line is above his line at his previous game played (Catch Up tile)", FRZ_O)
+add("RP1", "FRZ", "U", WRTERB & eq(MID, "rec") & (UP <= -130) & (UP >= -149), "WR/TE/RB receptions Under when the Under price is -130 to -149", FRZ_O)
+nq = isin(POS, ("WR", "TE")) & isin(MID, ("rec_yds", "rec")) & ~nan(f["nqb_prev"])
+add("NQB-2", "FRZ", "U", nq & (f["nqb_cur"] < 2) & (f["nqb_prev"] < 4), "WR/TE rec yds and receptions Under when this game's QB has at most 1 earlier start this season and 3 or fewer last season", FRZ_O)
+add("NQB-1", "FRZ", "U", nq & (f["nqb_cur"] < 1) & (f["nqb_prev"] < 1), "WR/TE rec yds and receptions Under when this game's QB has no earlier start this season and none last season", FRZ_O)
+cuA = np.array([(x == x) and (x >= {"WR": 12.27, "TE": 6.97}.get(po, 1e9)) for x, po in zip(f["s_adot"], POS)])
+cuW = np.array([(x == x) and (x >= {"WR": 0.516, "TE": 0.348}.get(po, 1e9)) for x, po in zip(f["s_wopr"], POS)])
+add("CU-aDOT", "FRZ", "U", cu & cuA, "Catch Up AND season aDOT 12.27+ (WR) / 6.97+ (TE); cut-offs fit on 2025 + 2026 wk 1-8", FRZ_O)
+add("CU-WOPR", "FRZ", "U", cu & cuW, "Catch Up AND season WOPR 0.516+ (WR) / 0.348+ (TE); cut-offs fit on 2025 + 2026 wk 1-8", FRZ_O)
+# WX-W / WX-R are not added: their live rule reads the pre-kickoff forecast, which was never stored for 2024-2026 history; only observed (post-game) weather exists.
+
 # ================================================================= statistics
 CL = sorted(set(zip(S, WK)))
 cidx = {c: i for i, c in enumerate(CL)}
@@ -334,6 +358,33 @@ def stats(mask, side):
     return out
 
 
+def loo(mask, side):
+    """Leave-one-out ROI (%): drop every player, team, or season-week in turn and recompute. Returns the lowest result for each and who it was."""
+    n = int(mask.sum())
+    out = {}
+    if n == 0:
+        return out
+    u = UNITS[side]
+    U = float(u[mask].sum())
+    for tag, key in (("player", F["pid"]), ("team", F["team"]), ("week", CI_)):
+        keys = np.asarray(key)[mask]
+        uniq, inv = np.unique(keys, return_inverse=True)
+        gu = np.bincount(inv, weights=u[mask]); gn = np.bincount(inv).astype(float)
+        ok = gn < n
+        if not ok.any():
+            continue
+        roi = np.where(ok, 100 * (U - gu) / np.maximum(n - gn, 1), np.inf)
+        j = int(np.argmin(roi))
+        who = uniq[j]
+        if tag == "player":
+            who = str(F["name"][mask][inv == j][0])
+        elif tag == "week":
+            s_, w_ = CL[int(who)]
+            who = f"{s_} wk {w_}"
+        out["loo_" + tag] = float(roi[j]); out["loo_" + tag + "_who"] = str(who); out["loo_" + tag + "_n"] = int(gn[j])
+    return out
+
+
 def bh(ps):
     ps = np.asarray(ps); n = len(ps)
     o = np.argsort(ps); q = np.empty(n)
@@ -356,6 +407,8 @@ def oos_mask(i, fam):
         return OOS_LEAD, "2024 + 2025 + 2026 wk8+ (lead found on 2026 wk1-7)"
     if fam == "LY":
         return OOS_LY, "2024 + 2026 wk11 (found on 2025 + 2026 wk1-10)"
+    if fam == "FRZ":
+        return None, "none (found on the same seasons it is scored on; no clean held-out window)"
     if fam in ("NAMED", "QB", "CM", "SEQ", "SPG", "ATS", "WX"):
         return OOS_AUD, "2024 + 2026 wk10-11 (found/audited on 2025 + 2026 wk1-9)"
     return None, "none (new, pre-specified 2026-11-22; all three seasons are fresh)"
@@ -366,6 +419,7 @@ for i, fam, side, mask, desc, origin in R:
     st = stats(mask, side)
     om, otxt = oos_mask(i, fam)
     if st is not None:
+        st.update(loo(mask, side))
         st["oos_def"] = otxt
         if om is not None:
             mk = mask & om
@@ -389,7 +443,8 @@ for fam in {r["family"] for r in scored}:
 json.dump(rows, open("/tmp/three_season_rules.json", "w"))
 with open("/tmp/three_season_rules.csv", "w", newline="") as fh:
     keys = ["id", "family", "side", "bets", "w", "l", "p", "units", "roi", "lo", "hi", "p1", "q_family", "q_global", "base", "roi_m10",
-            "rec2024", "roi2024", "rec2025", "roi2025", "rec2026", "roi2026", "rec26f", "roi26f", "oos_rec", "oos_roi", "oos_n", "oos_p1", "oos_def", "wks", "pct_wk_pos", "players", "desc", "origin"]
+            "rec2024", "roi2024", "rec2025", "roi2025", "rec2026", "roi2026", "rec26f", "roi26f", "oos_rec", "oos_roi", "oos_n", "oos_p1", "oos_def", "wks", "pct_wk_pos", "players", "desc", "origin",
+            "loo_player", "loo_player_who", "loo_player_n", "loo_team", "loo_team_who", "loo_team_n", "loo_week", "loo_week_who", "loo_week_n"]
     w = csv.DictWriter(fh, keys, extrasaction="ignore")
     w.writeheader()
     for r in rows:
