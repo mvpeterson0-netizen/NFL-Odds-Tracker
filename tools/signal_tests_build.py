@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTDIR = ROOT / "research/three_season/out"
 LATEST = OUTDIR / "ledger_latest.csv"          # weekly refresh (research-refresh workflow); preferred when present
 CSV = LATEST if LATEST.exists() else OUTDIR / "ledger.csv"   # else the committed 2026-11-22 run
+# Frozen rule id -> research-ledger row id, where the definitions are identical but the names differ (checked against site/research.js 2026-12-02).
+ALIAS = {"QB-R4": "QBRu-25", "Catch \u2191": "Catch Up"}
 LEDGER = ROOT / "site/data/ledger.json"
 OUT = ROOT / "site/data/signal_tests.json"
 
@@ -68,7 +70,10 @@ MANUAL = {
 }
 
 # Reasons shown when a rule has no row in the research ledger.
-NOT_IN_LEDGER = "Not in the 2026-11-22 research ledger (rule added or changed after it). Needs a rerun."
+NOT_IN_LEDGER = "Not in the research ledger."
+# Rules that cannot get a historical test, with the reason.
+_WXWHY = "The live rule reads the pre-kickoff %s forecast. Forecasts were never stored for 2024-2026 history; only observed (post-game) weather exists, so a historical test would use inputs a bettor never had. The Forward test is the only test."
+NO_HISTORY = {"WX-W": _WXWHY % "wind", "WX-R": _WXWHY % "rain"}
 
 
 def num(x):
@@ -101,7 +106,7 @@ def main():
         rid = r["id"]
         g = GATE.get(rid, GATE_DEFAULT)
         e = {"gate": {"state": g[0], "why": g[1]}, "frozenAt": r["frozenAt"]}
-        c = rows.get(rid)
+        c = rows.get(ALIAS.get(rid, rid))
         if c:
             seasons = []
             for y in ("2024", "2025", "2026"):
@@ -109,7 +114,8 @@ def main():
             e["hist"] = {
                 "side": c["side"], "family": c["family"], "bets": int(c["bets"]), "w": int(c["w"]), "l": int(c["l"]), "units": num(c["units"]),
                 "wks": int(float(c["wks"])) if c["wks"] else None, "pct_wk_pos": num(c["pct_wk_pos"]), "players": int(float(c["players"])) if c["players"] else None,
-                "desc": c["desc"], "origin": c["origin"], "roi": num(c["roi"]), "lo": num(c["lo"]), "hi": num(c["hi"]),
+                "desc": (("(research row " + c["id"] + ") ") if c["id"] != rid else "") + c["desc"], "origin": c["origin"], "oos_def": c.get("oos_def") or None,
+                "loo": {t: {"roi": num(c.get("loo_" + t)), "who": c.get("loo_" + t + "_who"), "n": num(c.get("loo_" + t + "_n"))} for t in ("player", "team", "week")}, "roi": num(c["roi"]), "lo": num(c["lo"]), "hi": num(c["hi"]),
                 "p1": num(c["p1"]), "q_family": num(c["q_family"]), "q_global": num(c["q_global"]), "base": num(c["base"]), "roi_m10": num(c["roi_m10"]),
                 "seasons": seasons,
                 "oos": None if not c["oos_n"] else {"n": int(float(c["oos_n"])), "rec": c["oos_rec"], "roi": num(c["oos_roi"]), "p1": num(c["oos_p1"]), "def": c["oos_def"]},
@@ -121,7 +127,7 @@ def main():
             e["manual"] = {k: {"state": v[0], "val": v[1], "why": v[2]} for k, v in m.items() if k != "src"}
             e["manual_src"] = m["src"]
         if not c and rid not in MANUAL:
-            e["missing"] = NOT_IN_LEDGER
+            e["missing"] = NO_HISTORY.get(rid, NOT_IN_LEDGER)
         out["rules"][rid] = e
     OUT.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")
     n_hist = sum(1 for v in out["rules"].values() if "hist" in v)
