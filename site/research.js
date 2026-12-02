@@ -40,6 +40,7 @@
   const LY_UP = (pct) => pct ? `<li>This week's receiving-yards line is <b>${pct}% or more higher</b> than that game's line.</li>` : `<li>This week's receiving-yards line is <b>higher</b> than that game's line.</li>`;
   const LY_NOLONG = `<li>He would <b>still have been Over</b> that line without his single longest catch.</li>`;
   const LY_FH = `<li>His <b>first-half yards alone</b> were already above that game's line.</li>`;
+  const CUP_ADOT = { WR: 12.27, TE: 6.97 }, CUP_WOPR = { WR: 0.516, TE: 0.348 }; // Catch ↑+ cut-offs (frozen 2026-12-01)
   const LY_IDS = new Set(["sy25", "synl", "syc40", "syl45", "syypc", "fhr30", "fhnl", "bl200", "nlu20"]);
   // QBRu (Michael 2026-11-20): QB-R1, QB-R2 and QB-R4 combined into one tile with a 3-way toggle (same pattern as the old QB-R4 25+/40+).
   // Modes are numbered so the toggle (data-sgopt) stays numeric: 1 = 25+ (old QB-R4 at 25), 2 = avg 25 (old QB-R1), 3 = +5 (old QB-R2 at +5).
@@ -65,6 +66,8 @@
       ["nqb", 44, "NQB", ["nqb2", "nqb1"], ["Start 1–2", "Start 1"], "Starting QB with few starts", "New QB", null, "ind"],
       // WX tile (Michael 2026-11-28): replaces WX1 on the page. Two toggles, each its own signal and record; a player in a game with both shows under both.
       ["wx", 36, "WX", ["wx18", "wxr3"], ["Wind 18+", "Rain 0.3+"], "Outdoor game with strong wind or heavy rain", "WX", null, "ind"],
+      // Catch ↑+ (Michael 2026-12-01): Catch ↑ narrowed to downfield (aDOT) or high-share (WOPR) receivers. Each toggle is its own signal and record. Forward from Wk 13.
+      ["cup", 47, "Rec ↑+", ["cuadot", "cuwopr"], ["aDOT", "WOPR"], "Catches line raised for a downfield or high-share receiver", "Catch ↑+", null, "ind"],
     ].map(([id, n, label, mem, lbl, what, tile, lblT, pg, spr]) => ({
       id, n, side: "under", label, tile, page: pg || undefined, spread: !!spr, optTile: (v) => (lblT || lbl)[v - 1], opts: mem.map((_, i) => i + 1), optFmt: (v) => lbl[v - 1], members: Object.fromEntries(mem.map((m, i) => [i + 1, m])), cm: id === "cm1",
       short: () => memTab(id).short(), title: `${what} (${lbl.join(" / ")})`, why: "", desc: () => memTab(id).desc(),
@@ -177,6 +180,14 @@
     { id: "wxr3", hid: true, n: 36, page: "ind", side: "under", label: "WX-R0.3", short: () => "Outdoor game, 0.3+ in of rain (WR/TE)",
       title: "Outdoor game, 0.3+ in of rain → WR/TE receptions or rec yds Under", why: "Heavy rain can hold down the passing game.",
       desc: () => `Under on a WR's or TE's <b>receptions</b> or <b>receiving yards</b> when an <b>outdoor</b> game has <b>0.3+ inches of rain</b> over its first 4 hours.${WX_HOW}<div class="sg-sub">Based on only 4 games so far.</div>` },
+    // ---- Catch ↑+ members (2026-12-01, claude/receiving-metric-scan-2026-12-01.md). Catch ↑ (rrwt) plus a season-to-date receiving metric in his position's top third.
+    // Season = this season's games before this one with an nflverse stat line (row.wopr set), 3+ games. Cut-offs = top third of 2025 + 2026 wk 1-8 receptions props, by position. ----
+    { id: "cuadot", hid: true, n: 47, page: "ind", side: "under", label: "CU-aDOT", short: () => "Catches line raised for a downfield receiver (season aDOT top third)",
+      title: "Catches line raised, high season aDOT → WR/TE receptions Under", why: "Receivers who are targeted far downfield catch a smaller share of their targets, so a raised catches line may overshoot.",
+      desc: () => `Bet a WR's or TE's <b>receptions Under</b> when both are true:<ul class="sg-ul"><li>This week's receptions line is <b>higher</b> than his receptions line in his <b>previous game played</b> (the Catch ↑ rule).</li><li>His <b>aDOT this season</b> (air yards ÷ targets, games before this one, 3+ games and 10+ targets) is <b>${CUP_ADOT.WR}+ for a WR</b> or <b>${CUP_ADOT.TE}+ for a TE</b>.</li></ul>${CUPWHERE}` },
+    { id: "cuwopr", hid: true, n: 48, page: "ind", side: "under", label: "CU-WOPR", short: () => "Catches line raised for a high-share receiver (season WOPR top third)",
+      title: "Catches line raised, high season WOPR → WR/TE receptions Under", why: "A receiver already getting a big share of targets and air yards has less room to grow, so a raised catches line may overshoot.",
+      desc: () => `Bet a WR's or TE's <b>receptions Under</b> when both are true:<ul class="sg-ul"><li>This week's receptions line is <b>higher</b> than his receptions line in his <b>previous game played</b> (the Catch ↑ rule).</li><li>His <b>WOPR this season</b> (nflverse: 1.5 × target share + 0.7 × air-yards share, averaged over games before this one, 3+ games) is <b>${CUP_WOPR.WR}+ for a WR</b> or <b>${CUP_WOPR.TE}+ for a TE</b>.</li></ul>${CUPWHERE}` },
     // ---- Pooled-split indicators (2026-11-24, Michael): found in the all-player situational-splits study on 2024 + 2025 + 2026 wk 1-11 props.
     // Picked after seeing all three seasons, so none of them is a clean out-of-sample test; tracked forward from the day they were added. Definitions are frozen. ----
     { id: "gr1", n: 39, page: "ind", side: "under", label: "GR1", short: () => "Rushing Under on a natural grass field",
@@ -197,7 +208,7 @@
       desc: () => `Bet a WR's, TE's or RB's <b>receptions Under</b> when the <b>Under price is between −130 and −149</b> (both ends included).<ul class="sg-ul"><li>The price is the Under price on the line being scored (the graded pre-game line, about 3 hours before kickoff). Until that line is captured, the list uses the latest price showing, so a player can join or leave the list when the price moves across the band.</li><li>No line-move, game or player-type condition. The odds are the only trigger.</li></ul><div class="sg-sub"><b>Where it comes from:</b> a price-bucket split of every receptions prop on 2025 and 2026 weeks 1 to 11 (no 2024 receptions lines exist). The band was chosen <b>after</b> seeing that split, so those weeks are discovery, not a clean test. The neighbors in the same replay: Unders priced −115 to −129 returned about +3.5% and −150 to −164 about −1.7%, so the edge is not smooth across prices and part of it is probably noise. <b>Break-even:</b> 56.5% at −130 up to 59.8% at −149. <b>By position (also seen after the fact):</b> WR did the work (+13.6%), TE about +1.6% and RB about −0.5%. <b>Overlap:</b> a bet can also be a Rec Up, SP2 or WX1 bet.</div>` },
   ];
   const WX_HOW = `<div class="sg-sub">Checked about 20 minutes before kickoff. Before that, players show as Projected and don\'t count.</div>`;
-  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1, wx: 1, tr: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
+  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1, wx: 1, tr: 1, cup: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
   // Rules 1–3 for everyone; 4–8 only for people signed in to a Stix account (Google), Michael 2026-10-29.
   // Front-end gate only: the data behind every rule is in data.json, which anyone can download.
   const FREE_RULES = 3;
@@ -510,6 +521,11 @@
         const x = wxVal(tab, c.r), nm2 = tab === "wx18" ? "wind" : "rain";
         cells = [`<b>${num(line)}</b>`, x ? `${wxTxt(tab, x.v)}${x.proj ? ' <span class="muted">proj.</span>' : ""}` : "—"];
         note = !x ? "" : x.proj ? `Projected: forecast ${nm2} ${wxTxt(tab, x.v)}. Locks in or drops at the reading ~20 min before kickoff; only a locked player is scored.` : `Locked: ${nm2} ${wxTxt(tab, x.v)} (~20 min before kickoff)`;
+      } else if (ind && (tab === "cuadot" || tab === "cuwopr")) {
+        const lpl = lastPlayedLine(c.played, c.mid), sr = seasonRecv(c.played);
+        const mv = sr ? (tab === "cuadot" ? `aDOT ${num(sr.adot, 1)}` : `WOPR ${sr.wopr.toFixed(2)}`) : "—";
+        cells = [`${num(lpl)} → <b>${num(line)}</b> <b>${signed(line - lpl)}</b>`, mv];
+        note = sr ? `Season (${sr.n} games before this one): aDOT ${num(sr.adot, 1)} · WOPR ${sr.wopr.toFixed(2)} · ${num(sr.tgt, 0)} targets` : "";
       } else if (ind && tab === "rp1") {
         cells = [`<b>${num(line)}</b>`, `Under ${odds(c.cur.up)}`];
         note = `Under priced ${odds(c.cur.up)} (${c.cur.label})`;
@@ -544,7 +560,7 @@
     sp1: ["Line", "Spread"], sp2: ["Line", "Spread"], sp3: ["Line", "Spread"], sp4: ["Line", "Spread"], sp5: ["Line", "Spread"],
     sy25: ["Line (last game → now)", "Last game"], synl: ["Line (last game → now)", "Last game"], syc40: ["Line (last game → now)", "Last game"], syl45: ["Line (last game → now)", "Last game"], syypc: ["Line (last game → now)", "Last game"],
     fhr30: ["Line (last game → now)", "Last game"], fhnl: ["Line (last game → now)", "Last game"], bl200: ["Line (last game → now)", "Last game"], nlu20: ["Line (last game → now)", "Last game"],
-    wx1: ["Line", "Wind"], wx18: ["Line", "Wind"], wxr3: ["Line", "Rain"], gr1: ["Line", "Stadium"], gr1d: ["Line", "Stadium"], sp6: ["Line", "Spread"], rrwt: ["Line (last game → now)", "Last game"], rp1: ["Line", "Under price"],
+    wx1: ["Line", "Wind"], wx18: ["Line", "Wind"], wxr3: ["Line", "Rain"], gr1: ["Line", "Stadium"], gr1d: ["Line", "Stadium"], sp6: ["Line", "Spread"], rrwt: ["Line (last game → now)", "Last game"], cuadot: ["Line (last game → now)", "Season aDOT"], cuwopr: ["Line (last game → now)", "Season WOPR"], rp1: ["Line", "Under price"],
   };
   const sideChip = (t) => `<span class="chip rl-side ${t.side}">${t.side === "model" ? "Over / Under" : `Bet ${t.side === "over" ? "Over" : "Under"}`}</span>`;
   // Season record for original leads 1–8: every graded week so far (weeks 1 through the latest week with a final game),
@@ -844,6 +860,11 @@
   const NQB_FOUND = "Found as a side finding of the QB-quality study on all three seasons, so no season is a clean out-of-sample test. Several cuts of the idea were tried and these are the better-looking ones. Both intervals include zero.";
   STUDY.nqb2 = { rec: "416–300", roi: 8.6, lo: -2.3, hi: 17.9, yr: [16.6, 7.2, 4.4], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · WR + TE receiving yards + receptions (2024 yards only)", found: NQB_FOUND };
   STUDY.nqb1 = { rec: "166–104", roi: 14.0, lo: -4.5, hi: 29.4, yr: [24.9, 19.2, 0.5], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · WR + TE receiving yards + receptions (2024 yards only)", found: NQB_FOUND };
+  // Catch ↑+ replay (2026-12-01, claude/receiving-metric-scan-2026-12-01.md): WR + TE receptions Under, line above his line at his previous game, season metric in his position's top third
+  // (cut-offs set on 2025 + 2026 wk 1-8). DraftKings main line (FanDuel fallback), 1 unit at the saved Under price, pushes 0, week-cluster 95% interval (4,000 resamples of weeks).
+  const CUP_FOUND = "Picked from the 2026-12-01 receiving-metric scan after seeing 2026 weeks 9 to 12, so no season is a clean test. In weeks 9 to 12 it went {f} while the rest of Catch ↑ went {r}.";
+  STUDY.cuadot = { rec: "83–31", roi: 29.5, lo: 14.7, hi: 43.2, yr: [24.4, 45.2], yrl: ["2025", "2026 wk 1–8"], win: "2025 + 2026 wk 1–8 · WR + TE receptions · no 2024 receptions lines", found: CUP_FOUND.replace("{f}", "20–9 (+19.4%)").replace("{r}", "+9.1%") };
+  STUDY.cuwopr = { rec: "103–46", roi: 21.4, lo: 9.0, hi: 36.0, yr: [21.6, 20.9], yrl: ["2025", "2026 wk 1–8"], win: "2025 + 2026 wk 1–8 · WR + TE receptions · no 2024 receptions lines", found: CUP_FOUND.replace("{f}", "25–9 (+27.2%)").replace("{r}", "+6.7%") };
   STUDY.rrwt = { rec: "405–233", roi: 10.8, lo: 4.8, hi: 16.7, yr: [9.4, 12.5], yrl: ["2025", "2026"], win: "2025 + 2026 wk 1–11 · WR + TE receptions · no 2024 receptions lines", found: "Found on these same two seasons, and the WR + TE cut was chosen after seeing them, so neither season is a clean test." };
   // GR1-D replay (2026-11-27): the GR1 universe (QB + RB rushing yards, grass, neutral sites left out) with his team an underdog (nflverse spread_line, pick'em left out), same source,
   // price rule and week-cluster interval (20,000 resamples) as GR1, 2024 + 2025 + 2026 wk 1-11 (the window before the 2026-11-27 freeze). Underdog filter chosen after seeing the results.
@@ -978,6 +999,8 @@
     gr1d: { bet: "Under · rushing · QB RB", g: () => [{ i: "field", c: "gr", l: "Natural grass field", s: "Game is played on a grass field, home or away (neutral-site games left out)" }, { i: "sdogany", c: "gr", l: "Team an underdog", s: "Opponent favored by more than 0 (pick'em never fires)" }] },
     rp1: { bet: "Under · receptions · WR TE RB", g: () => [{ i: "rprice", c: "pu", l: "Under priced −130 to −149", s: "Under price on this line, both ends included" }] },
     rrwt: { bet: "Under · receptions · WR TE", g: () => [{ i: "up", c: "pu", l: "Catches line raised", s: "Higher than his receptions line at his previous game played" }] },
+    cuadot: { bet: "Under · receptions · WR TE", g: () => [{ i: "up", c: "pu", l: "Catches line raised", s: "Higher than his receptions line at his previous game played" }, { i: "rise", c: "bl", l: "Downfield receiver", s: `Season aDOT ${CUP_ADOT.WR}+ (WR) or ${CUP_ADOT.TE}+ (TE)` }] },
+    cuwopr: { bet: "Under · receptions · WR TE", g: () => [{ i: "up", c: "pu", l: "Catches line raised", s: "Higher than his receptions line at his previous game played" }, { i: "rise", c: "bl", l: "High-share receiver", s: `Season WOPR ${CUP_WOPR.WR}+ (WR) or ${CUP_WOPR.TE}+ (TE)` }] },
     sp6: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "sdog65", c: "gr", l: "Team underdog by 6.5+", s: "Opponent favored by 6.5 or more" }] },
     wx18: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadiums only" }, { i: "wind", c: "am", t: "18+", tp: "br", l: "Wind 18+ mph", s: "Checked 20 min before kickoff" }] },
     wxr3: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadiums only" }, { i: "rain", c: "bl", t: "0.3+", tp: "br", l: "Rain 0.3+ in", s: "First 4 hours of the game, checked 20 min before kickoff" }] },
@@ -989,7 +1012,7 @@
   const POS_ORDER = {
     sy25: ["TE", "RB", "WR"], synl: ["WR", "TE", "RB"], syc40: ["TE", "RB", "WR"], syl45: ["TE", "WR", "RB"], syypc: ["WR", "TE", "RB"], fhr30: ["RB", "TE", "WR"], fhnl: ["WR", "TE", "RB"],
     bl200: ["TE", "WR", "RB"], nlu20: ["RB", "TE", "WR"],
-    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], tr3r: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], rp1: ["WR", "TE", "RB"], wx18: ["TE", "WR"], wxr3: ["WR", "TE"],
+    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], tr3r: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], cuadot: ["TE", "WR"], cuwopr: ["WR", "TE"], rp1: ["WR", "TE", "RB"], wx18: ["TE", "WR"], wxr3: ["WR", "TE"],
   };
   function betText(id, sg) {
     const rest = sg.bet.slice(sg.bet.indexOf(" ") + 1), po = POS_ORDER[id];
@@ -1044,7 +1067,7 @@
     return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
-  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
+  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑+", ["High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
   const popLabel = (t) => { const e = t && POPN[t.id]; if (!e) return null; const v = RL.opt[t.id], o = e[1] ? (Array.isArray(e[1]) ? e[1][v - 1] : e[1][v]) : null; return o ? `${e[0]} · ${o}` : e[0]; };
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
@@ -1129,7 +1152,7 @@
   // "Since freeze" view (Michael 2026-11-27): swipe right on the Signals heading to switch every tile to the record counted from the week each signal was frozen.
   // Display only: no rule, list, score or stored data changes, and the tile order does not move. A freeze week is the first week whose bets are forward;
   // FWD_WK is from claude/frozen-signal-register.md and the CHANGELOG (Wk 10 is a transition week, left out). tr3 (merged Thu 2026-11-26) starts Wk 13 to be safe.
-  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, tr3r: 13, rrwt: 13, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
+  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, tr3r: 13, rrwt: 13, cuadot: 13, cuwopr: 13, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
   const fwdId = (t) => (t.members ? t.members[RL.opt[t.id]] : t.id);
   const fwdWk = (t) => FWD_WK[fwdId(t)] ?? FWD_WK0;
   // Michael 2026-11-28: Week 12 Sunday/Monday games count as forward for the signals frozen during Week 12 (GR1-D, NQB). Week 12 Thursday/Friday games stay out.
@@ -1241,6 +1264,7 @@
   const IND_GROUPS = [
     ["Spread-based · timing unverified", "The spread is nflverse's closing-type number, which may differ from the one posted 3 hours before kickoff.", ["sp3", "sp6", "gr1d", "sp5"]],
     ["Found on all three seasons · no clean test", "Picked after seeing 2024, 2025 and 2026 (Price 130-149 has only 2025 and 2026, and New QB's 2024 is receiving yards only: there are no 2024 receptions lines), so no season is a held-out test. Forward records only.", ["gr1", "wx", "rp1", "nqb"]],
+    ["Receiving-metric scan · picked after seeing weeks 9–12", "Catch ↑ narrowed by a season receiving metric. Cut-offs set on 2025 and 2026 weeks 1 to 8; the two versions were picked after seeing weeks 9 to 12. Forward from Week 13.", ["cup"]],
     ["Fading", "Much smaller on the 2024 hold-out than when found (L9 +4.5%, S03 −1%).", ["l9", "s03"]],
     ["Did not hold up on 2024", "Negative on 2024, the season held out when these were found. Definitions stay frozen and forward logging continues.", ["gs", "qbch", "fh", "bl200", "nlu20", "sy25", "synl"], "fold"], // "fold": starts closed, opened with its header button (Michael 2026-11-27)
   ];
@@ -1672,6 +1696,13 @@
   }
   // Average of his saved lines (same market) in the games before his last 3 played (TR-UP3-R); null if none of those games has a line.
   const trBaseLine = (tr, mid) => { const v = tr.baseRows.map((x) => (x.m && x.m[mid] && x.m[mid].lstat === "ok" && x.m[mid].line != null ? x.m[mid].line : null)).filter((y) => y != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  // Catch ↑+: this season's games before this one with an nflverse stat line (row.wopr set). aDOT needs 10+ targets; null under 3 games.
+  function seasonRecv(played) {
+    const g = played.filter((x) => x.wopr != null);
+    if (g.length < 3) return null;
+    const tgt = g.reduce((a, x) => a + (x.tgt || 0), 0), ay = g.reduce((a, x) => a + (x.ay || 0), 0);
+    return { n: g.length, tgt, adot: tgt >= 10 ? ay / tgt : null, wopr: g.reduce((a, x) => a + x.wopr, 0) / g.length };
+  }
   const lastPlayedLine = (played, mid) => { const g = played.length ? played[played.length - 1] : null, x = g && g.m ? g.m[mid] : null; return x && x.lstat === "ok" && x.line != null ? x.line : null; };
   function ruleHits(r, mid, m, p, past, played, prev) {
     const pm = prev && prev.m ? prev.m[mid] : null;
@@ -1706,7 +1737,12 @@
     }
     // RR (Catches Raised): WR/TE receptions Under when this week's line is higher than his line at his previous game PLAYED.
     const lpl = lastPlayedLine(played, mid);
-    if ((p.pos === "WR" || p.pos === "TE") && mid === "rec" && lpl != null && line > lpl) hits.push("rrwt");
+    if ((p.pos === "WR" || p.pos === "TE") && mid === "rec" && lpl != null && line > lpl) {
+      hits.push("rrwt");
+      const sr = seasonRecv(played); // Catch ↑+ (2026-12-01): same bet, season metric in his position's top third
+      if (sr && sr.adot != null && sr.adot >= CUP_ADOT[p.pos]) hits.push("cuadot");
+      if (sr && sr.wopr >= CUP_WOPR[p.pos]) hits.push("cuwopr");
+    }
     // RP1: receptions Under when the Under price is -130 to -149 (graded: the saved pre-game Under price; upcoming: the price showing).
     if (["WR", "TE", "RB"].includes(p.pos) && mid === "rec" && m.up != null && m.up <= -130 && m.up >= -149) hits.push("rp1");
     const fb = favBy(r);
