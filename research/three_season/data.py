@@ -41,7 +41,7 @@ def main():
                 "season": int(r["season"]), "wk": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
                 "hs": int(r["home_score"]), "as": int(r["away_score"]), "spread": fl(r["spread_line"]),
                 "total": fl(r["total_line"]), "roof": r["roof"], "temp": fl(r["temp"]), "wind": fl(r["wind"]),
-                "gameday": r["gameday"], "weekday": r["weekday"], "gametime": r["gametime"],
+                "gameday": r["gameday"], "weekday": r["weekday"], "gametime": r["gametime"], "loc": r.get("location", ""),
                 "div": r["div_game"] == "1", "home_rest": fl(r["home_rest"]), "away_rest": fl(r["away_rest"])}
     # ---- props ----
     props = []
@@ -125,6 +125,8 @@ def main():
             e["st"] = True
             e["tshare"] = 100 * (fl(r["target_share"]) or 0) if r["target_share"] != "" else 0.0
             e["tgt"] = fl(r["targets"]) or 0
+            e["ay"] = fl(r.get("receiving_air_yards")) or 0.0           # added 2026-12-02 (CU-aDOT)
+            e["wopr"] = fl(r.get("wopr"))                                 # added 2026-12-02 (CU-WOPR); None when nflverse has none
             for mid, c in COL.items():
                 e["act"][mid] = fl(r[c]) or 0.0
     for (s, pid), weeks in tl.items():
@@ -140,6 +142,13 @@ def main():
     for (s, w, pfr), v in snaps.items():
         if s == 2023 and pfr in pfr2g and v[1] > 0:
             snap23[pfr2g[pfr]].append((w, v[2], v[0]))
+    # ---- QB starts per season from the nflverse game file (added 2026-12-02 for NQB): (season, gsis) -> [weeks started], all REG games with a score ----
+    qbstarts = defaultdict(list)
+    for r in rd(CACHE / "games.csv"):
+        if r["game_type"] == "REG" and r["home_score"] != "" and r["season"] in ("2023", "2024", "2025", "2026"):
+            for k in ("home_qb_id", "away_qb_id"):
+                if r.get(k):
+                    qbstarts[(int(r["season"]), r[k])].append(int(r["week"]))
     # ---- play-by-play ----
     s7, states, rdet, q1, tr13 = {}, {}, {}, {}, {}
     for s in (2024, 2025, 2026):
@@ -204,7 +213,7 @@ def main():
             if pid and y is not None and p.get("play_type") == "pass" and fl(p.get("sack")) != 1:
                 seed[pid][0] += 1; seed[pid][1] += y
     pickle.dump({"seed": dict(seed), "games": games, "props": props, "tl": dict(tl), "snap23": dict(snap23), "s7": s7, "states": states,
-                 "rdet": rdet, "q1": q1}, open(OUT, "wb"))
+                 "rdet": rdet, "q1": q1, "qbstarts": dict(qbstarts)}, open(OUT, "wb"))
     import collections
     print(len(games), "games;", len(props), "props", collections.Counter((p["season"], p["mid"]) for p in props))
     print("DIAG props by season/week-range:", sorted(collections.Counter((p["season"], p["res"]) for p in props).items()))

@@ -11,6 +11,11 @@ from collections import defaultdict
 import numpy as np
 
 MKTS = ("pass_yds", "rush_yds", "rec", "rec_yds")
+# GR1 / GR1-D surface: set by the HOME team's stadium, same list as the frozen rule (site/research.js TURF26); neutral-site games never fire.
+TURF26 = {"ATL", "CAR", "CIN", "DAL", "DET", "HOU", "IND", "LAC", "LA", "LAR", "MIN", "NE", "NO", "NYG", "NYJ", "SEA", "TEN"}
+# Catch Up+ cut-offs (frozen 2026-12-01): top third of 2025 + 2026 wk 1-8 receptions props by position. They were fit on part of the data scored here.
+CUP_ADOT = {"WR": 12.27, "TE": 6.97}
+CUP_WOPR = {"WR": 0.516, "TE": 0.348}
 
 
 def nanmean(xs):
@@ -172,6 +177,18 @@ def build(path="/tmp/three_season.pkl"):
         for pid, e in rbyg.get(gid, {}).items():
             cum[pid][0] += e["rc"]; cum[pid][1] += e["ry"]
     # team prior-game pass-rate states (SC3)
+    # ---- added 2026-12-02: QB starts (NQB). Current-season starts use the 1st-quarter QB (as the frozen rule does), else the game file's starter ----
+    qbstarts = d.get("qbstarts", {})
+    file_start = {}
+    for (s_, pid_), wl in qbstarts.items():
+        for w_ in wl:
+            file_start[(s_, w_, pid_)] = True
+    startwks = defaultdict(list)     # (season, qb) -> weeks he started
+    for gid_, g_ in games.items():
+        for team_ in (g_["home"], g_["away"]):
+            st_ = q1qb(gid_, team_)
+            if st_:
+                startwks[(g_["season"], st_)].append(g_["wk"])
     # ---- columns ----
     cols = defaultdict(list)
     keep = []
@@ -273,6 +290,42 @@ def build(path="/tmp/three_season.pkl"):
         c["cm_recn"].append(cmx.get("rec_n", 0) if cmx else 0)
         c["cm_isqb"].append(bool(cmx and cmx["qpid"] == pid))
         c["oppq"].append(oppq.get((s, opp, wk, (p["pos"], mid)), ""))
+        # ---- added 2026-12-02 (definitions copied from site/research.js; same inputs, nothing here changes an existing column) ----
+        c["neutral"].append(g.get("loc") == "Neutral")
+        c["grass"].append(g.get("loc") != "Neutral" and g["home"] not in TURF26)
+        gg = [e for e in played if (e.get("offsnaps") or 0) > 0 and e.get("tgt") is not None]    # TR-UP3: targets per offensive snap, last 3 vs earlier games this season
+        trz, trbl = np.nan, np.nan
+        if len(gg) >= 5:
+            rec3, base = gg[-3:], gg[:-3]
+            rs, ro = sum(e["offsnaps"] for e in rec3), sum(e["tgt"] for e in rec3)
+            bs, bo = sum(e["offsnaps"] for e in base), sum(e["tgt"] for e in base)
+            if bs > 0 and rs / 3 >= 15:
+                br = bo / bs
+                v = br * (1 - br) * rs
+                if v > 0:
+                    trz = (ro - br * rs) / (v ** 0.5)
+                bl = [P[(s, pid, e["wk"], mid)]["line"] for e in base if (s, pid, e["wk"], mid) in P]
+                trbl = sum(bl) / len(bl) if bl else np.nan
+        c["tr_z"].append(trz); c["tr_baseline"].append(trbl)
+        sr = [e for e in played if e.get("wopr") is not None]                                     # Catch Up+: season aDOT / WOPR before this game
+        sadot, swopr = np.nan, np.nan
+        if len(sr) >= 3:
+            tg, ay = sum(e.get("tgt") or 0 for e in sr), sum(e.get("ay") or 0.0 for e in sr)
+            sadot = ay / tg if tg >= 10 else np.nan
+            swopr = sum(e["wopr"] for e in sr) / len(sr)
+        c["s_adot"].append(sadot); c["s_wopr"].append(swopr)
+        cq = None                                                                                  # NQB: this game's QB, his earlier starts this season, starts last season
+        lined = qbline.get((p["gid"], team, "pass_yds"))
+        if lined:
+            q1s = [x for x in lined if slot.get((s, x[1], wk)) == "QB1"]
+            cq = (q1s[0] if q1s else max(lined))[1]
+        else:
+            cq = q1qb(p["gid"], team)
+        if cq:
+            c["nqb_cur"].append(float(sum(1 for w_ in startwks.get((s, cq), []) if w_ < wk)))
+            c["nqb_prev"].append(float(len(qbstarts.get((s - 1, cq), []))))
+        else:
+            c["nqb_cur"].append(np.nan); c["nqb_prev"].append(np.nan)
         keep.append(p)
     out = {}
     for k, v in cols.items():
