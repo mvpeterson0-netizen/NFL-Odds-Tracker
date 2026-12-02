@@ -6,7 +6,8 @@ Display data only. Standard library only. Run by hand when the research ledger o
     python3 tools/signal_tests_build.py
 
 Inputs
-  research/three_season/out/ledger.csv   2026-11-22 research run (three seasons, week-clustered bootstrap, q-values, held-out, seasons, price shading)
+  research/three_season/out/ledger_latest.csv  weekly refresh if present (see ledger_latest_meta.json), else ledger.csv = the 2026-11-22 run
+                                         (three seasons, week-clustered bootstrap, q-values, held-out, seasons, price shading)
   site/data/ledger.json                  only to list the rule ids and freeze times (the page computes the forward test live from it)
   the tables below                       hand-entered from project docs, each labelled with its source doc. NOT recomputed here.
 
@@ -18,7 +19,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSV = ROOT / "research/three_season/out/ledger.csv"
+OUTDIR = ROOT / "research/three_season/out"
+LATEST = OUTDIR / "ledger_latest.csv"          # weekly refresh (research-refresh workflow); preferred when present
+CSV = LATEST if LATEST.exists() else OUTDIR / "ledger.csv"   # else the committed 2026-11-22 run
 LEDGER = ROOT / "site/data/ledger.json"
 OUT = ROOT / "site/data/signal_tests.json"
 
@@ -87,7 +90,12 @@ def rec_n(rec):
 def main():
     led = json.loads(LEDGER.read_text())
     rows = {r["id"]: r for r in csv.DictReader(open(CSV))}
-    out = {"built": "2026-12-01", "source_run": "the 2026-11-22 research run (three seasons, weeks through 2026 wk 11)",
+    if CSV == LATEST and (OUTDIR / "ledger_latest_meta.json").exists():
+        m = json.loads((OUTDIR / "ledger_latest_meta.json").read_text())
+        built, run = m["run_date"], f"the {m['run_date']} research refresh (three seasons, 2026 weeks 1 to {m['through_wk26']})"
+    else:
+        built, run = "2026-12-01", "the 2026-11-22 research run (three seasons, weeks through 2026 wk 11)"
+    out = {"built": built, "source_run": run, "refreshed": CSV == LATEST,
            "reality_src": REALITY_SRC, "n_ledger_rules": len(rows), "rules": {}}
     for r in led["rules"]:
         rid = r["id"]

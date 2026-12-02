@@ -1,23 +1,28 @@
 name: research-refresh
 
-# PR2a (2026-12-02). Manual only. Re-runs research/three_season on current data and checks it against the committed
-# 2026-11-22 ledger. Writes nothing to the repo: results are in the job summary and the "research-refresh" artifact.
-# A weekly schedule and committing the refreshed ledger come in PR2b, after this run reproduces the 11-22 numbers.
+# Re-runs research/three_season on current data (seed 0, the setting the 2026-11-22 run used) and rebuilds the data behind
+# the Signal tests page. Weekly (Tuesday 12:07 UTC = 6:07 am Central in winter, 7:07 in daylight saving; GitHub cron is UTC only) and manual.
+#
+# Normal run: writes research/three_season/out/ledger_latest.csv + ledger_latest_meta.json and site/data/signal_tests.json, commits them.
+# Validation run (data_refs set): re-runs against older site/data/data.json copies and only reports; commits nothing.
+# History: PR2a (2026-12-02) added the manual run; PR2b added the schedule, the commit and the page link.
 
 on:
+  schedule:
+    - cron: "7 12 * * 2"
   workflow_dispatch:
     inputs:
       max_wk26:
-        description: "Stop 2026 at this week. 11 reproduces the 2026-11-22 run; 0 = all graded weeks"
+        description: "Stop 2026 at this week (0 = all graded weeks). 11 is what the 2026-11-22 run covered"
         type: string
-        default: "11"
+        default: "0"
       data_refs:
-        description: "Optional: comma-separated commit SHAs of site/data/data.json to re-run seed 0 against (to check a past run). Empty = current data, seeds 1 and 0"
+        description: "Optional validation: comma-separated commit SHAs of site/data/data.json to re-run seed 0 against. Commits nothing"
         type: string
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: research-refresh
@@ -26,7 +31,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,26 +39,44 @@ jobs:
           python-version: "3.12"
       - name: Install numpy
         run: pip install -q numpy
-      - name: Run research against older data.json copies (seed 0)
+      - name: Validation run against older data.json copies (seed 0, commits nothing)
         if: inputs.data_refs != ''
         run: |
           for ref in $(echo "${{ inputs.data_refs }}" | tr ',' ' '); do
             git fetch -q --depth=1 origin "$ref"
             git show FETCH_HEAD:site/data/data.json > "/tmp/data_${ref:0:10}.json"
-            python -m research.three_season.refresh --seed 0 --max-wk26 "${{ inputs.max_wk26 }}" --datajson "/tmp/data_${ref:0:10}.json" --out /tmp/refresh_out
+            python -m research.three_season.refresh --seed 0 --max-wk26 "${{ inputs.max_wk26 || '0' }}" --datajson "/tmp/data_${ref:0:10}.json" --out /tmp/refresh_out
           done
-      - name: Run research with career-catch seed 1 (2022-23 play-by-play)
+      - name: Sync latest main before generating data
         if: inputs.data_refs == ''
-        run: python -m research.three_season.refresh --seed 1 --max-wk26 "${{ inputs.max_wk26 }}" --out /tmp/refresh_out
-      - name: Run research with seed 0 (since 2024 only)
+        run: git pull --ff-only origin main
+      - name: Re-run the research (seed 0)
         if: inputs.data_refs == ''
-        run: python -m research.three_season.refresh --seed 0 --max-wk26 "${{ inputs.max_wk26 }}" --out /tmp/refresh_out
+        run: python -m research.three_season.refresh --seed 0 --max-wk26 "${{ inputs.max_wk26 || '0' }}" --latest --out research/three_season/out
+      - name: Rebuild Signal tests data
+        if: inputs.data_refs == ''
+        run: python tools/signal_tests_build.py
       - name: Summary
         if: always()
         run: |
-          for f in /tmp/refresh_out/refresh_check_*.md; do cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+          for f in research/three_season/out/refresh_check_*.md /tmp/refresh_out/refresh_check_*.md; do [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"; done; true
+      - name: Commit refreshed files
+        if: inputs.data_refs == ''
+        run: |
+          git config user.name "prop-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/three_season/out/ledger_latest.csv research/three_season/out/ledger_latest_meta.json site/data/signal_tests.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "data: research refresh $(date -u +%Y-%m-%d) (Signal tests historical tests)"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "push failed after 3 tries" >&2; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: research-refresh
-          path: /tmp/refresh_out
+          path: |
+            /tmp/refresh_out
+            research/three_season/out/ledger_latest*
