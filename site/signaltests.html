@@ -85,7 +85,7 @@ table.kv td:first-child{color:var(--mute);width:48%}
 <details class="how" open><summary>How each test is graded</summary>
 <table><thead><tr><th>Test</th><th>What it asks</th><th>Pass line</th><th>Where the number comes from</th></tr></thead><tbody id="htab"></tbody></table>
 <p id="n80"></p>
-<p>Historical tests are a snapshot of the 2026-11-22 research run (three seasons, weeks through 2026 wk 11) plus the 2026-11-27 disproof docs; they do not refresh. The forward test is the only one that updates itself, from the Frozen rules data.</p>
+<p id="histnote">Historical tests come from a research run on three seasons plus the 2026-11-27 disproof docs. The forward test is the only one that updates itself every run, from the Frozen rules data.</p>
 </details>
 <div class="notes" id="notes"></div>
 </div>
@@ -113,7 +113,7 @@ var LAB={pass:'Pass',fail:'Fail',under:'Low power',none:'No data'},ICON={pass:'�
 function pill(s){return '<span class="st '+s+'">'+ICON[s]+LAB[s]+'</span>'}
 /* ---- the ten tests ---- */
 var LIVE='Updates itself: recalculated from the Frozen rules data every time games are graded.';
-var SNAP='Snapshot: built from the 2026-11-22 research run (weeks through 2026 wk 11) and the 11-27 disproof docs. It does not change when new games finish until that run is repeated.';
+var SNAP='Historical tests are re-run weekly (Tuesdays) from the research code; between runs they do not change when new games finish.';
 var TESTS=[
  {id:'g1',grp:'Gates',name:'Inputs known before the bet',short:'Pregame inputs',live:false,ask:'Could every input have been known before the bet was placed (historical data)?',pass:'Audit found no post-game or non-timestamped inputs. Fail where a doc found one.',src:'Leakage audit in the 11-27 disproof docs (hand-entered, not re-audited).'},
  {id:'g2',grp:'Gates',name:'Frozen before the forward data',short:'Frozen first',live:true,ask:'Was the rule written down before the bets that test it?',pass:'A freeze time is recorded.',src:'Freeze time from the Frozen rules data.'},
@@ -257,7 +257,7 @@ function init(L,T){
    var c=h.roi-h.roi_m10;return sec('This rule\'s numbers',kv([['ROI at posted prices',pc(h.roi)],['ROI at 10 cents worse',pc(h.roi_m10)],['Cost of the worse price',c.toFixed(1)+' points'],['95% interval, posted prices',pc(h.lo)+' to '+pc(h.hi)],['95% interval after the cost',pc(h.lo-c)+' to '+pc(h.hi-c)]]))+sec('Why '+LAB[r.g.b2.s],'<p>'+esc(r.g.b2.why)+'</p>')+'<p class="mute">'+esc(SNAP)+'</p>'},
   b3:function(r){var t=T.rules[r.id]||{};if(t.manual&&t.manual.b3)return '<p>'+esc(t.manual.b3.val)+'</p><p>'+esc(t.manual.b3.why)+'</p>';return sec('Status','<p>'+esc(r.g.b3.why)+'</p>')+(t.hist?'<p>Context only (not a leave-one-out test): the rule\'s bets came from '+t.hist.players+' different players over '+t.hist.wks+' weeks, and '+Math.round(t.hist.pct_wk_pos)+'% of those weeks were in profit.</p>':'')}
  };
- function noHist(r,tid){var t=T.rules[r.id]||{};return sec('Why No data','<p>'+esc(t.missing||'Not in the research ledger.')+'</p><p>The rule is newer than the 2026-11-22 research run (or was changed after it), so the historical tests have nothing to quote. The Forward test still works.</p>')}
+ function noHist(r,tid){var t=T.rules[r.id]||{};return sec('Why No data','<p>'+esc(t.missing||'Not in the research ledger.')+'</p><p>The rule is newer than the research run (or was changed after it), so the historical tests have nothing to quote. The Forward test still works.</p>')}
  function summ(r){var c={pass:0,fail:0,under:0,none:0};COLS.forEach(function(t){c[r.g[t.id].s]++});
   var k={pass:0,fail:0};KEY.forEach(function(id){var s=r.g[id].s;if(s==='pass')k.pass++;if(s==='fail')k.fail++});
   var leak=r.g.g1.s==='fail',lab,cls;
@@ -274,7 +274,7 @@ function init(L,T){
  function showCell(r,tid){var t=TBY[tid],x=r.g[tid];
   openSheet({head:'<h3>'+esc(r.name)+(r.id!==r.name?' <span class="rid">'+esc(r.id)+'</span>':'')+'</h3><div class="mute" style="font-size:.9rem">'+esc(t.name)+'</div><div style="margin-top:6px">'+pill(x.s)+' <b>'+esc(x.val)+'</b></div>',
    body:CEX[tid](r)+'<p><a href="#" data-test="'+tid+'" class="lnk">How this test works for every rule ›</a> &nbsp; <a href="#" data-rule="'+esc(r.id)+'" class="lnk">All tests for this rule ›</a></p>'})}
- function showTest(tid){var t=TBY[tid];openSheet({head:'<h3>'+esc(t.name)+'</h3><div class="mute" style="font-size:.9rem">'+t.grp+' · '+(t.live?'updates itself':'snapshot')+'</div>',body:'<p><b>Asks:</b> '+esc(t.ask)+'</p>'+TEXPL[tid]()})}
+ function showTest(tid){var t=TBY[tid];openSheet({head:'<h3>'+esc(t.name)+'</h3><div class="mute" style="font-size:.9rem">'+t.grp+' · '+(t.live?'updates itself':'weekly refresh')+'</div>',body:'<p><b>Asks:</b> '+esc(t.ask)+'</p>'+TEXPL[tid]()})}
  function showGroup(g){var tt=TESTS.filter(function(t){return t.grp===g});openSheet({head:'<h3>'+g+'</h3><div class="mute" style="font-size:.9rem">'+tt.length+' tests</div>',body:GTXT[g]+sec('The tests in this group','<ul class="gl">'+tt.map(function(t){return '<li><a href="#" data-test="'+t.id+'" class="lnk">'+esc(t.name)+'</a> <span class="mute">- '+esc(t.ask)+'</span></li>'}).join('')+'</ul>')})}
  function showRule(r){var h='<div class="tl">',last='';
   var m=summ(r);h+='<div class="gh">Summary</div><div class="tr" data-summary="1" tabindex="0" role="button"><div class="t">Overall</div><div><span class="st '+m.cls+'">'+esc(m.lab)+'</span></div><div class="w">'+m.c.pass+' pass · '+m.c.fail+' fail · '+m.c.under+' low power · '+m.c.none+' no data. <span class="lnk">How the label is set ›</span></div></div>'+(m.leak?'<div class="tr" data-cell="'+esc(r.id)+'|g1" tabindex="0" role="button"><div class="t">Leak risk</div><div>'+pill('fail')+'</div><div class="v">'+esc(r.g.g1.val)+'</div><div class="w">'+esc(r.g.g1.why)+' <span class="lnk">Explain ›</span></div></div>':'');
@@ -290,7 +290,7 @@ function init(L,T){
  GRPS.forEach(function(g){gh+='<th colspan="'+g[1]+'" class="gs clk" data-grp="'+g[0]+'" tabindex="0" role="button">'+g[0]+' ›</th>'});
  function gstart(i){return i===0||COLS[i].grp!==COLS[i-1].grp}
  COLS.forEach(function(t,i){
-  h2+='<th class="clk '+(gstart(i)?'gs':'')+'" data-test="'+t.id+'" tabindex="0" role="button" style="text-align:center">'+esc(t.short)+'<small class="cnt">'+(t.live?'updates itself':'snapshot')+'</small></th>'});
+  h2+='<th class="clk '+(gstart(i)?'gs':'')+'" data-test="'+t.id+'" tabindex="0" role="button" style="text-align:center">'+esc(t.short)+'<small class="cnt">'+(t.live?'updates itself':'weekly refresh')+'</small></th>'});
  document.querySelector('#t thead').innerHTML=gh+'</tr>'+h2+'</tr>';
  var tb=document.querySelector('#t tbody');
  function drawBody(){tb.innerHTML='';var only=$('flt').value==='fwd';
@@ -310,14 +310,15 @@ function init(L,T){
   if((x=e.target.closest&&e.target.closest('[data-grades]'))){e.preventDefault();return showGrades()}}
  CUR={RBY:RBY,showCell:showCell,route:route,drawBody:drawBody};wire();
  /* explainer + notes */
- $('htab').innerHTML=COLS.map(function(t){return '<tr><td><b>'+esc(t.name)+'</b><br><span class="mute">'+t.grp+' · '+(t.live?'updates itself':'snapshot')+'</span></td><td data-l="Asks">'+esc(t.ask)+'</td><td data-l="Pass line">'+esc(t.pass)+'</td><td class="mute" data-l="Source">'+esc(t.src)+'</td></tr>'}).join('');
+ if($('histnote'))$('histnote').innerHTML='Historical tests are from '+esc(T.source_run)+' plus the 2026-11-27 disproof docs; they are re-run weekly. The forward test is the only one that updates itself every run, from the Frozen rules data.';
+ $('htab').innerHTML=COLS.map(function(t){return '<tr><td><b>'+esc(t.name)+'</b><br><span class="mute">'+t.grp+' · '+(t.live?'updates itself':'weekly refresh')+'</span></td><td data-l="Asks">'+esc(t.ask)+'</td><td data-l="Pass line">'+esc(t.pass)+'</td><td class="mute" data-l="Source">'+esc(t.src)+'</td></tr>'}).join('');
  $('n80').innerHTML='<b>Low power vs Fail.</b> A test that misses its bar is graded Low power when the rule has fewer than <b>'+nf(N80)+'</b> bets, the number needed to see a +10% ROI about 80% of the time (one-sided .05, SD of '+SD.toFixed(3)+' units per bet from every forward bet on the Frozen rules page; computed). At +5% it would be about '+nf(N80b)+'. It is graded Fail with that many bets, or when the result is significantly below break-even (p above .95 with 30+ bets).';
  var nrm=rules.filter(function(r){return T.rules[r.id]&&T.rules[r.id].missing}).map(function(r){return r.id});
- $('notes').innerHTML='<p><b>What updates itself.</b> The Forward test and the Low power bar recalculate every time games are graded (they read the Frozen rules data). The other tests are a snapshot of the 2026-11-22 research run (weeks through 2026 wk 11) plus figures read from the 11-27 disproof docs; they do not change when new games finish until that run is repeated.</p>'
+ $('notes').innerHTML='<p><b>What updates itself.</b> The Forward test and the Low power bar recalculate every time games are graded (they read the Frozen rules data). The other tests are re-run weekly from the research code (currently '+esc(T.source_run)+') plus figures read from the 11-27 disproof docs; they do not change when new games finish until that run is repeated.</p>'
   +'<p><b>Rule-set context (not per rule).</b> Weekly walk-forward with pre-specified rules added +0.6 points over the matched baseline (range -2.0 to +3.4); mining-style selection adds 0 to +2 points (read from disproof-tests-bet-level-2026-11-27, not recomputed). Picking last weeks\' best rules did not carry forward.</p>'
   +'<p><b>Gaps.</b> '+nrm.length+' rules are not in the research ledger and show No data for the historical tests ('+nrm.map(esc).join(', ')+'). The leakage gate is from the audit docs: most history-only rules are marked No data because their code was not audited. Concentration (leave-one-out) is not computed at bet level yet. Closing line value is not included: it needs closing props captured, and that is not verified.</p>'
   +'<p><b>Do not read these as bets.</b> Pass on a historical test does not mean the rule is safe to follow: the thresholds, spreads and weather inputs were often chosen or measured after seeing results.</p>';
- $('sub').textContent='For each frozen rule on the Frozen rules page ('+rules.length+'), which statistical tests it passes and why. Tap any rule, test name, group or result for the arithmetic behind it. Forward results updated '+(L.generated_utc||'').replace('T',' ').replace('Z',' UTC')+' (through week '+L.reportWeek+'); historical tests are a snapshot of '+T.source_run+'.';
+ $('sub').textContent='For each frozen rule on the Frozen rules page ('+rules.length+'), which statistical tests it passes and why. Tap any rule, test name, group or result for the arithmetic behind it. Forward results updated '+(L.generated_utc||'').replace('T',' ').replace('Z',' UTC')+' (through week '+L.reportWeek+'); historical tests are from '+T.source_run+'.';
 }
 /* ---- zoom ---- */
 var z=1,sc=$('sc');function setZ(v){z=Math.max(.3,Math.min(1.8,v));document.documentElement.style.setProperty('--z',z)}

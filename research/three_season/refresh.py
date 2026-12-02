@@ -90,6 +90,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-wk26", type=int, default=0, help="stop 2026 at this week (11 reproduces the 2026-11-22 run)")
     ap.add_argument("--seed", default="1", choices=["0", "1"])
+    ap.add_argument("--latest", action="store_true", help="also write out/ledger_latest.csv and out/ledger_latest_meta.json (what the Signal tests page reads)")
     ap.add_argument("--cache", default="/tmp/nfl_cache")
     ap.add_argument("--datajson", default="", help="2026 graded lines (default site/data/data.json); give an older copy to check a past run")
     ap.add_argument("--out", default=str(ROOT / "research" / "three_season" / "out"))
@@ -107,6 +108,14 @@ def main():
     dst = out / f"ledger_refresh_{tag}.csv"
     dst.write_bytes(Path("/tmp/three_season_rules.csv").read_bytes())
     print("wrote", dst)
+    if a.latest:
+        import datetime, json, pickle
+        d = pickle.load(open("/tmp/three_season.pkl", "rb"))
+        wk = max((g["wk"] for g in d["games"].values() if g["season"] == 2026), default=None)
+        (out / "ledger_latest.csv").write_bytes(dst.read_bytes())
+        meta = {"run_date": datetime.date.today().isoformat(), "through_wk26": wk, "seed": a.seed, "props": len(d["props"]), "games": len(d["games"])}
+        (out / "ledger_latest_meta.json").write_text(json.dumps(meta) + "\n")
+        print("wrote ledger_latest.csv", meta)
     old = ROOT / "research" / "three_season" / "out" / "ledger.csv"
     if old.exists():
         compare(dst, old, out / f"refresh_check_{tag}.md", f"Run {tag} vs committed ledger.csv")
