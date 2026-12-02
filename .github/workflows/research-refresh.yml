@@ -1,7 +1,7 @@
 name: research-refresh
 
 # Re-runs research/three_season on current data (seed 0, the setting the 2026-11-22 run used) and rebuilds the data behind
-# the Signal tests page. Weekly (Tuesday 14:17 UTC = 8:17 am Central, after Monday night's games are graded) and manual.
+# the Signal tests page. Weekly (Tuesday 12:07 UTC = 6:07 am Central in winter, 7:07 in daylight saving; GitHub cron is UTC only) and manual.
 #
 # Normal run: writes research/three_season/out/ledger_latest.csv + ledger_latest_meta.json and site/data/signal_tests.json, commits them.
 # Validation run (data_refs set): re-runs against older site/data/data.json copies and only reports; commits nothing.
@@ -9,7 +9,7 @@ name: research-refresh
 
 on:
   schedule:
-    - cron: "17 14 * * 2"
+    - cron: "7 12 * * 2"
   workflow_dispatch:
     inputs:
       max_wk26:
