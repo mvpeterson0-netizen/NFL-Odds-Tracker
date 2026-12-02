@@ -207,6 +207,8 @@ def main():
                  "rdet": rdet, "q1": q1}, open(OUT, "wb"))
     import collections
     print(len(games), "games;", len(props), "props", collections.Counter((p["season"], p["mid"]) for p in props))
+    print("DIAG props by season/week-range:", sorted(collections.Counter((p["season"], p["res"]) for p in props).items()))
+    print("DIAG 2026 weeks:", sorted(collections.Counter(p["wk"] for p in props if p["season"] == 2026).items()))
 
 
 if __name__ == "__main__":

@@ -60,7 +60,27 @@ def compare(new: Path, old: Path, out: Path, label: str):
             same += 1
         else:
             diff += 1; lines.append(f"{i}: bets {o['bets']} -> {n['bets']}, roi {o['roi']} -> {n['roi']}, p1 {o['p1']} -> {n['p1']}")
+    # diagnostics (added in PR2a-fix): where do the differences sit?
+    import collections
+    dbet = collections.Counter()
+    seas = collections.Counter()
+    for i, o in O.items():
+        n = N.get(i)
+        if n is None:
+            continue
+        try:
+            dbet[int(n["bets"]) - int(o["bets"])] += 1
+        except ValueError:
+            pass
+        for k in ("rec2024", "rec2025", "rec2026"):
+            if n[k] != o[k]:
+                seas[k] += 1
+    diag = [f"bet-count change (new - old) across rules, most common: {dbet.most_common(8)}",
+            f"rules whose season record differs: {dict(seas)} of {len(O)}"]
+    for x in diag:
+        print("DIAG", x)
     head = f"## {label}\n{len(O)} rules in the committed ledger: {same} reproduced (same bets, ROI and units within 0.05), {diff} differ, {missing} missing.\n"
+    head += "\n".join(f"- {x}" for x in diag) + "\n"
     out.write_text(head + "\n".join(f"- {x}" for x in lines[:80]) + "\n")
     print(head)
     return same, diff, missing
