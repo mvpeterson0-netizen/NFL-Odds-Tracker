@@ -1095,6 +1095,7 @@
       ${id === "syc40" ? `<div class="small muted sgp-why">${bulb}<span>A receiver with a long record of short catches who just had a big game may be priced for a repeat.</span></div>` : ""}
       ${id === "syl45" ? `<div class="small muted sgp-why">${bulb}<span>A big line after a big game for a short-catch receiver may overshoot.</span></div>` : ""}
       ${id === "syc40" || id === "syl45" || id === "syypc" ? `<div class="small muted">These three signals overlap: in the replay, about 70% of Spike and 45+ bets were also 40+ catches bets.</div>` : ""}
+      ${id === "cuwopr" ? `<div class="small muted sgp-why">${bulb}<span><b>What is WOPR?</b> Weighted Opportunity Rating, from nflverse: 1.5 × his share of the team's targets + 0.7 × his share of the team's air yards. The higher it is, the more of the passing game runs through him. The gate uses his average over this season's games before this one.</span></div>` : ""}
       ${id === "wx18" || id === "wxr3" ? wxWeekHtml(id) : ""}
       ${sgpResults(t)}
       <details class="sgp-how"><summary>How we measured this</summary><p class="small">${auditLine(t)}</p>
