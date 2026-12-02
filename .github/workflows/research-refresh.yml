@@ -11,6 +11,10 @@ on:
         description: "Stop 2026 at this week. 11 reproduces the 2026-11-22 run; 0 = all graded weeks"
         type: string
         default: "11"
+      data_refs:
+        description: "Optional: comma-separated commit SHAs of site/data/data.json to re-run seed 0 against (to check a past run). Empty = current data, seeds 1 and 0"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -30,9 +34,19 @@ jobs:
           python-version: "3.12"
       - name: Install numpy
         run: pip install -q numpy
+      - name: Run research against older data.json copies (seed 0)
+        if: inputs.data_refs != ''
+        run: |
+          for ref in $(echo "${{ inputs.data_refs }}" | tr ',' ' '); do
+            git fetch -q --depth=1 origin "$ref"
+            git show FETCH_HEAD:site/data/data.json > "/tmp/data_${ref:0:10}.json"
+            python -m research.three_season.refresh --seed 0 --max-wk26 "${{ inputs.max_wk26 }}" --datajson "/tmp/data_${ref:0:10}.json" --out /tmp/refresh_out
+          done
       - name: Run research with career-catch seed 1 (2022-23 play-by-play)
+        if: inputs.data_refs == ''
         run: python -m research.three_season.refresh --seed 1 --max-wk26 "${{ inputs.max_wk26 }}" --out /tmp/refresh_out
       - name: Run research with seed 0 (since 2024 only)
+        if: inputs.data_refs == ''
         run: python -m research.three_season.refresh --seed 0 --max-wk26 "${{ inputs.max_wk26 }}" --out /tmp/refresh_out
       - name: Summary
         if: always()
