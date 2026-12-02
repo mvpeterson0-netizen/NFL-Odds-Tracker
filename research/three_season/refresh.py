@@ -91,6 +91,7 @@ def main():
     ap.add_argument("--max-wk26", type=int, default=0, help="stop 2026 at this week (11 reproduces the 2026-11-22 run)")
     ap.add_argument("--seed", default="1", choices=["0", "1"])
     ap.add_argument("--cache", default="/tmp/nfl_cache")
+    ap.add_argument("--datajson", default="", help="2026 graded lines (default site/data/data.json); give an older copy to check a past run")
     ap.add_argument("--out", default=str(ROOT / "research" / "three_season" / "out"))
     a = ap.parse_args()
     cache, seed, out = Path(a.cache), Path(os.environ.get("SEED_DIR", "/tmp/nflverse_2223")), Path(a.out)
@@ -98,9 +99,11 @@ def main():
     for dest, rel in files(cache, seed).items():
         fetch(dest, rel)
     env = dict(os.environ, SEED2223=a.seed, SEED_DIR=str(seed), MAX_WK26=str(a.max_wk26))
-    for mod, args in (("research.three_season.data", [str(cache)]), ("research.three_season.rules", [])):
+    for mod, args in (("research.three_season.data", [str(cache)] + ([a.datajson] if a.datajson else [])), ("research.three_season.rules", [])):
         subprocess.run([sys.executable, "-m", mod, *args], cwd=ROOT, env=env, check=True)
     tag = f"seed{a.seed}" + (f"_wk{a.max_wk26}" if a.max_wk26 else "")
+    if a.datajson:
+        tag += "_" + Path(a.datajson).stem
     dst = out / f"ledger_refresh_{tag}.csv"
     dst.write_bytes(Path("/tmp/three_season_rules.csv").read_bytes())
     print("wrote", dst)
