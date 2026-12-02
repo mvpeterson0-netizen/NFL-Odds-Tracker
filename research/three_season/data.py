@@ -7,14 +7,16 @@ receiving detail and 1st-quarter QBs from nflverse play-by-play. Builds a pickle
 """
 from __future__ import annotations
 
-import csv, gzip, io, json, pickle, sys
+import csv, gzip, io, json, os, pickle, sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/nfl_cache")
-PROPS = {2024: Path("/tmp/history_2024_out/props_2024.csv"), 2025: Path("/tmp/h25/props_2025.csv")}
-DATAJSON = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/data_main.json")
+PROPS = {y: ROOT / "data" / "history_graded" / f"props_{y}.csv" for y in (2024, 2025)}   # was /tmp copies of the same graded tables
+DATAJSON = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "site" / "data" / "data.json")
+SEED_DIR = Path(os.environ.get("SEED_DIR", "/tmp/nflverse_2223"))   # pbp_2022.csv.gz, pbp_2023.csv.gz
+MAX_WK26 = int(os.environ.get("MAX_WK26", "0")) or None             # stop 2026 at this week (to reproduce an earlier run)
 OUT = Path("/tmp/three_season.pkl")
 MKTS = ("pass_yds", "rush_yds", "rec", "rec_yds")
 COL = {"pass_yds": "passing_yards", "rush_yds": "rushing_yards", "rec": "receptions", "rec_yds": "receiving_yards"}
@@ -34,7 +36,7 @@ def rd(p):
 def main():
     games = {}
     for r in rd(CACHE / "games.csv"):
-        if r["season"] in ("2024", "2025", "2026") and r["game_type"] == "REG" and r["home_score"] != "":
+        if r["season"] in ("2024", "2025", "2026") and r["game_type"] == "REG" and r["home_score"] != "" and not (MAX_WK26 and r["season"] == "2026" and int(r["week"]) > MAX_WK26):
             games[r["game_id"]] = {
                 "season": int(r["season"]), "wk": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
                 "hs": int(r["home_score"]), "as": int(r["away_score"]), "spread": fl(r["spread_line"]),
@@ -194,7 +196,7 @@ def main():
     # ---- 2022-2023 career seed (catches/yards before 2024), same catch rule as rdet ----
     seed = defaultdict(lambda: [0, 0.0])
     for s_ in (2022, 2023):
-        sp = Path("/tmp/nflverse_2223") / f"pbp_{s_}.csv.gz"
+        sp = SEED_DIR / f"pbp_{s_}.csv.gz"
         for p in csv.DictReader(io.StringIO(gzip.decompress(sp.read_bytes()).decode("utf-8"))):
             if p.get("season_type") != "REG" or fl(p.get("two_point_attempt")) == 1:
                 continue
