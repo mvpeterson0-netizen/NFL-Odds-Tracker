@@ -1,0 +1,45 @@
+name: research-refresh
+
+# PR2a (2026-12-02). Manual only. Re-runs research/three_season on current data and checks it against the committed
+# 2026-11-22 ledger. Writes nothing to the repo: results are in the job summary and the "research-refresh" artifact.
+# A weekly schedule and committing the refreshed ledger come in PR2b, after this run reproduces the 11-22 numbers.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_wk26:
+        description: "Stop 2026 at this week. 11 reproduces the 2026-11-22 run; 0 = all graded weeks"
+        type: string
+        default: "11"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numpy
+        run: pip install -q numpy
+      - name: Run research with career-catch seed 1 (2022-23 play-by-play)
+        run: python -m research.three_season.refresh --seed 1 --max-wk26 "${{ inputs.max_wk26 }}" --out /tmp/refresh_out
+      - name: Run research with seed 0 (since 2024 only)
+        run: python -m research.three_season.refresh --seed 0 --max-wk26 "${{ inputs.max_wk26 }}" --out /tmp/refresh_out
+      - name: Summary
+        if: always()
+        run: |
+          for f in /tmp/refresh_out/refresh_check_*.md; do cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-refresh
+          path: /tmp/refresh_out
