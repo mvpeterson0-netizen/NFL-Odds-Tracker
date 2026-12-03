@@ -48,7 +48,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <h1>Rule check</h1>
 <p class="sub" id="sub">Loading…</p>
 <div id="main"></div>
-<p class="sub">Full tables: <a href="ledger.html" data-go="ledger">Frozen rules</a> · <a href="signaltests.html" data-go="tests">Signal tests</a></p>
+<p class="sub">Full table: <a href="ledger.html" data-go="ledger">Frozen rules</a></p>
 <p class="sub">Buckets: Leak risk is set apart first, then rules with under 20 forward bets. The rest are split by forward ROI and whether any of the eight tests failed. "No failed test" is not the same as proven: Low power and No data are not passes.</p>
 </div>
 <dialog id="dlg" aria-labelledby="dname"><div class="sh" id="sh"></div></dialog>
@@ -106,7 +106,7 @@ function line(a,b){return '<div class="ln"><span>'+a+"</span><span>"+b+"</span><
 function sheet(){var x=cur,r=x.r,a=x.a,h='<div class="top"><div><b id="dname">'+esc(r.name)+'</b><div class="small">'+esc(r.id)+" · frozen "+esc(r.frozen)+'</div></div><button type="button" class="btn" data-close="1">Close</button></div>';
   if(ABOUT[r.id])h+='<div style="font-size:13px;line-height:1.45">'+esc(ABOUT[r.id])+"</div>";
   h+='<div class="top" style="align-items:baseline"><b class="'+cls(a.U)+'" style="font-size:22px">'+a.roi+'</b><span class="small">'+a.W+"-"+a.L+" · "+f2(a.U)+'u forward</span></div><div style="font-size:12px;font-weight:600">'+esc(x.v.verdict)+" · "+esc(x.label)+"</div>";
-  if(x.caveat)h+='<div class="note">Spread note: the Signal tests page marks this rule Leak risk because its 2024 to 2026 history uses nflverse\'s closing-type spread. Checked Dec 3 for Weeks 11 and 12 only: nflverse\'s spread 3 and 24 hours before kickoff picked the same 10+ point underdogs as its final value. It is not a timestamped sportsbook line. Earlier history and Week 13 on are not checked, and '+SPREAD[r.id]+" historical bets sit within 1 point of the cutoff.</div>";
+  if(x.caveat)h+='<div class="note">Spread note: the input audit behind the tests marks this rule Leak risk because its 2024 to 2026 history uses nflverse\'s closing-type spread. Checked Dec 3 for Weeks 11 and 12 only: nflverse\'s spread 3 and 24 hours before kickoff picked the same 10+ point underdogs as its final value. It is not a timestamped sportsbook line. Earlier history and Week 13 on are not checked, and '+SPREAD[r.id]+" historical bets sit within 1 point of the cutoff.</div>";
   h+="<div>";
   L.weeks.forEach(function(w){var bs=r.bets[String(w)],v;if(bs&&bs.length){var g=agg(bs);v=g.W+"-"+g.L+" · "+f2(g.U)+"u"}else v=(w>=r.fwdFrom||r.partial.indexOf(w)>=0)?"0 bets":"not in forward window";h+=line("Week "+w+(r.partial.indexOf(w)>=0?" (part)":""),v)});
   var p=r.pre,n=p[0]+p[1];h+=line("Before forward",p[0]+"-"+p[1]+" · "+f2(p[2])+"u"+(n?" · "+(p[2]>=0?"+":"")+(p[2]/n*100).toFixed(1)+"%":""));
