@@ -212,6 +212,7 @@
       <div class="nw-h"><b>${esc(name)}</b> <span class="muted">${esc(mk)}</span><button type="button" class="nw-x" aria-label="Close">✕</button></div>
       <div class="muted small">${esc(gameLabel(x.gid))} · ${fmtTime(D.games[x.gid].ko)} · lines ${ago(x.cap)}</div>
       ${leg("o", "over", x.o, x.o[2])}${leg("u", "under", x.u, x.u[3])}
+      <label class="calc-free small"><input id="calc-free" type="checkbox"> My two bets don't match (type each one)</label>
       <label class="calc-win"><span id="calc-wl">I want to win ($)</span><input id="calc-w" type="text" inputmode="decimal" autocomplete="off"></label>
       <div id="calc-res" aria-live="polite"></div>
       <div id="calc-lock"></div>
@@ -226,21 +227,31 @@
         for (const k of ["o", "u", "w"]) if (k !== src) el(k).value = "";
         res.innerHTML = `<p class="small">Enter both odds as American prices, e.g. -110 or +125.</p>`; return;
       }
-      if (src === "w" && !solve(oo, uo, gap, src, null).goal) { src = "o"; } // odds retyped so nothing can be targeted: keep the Over bet
-      const c = solve(oo, uo, gap, src, amount(el(src).value));
-      el("w").disabled = !c.goal;
+      const free = el("free").checked; // both bets typed by hand: neither box refills the other
+      if (src === "w" && (free || !solve(oo, uo, gap, src, null).goal)) { src = "o"; } // nothing can be targeted: keep the Over bet
+      const c = free ? solve(oo, uo, gap, "o", null) : solve(oo, uo, gap, src, amount(el(src).value));
+      if (free) {
+        const so = amount(el("o").value), su = amount(el("u").value);
+        if (so != null && su != null) {
+          const total = r2(so + su);
+          Object.assign(c, { so: r2(so), su: r2(su), total, overWins: r2(so * dec(oo) - total), underWins: r2(su * dec(uo) - total), bothWin: r2(so * dec(oo) + su * dec(uo) - total) });
+        }
+      }
+      el("w").disabled = free || !c.goal;
       el("wl").textContent = c.goal === "both" ? "I want to win if both hit ($)" : c.goal === "sure" ? "I want to win, guaranteed ($)" : "I want to win ($)";
-      if (src !== "o") el("o").value = c.so == null ? "" : c.so.toFixed(2);
-      if (src !== "u") el("u").value = c.su == null ? "" : c.su.toFixed(2);
-      if (src !== "w") el("w").value = c.so == null || !c.goal ? "" : (c.goal === "sure" ? Math.min(c.overWins, c.underWins) : c.bothWin).toFixed(2);
+      if (!free && src !== "o") el("o").value = c.so == null ? "" : c.so.toFixed(2);
+      if (!free && src !== "u") el("u").value = c.su == null ? "" : c.su.toFixed(2);
+      if (src !== "w") el("w").value = free || c.so == null || !c.goal ? "" : (c.goal === "sure" ? Math.min(c.overWins, c.underWins) : c.bothWin).toFixed(2);
       const status = c.goal === "sure" ? `<b class="calc-pos">Guaranteed profit ${pct(c.ret)}</b> at these odds` :
         `<b class="calc-neg">No guaranteed profit</b> at these odds${c.goal === "both" ? ": this only wins money if both bets hit" : ""}`;
-      res.innerHTML = `<p class="small">${status}</p>` + (c.so == null ? "" :
+      const typed = free && c.so != null ? Math.min(...outcomes(x.o[1], x.u[1], oo, uo, c).map((r) => r[1])) : null; // hand-typed bets can lose even when the odds allow a sure thing
+      res.innerHTML = `<p class="small">${typed == null ? status : typed > 0 ? `<b class="calc-pos">Profit whichever way it lands</b> with these two bets` : `<b class="calc-neg">Not a guaranteed profit</b> with these two bets`}</p>` + (c.so == null ? "" :
         `<div class="calc-total">Total bet <b>$${c.total.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></div>
         <table class="calc-t small"><tbody>${outcomes(x.o[1], x.u[1], oo, uo, c).map(([t, v]) => `<tr><td>${t}</td><td class="${v > 0 ? "calc-pos" : v < 0 ? "calc-neg" : ""}">${money(v)}</td></tr>`).join("")}</tbody></table>`);
     }
     for (const k of ["o", "u", "w"]) el(k).addEventListener("input", () => { src = k; update(); });
     for (const k of ["oodds", "uodds"]) el(k).addEventListener("input", update);
+    el("free").addEventListener("change", () => { if (!el("free").checked && src === "w") src = "o"; update(); });
     el("o").value = (100 / dec(x.o[2]) / x.S).toFixed(2); // starts at the $100 total shown on the row
     update();
     if (window.STIX_ARBS) window.STIX_ARBS.mountLock(el("lock"), x, BOOKS, () => ({ oo: el("oodds").value, uo: el("uodds").value, so: el("o").value, su: el("u").value }));

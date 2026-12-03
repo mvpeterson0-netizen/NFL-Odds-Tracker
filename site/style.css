@@ -549,12 +549,9 @@ body.rv-on footer.foot { display: none; }
 .calc-total { margin: 4px 0; font-size: 15px; }
 .calc-t { width: 100%; border-collapse: collapse; } .calc-t td { padding: 5px 0; border-top: 1px solid var(--line); } .calc-t td:last-child { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 10px; }
 .calc-pos { color: var(--over); } .calc-neg { color: var(--under); }
-#calc-lock { margin: 10px 0; } .calc-h { margin: 0; font-size: 15px; }
-.calc-box button.calc-lockbtn, .calc-actions button, .calc-again { min-height: 44px; padding: 0 14px; font-size: 15px; } .calc-lockbtn { width: 100%; }
-.calc-in2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-.calc-box select { width: 100%; min-height: 40px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; }
-.calc-prev p { margin: 4px 0; }
-.calc-actions { display: flex; gap: 8px; } .calc-actions .calc-save { flex: 1; } .calc-actions button:disabled { opacity: .5; }
+.calc-box button.calc-lockbtn { min-height: 44px; padding: 0 14px; font-size: 15px; width: 100%; } .calc-lockbtn:disabled { opacity: .5; }
+.calc-box label.calc-free { flex-direction: row; align-items: center; gap: 8px; margin: 0 0 8px; } .calc-box .calc-free input { width: 18px; height: 18px; min-height: 0; flex: none; }
+#calc-lock { margin: 10px 0; } .calc-prev p { margin: 4px 0; }
 .arb-switch a { display: inline-flex; align-items: center; border: 1px solid var(--line); color: var(--ink); } .arb-switch a.on { border: 2px solid var(--accent); color: var(--accent); } .arb-switch a:hover { text-decoration: none; }
 .arb-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } @media (max-width: 760px) { .arb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .arb-weeks { overflow-x: auto; } .arb-weeks table { width: 100%; border-collapse: collapse; } .arb-weeks th, .arb-weeks td { text-align: left; padding: 5px 6px; border-top: 1px solid var(--line); white-space: nowrap; }

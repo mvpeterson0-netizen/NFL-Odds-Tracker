@@ -5,7 +5,7 @@
 //  • before a result: if every possible stat result makes money, the smallest of those profits counts right away; otherwise nothing yet
 //  • after a result: the actual profit from the stat (pushes returned; a player who doesn't play = both bets returned = 0)
 (function () {
-  const AB = { list: [], rulings: {}, loaded: false, loading: false, err: "", uid: null, at: 0, delErr: "" };
+  const AB = { list: [], rulings: {}, loaded: false, loading: false, err: "", uid: null, at: 0, delErr: "", waiting: [] };
   const ACC = () => window.STIX_ACCOUNT;
   const on = () => !!(ACC() && ACC().signedIn() && ACC().ready());
   const started = (gid) => { const g = D.games[gid]; return !g || new Date(g.ko) <= new Date(); };
@@ -72,6 +72,7 @@
       AB.list = r.data.map(fromRow); AB.loaded = true; AB.err = "";
     } else AB.err = `Couldn't load your arbs: ${r.error}`;
     AB.uid = uid; AB.at = Date.now(); AB.loading = false;
+    AB.waiting.splice(0).forEach((f) => f());
     redraw();
   }
   // Starts a load if this account's arbs aren't here yet; false until they are.
@@ -91,70 +92,54 @@
     redraw();
   }
 
-  // ---------- "lock in what I placed" (inside the Arbitrage calculator) ----------
+  // ---------- "I placed this: lock it in" (inside the Arbitrage calculator) ----------
+  // One tap saves what is in the calculator: its odds and bet amounts, with the two books and lines shown (Michael 2026-12-03:
+  // no second form or button). The line under the button says beforehand what will be saved and what it counts.
   // x = the opportunity {gid, pid, mid, o:[book,line,over,under], u:[...]}; calc() = the calculator's current odds and bets.
   function mountLock(el, x, books, calc) {
     const p = (D.players || []).find((q) => q.id === x.pid), name = p ? p.name : x.pid;
-    function closed() {
-      if (started(x.gid)) { el.innerHTML = `<p class="muted small">The game has started, so this can't be added to My arbs.</p>`; return; }
-      el.innerHTML = `<button type="button" class="sh-main calc-lockbtn">I placed this: lock it in</button>`;
-      el.querySelector("button").addEventListener("click", form);
+    if (started(x.gid)) { el.innerHTML = `<p class="muted small">The game has started, so this can't be added to My arbs.</p>`; return; }
+    el.innerHTML = `<button type="button" class="sh-main calc-lockbtn">I placed this: lock it in</button><div class="small calc-prev" aria-live="polite"></div>`;
+    const btn = el.querySelector("button"), prev = el.querySelector(".calc-prev");
+    let done = false, saving = false, failed = "";
+    const num_ = (v) => { const t = String(v).replace(/[$,\s]/g, "").replace("\u2212", "-"); return t !== "" && Number.isFinite(Number(t)) ? Number(t) : null; };
+    function read() {
+      const c = calc(), oo = num_(c.oo), uo = num_(c.uo), os = num_(c.so), us = num_(c.su);
+      if ([oo, uo].some((v) => v == null || !Number.isInteger(v) || Math.abs(v) < 100)) return { bad: "Enter both odds to lock this in." };
+      if ([os, us].some((v) => v == null || !(r2(v) > 0) || v > 1000000)) return { bad: "Enter the bet amounts to lock this in." };
+      return { a: { ob: x.o[0], ol: x.o[1], oo, os: r2(os), ub: x.u[0], ul: x.u[1], uo, us: r2(us) } };
     }
-    function form() {
-      if (!on()) { el.innerHTML = `<p class="small">To track arbs, <a href="#/picks">sign in on the Picks tab</a> (free account), then come back.</p>`; return; }
-      ensure();
-      const c = calc();
-      const opts = (sel) => Object.keys(books).concat(books[sel] ? [] : [sel]).map((b) => `<option value="${esc(b)}" ${b === sel ? "selected" : ""}>${esc(books[b] || b)}</option>`).join("");
-      const leg = (k, side, r, price, stake) => `<div class="calc-leg"><div class="calc-lh"><b class="legtag ${side}">${side.toUpperCase()}</b> <span class="small">what you placed</span></div>
-        <div class="calc-in2"><label>Book<select data-f="${k}b">${opts(r[0])}</select></label><label>Line<input data-f="${k}l" type="text" inputmode="decimal" autocomplete="off" value="${r[1]}"></label>
-        <label>Odds<input data-f="${k}o" type="text" autocomplete="off" value="${esc(price)}"></label><label>Amount ($)<input data-f="${k}s" type="text" inputmode="decimal" autocomplete="off" value="${esc(stake)}"></label></div></div>`;
-      el.innerHTML = `<h4 class="calc-h">Lock in what you placed</h4>${leg("o", "over", x.o, c.oo, c.so)}${leg("u", "under", x.u, c.uo, c.su)}
-        <div class="small calc-prev" aria-live="polite"></div>
-        <div class="calc-actions"><button type="button" class="sh-main calc-save">Lock in</button><button type="button" class="calc-cancel">Cancel</button></div>
-        <p class="muted small">Saved to My arbs. You can remove it until kickoff; after that it's locked.</p>`;
-      const f = (k) => el.querySelector(`[data-f="${k}"]`);
-      const prev = el.querySelector(".calc-prev"), save = el.querySelector(".calc-save");
-      const num_ = (v) => { const t = String(v).replace(/[$,\s]/g, "").replace("−", "-"); return t !== "" && Number.isFinite(Number(t)) ? Number(t) : null; };
-      function read() {
-        const a = {};
-        for (const k of ["o", "u"]) {
-          const line = num_(f(`${k}l`).value), price = num_(f(`${k}o`).value), stake = num_(f(`${k}s`).value), side = k === "o" ? "Over" : "Under";
-          if (line == null || Math.abs(line) > 9999 || Math.abs(line * 10 - Math.round(line * 10)) > 1e-9) return { bad: `Enter the ${side} line, e.g. 54.5.` };
-          if (price == null || !Number.isInteger(price) || Math.abs(price) < 100) return { bad: `Enter the ${side} odds, e.g. -110 or +125.` };
-          if (stake == null || !(r2(stake) > 0) || stake > 1000000) return { bad: `Enter the amount you placed on the ${side}.` };
-          Object.assign(a, { [`${k}b`]: f(`${k}b`).value, [`${k}l`]: line, [`${k}o`]: price, [`${k}s`]: r2(stake) });
-        }
-        return { a };
-      }
-      function preview() {
-        const { a, bad } = read(); save.disabled = !!bad;
-        if (bad) { prev.innerHTML = `<p>${bad}</p>`; return; }
-        const { min, max } = range(a), unit = ACC().unitSize(), same = AB.list.filter((z) => z.gid === x.gid && z.pid === x.pid && z.mid === x.mid).length;
-        prev.innerHTML = `<p>Total placed <b>${dollars(a.os + a.us)}</b> · worst result <b class="${cls(min)}">${money(min)}</b> · best <b class="${cls(max)}">${money(max)}</b></p>
-          <p>${min > 0 ? `Counts now: <b class="pk-up">${units(min / unit)}</b> at your ${dollars(unit)} unit. Updated after the game.` : `Not a guaranteed profit with these bets, so nothing counts until the game is graded.`}</p>
-          ${!gradable(x.gid, x.pid, x.mid) ? `<p class="pk-err">Stix has no result stat for this player and market, so it can't grade it after the game${min > 0 ? "; it will stay at the worst-result amount" : " and it would never count"}.</p>` : ""}
-          ${same ? `<p class="pk-err">You already have ${same} arb${same === 1 ? "" : "s"} locked on this prop. Locking in adds another.</p>` : ""}`;
-      }
-      el.querySelectorAll("[data-f]").forEach((i) => i.addEventListener("input", preview));
-      el.querySelector(".calc-cancel").addEventListener("click", closed);
-      save.addEventListener("click", async () => {
-        const { a, bad } = read(); if (bad || save.disabled) return;
-        save.disabled = true; save.textContent = "Saving…";
-        const g = D.games[x.gid];
-        const r = await ACC().db("/rest/v1/arbs", { method: "POST", prefer: "return=representation", body: { game_id: x.gid, week: g.wk, player_id: x.pid, player_name: name, pos: p ? p.pos : null, market: x.mid,
-          over_book: a.ob, over_line: a.ol, over_odds: a.oo, over_stake: a.os, under_book: a.ub, under_line: a.ul, under_odds: a.uo, under_stake: a.us, unit_size: ACC().unitSize() } });
-        if (r.ok && Array.isArray(r.data) && r.data[0]) {
-          const saved = fromRow(r.data[0]), s = status(saved);
-          if (AB.loaded) AB.list = AB.list.concat(saved);
-          el.innerHTML = `<p class="small"><b class="pk-up">Locked in.</b> ${dollars(saved.os + saved.us)} placed${s.pl != null ? `; ${units(s.pl / saved.unit)} counted in My picks` : "; counts after the game"}. <a href="#/arb/mine">See My arbs ›</a></p>
-            <button type="button" class="calc-again">Lock in another</button>`;
-          el.querySelector(".calc-again").addEventListener("click", closed);
-          redraw();
-        } else { save.disabled = false; save.textContent = "Lock in"; prev.insertAdjacentHTML("beforeend", `<p class="pk-err" role="alert">Not saved: ${esc(r.error || "nothing was saved")}</p>`); }
-      });
-      preview();
+    function preview() {
+      if (done) return;
+      if (!on()) { btn.disabled = false; prev.innerHTML = ""; return; }
+      const { a, bad } = read(); btn.disabled = saving || !!bad;
+      if (bad) { prev.innerHTML = `<p>${bad}</p>`; return; }
+      const { min } = range(a), unit = ACC().unitSize(), same = AB.list.filter((z) => z.gid === x.gid && z.pid === x.pid && z.mid === x.mid).length;
+      prev.innerHTML = `<p class="muted">Saves Over <b>${dollars(a.os)}</b> at ${esc(books[a.ob] || a.ob)} and Under <b>${dollars(a.us)}</b> at ${esc(books[a.ub] || a.ub)}. ${min > 0 ? `Counts now: <b class="pk-up">${units(min / unit)}</b>.` : "Counts after the game is graded."}</p>
+        ${!gradable(x.gid, x.pid, x.mid) ? `<p class="pk-err">Stix has no result stat for this player and market, so it can't grade it after the game${min > 0 ? "; it will stay at the worst-result amount" : " and it would never count"}.</p>` : ""}
+        ${same ? `<p class="pk-err">You already have ${same} arb${same === 1 ? "" : "s"} locked on this prop.</p>` : ""}
+        ${failed ? `<p class="pk-err" role="alert">Not saved: ${esc(failed)}</p>` : ""}`;
     }
-    closed();
+    btn.addEventListener("click", async () => {
+      if (!on()) { prev.innerHTML = `<p>To track arbs, <a href="#/picks">sign in on the Picks tab</a> (free account), then come back.</p>`; return; }
+      const { a, bad } = read(); if (bad || saving || done) return;
+      saving = true; failed = ""; btn.disabled = true; btn.textContent = "Saving…";
+      const g = D.games[x.gid];
+      const r = await ACC().db("/rest/v1/arbs", { method: "POST", prefer: "return=representation", body: { game_id: x.gid, week: g.wk, player_id: x.pid, player_name: name, pos: p ? p.pos : null, market: x.mid,
+        over_book: a.ob, over_line: a.ol, over_odds: a.oo, over_stake: a.os, under_book: a.ub, under_line: a.ul, under_odds: a.uo, under_stake: a.us, unit_size: ACC().unitSize() } });
+      saving = false;
+      if (r.ok && Array.isArray(r.data) && r.data[0]) {
+        const saved = fromRow(r.data[0]), s = status(saved);
+        if (AB.loaded) AB.list = AB.list.concat(saved);
+        done = true;
+        el.innerHTML = `<p class="small"><b class="pk-up">✓ Locked in.</b> Over ${dollars(saved.os)}, Under ${dollars(saved.us)}${s.pl != null ? `; ${units(s.pl / saved.unit)} counted in My picks` : "; counts after the game"}. <a href="#/arb/mine">See My arbs ›</a></p>`;
+        redraw();
+      } else { failed = r.error || "nothing was saved"; btn.textContent = "I placed this: lock it in"; preview(); }
+    });
+    el.closest(".calc-box").addEventListener("input", preview); // runs after the calculator has refilled its boxes
+    el.closest(".calc-box").addEventListener("change", preview);
+    if (ensure() === false && on()) AB.waiting.push(preview);
+    preview();
   }
 
   // ---------- My arbs (#/arb/mine) ----------
