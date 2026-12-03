@@ -785,3 +785,28 @@ textarea.tp-in { resize: vertical; }
 /* Tile flag (2026-12-01): small corner mark in the tile's top-left corner. Dim = Promising, solid = Must-play. Display only; the selected-tile border is untouched. */
 .sg-tile { position: relative; } .sg-tile.sg-flag-prom::before, .sg-tile.sg-flag-must::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-top-left-radius: 10px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 0 100%); pointer-events: none; }
 .sg-tile.sg-flag-prom::before { opacity: .4; } .sg-tile.sg-flag-must::before { opacity: 1; }
+
+/* Signals desktop layout (2026-12-03): research.js adds .sg-wide on the main Signals page at 1100 px and up. Nothing here applies elsewhere. */
+main:has(#rl.sg-wide) { max-width: 1840px; }
+.sg-wide .sg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sg-six .sg-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sg-wide .sg-tile { cursor: pointer; padding: 10px 10px 6px; }
+.sg-wide .sg-tile:hover { border-color: var(--accent); }
+.sg-wide .sg-hd b.sg-ttl2 { font-size: 15px; white-space: nowrap; }
+.sg-wide .sg-hd .sg-roi { font-size: 19px; }
+.sg-wide .sg-cell3 .sg-tg { top: 38px; left: 9px; right: 9px; gap: 4px; }
+.sg-wide .sg-cell3 .sg-tg button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; height: 40px; padding: 0 2px; font-size: 12px; font-weight: 700; line-height: 1.25; white-space: nowrap; cursor: pointer; }
+.sg-wide .sg-cell3 .sg-tg button:hover { border-color: var(--accent); }
+.sg-wide .sg-cell3 .sg-tg button .sg-n { font-size: 11px; font-weight: 500; opacity: .75; }
+.sg-wide .sg-cell3 .sg-tg button::after { display: none; }
+.sg-wide .sg-cell3 .sg-r2, .sg-wide .sg-cell3.sg-ntg .sg-r2 { margin-top: 52px; }
+.sg-wide .sg-spark { margin-top: 6px; }
+.sg-wide .sg-spark .sg-ax text { font-size: 11px; }
+.sg-wide .sg-spark .sg-bl text { font-size: 10px; stroke-width: 2.4px; }
+/* player cards fill the width under the tiles */
+.sg-wide #rl-body .panel.rlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 8px; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+.sg-wide #rl-body .rlrow { display: flex; flex-direction: column; min-width: 0; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.sg-wide #rl-body .sg-pr .sg-m { flex-wrap: wrap; }
+.sg-wide #rl-body .sg-pr .sg-m .sg-chips { margin-left: auto; flex-wrap: wrap; }
+.sg-wide #rl-body .sg-pr > .sg-m:last-child { margin-top: auto; padding-top: 4px; }
+.sg-wide #rl-body .rl-fd .betbtn { max-width: 520px; }
