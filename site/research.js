@@ -788,7 +788,7 @@
       const { p, r, mid, cur } = x.c;
       h += `<div class="rlrow"><div class="rlhead">${t.challenger ? "" : `<input type="checkbox" class="rl-ck" data-rlck="${esc(rowKey(x))}" aria-label="Add ${esc(p.name)} to the FanDuel slip" ${selOf(t.id).has(rowKey(x)) ? "checked" : ""}>`}<a class="pname" href="#/player/${p.id}" data-rpid="${esc(p.id)}" data-rmid="${esc(mid)}">${esc(p.name)}</a>
           <span class="rlstat">${esc(mkt[mid].label)}</span><span class="rlsize">${x.badge || ""}</span></div>
-        <div class="muted small">${esc(p.pos)} · ${esc(r.slot || "")} · ${esc(r.team)} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)} · ${fmtTime(r.ko)} · line from ${esc(cur.label)}</div>
+        <div class="muted small">${esc(p.pos)} · ${esc(r.slot || "")} · ${esc(r.team)} · ${esc(rowGame(r))} · ${fmtTime(r.ko)} · line from ${esc(cur.label)}</div>
         <div class="rlcells">${x.cells.map((v, k) => `<span><span class="muted small">${heads[k]}</span> ${v}</span>`).join("")}</div></div>`;
     }
     const pager = pages > 1 ? `<div class="rl-pager small"><button type="button" class="linkbtn" data-rlpg="-1" ${pg === 0 ? "disabled" : ""}>‹ Prev</button><span class="muted">Page ${pg + 1} of ${pages} · ${pg * PAGE + 1}–${Math.min(list.length, pg * PAGE + PAGE)} of ${list.length}</span><button type="button" class="linkbtn" data-rlpg="1" ${pg === pages - 1 ? "disabled" : ""}>Next ›</button></div>` : "";
@@ -1473,7 +1473,7 @@
       const { p, r, mid, cur } = x.c;
       h += `<div class="rlrow sg-pr"><div class="rlhead"><a class="pname" href="#/player/${p.id}" data-rpid="${esc(p.id)}" data-rmid="${esc(mid)}">${esc(p.name)}</a>
         <span class="rlstat">${esc(mkt[mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(cur.line)}</span></div>
-        <div class="sg-m"><span class="muted small">${esc(r.slot || p.pos)} · ${esc(r.team)} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)} · ${fmtTime(r.ko)}</span><span class="sg-chips">${x.sigs.map((t) => `<span class="chip ${RL.sigs.includes(t.id) ? "on" : ""}" role="button" tabindex="0" data-sig="${t.id}">${chipRow(t, x)}</span>`).join("")}</span></div></div>`;
+        <div class="sg-m"><span class="muted small">${esc(r.slot || p.pos)} · ${esc(r.team)} · ${esc(rowGame(r))} · ${fmtTime(r.ko)}</span><span class="sg-chips">${x.sigs.map((t) => `<span class="chip ${RL.sigs.includes(t.id) ? "on" : ""}" role="button" tabindex="0" data-sig="${t.id}">${chipRow(t, x)}</span>`).join("")}</span></div></div>`;
     }
     return h + `</div>`;
   }
@@ -1524,7 +1524,7 @@
       const { p, r, mid } = x, line = x.m.line, act = x.m.act;
       h += `<div class="rlrow sg-pr"><div class="rlhead"><a class="pname" href="#/player/${p.id}" data-rpid="${esc(p.id)}" data-rmid="${esc(mid)}">${esc(p.name)}</a>
         <span class="rlstat">${esc(mkt[mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(line)}</span><span class="pk-res ${x.out}">${x.out === "hit" ? "Hit" : x.out === "miss" ? "Miss" : "Push"}${act != null ? ` · ${num(act)}` : ""}</span></div>
-        <div class="sg-m"><span class="muted small">${esc(r.slot || p.pos)} · ${esc(r.team)} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)} · ${fmtTime(r.ko)}</span><span class="sg-chips">${x.sigs.map((t) => `<span class="chip ${RL.sigs.includes(t.id) ? "on" : ""}" role="button" tabindex="0" data-sig="${t.id}">${chipRow(t, x)}</span>`).join("")}</span></div></div>`;
+        <div class="sg-m"><span class="muted small">${esc(r.slot || p.pos)} · ${esc(r.team)} · ${esc(rowGame(r))} · ${fmtTime(r.ko)}</span><span class="sg-chips">${x.sigs.map((t) => `<span class="chip ${RL.sigs.includes(t.id) ? "on" : ""}" role="button" tabindex="0" data-sig="${t.id}">${chipRow(t, x)}</span>`).join("")}</span></div></div>`;
     }
     return h + `</div>`;
   }
@@ -1542,7 +1542,7 @@
       const { p, r, mid, cur } = x.c;
       h += `<div class="rlrow sg-pr"><div class="rlhead"><input type="checkbox" class="rl-ck" data-rlck="${esc(rowKey(x))}" aria-label="Add ${esc(p.name)} to the FanDuel slip" ${selOf(BP.id).has(rowKey(x)) ? "checked" : ""}><a class="pname" href="#/player/${p.id}" data-rpid="${esc(p.id)}" data-rmid="${esc(mid)}">${esc(p.name)}</a>
         <span class="rlstat">${esc(mkt[mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(cur.line)}</span></div>
-        ${(() => { const chips = `<span class="sg-chips">${x.sigs.map((t) => `<span class="chip ${RL.sigs.includes(t.id) ? "on" : ""}" role="button" tabindex="0" data-sig="${t.id}">${chipRow(t, x)}</span>`).join("")}</span>`, meta = `<span class="muted small">${esc(r.slot || p.pos)} · ${esc(r.team)} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)} · ${fmtTime(r.ko)}</span>`;
+        ${(() => { const chips = `<span class="sg-chips">${x.sigs.map((t) => `<span class="chip ${RL.sigs.includes(t.id) ? "on" : ""}" role="button" tabindex="0" data-sig="${t.id}">${chipRow(t, x)}</span>`).join("")}</span>`, meta = `<span class="muted small">${esc(r.slot || p.pos)} · ${esc(r.team)} · ${esc(rowGame(r))} · ${fmtTime(r.ko)}</span>`;
           const notes = [...new Set([x.note, x.qbNote].filter(Boolean))];
           return notes.length ? `<div class="sg-m"><span class="small sg-gap">${esc(notes[0])}</span>${chips}</div>${notes.slice(1).map((n) => `<div class="sg-m"><span class="small sg-gap">${esc(n)}</span></div>`).join("")}<div class="sg-m">${meta}</div>` : `<div class="sg-m">${meta}${chips}</div>`; })()}</div>`;
     }
@@ -2067,7 +2067,7 @@
     const w = why(x);
     return `<div class="rlrow ${cls}"><div class="rlhead"><span class="la-mark" aria-hidden="true">${x.out === "hit" ? "✓" : x.out === "miss" ? "✗" : "–"}</span>${LA.tab === "all" ? `<span class="rl-n" title="${esc(x.rule.title)}">${x.rule.n}</span>` : ""}<a class="pname" href="#/player/${p.id}" data-rpid="${esc(p.id)}" data-rmid="${esc(mid)}">${esc(p.name)}</a>
         <span class="rlstat">${esc(mkt[mid].label)}</span><span class="rlsize">${x.out === "push" ? "push" : unitsTxt(x.u)}</span></div>
-      <div class="muted small">${esc(p.pos)} · ${esc(r.slot || "")} · ${esc(r.team)} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)}</div>
+      <div class="muted small">${esc(p.pos)} · ${esc(r.slot || "")} · ${esc(r.team)} · ${esc(rowGame(r))}</div>
       <div class="rlcells"><span><span class="muted small">${x.side === "over" ? "Over" : "Under"}</span> <b>${num(m.line)}</b> <span class="muted small">${odds(x.odds)}</span></span><span><span class="muted small">Actual</span> <b>${num(m.act)}</b></span>${w ? `<span class="muted small">${w}</span>` : ""}</div></div>`;
   }
   function analysisBody() {
@@ -2483,7 +2483,7 @@
       h += `<div class="rlrow sg-pr ps-row"><div class="rlhead" style="flex-wrap:wrap">${link}<span class="rlstat">${esc(label)}</span><span class="chip rl-side ${x.side}">${s[6] === "o" ? "Over" : "Under"} ${num(m.line)}</span><span class="pk-res ${x.out}">${x.out === "hit" ? "Hit" : x.out === "miss" ? "Miss" : "Push"} · ${num(m.act)}</span></div>
         <div class="sg-m"><span class="small"><b>${esc(PS_COND[s[5]])}</b></span><span class="muted small">${esc(s[0])}</span></div>
         <div class="sg-m"><span class="muted small">Record now: ${s[6] === "o" ? "Over" : "Under"} ${u.inH}–${u.inN - u.inH} in this situation vs ${u.pct == null ? "n/a" : u.pct + "% (" + u.otH + "–" + (u.otN - u.otH) + ")"} in his other ${u.otN} games. Record since tracking: ${rec.W}–${rec.L}${rec.P ? `–${rec.P}` : ""}</span></div>
-        <div class="sg-m"><span class="muted small">${esc(r.slot || (p && p.pos) || s[3])} · ${esc(r.team)} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)} · ${esc(fmtTime(r.ko))}</span></div></div>`;
+        <div class="sg-m"><span class="muted small">${esc(r.slot || (p && p.pos) || s[3])} · ${esc(r.team)} · ${esc(rowGame(r))} · ${esc(fmtTime(r.ko))}</span></div></div>`;
     }
     return h + `</div>`;
   }
@@ -2500,7 +2500,7 @@
     const rowH = (x) => {
       const s = x.s, side = s[6] === "o" ? "over" : "under", fire = x.st === "fire", key = fire ? psKey(s, x.r) : "";
       const bk = fire ? psBook(s[1], s[4], side, x.r.gid, s[2]) : null, rec = psRecord(s);
-      const status = fire ? `<span class="small ps-ok">✓ Fires week ${upWk}: ${esc(x.r.team)} ${x.r.ha === "home" ? "vs" : "@"} ${esc(x.r.opp)} · ${esc(fmtTime(x.r.ko))}${x.cur ? "" : " · line not posted yet"}${fire && !bk && x.cur ? " · no FD/DK link yet" : ""}</span>`
+      const status = fire ? `<span class="small ps-ok">✓ Fires week ${upWk}: ${esc(x.r.team)} · ${esc(rowGame(x.r))} · ${esc(fmtTime(x.r.ko))}${x.cur ? "" : " · line not posted yet"}${fire && !bk && x.cur ? " · no FD/DK link yet" : ""}</span>`
         : `<span class="muted small">${{ gone: "Not in the app's player list this season", none: `No game left in week ${upWk}`, nodata: "Can't check this week: " + (s[5] === "high_total" ? "Stix has no game totals for 2026" : "no weather reading yet"), nofire: `Not in this situation in week ${upWk}` }[x.st]}</span>`;
       const label = mkt[s[4]] ? mkt[s[4]].label : s[4];
       const link = x.p ? `<a class="pname" href="#/player/${esc(s[1])}">${esc(s[2])}</a>` : `<span class="pname">${esc(s[2])}</span>`;

@@ -69,6 +69,8 @@ function gameLabel(gid) {
   const g = D.games[gid]; if (!g) return gid;
   return `${g.away} @ ${g.home}`;
 }
+// A game is always written "Away @ Home" (Michael 2026-12-03). rowGame builds it from a player's row.
+function rowGame(r) { return r.ha === "home" ? `${r.opp} @ ${r.team}` : `${r.team} @ ${r.opp}`; }
 function lineCell(m) {
   if (!m) return NA();
   switch (m.lstat) {
