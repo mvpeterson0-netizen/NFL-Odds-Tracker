@@ -1021,7 +1021,7 @@ let LIVE = null;
 function render() {
   const hash = location.hash || "#/board";
   const [, tab, arg] = hash.split("/");
-  if (tab === "tests") { location.replace("#/rules"); return; } // Signal tests page retired 2026-12-03: old links open Rule check
+  if (tab === "tests") { location.replace("#/rules"); return; } // Signal tests page retired 2026-12-03: old links open Signal check
   const isCfb = tab === "cfb"; // college football (cfb.js): separate tabs, data from the Stix database, sign-in + 21+ required
   document.body.classList.toggle("cfb-on", isCfb);
   document.getElementById("tabs-cfb").hidden = !isCfb;
@@ -1060,12 +1060,12 @@ function render() {
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Team view hit an error. Try refreshing.</p>`; }
   }
   else if (tab === "rules") {
-    try { app.innerHTML = window.STIX_RULECHECK ? window.STIX_RULECHECK.view() : `<p class="pad">Rule check didn't load. Try refreshing.</p>`; }
-    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Rule check hit an error. Try refreshing.</p>`; }
+    try { app.innerHTML = window.STIX_RULECHECK ? window.STIX_RULECHECK.view() : `<p class="pad">Signal check didn't load. Try refreshing.</p>`; }
+    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Signal check hit an error. Try refreshing.</p>`; }
   }
   else if (tab === "ledger") {
-    try { app.innerHTML = window.STIX_LEDGER ? window.STIX_LEDGER.view() : `<p class="pad">Frozen rules didn't load. Try refreshing.</p>`; }
-    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Frozen rules hit an error. Try refreshing.</p>`; }
+    try { app.innerHTML = window.STIX_LEDGER ? window.STIX_LEDGER.view() : `<p class="pad">Signal ledger didn't load. Try refreshing.</p>`; }
+    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Signal ledger hit an error. Try refreshing.</p>`; }
   }
   else if (tab === "arb") {
     try { app.innerHTML = window.STIX_BOOKS ? window.STIX_BOOKS.view(arg) : `<p class="pad">Arbitrage didn't load. Try refreshing.</p>`; }

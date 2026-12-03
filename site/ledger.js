@@ -6,8 +6,8 @@
 (function () {
   window.STIX_LEDGER = {
     view() {
-      return `<div class="ledger-wrap"><p class="muted small" style="margin:6px 12px">Frozen rules, forward results only. <a href="ledger.html" target="_blank" rel="noopener">Open as its own page to share</a></p>
-        <iframe src="ledger.html" title="Frozen rule ledger" style="display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:0"></iframe></div>`;
+      return `<div class="ledger-wrap"><p class="muted small" style="margin:6px 12px">Frozen signals, forward results only. <a href="ledger.html" target="_blank" rel="noopener">Open as its own page to share</a></p>
+        <iframe src="ledger.html" title="Signal ledger" style="display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:0"></iframe></div>`;
     },
   };
 })();

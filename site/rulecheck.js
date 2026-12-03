@@ -5,8 +5,8 @@
 (function () {
   window.STIX_RULECHECK = {
     view() {
-      return `<div class="ledger-wrap"><p class="muted small" style="margin:6px 12px">Where each frozen rule stands. <a href="rulecheck.html" target="_blank" rel="noopener">Open as its own page to share</a></p>
-        <iframe src="rulecheck.html" title="Rule check" style="display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:0"></iframe></div>`;
+      return `<div class="ledger-wrap"><p class="muted small" style="margin:6px 12px">Where each frozen signal stands. <a href="rulecheck.html" target="_blank" rel="noopener">Open as its own page to share</a></p>
+        <iframe src="rulecheck.html" title="Signal check" style="display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:0"></iframe></div>`;
     },
   };
 })();

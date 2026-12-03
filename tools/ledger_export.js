@@ -96,9 +96,9 @@ function serve() {
     const out = { generated_utc: raw.gen || null, reportWeek: last, weeks: raw.weeks.filter((w) => w >= 11), rules, notShown: ["L10", "SP4"] };
     // Guard: never replace a good file with an empty or broken one (the page then keeps showing the last good file).
     const total = rules.reduce((a, r) => a + r.pre[0] + r.pre[1] + Object.values(r.bets).flat().length, 0);
-    if (rules.length !== RULES.length || !last || total < 1000 || rules.some((r) => !r.pre[0] && !r.pre[1] && !Object.keys(r.bets).length && r.fwdFrom <= last)) throw new Error(`export looks wrong (${rules.length} rules, ${total} bets); not written`);
+    if (rules.length !== RULES.length || !last || total < 1000 || rules.some((r) => !r.pre[0] && !r.pre[1] && !Object.keys(r.bets).length && r.fwdFrom <= last)) throw new Error(`export looks wrong (${rules.length} signals, ${total} bets); not written`);
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(OUT + ".tmp", JSON.stringify(out)); fs.renameSync(OUT + ".tmp", OUT);
-    console.log(`ledger: ${rules.length} rules, weeks ${out.weeks.join(",")}, ${rules.reduce((a, r) => a + Object.values(r.bets).flat().length, 0)} forward bets -> ${OUT}`);
+    console.log(`ledger: ${rules.length} signals, weeks ${out.weeks.join(",")}, ${rules.reduce((a, r) => a + Object.values(r.bets).flat().length, 0)} forward bets -> ${OUT}`);
   } finally { await b.close(); srv.close(); }
 })().catch((e) => { console.error("ledger export failed:", e.message); process.exit(1); });

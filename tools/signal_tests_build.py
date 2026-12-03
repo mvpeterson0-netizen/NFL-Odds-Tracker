@@ -22,13 +22,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTDIR = ROOT / "research/three_season/out"
 LATEST = OUTDIR / "ledger_latest.csv"          # weekly refresh (research-refresh workflow); preferred when present
 CSV = LATEST if LATEST.exists() else OUTDIR / "ledger.csv"   # else the committed 2026-11-22 run
-# Frozen rule id -> research-ledger row id, where the definitions are identical but the names differ (checked against site/research.js 2026-12-02).
+# Frozen signal id -> research-ledger row id, where the definitions are identical but the names differ (checked against site/research.js 2026-12-02).
 ALIAS = {"QB-R4": "QBRu-25", "Catch \u2191": "Catch Up"}
 LEDGER = ROOT / "site/data/ledger.json"
 OUT = ROOT / "site/data/signal_tests.json"
 
-# Family-wise ("reality check") adjusted p across 658 Under rules, read from claude/disproof-tests-bet-level-2026-11-27.md section 1.
-# Rules not named there are absent (No data), not zero. SP3 (an Over rule) was not in that family.
+# Family-wise ("reality check") adjusted p across 658 Under hypotheses, read from claude/disproof-tests-bet-level-2026-11-27.md section 1.
+# Signals not named there are absent (No data), not zero. SP3 (an Over rule) was not in that family.
 REALITY_CHECK = {
     "SY-c40": 0.018, "CM1-20": 0.68, "CM1-TE": 0.80, "QB-R1": 0.79, "QB-R2": 0.94, "SP1": 0.86, "SP2": 0.91, "SP5": 0.93,
     "SY-L45+": 0.95, "SY-YPC": 0.99, "L9": 1.00, "SC1": 1.00, "SC2": 1.00, "QBCH": 1.00,
@@ -49,12 +49,12 @@ GATE = {
     "SC1": ("none", "Depth slots drop players whose roster status is RES/INA/CUT; whether nflverse's status is game-day information is not verified (open-items B13). Without the status filter SC1 goes +6.8% to +4.9%."),
     "SC2": ("none", "Depth slots drop players whose roster status is RES/INA/CUT; timing not verified (open-items B13). Without the status filter SC2 goes +14.5% to +12.3%."),
     "GR1": ("pass", "Turf or grass is known before the game. The home-team surface list is hand-coded and was not verified stadium by stadium, including 2026 changes (gr1-disproof-tests-2026-11-27)."),
-    "WX-W": ("none", "Historical weather rules used observed (post-game) weather; the live tile uses the pre-kickoff reading. Not verified for this rule."),
-    "WX-R": ("none", "Historical weather rules used observed (post-game) weather; the live tile uses the pre-kickoff reading. Not verified for this rule."),
+    "WX-W": ("none", "Historical weather studies used observed (post-game) weather; the live tile uses the pre-kickoff reading. Not verified for this signal."),
+    "WX-R": ("none", "Historical weather studies used observed (post-game) weather; the live tile uses the pre-kickoff reading. Not verified for this signal."),
 }
 GATE_DEFAULT = ("none", "Inputs look like prior-game data, but the code was not audited for post-game fields. Not code-verified.")
 
-# Rules with their own study doc instead of a row in the research ledger. Every value is read from the doc, not recomputed.
+# Signals with their own study doc instead of a row in the research ledger. Every value is read from the doc, not recomputed.
 # test id -> (state, value text, why)
 MANUAL = {
     "GR1": {
@@ -69,10 +69,10 @@ MANUAL = {
     },
 }
 
-# Reasons shown when a rule has no row in the research ledger.
+# Reasons shown when a signal has no row in the research ledger.
 NOT_IN_LEDGER = "Not in the research ledger."
-# Rules that cannot get a historical test, with the reason.
-_WXWHY = "The live rule reads the pre-kickoff %s forecast. Forecasts were never stored for 2024-2026 history; only observed (post-game) weather exists, so a historical test would use inputs a bettor never had. The Forward test is the only test."
+# Signals that cannot get a historical test, with the reason.
+_WXWHY = "The live signal reads the pre-kickoff %s forecast. Forecasts were never stored for 2024-2026 history; only observed (post-game) weather exists, so a historical test would use inputs a bettor never had. The Forward test is the only test."
 NO_HISTORY = {"WX-W": _WXWHY % "wind", "WX-R": _WXWHY % "rain"}
 
 

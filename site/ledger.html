@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stix · Frozen rule ledger</title>
+<title>Stix · Signal ledger</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 /* layout: two hash pages, rule table first; the table is the desktop table at every width, zoomed with --z */
@@ -63,25 +63,25 @@ tfoot tr.sep th,tfoot tr.sep td{border-top:2px solid var(--line)}
 .how table{font-size:.88rem;width:100%;min-width:0;margin:6px 0 10px}.how td,.how th{white-space:normal;position:static;padding:.4em .5em .4em 0;border-bottom:1px solid var(--line);background:transparent;font-weight:400}.how th{font-weight:600}
 </style>
 <div class="wrap">
-<h1>Frozen Rule Ledger</h1>
+<h1>Signal Ledger</h1>
 <p class="sub" id="sub"></p>
-<nav><a href="#table" id="n-table">Rule table</a><a href="#summary" id="n-summary">Week summary</a></nav>
+<nav><a href="#table" id="n-table">Signal table</a><a href="#summary" id="n-summary">Week summary</a></nav>
 <section id="p-table" hidden>
 <div class="bar">
-<label><input type="checkbox" id="nobets" checked> Rules with no forward bets</label>
+<label><input type="checkbox" id="nobets" checked> Signals with no forward bets</label>
 <label>Sort <select id="sort"><option value="verdict">Best verdict first</option><option value="freeze">Oldest freeze first</option><option value="units">Forward units, high to low</option><option value="unitsasc">Forward units, low to high</option><option value="p">p-value, lowest first</option><option value="bets">Forward bets, most first</option></select></label>
 <button id="exp" title="Save the whole table as a picture you can send">Export as image</button><span class="zoom"><button id="zo" aria-label="Zoom out">A&minus;</button><button id="zf">Fit width</button><button id="zr">100%</button><button id="zi" aria-label="Zoom in">A+</button></span>
 </div>
 <div class="scroll" id="sc"><table id="t"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
 <details class="how" open><summary>How to read the verdict columns</summary>
-<p class="mute" style="margin:0 0 8px;line-height:1.5">p-value = chance of a forward result at least this good if the rule had no edge at all (one-sided t-test on the units won or lost per bet, so it uses each bet's real price). Lower is better. Adj. p multiplies by the number of rules tracked (<span id="K"></span>), because with that many rules a few will look good by luck. Only forward bets are used; the before-forward record is shown for comparison only.</p>
+<p class="mute" style="margin:0 0 8px;line-height:1.5">p-value = chance of a forward result at least this good if the signal had no edge at all (one-sided t-test on the units won or lost per bet, so it uses each bet's real price). Lower is better. Adj. p multiplies by the number of signals tracked (<span id="K"></span>), because with that many signals a few will look good by luck. Only forward bets are used; the before-forward record is shown for comparison only.</p>
 <table><thead><tr><th>Verdict</th><th>What it means</th><th>Test used</th></tr></thead><tbody id="vtab"></tbody></table>
-<p class="mute" style="margin:0 0 8px;line-height:1.5">Each bet is treated as independent, but bets in the same game or on the same rule are not, so the p-values are somewhat too optimistic. "Bets for p&lt;.05" assumes the current ROI and spread of results hold. Weeks are tiny samples: verdicts change.</p></details>
+<p class="mute" style="margin:0 0 8px;line-height:1.5">Each bet is treated as independent, but bets in the same game or on the same signal are not, so the p-values are somewhat too optimistic. "Bets for p&lt;.05" assumes the current ROI and spread of results hold. Weeks are tiny samples: verdicts change.</p></details>
 <div class="notes">
-<p>Pinch or use the zoom buttons to see the whole table on a phone; scroll sideways for the rest. The shaded column is the record before the forward window. &mdash; means the rule was not in its forward window that week.</p>
-<p><sup>&dagger;</sup> Rules frozen part-way through Week 12 (GR1-D, RP1, Catch &uarr;, NQB-2, NQB-1, WX) count only Week 12 games from Sunday Nov 29 on as forward; the Thursday and Friday games sit in the before-forward record. For RP1 and Catch &uarr; this is a hand split by game, more generous than the app's own since-freeze view (which starts them at Week 13).</p>
+<p>Pinch or use the zoom buttons to see the whole table on a phone; scroll sideways for the rest. The shaded column is the record before the forward window. &mdash; means the signal was not in its forward window that week.</p>
+<p><sup>&dagger;</sup> Signals frozen part-way through Week 12 (GR1-D, RP1, Catch &uarr;, NQB-2, NQB-1, WX) count only Week 12 games from Sunday Nov 29 on as forward; the Thursday and Friday games sit in the before-forward record. For RP1 and Catch &uarr; this is a hand split by game, more generous than the app's own since-freeze view (which starts them at Week 13).</p>
 <p>TR-UP3 and TR-UP3-R were frozen Thursday Nov 26 at 6:43 am CT, before any Thanksgiving-week game kicked off, so every Week 12 game counts as forward for them. The app's own since-freeze view still starts them at Week 13 (read from the app's code, not changed).</p>
-<p>Week totals at the bottom count each bet once within a group; rule rows share bets, so they do not add up to the totals. Units are summed from each bet's own units, so a total can differ by a few hundredths from the app's panel.</p>
+<p>Week totals at the bottom count each bet once within a group; signal rows share bets, so they do not add up to the totals. Units are summed from each bet's own units, so a total can differ by a few hundredths from the app's panel.</p>
 </div>
 </section>
 <section id="p-summary" hidden>
@@ -90,8 +90,8 @@ tfoot tr.sep th,tfoot tr.sep td{border-top:2px solid var(--line)}
 <div class="bar"><button id="copy">Copy week summary as text</button><span class="mute" id="copied"></span></div>
 <div id="detail"></div>
 <div class="notes">
-<p>Tap a card or a rule to open the props that qualified. Each bet counts once within a group even when several rules fire on it; "rules added up" counts a bet once per rule and overstates both wins and losses.</p>
-<p>Front page = the rules behind the tiles on the Signals page today; Indicators = the other tiles (including the folded group). Only forward results are counted.</p>
+<p>Tap a card or a signal to open the props that qualified. Each bet counts once within a group even when several signals fire on it; "signals added up" counts a bet once per signal and overstates both wins and losses.</p>
+<p>Front page = the signals behind the tiles on the Signals page today; Indicators = the other tiles (including the folded group). Only forward results are counted.</p>
 </div>
 </section>
 </div>
@@ -148,27 +148,27 @@ D.rules.forEach(function(r){var all=allBets(r,99);r.s=stats(all);r.v=verdict(r.s
  r.mvDir=(r.vp.rank!=null&&r.v.rank!=null)?(r.v.rank>r.vp.rank?1:r.v.rank<r.vp.rank?-1:0):0});
 /* verdict key table */
 $('K').textContent=K;
-$('vtab').innerHTML=[['must','Adjusted p &lt; .05, 100+ forward bets and positive ROI. Safe to treat as an edge. None yet.','Needs the register\'s full test as well (lower bound above 0, holds at worse prices).'],['strong','p &lt; .05 before adjusting, 30+ bets, positive ROI. Worth following, not yet proven: with this many rules one could be luck.','Raw p only'],['prom','Positive ROI and p &lt; .25. Keep tracking; a good run so far.','Raw p only'],['trk','Enough bets (20+) but no clear read either way.','Between the bands'],['bad','ROI below zero and p &gt; .75 (the result is on the wrong side of break-even).','20+ bets'],['fail','ROI below zero and p &gt; .95 with 30+ bets: significantly worse than break-even.','30+ bets'],['early','Under 20 forward bets. Nothing can be said; the arrow shows only which way it leans.','n &lt; 20']].map(function(x){return '<tr><td class="'+V[x[0]][1]+'"><b>'+V[x[0]][0]+'</b></td><td>'+x[1]+'</td><td class="mute">'+x[2]+'</td></tr>'}).join('');
-$('sub').textContent='Every frozen rule, named as on the live site (register ID in grey), with its forward record, p-value and verdict. Updated '+D.asOf+', through week '+LW+' (rebuilt automatically as games are graded).';
+$('vtab').innerHTML=[['must','Adjusted p &lt; .05, 100+ forward bets and positive ROI. Safe to treat as an edge. None yet.','Needs the register\'s full test as well (lower bound above 0, holds at worse prices).'],['strong','p &lt; .05 before adjusting, 30+ bets, positive ROI. Worth following, not yet proven: with this many signals one could be luck.','Raw p only'],['prom','Positive ROI and p &lt; .25. Keep tracking; a good run so far.','Raw p only'],['trk','Enough bets (20+) but no clear read either way.','Between the bands'],['bad','ROI below zero and p &gt; .75 (the result is on the wrong side of break-even).','20+ bets'],['fail','ROI below zero and p &gt; .95 with 30+ bets: significantly worse than break-even.','30+ bets'],['early','Under 20 forward bets. Nothing can be said; the arrow shows only which way it leans.','n &lt; 20']].map(function(x){return '<tr><td class="'+V[x[0]][1]+'"><b>'+V[x[0]][0]+'</b></td><td>'+x[1]+'</td><td class="mute">'+x[2]+'</td></tr>'}).join('');
+$('sub').textContent='Every frozen signal, named as on the live site (register ID in grey), with its forward record, p-value and verdict. Updated '+D.asOf+', through week '+LW+' (rebuilt automatically as games are graded).';
 /* ---- group totals, each bet once ---- */
 function grpBets(g,w){var u={},o=[];D.rules.forEach(function(r){if(g!=='all'&&r.grp!==g)return;(r.bets[String(w)]||[]).forEach(function(b){var k=b[0]+'|'+b[1]+'|'+b[4]+'|'+b[6];if(!u[k]){u[k]=1;o.push(b)}})});return o}
 function ruleSum(g,w){var W=0,L=0,U=0;D.rules.forEach(function(r){if(g!=='all'&&r.grp!==g)return;(r.bets[String(w)]||[]).forEach(function(b){W+=b[11];L+=1-b[11];U+=b[10]})});return [W,L,U]}
 function agg(bs){var W=0,U=0;bs.forEach(function(b){W+=b[11];U+=b[10]});return [W,bs.length-W,U]}
-var GN={front:'Front page signals',ind:'Indicators',all:'All rules'};
+var GN={front:'Front page signals',ind:'Indicators',all:'All signals'};
 /* ---- bet list html ---- */
 function betRows(bs){return bs.slice().sort(function(a,b){return b[10]-a[10]}).map(function(b){var ok=b[11];
  return '<div class="bl"><span class="'+(ok?'pos':'neg')+'">'+(ok?'&#10003;':'&#10007;')+'</span><span><span class="m">'+esc(b[2])+'</span> '+esc(b[3])+' '+esc(b[6])+' '+esc(b[7])+' <span class="mute">('+esc(b[8])+')</span> &middot; actual '+esc(b[9])+'</span><span class="r '+cls(b[10])+'">'+f2(b[10])+'u</span><span class="g">'+esc(b[5])+(b[12]?' &middot; '+esc(b[12]):'')+'</span></div>'}).join('')}
 /* ---- table page ---- */
-var th='<tr><th>Rule</th><th>Frozen<small>2026</small></th><th>Before forward<small>W-L, units, ROI</small></th>';
+var th='<tr><th>Signal</th><th>Frozen<small>2026</small></th><th>Before forward<small>W-L, units, ROI</small></th>';
 D.weeks.forEach(function(w){th+='<th>Wk '+w+'<small>forward</small></th>'});
-th+='<th>Forward W-L</th><th>Forward units</th><th>Forward ROI</th><th>p-value<small>ROI &gt; 0</small></th><th>Adj. p<small>&times;'+K+' rules</small></th><th>Closeness</th><th>Verdict</th><th>Did the latest week change it?</th></tr>';
+th+='<th>Forward W-L</th><th>Forward units</th><th>Forward ROI</th><th>p-value<small>ROI &gt; 0</small></th><th>Adj. p<small>&times;'+K+' signals</small></th><th>Closeness</th><th>Verdict</th><th>Did the latest week change it?</th></tr>';
 document.querySelector('#t thead').innerHTML=th;
 var canInfo=false;try{canInfo=window.parent!==window&&!!window.parent.STIX_RESEARCH&&!!window.parent.STIX_RESEARCH.ledgerInfo}catch(e){}
 function openInfo(el){var a=el&&el.getAttribute('data-app');if(!a)return;try{window.parent.STIX_RESEARCH.ledgerInfo(a)}catch(e){}}
 var tb=document.querySelector('#t tbody');
 D.rules.forEach(function(r){var s=r.s,n=s.n,v=r.v;
  var pn=r.pre[0]+r.pre[1];
- var h='<th scope="row"><span class="nm'+(canInfo&&r.app?' ci':'')+'"'+(canInfo&&r.app?' data-app="'+esc(r.app)+'" role="button" tabindex="0" title="What this rule is"':'')+'>'+esc(r.name)+'</span>'+(r.id!==r.name?'<span class="rid">'+esc(r.id)+'</span>':'')+'</th>';
+ var h='<th scope="row"><span class="nm'+(canInfo&&r.app?' ci':'')+'"'+(canInfo&&r.app?' data-app="'+esc(r.app)+'" role="button" tabindex="0" title="What this signal is"':'')+'>'+esc(r.name)+'</span>'+(r.id!==r.name?'<span class="rid">'+esc(r.id)+'</span>':'')+'</th>';
  h+='<td>'+esc(r.frozen)+'</td><td class="pre">'+wl(r.pre)+'<span class="u mute">'+roi(r.pre[2],pn)+'</span></td>';
  D.weeks.forEach(function(w){var bs=r.bets[String(w)],dag=(r.partial.indexOf(w)>=0)?'<sup>†</sup>':'',c;
   if(bs&&bs.length){var a=agg(bs);c=wl(a)+dag}else if(w>=r.fwdFrom||(r.partial.indexOf(w)>=0&&w<=LW))c='<span class="nb">0 bets</span>'+dag;else c='<span class="na">—</span>';h+='<td>'+c+'</td>'});
@@ -197,15 +197,15 @@ document.querySelector('#t tfoot').innerHTML=tf;
 var sel=LW;
 function chips(){var h='';D.weeks.slice().reverse().forEach(function(w){h+='<button data-w="'+w+'" class="'+(w===sel?'on':'')+'">Week '+w+'</button>'});$('chips').innerHTML=h;[].forEach.call($('chips').querySelectorAll('button'),function(b){b.onclick=function(){sel=+b.dataset.w;drawSummary()}})}
 function card(g){var bs=grpBets(g,sel),u=agg(bs),n=bs.length,rs=ruleSum(g,sel);
- return '<div class="card"><h3>'+GN[g]+'</h3><div class="big '+cls(u[2])+'">'+f2(u[2])+'u</div><div class="row"><b>'+u[0]+'-'+u[1]+'</b><span class="'+cls(u[2])+'">'+roi(u[2],n)+' ROI</span><span class="mute">'+n+' bets</span></div><div class="small">Rules added up: '+rs[0]+'-'+rs[1]+', '+f2(rs[2])+'u (a bet counts once per rule)</div>'+(n?'<details class="dd"><summary>Show the '+n+' props</summary>'+betRows(bs)+'</details>':'')+'</div>'}
+ return '<div class="card"><h3>'+GN[g]+'</h3><div class="big '+cls(u[2])+'">'+f2(u[2])+'u</div><div class="row"><b>'+u[0]+'-'+u[1]+'</b><span class="'+cls(u[2])+'">'+roi(u[2],n)+' ROI</span><span class="mute">'+n+' bets</span></div><div class="small">Signals added up: '+rs[0]+'-'+rs[1]+', '+f2(rs[2])+'u (a bet counts once per signal)</div>'+(n?'<details class="dd"><summary>Show the '+n+' props</summary>'+betRows(bs)+'</details>':'')+'</div>'}
 function listBox(g){var rows=D.rules.filter(function(r){return (g==='all'||r.grp===g)&&(r.bets[String(sel)]||[]).length}).map(function(r){return {r:r,a:agg(r.bets[String(sel)])}}).sort(function(a,b){return b.a[2]-a.a[2]});
- var h='<div class="box"><b>'+GN[g]+': rules this week</b>';
- if(!rows.length)return h+'<div class="mute" style="padding:0 0 10px">No rule had a forward bet this week.</div></div>';
+ var h='<div class="box"><b>'+GN[g]+': signals this week</b>';
+ if(!rows.length)return h+'<div class="mute" style="padding:0 0 10px">No signal had a forward bet this week.</div></div>';
  rows.forEach(function(o){var r=o.r;h+='<details class="rl"><summary><span class="nm">'+esc(r.name)+(r.id!==r.name?' <span class="rid">'+esc(r.id)+'</span>':'')+'</span><span><span class="wl">'+o.a[0]+'-'+o.a[1]+'</span><span class="u '+cls(o.a[2])+'">'+f2(o.a[2])+'u</span></span><span class="pill '+r.v.c+'">'+r.v.label+'</span></summary>'+betRows(r.bets[String(sel)])+'</details>'});
  return h+'</div>'}
 function drawSummary(){chips();$('cards').innerHTML=['front','ind','all'].map(card).join('');
- $('detail').innerHTML='<h2>Week '+sel+' by rule</h2>'+listBox('front')+listBox('ind');$('copied').textContent=''}
-$('copy').onclick=function(){var L=['Stix frozen rules, Week '+sel+' (forward results, each bet counted once)'];
+ $('detail').innerHTML='<h2>Week '+sel+' by signal</h2>'+listBox('front')+listBox('ind');$('copied').textContent=''}
+$('copy').onclick=function(){var L=['Stix frozen signals, Week '+sel+' (forward results, each bet counted once)'];
  ['front','ind','all'].forEach(function(g){var bs=grpBets(g,sel),u=agg(bs);L.push(GN[g]+': '+u[0]+'-'+u[1]+', '+f2(u[2])+'u, '+roi(u[2],bs.length)+' ROI')});
  L.push('Small samples; only forward results count.');var t=L.join('\n');
  function done(m){$('copied').textContent=m}
@@ -251,7 +251,7 @@ function doExport(){
  var M=24,titleH=64,noteH=54,W=tableW+M*2,H=M+titleH+rows.reduce(function(a,r){return a+r.h},0)+noteH+M;
  var sc=Math.min(2,Math.sqrt(14e6/(W*H)));cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);x=cv.getContext('2d');x.scale(sc,sc);x.textBaseline='alphabetic';
  x.fillStyle=PAL.bg;x.fillRect(0,0,W,H);
- x.fillStyle=PAL.fg;x.font='600 20px '+FF;x.fillText('Stix · Frozen rule ledger',M,M+20);
+ x.fillStyle=PAL.fg;x.font='600 20px '+FF;x.fillText('Stix · Signal ledger',M,M+20);
  x.fillStyle=PAL.mute;x.font='400 12px '+FF;x.fillText(($('sub').textContent||'').replace(/^.*?(Updated)/,'$1'),M,M+42);
  var y=M+titleH;
  rows.forEach(function(row){var ci=0,cx=M;
@@ -271,8 +271,8 @@ function doExport(){
  x.fillText('Forward results only (shaded column = before the forward window). Small samples: verdicts change. Bets are not independent, so p-values are optimistic.',M,y+22);
  x.fillText('sharpstix.com/ledger.html',M,y+40);
  cv.toBlob(function(b){if(!b){alert('Could not make the image on this device.');return}
-  var f=new File([b],'stix-frozen-rule-ledger.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Stix frozen rule ledger'}).catch(function(){})}
+  var f=new File([b],'stix-signal-ledger.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Stix signal ledger'}).catch(function(){})}
   else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}},'image/png')}
 $('exp').onclick=exportImage;
 tb.addEventListener('click',function(e){var n=e.target.closest&&e.target.closest('.nm.ci');if(n)openInfo(n)});
