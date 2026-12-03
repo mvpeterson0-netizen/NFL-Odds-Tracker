@@ -137,7 +137,7 @@
     const so = 100 / dec(x.o[2]) / x.S, su = 100 / dec(x.u[3]) / x.S;
     const mk = (D.markets.find((m) => m.id === x.mid) || {}).label || x.mid;
     const lo = Math.floor(x.o[1]) + 1, hi = Math.ceil(x.u[1]) - 1, span = lo === hi ? `${lo}` : `${lo} to ${hi}`;
-    return `<div class="rlrow arbrow"><div class="rlhead"><a class="pname" href="#/player/${esc(x.pid)}">${esc(name)}</a> <span class="rlstat">${esc(mk)}</span>
+    return `<div class="rlrow arbrow" data-calc="${SHOWN.push(x) - 1}"><div class="rlhead"><a class="pname" href="#/player/${esc(x.pid)}">${esc(name)}</a> <span class="rlstat">${esc(mk)}</span>
         <span class="arb-ev pos">${x.gp.toFixed(1)}% gap</span></div>
       <div class="muted small">${esc(team)} · ${esc(gameLabel(x.gid))} · ${fmtTime(g.ko)} · lines ${ago(x.cap)}</div>
       <div class="arb-legs small"><span><b class="legtag over">OVER</b> <b>${num(x.o[1])}</b> ${esc(bname(x.o[0]))} ${px(x.o[0], x.o[2])} · bet <b>$${so.toFixed(2)}</b></span>
@@ -154,17 +154,104 @@
     const so = 100 / dec(x.o[2]) / x.S, su = 100 / dec(x.u[3]) / x.S;
     const mk = (D.markets.find((m) => m.id === x.mid) || {}).label || x.mid;
     const ev = x.both != null ? `≥ ${pct(x.ret)}` : pct(x.ret);
-    return `<div class="rlrow arbrow"><div class="rlhead"><a class="pname" href="#/player/${esc(x.pid)}">${esc(name)}</a> <span class="rlstat">${esc(mk)}</span>
+    return `<div class="rlrow arbrow" data-calc="${SHOWN.push(x) - 1}"><div class="rlhead"><a class="pname" href="#/player/${esc(x.pid)}">${esc(name)}</a> <span class="rlstat">${esc(mk)}</span>
         <span class="arb-ev ${cents(x.ret) > 0 ? "pos" : "neg"}">${ev}</span></div>
       <div class="muted small">${esc(team)} · ${esc(gameLabel(x.gid))} · ${fmtTime(g.ko)} · lines ${ago(x.cap)}</div>
       <div class="arb-legs small"><span><b class="legtag over">OVER</b> <b>${num(x.o[1])}</b> ${esc(bname(x.o[0]))} ${px(x.o[0], x.o[2])} · bet <b>$${so.toFixed(2)}</b></span>
         <span><b class="legtag under">UNDER</b> <b>${num(x.u[1])}</b> ${esc(bname(x.u[0]))} ${px(x.u[0], x.u[3])} · bet <b>$${su.toFixed(2)}</b></span></div>
       <div class="small">If both bet ($100 total): <b>${usd(x.ret)}</b> whichever side wins${x.both != null ? ` · both win (<b>${usd(x.both)}</b>) if he lands between ${num(x.o[1])} and ${num(x.u[1])}` : ""}</div></div>`;
   }
+  // ---------- bet calculator (Michael 2026-12-03) ----------
+  // Tap a player on the Arbitrage tab. Type either stake and the other side is sized so both sides pay the same; or type the
+  // amount to win and both stakes are worked out. Odds start as captured and can be retyped if the book has moved. Outcomes are
+  // computed from the stakes rounded to cents, so they can differ from the target by a few cents.
+  let SHOWN = []; // the opportunities currently listed, by data-calc index
+  const amer = (v) => { const t = String(v).trim().replace("−", "-"); return /^[+-]?\d+$/.test(t) && Math.abs(Number(t)) >= 100 ? Number(t) : null; };
+  const amount = (v) => { const t = String(v).replace(/[$,\s]/g, ""); const n = Number(t); return t !== "" && Number.isFinite(n) && n > 0 ? n : null; };
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const money = (v) => { const c = r2(v); return `${c > 0 ? "+" : c < 0 ? "−" : ""}$${Math.abs(c).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; };
+  // Pure math. src = which box was typed last: "o" (Over bet), "u" (Under bet) or "w" (amount to win).
+  // "w" targets the guaranteed profit when there is one, otherwise (a middle) the profit if both bets win.
+  function solve(oOdds, uOdds, hasGap, src, value) {
+    const dO = dec(oOdds), dU = dec(uOdds), S = 1 / dO + 1 / dU, ret = 1 / S - 1, both = 2 / S - 1;
+    const goal = cents(ret) > 0 ? "sure" : hasGap && both > 0 ? "both" : null;
+    const out = { S, ret, both, goal, so: null, su: null };
+    if (value == null) return out;
+    if (src === "o") { out.so = r2(value); out.su = r2(value * dO / dU); }
+    else if (src === "u") { out.su = r2(value); out.so = r2(value * dU / dO); }
+    else if (goal) { const T = value / (goal === "sure" ? ret : both); out.so = r2(T / dO / S); out.su = r2(T / dU / S); }
+    if (out.so == null) return out;
+    out.total = r2(out.so + out.su);
+    out.overWins = r2(out.so * dO - out.total); out.underWins = r2(out.su * dU - out.total);
+    out.bothWin = r2(out.so * dO + out.su * dU - out.total);
+    return out;
+  }
+  // Every way the two bets can settle. A whole-number line can push (that stake is returned).
+  function outcomes(oLine, uLine, oOdds, uOdds, c) {
+    const gap = uLine > oLine, whole = (v) => Number.isInteger(v), res = [];
+    const oProfit = r2(c.so * (dec(oOdds) - 1)), uProfit = r2(c.su * (dec(uOdds) - 1));
+    res.push([`Under ${num(uLine)} only wins${gap ? ` (below ${num(oLine)})` : ""}`, c.underWins]);
+    if (whole(oLine)) res.push(gap ? [`Lands on ${num(oLine)}: Over pushes, Under wins`, uProfit] : [`Lands on ${num(oLine)}: both push`, 0]);
+    if (gap && Math.ceil(uLine) - Math.floor(oLine) > 1) res.push([`Lands between ${num(oLine)} and ${num(uLine)}: both win`, c.bothWin]);
+    if (gap && whole(uLine)) res.push([`Lands on ${num(uLine)}: Under pushes, Over wins`, oProfit]);
+    res.push([`Over ${num(oLine)} only wins${gap ? ` (above ${num(uLine)})` : ""}`, c.overWins]);
+    return res;
+  }
+  function closeCalc() { const el = document.getElementById("calc-ov"); if (el) el.remove(); }
+  function openCalc(x) {
+    closeCalc();
+    const p = (D.players || []).find((q) => q.id === x.pid), name = p ? p.name : x.pid;
+    const mk = (D.markets.find((m) => m.id === x.mid) || {}).label || x.mid;
+    const gap = x.u[1] > x.o[1];
+    const leg = (k, side, r, price) => `<div class="calc-leg"><div class="calc-lh"><b class="legtag ${side}">${side.toUpperCase()}</b> <b>${num(r[1])}</b> ${esc(bname(r[0]))}<span class="muted small">captured ${px(r[0], price)}</span></div>
+      <div class="calc-in"><label>Odds<input id="calc-${k}odds" type="text" autocomplete="off" value="${sg(price)}"></label>
+      <label>Bet ($)<input id="calc-${k}" type="text" inputmode="decimal" autocomplete="off"></label></div></div>`;
+    const ov = document.createElement("div");
+    ov.id = "calc-ov"; ov.className = "share-ov";
+    ov.innerHTML = `<div class="share-box nw-box calc-box" role="dialog" aria-modal="true" aria-label="Bet calculator for ${esc(name)}">
+      <div class="nw-h"><b>${esc(name)}</b> <span class="muted">${esc(mk)}</span><button type="button" class="nw-x" aria-label="Close">✕</button></div>
+      <div class="muted small">${esc(gameLabel(x.gid))} · ${fmtTime(D.games[x.gid].ko)} · lines ${ago(x.cap)}</div>
+      ${leg("o", "over", x.o, x.o[2])}${leg("u", "under", x.u, x.u[3])}
+      <label class="calc-win"><span id="calc-wl">I want to win ($)</span><input id="calc-w" type="text" inputmode="decimal" autocomplete="off"></label>
+      <div id="calc-res" aria-live="polite"></div>
+      <p class="muted small">Type either bet, or the amount to win; the rest fills in. Check both books before betting: lines move and books can limit stakes.</p>
+      <a class="nw-open" href="#/player/${esc(x.pid)}">Open player page ›</a></div>`;
+    document.body.appendChild(ov);
+    const el = (id) => ov.querySelector(`#calc-${id}`);
+    let src = "o";
+    function update() {
+      const oo = amer(el("oodds").value), uo = amer(el("uodds").value), res = el("res");
+      if (oo == null || uo == null) {
+        for (const k of ["o", "u", "w"]) if (k !== src) el(k).value = "";
+        res.innerHTML = `<p class="small">Enter both odds as American prices, e.g. -110 or +125.</p>`; return;
+      }
+      if (src === "w" && !solve(oo, uo, gap, src, null).goal) { src = "o"; } // odds retyped so nothing can be targeted: keep the Over bet
+      const c = solve(oo, uo, gap, src, amount(el(src).value));
+      el("w").disabled = !c.goal;
+      el("wl").textContent = c.goal === "both" ? "I want to win if both hit ($)" : c.goal === "sure" ? "I want to win, guaranteed ($)" : "I want to win ($)";
+      if (src !== "o") el("o").value = c.so == null ? "" : c.so.toFixed(2);
+      if (src !== "u") el("u").value = c.su == null ? "" : c.su.toFixed(2);
+      if (src !== "w") el("w").value = c.so == null || !c.goal ? "" : (c.goal === "sure" ? Math.min(c.overWins, c.underWins) : c.bothWin).toFixed(2);
+      const status = c.goal === "sure" ? `<b class="calc-pos">Guaranteed profit ${pct(c.ret)}</b> at these odds` :
+        `<b class="calc-neg">No guaranteed profit</b> at these odds${c.goal === "both" ? ": this only wins money if both bets hit" : ""}`;
+      res.innerHTML = `<p class="small">${status}</p>` + (c.so == null ? "" :
+        `<div class="calc-total">Total bet <b>$${c.total.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></div>
+        <table class="calc-t small"><tbody>${outcomes(x.o[1], x.u[1], oo, uo, c).map(([t, v]) => `<tr><td>${t}</td><td class="${v > 0 ? "calc-pos" : v < 0 ? "calc-neg" : ""}">${money(v)}</td></tr>`).join("")}</tbody></table>`);
+    }
+    for (const k of ["o", "u", "w"]) el(k).addEventListener("input", () => { src = k; update(); });
+    for (const k of ["oodds", "uodds"]) el(k).addEventListener("input", update);
+    el("o").value = (100 / dec(x.o[2]) / x.S).toFixed(2); // starts at the $100 total shown on the row
+    update();
+    ov.addEventListener("click", (e) => { if (e.target === ov || e.target.closest(".nw-x")) closeCalc(); });
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCalc(); });
+  window.addEventListener("hashchange", closeCalc);
+
   function view() {
+    SHOWN = [];
     const bks = D.books || {}, any = Object.keys(bks).some((gid) => !started(gid));
     let h = `<section class="pad arb"><h2 class="gsec">Arbitrage</h2>
-      <p class="muted small">Best Over at one book and Under at another, from the same pull. "If both bet" splits $100 so either side pays the same. Lines move: check both books before betting.</p>`;
+      <p class="muted small">Best Over at one book and Under at another, from the same pull. "If both bet" splits $100 so either side pays the same. Tap a player for the bet calculator. Lines move: check both books before betting.</p>`;
     if (!any) return h + `<p class="muted">No lines from other books for upcoming games yet. They arrive with each game's next line check.</p></section>`;
     const seen = new Set(); for (const g of Object.values(bks)) for (const ms of Object.values(g.p || {})) for (const rows of Object.values(ms)) for (const r of rows) seen.add(r[0]);
     h += `<div class="arb-books">${[...seen].sort((a, b) => bname(a).localeCompare(bname(b))).map((b) => `<button type="button" class="gchip ${A.off.includes(b) ? "" : "on"}" data-arbbook="${esc(b)}">${esc(bname(b))}</button>`).join("")}</div>
@@ -181,6 +268,11 @@
     return h + `</section>`;
   }
   function bind() {
+    document.querySelectorAll("[data-calc]").forEach((r) => r.addEventListener("click", (e) => {
+      const x = SHOWN[Number(r.dataset.calc)]; if (!x) return;
+      e.preventDefault(); e.stopPropagation(); // the name opens the calculator; the player page link is inside it
+      openCalc(x);
+    }));
     document.querySelectorAll("[data-arbbook]").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.arbbook;
       A.off = A.off.includes(k) ? A.off.filter((x) => x !== k) : A.off.concat(k);
@@ -193,5 +285,5 @@
     if (m) m.addEventListener("change", (e) => { A.mid = Number(e.target.value); try { localStorage.setItem(LS_MID, String(A.mid)); } catch (er) { /* this browser only */ } render(); });
     const s = document.getElementById("arb-mk"); if (s) s.addEventListener("change", (e) => { A.mk = e.target.value; render(); });
   }
-  window.STIX_BOOKS = { box: (pid, mid) => { try { return box(pid, mid); } catch (e) { console.error("books box failed", e); return ""; } }, view, bind, compute, middles };
+  window.STIX_BOOKS = { box: (pid, mid) => { try { return box(pid, mid); } catch (e) { console.error("books box failed", e); return ""; } }, view, bind, compute, middles, solve, outcomes };
 })();
