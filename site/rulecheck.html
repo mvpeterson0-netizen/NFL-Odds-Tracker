@@ -3,8 +3,8 @@
 <title>Stix · Rule check</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
-:root{--bg:#f6f7f4;--panel:#fff;--fg:#1c2420;--mute:#55605a;--line:#dde2dc;--accent:#1f5f4a;--pos:#0f6b3e;--neg:#9c2515;--warn:#6b5c0c;--warnbg:#f5efd2;--posbg:#e3f1e8;--negbg:#fbe6e2;--nonebg:#eceeec;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111613;--panel:#182019;--fg:#e6ebe7;--mute:#a3aea6;--line:#2a352d;--accent:#7bd0b0;--pos:#6fe0a8;--neg:#ff8b78;--warn:#e2cf6a;--warnbg:#37310f;--posbg:#14352a;--negbg:#3d1c17;--nonebg:#252e28;color-scheme:dark}}
+:root{--bg:#f7f7f5;--panel:#fff;--fg:#1c1d1f;--mute:#6b6f76;--line:#e3e3df;--accent:#1f5fbf;--pos:#1e7a46;--neg:#b3261e;--warn:#6a4b00;--warnbg:#fff4d6;--posbg:#e3f1e8;--negbg:#fbe6e2;--nonebg:#eef1f6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--panel:#1c1d20;--fg:#e8e8e6;--mute:#9a9ea6;--line:#2e3035;--accent:#7aa7ff;--pos:#5cc98a;--neg:#ff8a80;--warn:#ffd98a;--warnbg:#3a2f10;--posbg:#14352a;--negbg:#3d1c17;--nonebg:#262a31;color-scheme:dark}}
 html,body{margin:0}body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:16px 14px 48px}
 .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 h1{font:600 24px "Space Grotesk",Inter,sans-serif;margin:0}
@@ -23,8 +23,9 @@ a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointer}
 .tag{display:inline-block;padding:1px 6px;border-radius:99px;background:var(--warnbg);color:var(--warn);font-size:10px;font-weight:600;white-space:nowrap}
 .more{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent);font-size:12px;font-weight:600}
 dialog{border:0;padding:0;background:var(--panel);color:var(--fg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0}
-dialog::backdrop{background:rgba(10,16,12,.6)}
-.sh{padding:14px 16px 28px;display:flex;flex-direction:column;gap:10px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.sh{padding:0 16px 28px;display:flex;flex-direction:column;gap:10px}
+.sh>.top:first-child{position:sticky;top:0;z-index:2;background:var(--panel);padding:14px 0 4px}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .top b{font:600 18px "Space Grotesk",Inter,sans-serif}
 .btn{min-height:44px;min-width:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--accent);font-size:13px;font-weight:600}
@@ -115,6 +116,23 @@ function sheet(){var x=cur,r=x.r,a=x.a,h='<div class="top"><div><b id="dname">'+
     if(showProps)h+="<div>"+L.weeks.slice().reverse().map(function(w){return (r.bets[String(w)]||[]).map(function(b){return '<div class="bl"><b class="'+cls(b[10])+'">'+(b[11]?"W":"L")+"</b><span><b>"+esc(b[2])+"</b> "+esc(b[6])+" "+esc(b[7])+" "+esc(b[3])+" ("+esc(b[8])+')<br><span class="small">Wk '+w+" · "+esc(b[4])+" · actual "+esc(b[9])+(b[12]?" · "+esc(b[12]):"")+'</span></span><span class="'+cls(b[10])+'">'+f2(b[10])+"u</span></div>"}).join("")}).join("")+"</div>"}
   $("sh").innerHTML=h}
 var dlg=$("dlg"),tdlg=$("tdlg"),tf=null;
+/* Restyles the borrowed Signal tests sheet to match the rule pop-up. Injected only into the hidden-frame copy, so the Signal
+   tests page itself keeps its own look. */
+var DETAIL_VARS={"--bg":"--bg","--panel":"--panel","--fg":"--fg","--mute":"--mute","--line":"--line","--accent":"--accent","--pos":"--pos","--neg":"--neg","--must":"--pos","--fail":"--neg","--prom":"--warn","--head":"--nonebg","--pillbg":"--nonebg","--btn":"--panel"};
+var DETAIL_CSS=[
+ "body{overflow:hidden;background:var(--panel);font-variant-numeric:tabular-nums}.wrap{display:none}",
+ "#sheet{background:var(--panel);align-items:stretch}#sheet[hidden]{display:none}",
+ "#sheet .sh{width:100%;max-height:none;height:100%;border-radius:0;padding:0 16px 28px;outline:0}",
+ "#sheet .sh .top{border-bottom:0;padding:14px 0 4px}#sheet .sh .tb{align-self:flex-start}",
+ "#sheet .sh .tb button{min-height:44px;min-width:64px;padding:1px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--accent);font-size:13px;font-weight:600}",
+ "#sheet .sh .tb button[hidden]{display:none}",
+ "#sheet .sh h3{font-size:18px;font-weight:600;margin:0}#sheet .rid{display:block;margin:0;font-size:11px}",
+ "#shh .mute{font-size:11px!important}#shh>div:last-child:not(.mute){font-size:12px}#shh .st,#shb .st{font-size:11px}",
+ "#shb{font-size:13px;line-height:1.45}#sheet #shb p,#sheet .ol,#sheet .gl li{line-height:1.45}#sheet #shb p.mute{font-size:11px}",
+ "#sheet .ex h4,#sheet .gh{font-size:11px;letter-spacing:0;font-weight:600}",
+ "#sheet table.kv{font-size:12px}#sheet table.kv td{border-bottom:0;border-top:1px dashed var(--line);padding:6px 0}#sheet table.kv td+td{padding-left:12px;text-align:right}",
+ "#sheet .tr{font-size:12px;border-top-style:dashed}#sheet .kb{font-size:10px}"
+].join("");
 /* Test detail: the Signal tests page's own explanation sheet for this rule and test, shown by itself in a second pop-up, so the
    wording and numbers cannot differ from that page. Its links and Back button work as they do there; its Close returns here. */
 function closeTest(){if(tdlg.open)tdlg.close()}
@@ -123,11 +141,12 @@ function openTest(rule,test){if(tf)tf.remove();
   var f=tf=document.createElement("iframe");f.title="Test detail";$("twait").textContent="Loading test detail…";f.src="signaltests.html";tdlg.appendChild(f);tdlg.showModal();
   waitFor(f,function(d){return d.querySelector('#t td[data-cell="'+rule+"|"+test+'"]')}).then(function(cell){if(tf!==f)return;
     var d=f.contentDocument,css=d.createElement("style"),sheet=d.getElementById("sheet");
-    css.textContent="body{overflow:hidden;background:var(--panel)}.wrap{display:none}#sheet{background:var(--panel);align-items:stretch}#sheet[hidden]{display:none}#sheet .sh{width:100%;max-height:none;height:100%;border-radius:0}";
+    css.textContent=DETAIL_CSS;
+    var own=getComputedStyle(document.documentElement);Object.keys(DETAIL_VARS).forEach(function(v){d.documentElement.style.setProperty(v,own.getPropertyValue(DETAIL_VARS[v]))});
     d.head.appendChild(css);cell.click();
     if(sheet.hidden)throw new Error("no detail");
     new f.contentWindow.MutationObserver(function(){if(sheet.hidden&&tf===f)closeTest()}).observe(sheet,{attributes:true,attributeFilter:["hidden"]});
-    f.style.visibility="visible";d.getElementById("shx").focus()})
+    f.style.visibility="visible";var box=sheet.querySelector(".sh");box.tabIndex=-1;box.focus()})
   .catch(function(){if(tf!==f)return;f.remove();tf=null;$("twait").textContent="The test detail did not load. Close and try again."})}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-id],[data-more],[data-close],[data-props],[data-go],[data-test],[data-tclose]"):null;
   if(e.target===dlg){dlg.close();return}
