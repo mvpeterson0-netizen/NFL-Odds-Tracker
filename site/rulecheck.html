@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stix · Rule check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg:#f6f7f4;--panel:#fff;--fg:#1c2420;--mute:#55605a;--line:#dde2dc;--accent:#1f5f4a;--pos:#0f6b3e;--neg:#9c2515;--warn:#6b5c0c;--warnbg:#f5efd2;--posbg:#e3f1e8;--negbg:#fbe6e2;--nonebg:#eceeec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111613;--panel:#182019;--fg:#e6ebe7;--mute:#a3aea6;--line:#2a352d;--accent:#7bd0b0;--pos:#6fe0a8;--neg:#ff8b78;--warn:#e2cf6a;--warnbg:#37310f;--posbg:#14352a;--negbg:#3d1c17;--nonebg:#252e28;color-scheme:dark}}
+html,body{margin:0}body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:16px 14px 48px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+h1{font:600 24px "Space Grotesk",Inter,sans-serif;margin:0}
+.sub{font-size:13px;color:var(--mute);margin:0;line-height:1.5}
+a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointer}
+.cap{font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.card{padding:9px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mute)}
+.card b{font:600 16px "Space Grotesk",Inter,sans-serif}.card .k{font-size:10px;font-weight:600}
+.bk{padding:10px 12px}.bh{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.bs{font-size:11px;color:var(--mute);padding:3px 0 6px}
+.row{width:100%;min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto 62px 8px;gap:8px;align-items:center;padding:6px 0;border:0;border-top:1px solid var(--line);background:transparent;font-size:13px;text-align:left}
+.row .wl{font-size:11px;color:var(--mute)}.row .roi{text-align:right;font-weight:600}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--mute)}
+.tag{display:inline-block;padding:1px 6px;border-radius:99px;background:var(--warnbg);color:var(--warn);font-size:10px;font-weight:600;white-space:nowrap}
+.more{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent);font-size:12px;font-weight:600}
+dialog{border:0;padding:0;background:var(--panel);color:var(--fg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0}
+dialog::backdrop{background:rgba(10,16,12,.6)}
+.sh{padding:14px 16px 28px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.top b{font:600 18px "Space Grotesk",Inter,sans-serif}
+.btn{min-height:44px;min-width:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--accent);font-size:13px;font-weight:600}
+.small{font-size:11px;color:var(--mute)}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
+.ln span:first-child{color:var(--mute)}.ln span:last-child{text-align:right}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px;font-size:12px;line-height:1.5}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.t{display:flex;gap:7px;align-items:center;font-size:11.5px}
+.m{flex:0 0 22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.m.pass{background:var(--posbg);color:var(--pos)}.m.fail{background:var(--negbg);color:var(--neg)}.m.under{background:var(--warnbg);color:var(--warn)}.m.none{background:var(--nonebg);color:var(--mute)}
+.bl{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:12px;line-height:1.4}
+.src{position:absolute;left:-10000px;top:0;width:1200px;height:800px;border:0;visibility:hidden}
+</style></head><body>
+<div class="wrap">
+<h1>Rule check</h1>
+<p class="sub" id="sub">Loading…</p>
+<div id="main"></div>
+<p class="sub">Full tables: <a href="ledger.html" data-go="ledger">Frozen rules</a> · <a href="signaltests.html" data-go="tests">Signal tests</a></p>
+<p class="sub">Buckets: Leak risk is set apart first, then rules with under 20 forward bets. The rest are split by forward ROI and whether any of the eight tests failed. "No failed test" is not the same as proven: Low power and No data are not passes.</p>
+</div>
+<dialog id="dlg" aria-labelledby="dname"><div class="sh" id="sh"></div></dialog>
+<script>
+(function(){
+"use strict";
+/* Rule check: a summary view over the Frozen rules and Signal tests pages. It re-implements no verdict or test grade: both pages
+   are loaded out of sight and their results read from them, so this page cannot disagree with them. The one deliberate difference
+   is SPREAD below (Michael 2026-12-03). Bets and records come from data/ledger.json. */
+var ABOUT={"QB-R4": "QB rush yds Under when his line is 25 or more", "QB-R1": "QB rush yds Under: line 25+ and he averaged 25+ over his last 3", "QB-R2": "QB rush yds Under: line 5+ yds above his previous one", "SC1": "WR/TE: team trailed by 7+ on half its plays last game, he went Over, line raised → rec yds Under", "SC2": "RB: team led by 7+ on half its plays last game, he went Over his rush line, line raised → rush yds Under", "CM1-TE": "Line Lag rule (CM1), tight ends only", "CM1-20": "Line Lag rule (CM1) with a QB line drop of 20+", "QBCH": "WR/TE rec yds Under when the QB changed from the previous game", "L9": "WR rec yds Under after three straight Overs", "S03": "WR rec yds Under after three rising games", "SP1": "WR/TE/RB receiving yards Under when his team is a 10+ point underdog", "SP2": "WR/TE/RB receptions Under when his team is a 10+ point underdog", "SP3": "QB passing yards Over when his team is favored by 10+", "SP5": "QB/RB rushing yards Under when his team is a 3 to 6.5 point underdog", "SY-YPC": "Short-yardage receiver whose yards per catch spiked → rec yds Under", "SY-R25": "Short-yardage receiver, line raised 25%+ → rec yds Under", "SY-NL": "Short-yardage receiver who didn't need his longest catch → rec yds Under", "FH-R30": "First-half Over, line raised 30%+ → rec yds Under", "FH-NL": "First-half Over without his longest catch → rec yds Under", "BL-200": "Beat his line by 200%+ → rec yds Under", "NL-U20": "Over with no catch of 20+ yards → rec yds Under", "SY-c40": "Short-yardage receiver with 40+ catches behind his average → rec yds Under", "SY-L45+": "Short-yardage receiver, line 45+ → rec yds Under", "GR1": "Game on natural grass → QB or RB rushing yards Under", "SP6": "WR/TE/RB receiving yards Under when his team is a 6.5+ point underdog", "TR-UP3": "Target rate jumped over his last 3 games → receptions / rec yds Under", "TR-UP3-R": "Target rate jumped over his last 3 games and the line is raised 10%+ → receptions / rec yds Under", "Catch ↑": "WR/TE receptions Under when his line went up from his last game", "GR1-D": "Game on natural grass and his team an underdog → QB or RB rushing yards Under", "RP1": "Receptions Under priced −130 to −149 → receptions Under", "NQB-2": "WR/TE Under when the starting QB has few starts (1st or 2nd start of the year)", "NQB-1": "WR/TE Under when the starting QB is on his first start of the year with no starts last year", "WX-W": "Outdoor game, wind 18+ mph: WR/TE receptions or rec yds Under", "WX-R": "Outdoor game, 0.3+ in of rain: WR/TE receptions or rec yds Under", "CU-aDOT": "Catches line raised, high season aDOT → WR/TE receptions Under", "CU-WOPR": "Catches line raised, high season WOPR → WR/TE receptions Under"};
+var SPREAD={SP1:"198 of 343",SP2:"117 of 248"};
+var TESTS=[["e1","Bootstrap",0],["e2","Many tries",1],["e3","Forward",1],["r1","Held-out",1],["r2","Seasons",0],["b1","Baseline",0],["b2","Prices",1],["b3","Concentration",0]];
+var STATE={pass:["✓","Pass"],fail:["✕","Fail"],under:["◐","Low power"],none:["–","No data"]};
+var BUCKETS=[["Winning forward, no failed test","20+ forward bets. Not the same as proven.","pos"],["Mixed: results and tests disagree","20+ bets. Winning with a failed test, or not winning with none.",""],["Weak on both","20+ bets, not winning forward and a failed test.","neg"],["Waiting for bets","Fewer than 20 forward bets.",""],["Leak risk","Failed the input audit. Set apart whatever the record.","neg"]];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cls(u){return u>0.005?"pos":u<-0.005?"neg":"zero"}
+function f2(u){return (u>=0?"+":"")+u.toFixed(2)}
+function agg(bs){var W=0,U=0;bs.forEach(function(b){W+=b[11];U+=b[10]});return {n:bs.length,W:W,L:bs.length-W,U:U,roi:bs.length?(U>=0?"+":"")+(U/bs.length*100).toFixed(1)+"%":"n/a"}}
+function frame(src){var f=document.createElement("iframe");f.className="src";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.src=src;document.body.appendChild(f);return f}
+function waitFor(f,test){return new Promise(function(ok,no){var n=0;(function poll(){var r=null;try{r=f.contentDocument&&test(f.contentDocument)}catch(e){}if(r)return ok(r);if(++n>150)return no(new Error("a source page did not load"));setTimeout(poll,100)})()})}
+var RULES=[],L=null,more=false,cur=null,showProps=false;
+function readLedger(doc){var rows=doc.querySelectorAll("#t tbody tr");if(rows.length!==L.rules.length)return null;var W=L.weeks.length,out={};
+  [].forEach.call(rows,function(tr){var r=L.rules[+tr.dataset.i],c=tr.cells,a=agg(all(r)),k=3+W;
+    if(!r||c[k].textContent.trim()!==a.W+"-"+a.L)return;
+    var close=c[k+5],sm=close.querySelector(".sm");
+    out[r.id]={p:c[k+3].textContent.trim(),adj:c[k+4].textContent.trim(),close:[].filter.call(close.childNodes,function(n){return n!==sm}).map(function(n){return n.textContent}).join(""),need:sm?sm.textContent:"",verdict:c[k+6].querySelector(".pill").textContent.trim()}});
+  return Object.keys(out).length===L.rules.length?out:null}
+function readTests(doc){var rows=doc.querySelectorAll("#t tbody tr");if(rows.length!==L.rules.length)return null;var out={};
+  [].forEach.call(rows,function(tr){var th=tr.querySelector("th[data-rule]");if(!th)return;var id=th.getAttribute("data-rule"),t={};
+    [].forEach.call(tr.querySelectorAll("td[data-cell]"),function(td){var k=td.getAttribute("data-cell").split("|")[1],s=td.querySelector(".st");if(s)t[k]=["pass","fail","under","none"].filter(function(x){return s.classList.contains(x)})[0]});
+    var lab=tr.cells[1]&&tr.cells[1].querySelector(".st");
+    if(lab&&TESTS.every(function(x){return t[x[0]]}))out[id]={t:t,label:lab.textContent.trim()}});
+  return Object.keys(out).length===L.rules.length?out:null}
+function all(r){var o=[];Object.keys(r.bets).sort(function(a,b){return b-a}).forEach(function(w){o=o.concat(r.bets[w])});return o}
+function build(lg,ts){RULES=L.rules.map(function(r){var a=agg(all(r)),T=ts[r.id],label=T.label,caveat=false;
+  if(SPREAD[r.id]&&label==="Leak risk"){caveat=true;var keys=TESTS.filter(function(x){return x[2]}),k=keys.filter(function(x){return T.t[x[0]]==="pass"}).length,kf=keys.some(function(x){return T.t[x[0]]==="fail"});
+    label=kf?"Fails a key test":k===4?"Passes key tests":k?"Partial ("+k+" of 4 key)":"Unproven"}
+  var fail=TESTS.some(function(x){return T.t[x[0]]==="fail"}),pos=a.U>0.005;
+  var b=label==="Leak risk"?4:a.n<20?3:pos&&!fail?0:pos||!fail?1:2;
+  return {r:r,a:a,t:T.t,label:label,caveat:caveat,b:b,v:lg[r.id]}});
+  RULES.sort(function(x,y){return (y.a.n?y.a.U/y.a.n:-9)-(x.a.n?x.a.U/x.a.n:-9)})}
+function totals(g){var seen={},o=[];L.rules.forEach(function(r){if(g&&r.grp!==g)return;all(r).forEach(function(b){var k=[b[0],b[1],b[4],b[6]].join("|");if(!seen[k]){seen[k]=1;o.push(b)}})});return agg(o)}
+function draw(){var h='<div class="wrap"><div class="cap">Forward since freeze · each bet once</div><div class="cards">';
+  [["front","Front page"],["ind","Indicators"],["","All rules"]].forEach(function(g){var a=totals(g[0]);h+='<div class="box card"><span class="k">'+g[1].toUpperCase()+'</span><b class="'+cls(a.U)+'">'+f2(a.U)+'u</b><span>'+a.W+"-"+a.L+" · "+a.roi+"</span></div>"});
+  h+="</div>";
+  BUCKETS.forEach(function(k,i){var list=RULES.filter(function(x){return x.b===i}),cut=i===3&&!more&&list.length>3;
+    h+='<section class="box bk"><div class="bh"><span class="'+k[2]+'">'+k[0]+"</span><span>"+list.length+'</span></div><div class="bs">'+k[1]+"</div>";
+    (cut?list.slice(0,3):list).forEach(function(x){h+='<button type="button" class="row" data-id="'+esc(x.r.id)+'"><span>'+esc(x.r.name)+(x.caveat?' <span class="tag">spread note</span>':"")+'</span><span class="wl">'+(x.a.n?x.a.W+"-"+x.a.L:"no bets")+'</span><span class="roi '+cls(x.a.U)+'">'+x.a.roi+'</span><span class="zero">›</span></button>'});
+    if(i===3&&list.length>3)h+='<button type="button" class="more" data-more="1">'+(cut?"Show "+(list.length-3)+" more":"Show fewer")+"</button>";
+    h+="</section>"});
+  $("main").innerHTML=h+"</div>"}
+function line(a,b){return '<div class="ln"><span>'+a+"</span><span>"+b+"</span></div>"}
+function sheet(){var x=cur,r=x.r,a=x.a,h='<div class="top"><div><b id="dname">'+esc(r.name)+'</b><div class="small">'+esc(r.id)+" · frozen "+esc(r.frozen)+'</div></div><button type="button" class="btn" data-close="1">Close</button></div>';
+  if(ABOUT[r.id])h+='<div style="font-size:13px;line-height:1.45">'+esc(ABOUT[r.id])+"</div>";
+  h+='<div class="top" style="align-items:baseline"><b class="'+cls(a.U)+'" style="font-size:22px">'+a.roi+'</b><span class="small">'+a.W+"-"+a.L+" · "+f2(a.U)+'u forward</span></div><div style="font-size:12px;font-weight:600">'+esc(x.v.verdict)+" · "+esc(x.label)+"</div>";
+  if(x.caveat)h+='<div class="note">Spread note: the Signal tests page marks this rule Leak risk because its 2024 to 2026 history uses nflverse\'s closing-type spread. Checked Dec 3 for Weeks 11 and 12 only: nflverse\'s spread 3 and 24 hours before kickoff picked the same 10+ point underdogs as its final value. It is not a timestamped sportsbook line. Earlier history and Week 13 on are not checked, and '+SPREAD[r.id]+" historical bets sit within 1 point of the cutoff.</div>";
+  h+="<div>";
+  L.weeks.forEach(function(w){var bs=r.bets[String(w)],v;if(bs&&bs.length){var g=agg(bs);v=g.W+"-"+g.L+" · "+f2(g.U)+"u"}else v=(w>=r.fwdFrom||r.partial.indexOf(w)>=0)?"0 bets":"not in forward window";h+=line("Week "+w+(r.partial.indexOf(w)>=0?" (part)":""),v)});
+  var p=r.pre,n=p[0]+p[1];h+=line("Before forward",p[0]+"-"+p[1]+" · "+f2(p[2])+"u"+(n?" · "+(p[2]>=0?"+":"")+(p[2]/n*100).toFixed(1)+"%":""));
+  h+=line("p-value (adjusted)",esc(x.v.p)+" ("+esc(x.v.adj)+")")+line("Closeness",esc(x.v.close)+(x.v.need?"<br>"+esc(x.v.need):""))+"</div>";
+  h+='<div class="tests">'+TESTS.map(function(t){var s=x.t[t[0]];return '<div class="t"><span class="m '+s+'" aria-hidden="true">'+STATE[s][0]+"</span><span>"+t[1]+(t[2]?" ★":"")+'<br><span class="small">'+STATE[s][1]+"</span></span></div>"}).join("")+'</div><div class="small">★ key test. The reasons behind each grade are on the Signal tests page.</div>';
+  if(a.n){h+='<button type="button" class="btn" data-props="1">'+(showProps?"Hide the forward props":"See the "+a.n+" forward props")+"</button>";
+    if(showProps)h+="<div>"+L.weeks.slice().reverse().map(function(w){return (r.bets[String(w)]||[]).map(function(b){return '<div class="bl"><b class="'+cls(b[10])+'">'+(b[11]?"W":"L")+"</b><span><b>"+esc(b[2])+"</b> "+esc(b[6])+" "+esc(b[7])+" "+esc(b[3])+" ("+esc(b[8])+')<br><span class="small">Wk '+w+" · "+esc(b[4])+" · actual "+esc(b[9])+(b[12]?" · "+esc(b[12]):"")+'</span></span><span class="'+cls(b[10])+'">'+f2(b[10])+"u</span></div>"}).join("")}).join("")+"</div>"}
+  $("sh").innerHTML=h}
+var dlg=$("dlg");
+document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-id],[data-more],[data-close],[data-props],[data-go]"):null;
+  if(e.target===dlg){dlg.close();return}
+  if(!t)return;
+  if(t.hasAttribute("data-go")){if(window.parent!==window){e.preventDefault();window.parent.location.hash="#/"+t.getAttribute("data-go")}return}
+  if(t.hasAttribute("data-id")){cur=RULES.filter(function(x){return x.r.id===t.getAttribute("data-id")})[0];showProps=false;sheet();dlg.showModal();dlg.scrollTop=0}
+  else if(t.hasAttribute("data-more")){more=!more;draw()}
+  else if(t.hasAttribute("data-close"))dlg.close();
+  else if(t.hasAttribute("data-props")){var y=dlg.scrollTop;showProps=!showProps;sheet();dlg.scrollTop=y}});
+var busy=false;
+function load(){if(busy||dlg.open)return;busy=true;var a,b;
+  fetch("data/ledger.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("ledger data "+r.status);return r.json()}).then(function(j){L=j;a=frame("ledger.html");b=frame("signaltests.html");return Promise.all([waitFor(a,readLedger),waitFor(b,readTests)])})
+  .then(function(res){build(res[0],res[1]);draw();
+    var when="";try{when=new Date(L.generated_utc).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT"}catch(e){}
+    $("sub").textContent="Where each frozen rule stands. Tap a rule for its details. Updated "+when+", through week "+L.reportWeek+"."})
+  .catch(function(e){if(!RULES.length)$("sub").textContent="Rule check could not load ("+e.message+"). The full tables are linked below."})
+  .then(function(){if(a)a.remove();if(b)b.remove();busy=false})}
+load();setInterval(load,300000);
+})();
+</script>
+</body></html>
