@@ -33,7 +33,11 @@ dialog::backdrop{background:rgba(10,16,12,.6)}
 .ln span:first-child{color:var(--mute)}.ln span:last-child{text-align:right}
 .note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px;font-size:12px;line-height:1.5}
 .tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.t{display:flex;gap:7px;align-items:center;font-size:11.5px}
+.t{display:flex;gap:7px;align-items:center;min-height:48px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:11.5px;text-align:left}
+.t .go{margin-left:auto;color:var(--mute);font-size:14px}
+#tdlg{height:92vh;height:92dvh;overflow:hidden}
+#tdlg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+#tdlg .wait{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}
 .m{flex:0 0 22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
 .m.pass{background:var(--posbg);color:var(--pos)}.m.fail{background:var(--negbg);color:var(--neg)}.m.under{background:var(--warnbg);color:var(--warn)}.m.none{background:var(--nonebg);color:var(--mute)}
 .bl{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:12px;line-height:1.4}
@@ -47,6 +51,7 @@ dialog::backdrop{background:rgba(10,16,12,.6)}
 <p class="sub">Buckets: Leak risk is set apart first, then rules with under 20 forward bets. The rest are split by forward ROI and whether any of the eight tests failed. "No failed test" is not the same as proven: Low power and No data are not passes.</p>
 </div>
 <dialog id="dlg" aria-labelledby="dname"><div class="sh" id="sh"></div></dialog>
+<dialog id="tdlg" aria-label="Test detail"><div class="wait"><span id="twait" role="status"></span><button type="button" class="btn" data-tclose="1">Close</button></div></dialog>
 <script>
 (function(){
 "use strict";
@@ -105,16 +110,33 @@ function sheet(){var x=cur,r=x.r,a=x.a,h='<div class="top"><div><b id="dname">'+
   L.weeks.forEach(function(w){var bs=r.bets[String(w)],v;if(bs&&bs.length){var g=agg(bs);v=g.W+"-"+g.L+" · "+f2(g.U)+"u"}else v=(w>=r.fwdFrom||r.partial.indexOf(w)>=0)?"0 bets":"not in forward window";h+=line("Week "+w+(r.partial.indexOf(w)>=0?" (part)":""),v)});
   var p=r.pre,n=p[0]+p[1];h+=line("Before forward",p[0]+"-"+p[1]+" · "+f2(p[2])+"u"+(n?" · "+(p[2]>=0?"+":"")+(p[2]/n*100).toFixed(1)+"%":""));
   h+=line("p-value (adjusted)",esc(x.v.p)+" ("+esc(x.v.adj)+")")+line("Closeness",esc(x.v.close)+(x.v.need?"<br>"+esc(x.v.need):""))+"</div>";
-  h+='<div class="tests">'+TESTS.map(function(t){var s=x.t[t[0]];return '<div class="t"><span class="m '+s+'" aria-hidden="true">'+STATE[s][0]+"</span><span>"+t[1]+(t[2]?" ★":"")+'<br><span class="small">'+STATE[s][1]+"</span></span></div>"}).join("")+'</div><div class="small">★ key test. The reasons behind each grade are on the Signal tests page.</div>';
+  h+='<div class="tests">'+TESTS.map(function(t){var s=x.t[t[0]];return '<button type="button" class="t" data-test="'+t[0]+'"><span class="m '+s+'" aria-hidden="true">'+STATE[s][0]+"</span><span>"+t[1]+(t[2]?" ★":"")+'<br><span class="small">'+STATE[s][1]+'</span></span><span class="go" aria-hidden="true">›</span></button>'}).join("")+'</div><div class="small">Tap a test for the number and the reason behind its grade. ★ key test.</div>';
   if(a.n){h+='<button type="button" class="btn" data-props="1">'+(showProps?"Hide the forward props":"See the "+a.n+" forward props")+"</button>";
     if(showProps)h+="<div>"+L.weeks.slice().reverse().map(function(w){return (r.bets[String(w)]||[]).map(function(b){return '<div class="bl"><b class="'+cls(b[10])+'">'+(b[11]?"W":"L")+"</b><span><b>"+esc(b[2])+"</b> "+esc(b[6])+" "+esc(b[7])+" "+esc(b[3])+" ("+esc(b[8])+')<br><span class="small">Wk '+w+" · "+esc(b[4])+" · actual "+esc(b[9])+(b[12]?" · "+esc(b[12]):"")+'</span></span><span class="'+cls(b[10])+'">'+f2(b[10])+"u</span></div>"}).join("")}).join("")+"</div>"}
   $("sh").innerHTML=h}
-var dlg=$("dlg");
-document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-id],[data-more],[data-close],[data-props],[data-go]"):null;
+var dlg=$("dlg"),tdlg=$("tdlg"),tf=null;
+/* Test detail: the Signal tests page's own explanation sheet for this rule and test, shown by itself in a second pop-up, so the
+   wording and numbers cannot differ from that page. Its links and Back button work as they do there; its Close returns here. */
+function closeTest(){if(tdlg.open)tdlg.close()}
+tdlg.addEventListener("close",function(){if(tf){tf.remove();tf=null}});
+function openTest(rule,test){if(tf)tf.remove();
+  var f=tf=document.createElement("iframe");f.title="Test detail";$("twait").textContent="Loading test detail…";f.src="signaltests.html";tdlg.appendChild(f);tdlg.showModal();
+  waitFor(f,function(d){return d.querySelector('#t td[data-cell="'+rule+"|"+test+'"]')}).then(function(cell){if(tf!==f)return;
+    var d=f.contentDocument,css=d.createElement("style"),sheet=d.getElementById("sheet");
+    css.textContent="body{overflow:hidden;background:var(--panel)}.wrap{display:none}#sheet{background:var(--panel);align-items:stretch}#sheet[hidden]{display:none}#sheet .sh{width:100%;max-height:none;height:100%;border-radius:0}";
+    d.head.appendChild(css);cell.click();
+    if(sheet.hidden)throw new Error("no detail");
+    new f.contentWindow.MutationObserver(function(){if(sheet.hidden&&tf===f)closeTest()}).observe(sheet,{attributes:true,attributeFilter:["hidden"]});
+    f.style.visibility="visible";d.getElementById("shx").focus()})
+  .catch(function(){if(tf!==f)return;f.remove();tf=null;$("twait").textContent="The test detail did not load. Close and try again."})}
+document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-id],[data-more],[data-close],[data-props],[data-go],[data-test],[data-tclose]"):null;
   if(e.target===dlg){dlg.close();return}
+  if(e.target===tdlg){closeTest();return}
   if(!t)return;
   if(t.hasAttribute("data-go")){if(window.parent!==window){e.preventDefault();window.parent.location.hash="#/"+t.getAttribute("data-go")}return}
-  if(t.hasAttribute("data-id")){cur=RULES.filter(function(x){return x.r.id===t.getAttribute("data-id")})[0];showProps=false;sheet();dlg.showModal();dlg.scrollTop=0}
+  if(t.hasAttribute("data-test"))openTest(cur.r.id,t.getAttribute("data-test"));
+  else if(t.hasAttribute("data-tclose"))closeTest();
+  else if(t.hasAttribute("data-id")){cur=RULES.filter(function(x){return x.r.id===t.getAttribute("data-id")})[0];showProps=false;sheet();dlg.showModal();dlg.scrollTop=0}
   else if(t.hasAttribute("data-more")){more=!more;draw()}
   else if(t.hasAttribute("data-close"))dlg.close();
   else if(t.hasAttribute("data-props")){var y=dlg.scrollTop;showProps=!showProps;sheet();dlg.scrollTop=y}});
