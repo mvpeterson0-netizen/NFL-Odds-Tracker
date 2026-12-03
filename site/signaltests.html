@@ -32,6 +32,12 @@ tbody tr.rr:hover td,tbody tr.rr:hover th{background:var(--head)}
 .st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.78em;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--pillbg)}
 .st.pass{color:var(--must)}.st.fail{color:var(--fail)}.st.under{color:var(--prom)}.st.none{color:var(--mute);font-weight:500}
 .sum{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:11em}.sum .tal{font-size:.78em;color:var(--mute)}.st.key{color:var(--must)}.st.leak{color:var(--fail)}.st.part{color:var(--prom)}
+.kb{display:inline-block;margin:0 0 4px;padding:1px 6px;border-radius:4px;background:var(--accent);color:var(--panel);font-size:.9em;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+thead th.kc{background:color-mix(in srgb,var(--accent) 22%,var(--head));color:var(--fg);box-shadow:inset 0 3px 0 var(--accent)}
+tbody td.kc{background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.srt{display:block;margin-top:5px;padding:3px 8px;font-size:1em;font-weight:600;text-transform:none;letter-spacing:0;white-space:nowrap;color:var(--accent);border-color:var(--accent)}
+.sum .kt{font-size:.8em;font-weight:600}
+tbody td.empty{cursor:auto;white-space:normal;padding:0;color:var(--mute)}.emsg{position:sticky;left:0;box-sizing:border-box;width:min(560px,calc(100vw - 40px));padding:1em .8em;line-height:1.5}
 .cnt{font-weight:400;font-size:.95em;letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--mute)}
 #sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 #sheet[hidden]{display:none}
@@ -77,11 +83,12 @@ table.kv td:first-child{color:var(--mute);width:48%}
 <h1>Signal tests</h1>
 <p class="sub" id="sub">Loading&hellip;</p>
 <div class="bar">
-<label>Show <select id="flt"><option value="all">All rules</option><option value="fwd">Rules with forward bets</option></select></label>
+<label>Show <select id="flt"><option value="all">All rules</option><option value="fwd">Rules with forward bets</option><option value="nofail">No failed tests</option><option value="key1">1+ key pass, no fails</option><option value="key3">3+ of 4 key pass, no fails</option></select></label>
+<label>Sort <select id="srt"><option value="page">Page order</option><option value="best">Best first (high to low)</option><option value="worst">Worst first (low to high)</option></select></label>
 <span class="zoom"><button id="zo" aria-label="Zoom out">A&minus;</button><button id="zf">Fit width</button><button id="zr">100%</button><button id="zi" aria-label="Zoom in">A+</button></span>
 </div>
 <div class="scroll" id="sc"><table id="t"><thead></thead><tbody></tbody></table></div>
-<p class="mute" style="font-size:.84rem;margin:8px 0 0;line-height:1.5">Tap a rule to see each test, the number behind it and why it got that grade. <b>Pass</b> = clears the bar. <b>Fail</b> = enough bets to have seen the edge, or significantly the wrong way, and it did not clear. <b>Low power</b> = not enough bets to tell; it is neither a pass nor a fail. <b>No data</b> = not computed or not verified. <b>Summary</b> = how many of the eight tests got each grade, plus a label based on the four key tests. Tap it for how the label is set.</p>
+<p class="mute" style="font-size:.84rem;margin:8px 0 0;line-height:1.5">Tap a rule to see each test, the number behind it and why it got that grade. <b>Pass</b> = clears the bar. <b>Fail</b> = enough bets to have seen the edge, or significantly the wrong way, and it did not clear. <b>Low power</b> = not enough bets to tell; it is neither a pass nor a fail. <b>No data</b> = not computed or not verified. <b>Summary</b> = how many of the eight tests got each grade, plus a label based on the four key tests. Tap it for how the label is set. <span class="kb">★ Key</span> marks the four key tests.</p>
 <details class="how" open><summary>How each test is graded</summary>
 <table><thead><tr><th>Test</th><th>What it asks</th><th>Pass line</th><th>Where the number comes from</th></tr></thead><tbody id="htab"></tbody></table>
 <p id="n80"></p>
@@ -130,6 +137,8 @@ var TBY={};TESTS.forEach(function(t){TBY[t.id]=t});
 var GRPS=[['Evidence',3],['Repeatability',2],['Robustness',3]];
 var COLS=TESTS.filter(function(t){return t.grp!=='Gates'});
 var KEY=['e3','e2','r1','b2'];
+function isKey(id){return KEY.indexOf(id)>=0}
+var KB='<span class="kb">★ Key</span>';
 var GTXT={
  Gates:'<p>Gates are yes/no questions about whether the evidence can be trusted at all. A rule can show a great ROI and still fail a gate if its inputs were not available before the bet (for example a spread that was only known at close, or weather observed after the game), because then the historical result is not a result you could have bet.</p><p>Gates have no p-value. They come from an audit of the inputs, not from the bets.</p>',
  Evidence:'<p>Evidence tests ask whether the profit is bigger than luck would produce. They differ in how strict they are: the bootstrap treats whole weeks as one unit, the many-tries test allows for how many rules were examined to find this one, and the forward test uses only bets placed after the rule was frozen.</p><p>Only the forward test cannot be fooled by the rule having been chosen after seeing the data.</p>',
@@ -144,7 +153,8 @@ function wire(){if(wired)return;wired=true;
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-cell],[data-test],[data-rule],[data-grp],[data-grades],[data-summary]')){e.preventDefault();e.target.click()}});
  $('t').addEventListener('click',function(e){if(CUR)CUR.route(e)});
  $('shb').addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-cell]'))return;if(CUR)CUR.route(e)});
- $('flt').addEventListener('change',function(){if(CUR)CUR.drawBody()})}
+ $('flt').addEventListener('change',function(){if(CUR)CUR.drawBody()});
+ $('srt').addEventListener('change',function(){if(CUR)CUR.drawBody()})}
 function init(L,T){
  var rules=L.rules,SDp=[];rules.forEach(function(r){allBets(r).forEach(function(b){SDp.push(b)})});
  var SD=stats(SDp).sd||0.931;
@@ -268,45 +278,57 @@ function init(L,T){
   var leak=r.g.g1.s==='fail',lab,cls;
   if(leak){lab='Leak risk';cls='leak'}else if(k.fail){lab='Fails a key test';cls='fail'}else if(k.pass===KEY.length){lab='Passes key tests';cls='key'}else if(k.pass){lab='Partial ('+k.pass+' of '+KEY.length+' key)';cls='part'}else{lab='Unproven';cls='none'}
   return {c:c,k:k,leak:leak,lab:lab,cls:cls}}
- function sumCell(r){var m=summ(r),c=m.c;return '<div class="sum"><span class="st '+m.cls+'">'+esc(m.lab)+'</span><span class="tal">'+c.pass+' pass · '+c.fail+' fail · '+c.under+' low power · '+c.none+' no data</span></div>'}
+ function sumCell(r){var m=summ(r),c=m.c;return '<div class="sum"><span class="st '+m.cls+'">'+esc(m.lab)+'</span><span class="kt">★ Key: '+m.k.pass+' of '+KEY.length+' pass · '+m.k.fail+' fail</span><span class="tal">All 8: '+c.pass+' pass · '+c.fail+' fail · '+c.under+' low power · '+c.none+' no data</span></div>'}
+ /* ranking for the Summary sort. Groups, best to worst: no failed test; a supporting test failed; a key test failed; leak risk.
+    Inside a group: more key passes, fewer key fails, fewer fails overall, more passes overall, then page order. */
+ function rank(r){var m=summ(r);return [m.leak?3:m.k.fail?2:m.c.fail?1:0,-m.k.pass,m.k.fail,m.c.fail,-m.c.pass]}
+ function cmp(a,b){var x=rank(a),y=rank(b);for(var i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]-y[i]}return rules.indexOf(a)-rules.indexOf(b)}
+ function shown(r){var f=$('flt').value,m=summ(r),clean=!m.leak&&!m.c.fail;
+  return f==='fwd'?!!r.fb:f==='nofail'?clean:f==='key1'?clean&&m.k.pass>=1:f==='key3'?clean&&m.k.pass>=3:true}
  function showSummary(){var by={};rules.forEach(function(r){var l=summ(r).lab.replace(/ \(.*$/,'');(by[l]=by[l]||[]).push(r.id)});
   openSheet({head:'<h3>Summary</h3><div class="mute" style="font-size:.9rem">Tally of the eight tests plus a label</div>',
    body:sec('The tally','<p>Counts how many of the eight tests (Evidence, Repeatability, Robustness) got each grade for that rule. It is a count, not a score: the tests are not equally informative, so it is not a total.</p>')
-   +sec('Which tests matter most','<p>Four <b>key tests</b> set the label: <b>Forward since freeze</b> (the only clean test), <b>Corrected for many tries</b> (guards against luck among hundreds of rules), <b>Held-out window</b> (data the rule was not found on) and <b>Survives worse prices</b> (still works at 10 cents worse). The other four are supporting checks. This choice is a judgment, not something the data establishes.</p>')
+   +sec('Which tests matter most','<p>Four <b>key tests</b> set the label: <b>Forward since freeze</b> (the only clean test), <b>Corrected for many tries</b> (guards against luck among hundreds of rules), <b>Held-out window</b> (data the rule was not found on) and <b>Survives worse prices</b> (still works at 10 cents worse). The other four are supporting checks. Their columns are marked ★ Key and shaded. This choice is a judgment, not something the data establishes.</p>')
+   +sec('How the sort works','<p><b>Best first</b> orders rules in this order of groups: no failed test, then only a supporting test failed, then a key test failed, then leak risk. Inside a group: more key passes first, then fewer key fails, fewer fails overall and more passes overall. Ties keep the page order. <b>Worst first</b> is the exact reverse. Low power and No data count as neither a pass nor a fail.</p>')
    +sec('The label','<ul class="gl"><li><span class="st leak">Leak risk</span> The audit found a post-game or untimed input in the historical evidence (the old "Inputs known before the bet" gate failed). It overrides everything else, because the historical numbers may not be bettable.</li><li><span class="st fail">Fails a key test</span> At least one key test is a Fail (enough bets to have seen the edge, or significantly the wrong way).</li><li><span class="st key">Passes key tests</span> All four key tests pass.</li><li><span class="st part">Partial</span> No key test fails and at least one passes; the rest are Low power or No data.</li><li><span class="st none">Unproven</span> No key test passes or fails: everything is Low power or No data.</li></ul>')
    +sec('Gates removed from the table','<p>The two gate columns were removed because they almost always read Pass or No data. Frozen first is a Pass whenever a freeze time is recorded. The input audit is kept only as the Leak risk label above.</p>')
    +sec('Who got which label','<table class="kv"><tbody>'+Object.keys(by).map(function(l){return '<tr><td>'+esc(l)+' · '+by[l].length+'</td><td>'+by[l].map(esc).join(', ')+'</td></tr>'}).join('')+'</tbody></table>')})}
  function showCell(r,tid){var t=TBY[tid],x=r.g[tid];
   openSheet({head:'<h3>'+esc(r.name)+(r.id!==r.name?' <span class="rid">'+esc(r.id)+'</span>':'')+'</h3><div class="mute" style="font-size:.9rem">'+esc(t.name)+'</div><div style="margin-top:6px">'+pill(x.s)+' <b>'+esc(x.val)+'</b></div>',
    body:CEX[tid](r)+'<p><a href="#" data-test="'+tid+'" class="lnk">How this test works for every rule ›</a> &nbsp; <a href="#" data-rule="'+esc(r.id)+'" class="lnk">All tests for this rule ›</a></p>'})}
- function showTest(tid){var t=TBY[tid];openSheet({head:'<h3>'+esc(t.name)+'</h3><div class="mute" style="font-size:.9rem">'+t.grp+' · '+(t.live?'updates itself':'weekly refresh')+'</div>',body:'<p><b>Asks:</b> '+esc(t.ask)+'</p>'+TEXPL[tid]()})}
+ function showTest(tid){var t=TBY[tid];openSheet({head:(isKey(tid)?KB:'')+'<h3>'+esc(t.name)+'</h3><div class="mute" style="font-size:.9rem">'+t.grp+' · '+(t.live?'updates itself':'weekly refresh')+'</div>',body:'<p><b>Asks:</b> '+esc(t.ask)+'</p>'+TEXPL[tid]()})}
  function showGroup(g){var tt=TESTS.filter(function(t){return t.grp===g});openSheet({head:'<h3>'+g+'</h3><div class="mute" style="font-size:.9rem">'+tt.length+' tests</div>',body:GTXT[g]+sec('The tests in this group','<ul class="gl">'+tt.map(function(t){return '<li><a href="#" data-test="'+t.id+'" class="lnk">'+esc(t.name)+'</a> <span class="mute">- '+esc(t.ask)+'</span></li>'}).join('')+'</ul>')})}
  function showRule(r){var h='<div class="tl">',last='';
   var m=summ(r);h+='<div class="gh">Summary</div><div class="tr" data-summary="1" tabindex="0" role="button"><div class="t">Overall</div><div><span class="st '+m.cls+'">'+esc(m.lab)+'</span></div><div class="w">'+m.c.pass+' pass · '+m.c.fail+' fail · '+m.c.under+' low power · '+m.c.none+' no data. <span class="lnk">How the label is set ›</span></div></div>'+(m.leak?'<div class="tr" data-cell="'+esc(r.id)+'|g1" tabindex="0" role="button"><div class="t">Leak risk</div><div>'+pill('fail')+'</div><div class="v">'+esc(r.g.g1.val)+'</div><div class="w">'+esc(r.g.g1.why)+' <span class="lnk">Explain ›</span></div></div>':'');
   COLS.forEach(function(t){var x=r.g[t.id];if(t.grp!==last){h+='<div class="gh">'+t.grp+'</div>';last=t.grp}
-   h+='<div class="tr" data-cell="'+esc(r.id)+'|'+t.id+'" tabindex="0" role="button"><div class="t">'+esc(t.name)+'</div><div>'+pill(x.s)+'</div><div class="v">'+esc(x.val)+'</div><div class="w">'+esc(x.why)+' <span class="lnk">Explain ›</span></div></div>'});
+   h+='<div class="tr" data-cell="'+esc(r.id)+'|'+t.id+'" tabindex="0" role="button"><div class="t">'+(isKey(t.id)?KB+'<br>':'')+esc(t.name)+'</div><div>'+pill(x.s)+'</div><div class="v">'+esc(x.val)+'</div><div class="w">'+esc(x.why)+' <span class="lnk">Explain ›</span></div></div>'});
   openSheet({head:'<h3>'+esc(r.name)+(r.id!==r.name?' <span class="rid">'+esc(r.id)+'</span>':'')+'</h3><div class="mute" style="font-size:.84rem">Frozen '+esc(r.frozen)+' · forward from Week '+r.fwdFrom+'</div>',body:h+'</div>'})}
  function showGrades(){openSheet({head:'<h3>How grades work</h3><div class="mute" style="font-size:.9rem">Pass, Fail, Low power, No data</div>',
   body:sec('The four grades','<ul class="gl"><li>'+pill('pass')+' The result clears the bar for that test.</li><li>'+pill('fail')+' It missed the bar <b>and</b> the sample was big enough that a real +10% edge would probably have shown (at least '+N80+' bets), <b>or</b> the result is significantly the wrong way (one-sided p above .95 with 30+ bets).</li><li>'+pill('under')+' It missed the bar but there are fewer than '+N80+' bets, so the miss does not rule an edge out. It is not a pass either.</li><li>'+pill('none')+' Not computed, not in the research run, or not verified.</li></ul>')
   +sec('Where '+N80+' comes from','<p>Bets needed to see a true +10% ROI about 80% of the time at a one-sided 5% level = ((1.645 + 0.8416) × SD ÷ 0.10)², where SD is the spread of units per bet.</p>'+kv([['SD of units per bet',SD.toFixed(3)+' (from every forward bet on the Frozen rules page; recomputed each update)'],['Bets for a +10% edge',nf(N80)],['Bets for a +5% edge',nf(N80b)]])+'<p>It assumes independent bets, so real samples need more. This number moves a little each update as new forward bets arrive.</p>')
   +sec('Why not a score','<p>The Summary column counts how many tests a rule got each grade on. It is not a total, because tests are not equally informative: the Forward and Many tries tests matter far more than Seasons or Concentration. Tap Summary for which four tests set the label.</p>')})}
  /* ---- table ---- */
- var gh='<tr class="grp"><th data-grades="1" tabindex="0" role="button" title="How grades work" class="clk">How grades work ›</th><th class="gs clk" data-summary="1" tabindex="0" role="button">Overall ›</th>',h2='<tr><th data-grades="1" tabindex="0" role="button" class="clk">Rule<small>tap a rule, test or result</small></th><th class="clk gs" data-summary="1" tabindex="0" role="button">Summary<small class="cnt">tally + label</small></th>';
+ var gh='<tr class="grp"><th data-grades="1" tabindex="0" role="button" title="How grades work" class="clk">How grades work ›</th><th class="gs clk" data-summary="1" tabindex="0" role="button">Overall ›</th>',h2='<tr><th data-grades="1" tabindex="0" role="button" class="clk">Rule<small>tap a rule, test or result</small></th><th class="clk gs" data-summary="1" tabindex="0" role="button">Summary<small class="cnt">tally + label</small><button type="button" class="srt" data-sort="1" id="srtb"></button></th>';
  GRPS.forEach(function(g){gh+='<th colspan="'+g[1]+'" class="gs clk" data-grp="'+g[0]+'" tabindex="0" role="button">'+g[0]+' ›</th>'});
  function gstart(i){return i===0||COLS[i].grp!==COLS[i-1].grp}
  COLS.forEach(function(t,i){
-  h2+='<th class="clk '+(gstart(i)?'gs':'')+'" data-test="'+t.id+'" tabindex="0" role="button" style="text-align:center">'+esc(t.short)+'<small class="cnt">'+(t.live?'updates itself':'weekly refresh')+'</small></th>'});
+  h2+='<th class="clk '+(gstart(i)?'gs':'')+(isKey(t.id)?' kc':'')+'" data-test="'+t.id+'" tabindex="0" role="button" style="text-align:center">'+(isKey(t.id)?KB+'<br>':'')+esc(t.short)+'<small class="cnt">'+(t.live?'updates itself':'weekly refresh')+'</small></th>'});
  document.querySelector('#t thead').innerHTML=gh+'</tr>'+h2+'</tr>';
  var tb=document.querySelector('#t tbody');
- function drawBody(){tb.innerHTML='';var only=$('flt').value==='fwd';
-  rules.forEach(function(r,ri){if(only&&!r.fb)return;
+ function drawBody(){tb.innerHTML='';var mode=$('srt').value,list=rules.filter(shown);
+  if(mode!=='page'){list.sort(cmp);if(mode==='worst')list.reverse()}
+  var sb=$('srtb');if(sb)sb.textContent=mode==='best'?'Sorted: high to low ▼':mode==='worst'?'Sorted: low to high ▲':'Sort ⇅';
+  if(!list.length){var best=Math.max.apply(null,rules.filter(function(r){var m=summ(r);return !m.leak&&!m.c.fail}).map(function(r){return summ(r).k.pass}).concat(0));
+   tb.innerHTML='<tr><td class="empty" colspan="'+(COLS.length+2)+'"><div class="emsg">No rule matches this filter yet.'+($('flt').value==='key3'?' The most key tests passed by a rule with no fails is '+best+' of '+KEY.length+'.':'')+'</div></td></tr>';return}
+  list.forEach(function(r){
    var tr=document.createElement('tr');tr.className='rr';
    var h='<th scope="row" data-rule="'+esc(r.id)+'" tabindex="0" role="button">'+esc(r.name)+(r.id!==r.name?'<span class="rid">'+esc(r.id)+'</span>':'')+'</th>';
    h+='<td class="gs" data-summary="1" tabindex="0" role="button">'+sumCell(r)+'</td>';
-   COLS.forEach(function(t,i){h+='<td class="c'+(gstart(i)?' gs':'')+'" data-cell="'+esc(r.id)+'|'+t.id+'" tabindex="0" role="button">'+pill(r.g[t.id].s)+'</td>'});
+   COLS.forEach(function(t,i){h+='<td class="c'+(gstart(i)?' gs':'')+(isKey(t.id)?' kc':'')+'" data-cell="'+esc(r.id)+'|'+t.id+'" tabindex="0" role="button">'+pill(r.g[t.id].s)+'</td>'});
    tr.innerHTML=h;tb.appendChild(tr)})}
  drawBody();
  function route(e){var x;
+  if(e.target.closest&&e.target.closest('[data-sort]')){e.preventDefault();var s=$('srt');s.value=s.value==='best'?'worst':s.value==='worst'?'page':'best';return drawBody()}
   if((x=e.target.closest&&e.target.closest('[data-cell]'))){e.preventDefault();var p=x.getAttribute('data-cell').split('|');return showCell(RBY[p[0]],p[1])}
   if((x=e.target.closest&&e.target.closest('[data-test]'))){e.preventDefault();return showTest(x.getAttribute('data-test'))}
   if((x=e.target.closest&&e.target.closest('[data-rule]'))){e.preventDefault();return showRule(RBY[x.getAttribute('data-rule')])}
@@ -316,7 +338,7 @@ function init(L,T){
  CUR={RBY:RBY,showCell:showCell,route:route,drawBody:drawBody};wire();
  /* explainer + notes */
  if($('histnote'))$('histnote').innerHTML='Historical tests are from '+esc(T.source_run)+' plus the 2026-11-27 disproof docs; they are re-run weekly. The forward test is the only one that updates itself every run, from the Frozen rules data.';
- $('htab').innerHTML=COLS.map(function(t){return '<tr><td><b>'+esc(t.name)+'</b><br><span class="mute">'+t.grp+' · '+(t.live?'updates itself':'weekly refresh')+'</span></td><td data-l="Asks">'+esc(t.ask)+'</td><td data-l="Pass line">'+esc(t.pass)+'</td><td class="mute" data-l="Source">'+esc(t.src)+'</td></tr>'}).join('');
+ $('htab').innerHTML=COLS.map(function(t){return '<tr><td>'+(isKey(t.id)?KB+'<br>':'')+'<b>'+esc(t.name)+'</b><br><span class="mute">'+t.grp+' · '+(t.live?'updates itself':'weekly refresh')+'</span></td><td data-l="Asks">'+esc(t.ask)+'</td><td data-l="Pass line">'+esc(t.pass)+'</td><td class="mute" data-l="Source">'+esc(t.src)+'</td></tr>'}).join('');
  $('n80').innerHTML='<b>Low power vs Fail.</b> A test that misses its bar is graded Low power when the rule has fewer than <b>'+nf(N80)+'</b> bets, the number needed to see a +10% ROI about 80% of the time (one-sided .05, SD of '+SD.toFixed(3)+' units per bet from every forward bet on the Frozen rules page; computed). At +5% it would be about '+nf(N80b)+'. It is graded Fail with that many bets, or when the result is significantly below break-even (p above .95 with 30+ bets).';
  var nrm=rules.filter(function(r){return T.rules[r.id]&&T.rules[r.id].missing}).map(function(r){return r.id});
  $('notes').innerHTML='<p><b>What updates itself.</b> The Forward test and the Low power bar recalculate every time games are graded (they read the Frozen rules data). The other tests are re-run weekly from the research code (currently '+esc(T.source_run)+') plus figures read from the 11-27 disproof docs; they do not change when new games finish until that run is repeated.</p>'
