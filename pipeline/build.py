@@ -19,6 +19,7 @@ from .nflverse import PRIOR_STARTS_PATH, Data, load_sources
 from .odds import CAPTURES_PATH, LINKS_PATH, PULL_LOG_PATH, SNAPSHOTS, TRACK_DIR, WINDOW_CLOSE, WINDOW_OPEN, ptype
 from .slots import update_slots
 from . import espn_box, supa
+from . import spread_lock
 from .rec_detail import RecDetail
 
 MARKETS = [
@@ -401,6 +402,7 @@ def ypt_value(row):
 
 
 def build(log):
+    locks = spread_lock.load()
     d = Data()
     rulings = supa.read_rulings("nfl", log)  # admin rulings (supabase/021): used only where a finished game has no stat result
     try:  # ESPN box scores fill in finished games nflverse hasn't published; never stops a build
@@ -896,8 +898,9 @@ def build(log):
                                  "as": _int_or_none(g.get("away_score")) if g.get("result", "") != "" else None,
                                  "hs": _int_or_none(g.get("home_score")) if g.get("result", "") != "" else None,
                                  "scr": scr_out(g["game_id"]),
-                                 # nflverse spread_line: points the HOME team is favored by (negative = home underdog); None if not posted
-                                 "spread": to_float(g.get("spread_line")),
+                                 # nflverse spread_line: points the HOME team is favored by (negative = home underdog); None if not posted.
+                                 # Once the game has kicked off: the value read at the last update before kickoff (spread_lock).
+                                 "spread": spread_lock.spread_for(g, locks),
                                  # starting QBs from the nflverse game file (a post-game record, so only for final games):
                                  # {"id": gsis id, "n": name} for the home ("hq") and away ("aq") team; used by the QBCH signal
                                  "hq": _starter(g, "home") if g.get("result", "") != "" else None,

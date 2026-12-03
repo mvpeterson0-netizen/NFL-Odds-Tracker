@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import cfb, espn, espn_box, history, history_2025, nflverse, notify, odds, rec_detail, script, supa, weather
+from . import cfb, espn, espn_box, history, history_2025, nflverse, notify, odds, rec_detail, script, spread_lock, supa, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -34,6 +34,10 @@ def main() -> int:
         if sched_changed:
             log.append("schedule: updated")
         games = nflverse.schedule()
+        try:  # keep each upcoming game's latest spread; it freezes at kickoff (never fails the run)
+            spread_lock.update(games)
+        except Exception as ex:
+            log.append(f"spread lock: skipped ({type(ex).__name__}: {str(ex)[:80]})")
         supa.sync_games(games, log, announce=sched_changed)  # kickoff times for the accounts database's pick lock
 
         name_index = read_json(DATA / "name_index.json", {}) or {}
