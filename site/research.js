@@ -218,7 +218,7 @@
   // Combined tiles: the signal id currently toggled (a plain tile is its own id), and its tab.
   const MEM = (id) => { const t = TABS.find((x) => x.id === id); return t && t.members ? t.members[RL.opt[id]] : id; };
   const memTab = (id) => TABS.find((x) => x.id === MEM(id));
-  const SPREAD_NOTE = "Spread = nflverse schedule spread_line (source book and time not stated by nflverse); it can move during the week, and the rule is scored on the value nflverse shows after the game.";
+  const SPREAD_NOTE = "Spread = nflverse schedule spread_line (source book and time not stated by nflverse). It can move during the week; each game locks on the value at the last update before kickoff, typically within 30 minutes of game start (games from Nov 12; earlier games use nflverse's final value).";
 
   // ---------- helpers ----------
   function curLine(m) {
