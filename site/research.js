@@ -1174,29 +1174,35 @@
   const byWeek = (bets) => laWeeks().slice().reverse().map((w) => ({ w, list: bets.filter((x) => x.r.wk === w) }));
   // Tile chart (Michael 2026-11-12): a dot for each week's ROI plus a line for the running (cumulative) ROI, with real axes:
   // weeks (W#) along the bottom, ROI % up the side. Weeks with no bets get no dot; the cumulative line carries through.
+  // Desktop layout (Michael 2026-12-03): Signals main page on a screen 1100 px or wider: all tiles across the top (6 in a row from 1350 px, else 3),
+  // every matching player below, no paging. Phones, duo mode, the Indicators page and CFB are unchanged. Display only.
+  const sgWide = () => SGPAGE === "main" && !!window.matchMedia && matchMedia("(min-width: 1100px)").matches && !document.body.classList.contains("duo-on");
+  const sgCols = () => (document.documentElement.clientWidth >= 1330 ? 6 : 3);
+  const sgChartW = () => { const n = sgCols(), main = Math.min(document.documentElement.clientWidth, 1840) - 40; return Math.floor((main - (n - 1) * 10) / n) - 22; };
   function spark(by, band, hOverride) {
     let W = 0, L = 0, U = 0; const pts = by.map(({ w, list }) => {
       const s = tally(list); U += s.U; W += s.W + s.L;
       return { w, n: s.n, roi: s.n ? s.roi : null, cum: W ? (100 * U) / W : null };
     });
     if (!pts.some((q) => q.n)) return `<div class="sg-nospark muted small">no graded bets</div>`;
-    const w = 170, h = hOverride || 70, l = 30, r = 11, tp = 6, bt = 13, n = pts.length, base = h - bt;
+    const wd = sgWide(), k = wd ? 1.5 : 1; // k scales the label spacing: on desktop the chart is drawn at its real pixel size
+    const w = wd ? sgChartW() : 170, h = wd ? 160 : hOverride || 70, l = wd ? 40 : 30, r = wd ? 14 : 11, tp = wd ? 8 : 6, bt = wd ? 20 : 13, n = pts.length, base = h - bt;
     const vals = pts.flatMap((q) => [q.roi, q.cum]).filter((v) => v != null).concat(0, band ? [band.lo, band.hi] : []);
     let mn = Math.min(...vals), mx = Math.max(...vals); if (mx - mn < 20) { mx += 10; mn -= 10; }
     const rg = mx - mn, X = (i) => (n < 2 ? (l + w - r) / 2 : l + (i * (w - l - r)) / (n - 1)), Y = (v) => tp + ((mx - v) / rg) * (base - tp);
     const fmt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}%`;
     const ticks = []; let prevY = -99;
-    for (const v of [...new Set([mx, 0, mn])].sort((a, b) => b - a)) { if (Y(v) - prevY >= 11) { ticks.push(v); prevY = Y(v); } }
-    const every = n > 9 ? 2 : 1, cp = pts.map((q, i) => [i, q]).filter(([, q]) => q.cum != null);
+    for (const v of [...new Set([mx, 0, mn])].sort((a, b) => b - a)) { if (Y(v) - prevY >= 11 * k) { ticks.push(v); prevY = Y(v); } }
+    const every = wd && w < 230 && n > 8 ? 3 : n > 9 ? 2 : 1, cp = pts.map((q, i) => [i, q]).filter(([, q]) => q.cum != null);
     const last = cp.length ? cp[cp.length - 1][1].cum : 0, col = last >= 0 ? "--over" : "--under";
     return `<svg class="sg-spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Weekly ROI and running ROI by week, now ${fmt(last)}${band ? `. Shaded band: 95% ROI interval ${fmt(band.lo)} to ${fmt(band.hi)}` : ""}">
       <g class="sg-ax"><line x1="${l}" x2="${l}" y1="${tp}" y2="${base}"/><line x1="${l}" x2="${w - r}" y1="${base}" y2="${base}"/>
-      ${ticks.map((v) => `<line class="sg-gl" x1="${l}" x2="${w - r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${l - 3}" y="${(Y(v) + 2.8).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`).join("")}
-      ${pts.map((q, i) => ((n - 1 - i) % every ? "" : `<text x="${X(i).toFixed(1)}" y="${h - 3}" text-anchor="middle">W${q.w}</text>`)).join("")}</g>
-      ${band ? `<rect class="sg-band" x="${l}" y="${Y(band.hi).toFixed(1)}" width="${w - r - l}" height="${Math.max(1, Y(band.lo) - Y(band.hi)).toFixed(1)}"><title>95% ROI interval ${fmt(band.lo)} to ${fmt(band.hi)}</title></rect>${(() => { const yh = Y(band.hi), yl = Y(band.lo), tall = yl - yh >= 17; return `<g class="sg-bl"><text x="${l + 2}" y="${Math.max(tp + 6, tall ? yh + 6.5 : yh - 1.5).toFixed(1)}">${fmt(band.hi)}</text><text x="${l + 2}" y="${Math.min(base - 1.5, tall ? yl - 1.5 : yl + 6.5).toFixed(1)}">${fmt(band.lo)}</text></g>`; })()}` : ""}
+      ${ticks.map((v) => `<line class="sg-gl" x1="${l}" x2="${w - r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${l - 3}" y="${(Y(v) + 2.8 * k).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`).join("")}
+      ${pts.map((q, i) => ((n - 1 - i) % every ? "" : `<text x="${X(i).toFixed(1)}" y="${h - 3 * k}" text-anchor="middle">W${q.w}</text>`)).join("")}</g>
+      ${band ? `<rect class="sg-band" x="${l}" y="${Y(band.hi).toFixed(1)}" width="${w - r - l}" height="${Math.max(1, Y(band.lo) - Y(band.hi)).toFixed(1)}"><title>95% ROI interval ${fmt(band.lo)} to ${fmt(band.hi)}</title></rect>${(() => { const yh = Y(band.hi), yl = Y(band.lo), tall = yl - yh >= 17 * k; return `<g class="sg-bl"><text x="${l + 2}" y="${Math.max(tp + 6 * k, tall ? yh + 6.5 * k : yh - 1.5 * k).toFixed(1)}">${fmt(band.hi)}</text><text x="${l + 2}" y="${Math.min(base - 1.5 * k, tall ? yl - 1.5 * k : yl + 6.5 * k).toFixed(1)}">${fmt(band.lo)}</text></g>`; })()}` : ""}
       <line x1="${l}" x2="${w - r}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" style="stroke:var(--line)" stroke-dasharray="3 3"/>
-      <path d="${cp.map(([i, q], k) => `${k ? "L" : "M"}${X(i).toFixed(1)},${Y(q.cum).toFixed(1)}`).join(" ")}" fill="none" style="stroke:var(${col})" stroke-width="1.6" stroke-linejoin="round"/>
-      ${pts.filter((q) => q.n).map((q) => `<circle cx="${X(pts.indexOf(q)).toFixed(1)}" cy="${Y(q.roi).toFixed(1)}" r="2.3" style="fill:var(${q.roi >= 0 ? "--over" : "--under"})"><title>Week ${q.w}: ${fmt(q.roi)} ROI (${q.n} bets) · running ${fmt(q.cum)}</title></circle>`).join("")}</svg>`;
+      <path d="${cp.map(([i, q], k) => `${k ? "L" : "M"}${X(i).toFixed(1)},${Y(q.cum).toFixed(1)}`).join(" ")}" fill="none" style="stroke:var(${col})" stroke-width="${wd ? 2 : 1.6}" stroke-linejoin="round"/>
+      ${pts.filter((q) => q.n).map((q) => `<circle cx="${X(pts.indexOf(q)).toFixed(1)}" cy="${Y(q.roi).toFixed(1)}" r="${wd ? 3.5 : 2.3}" style="fill:var(${q.roi >= 0 ? "--over" : "--under"})"><title>Week ${q.w}: ${fmt(q.roi)} ROI (${q.n} bets) · running ${fmt(q.cum)}</title></circle>`).join("")}</svg>`;
   }
   // Tile flag (Michael 2026-12-01): a small mark in the tile's top-left corner. Dim = Promising (the Ledger's Promising or Strong lead), solid = Must-play.
   // Display only. The verdict comes from the Ledger page's own data (data/ledger.json, its forward windows and bets) with the same rules and maths as
@@ -1525,10 +1531,11 @@
     const head = `<h3 class="sg-sec">${lastV ? `Still to play, week ${sgWk()}${picked.length ? ` · ${picked.length > 1 ? "fit any of " + picked.length + " picked signals" : "fit this signal"}` : ""} (${rows.length})` : picked.length ? `Players who fit ${picked.length > 1 ? "any of " + picked.length + " picked signals" : "this signal"} (${rows.length})` : `Players hitting the most signals (${rows.length})`}</h3>`;
     const hidN = HID.up + HID.live, hidNote = hidN ? `<p class="muted small">${hidN} pick${hidN === 1 ? "" : "s"} already in My picks ${hidN === 1 ? "is" : "are"} hidden here until the game is final.</p>` : "";
     if (!rows.length) return head + hidNote + `<p class="muted">${lastV ? "No players left to play from last week's games." : picked.length > 1 ? "No upcoming player fits any of those signals." : picked.length === 1 && picked[0] && picked[0].id === "wx1" ? "No open-air game has a forecast or locked wind of 15+ mph right now. Players show as Projected while the forecast is 15+ mph, then lock in or drop at the wind reading about 20 minutes before kickoff (you get an alert when it locks in)." : "No upcoming players right now. Lines for most games arrive Monday night to Tuesday; this fills in as they do."}</p>` + live;
-    const pages = Math.ceil(rows.length / PAGE), key = `bp|${sgWk() ?? ""}|${picked.map((t) => t.id).join("+")}|${RL.gid || ""}|${RL.mk || ""}|${RL.q}|${tnfOn() ? "today" : ""}`, pg = Math.min(Math.max(+(RL.pg || {})[key] || 0, 0), pages - 1);
+    const per = sgWide() ? Math.max(1, rows.length) : PAGE;
+    const pages = Math.ceil(rows.length / per), key = `bp|${sgWk() ?? ""}|${picked.map((t) => t.id).join("+")}|${RL.gid || ""}|${RL.mk || ""}|${RL.q}|${tnfOn() ? "today" : ""}`, pg = Math.min(Math.max(+(RL.pg || {})[key] || 0, 0), pages - 1);
     (RL.pg = RL.pg || {})[key] = pg; RL.curKey = key;
     let h = head + hidNote + fdSlipBox(BP, rows) + `<div class="panel rlist">`;
-    for (const x of rows.slice(pg * PAGE, pg * PAGE + PAGE)) {
+    for (const x of rows.slice(pg * per, pg * per + per)) {
       const { p, r, mid, cur } = x.c;
       h += `<div class="rlrow sg-pr"><div class="rlhead"><input type="checkbox" class="rl-ck" data-rlck="${esc(rowKey(x))}" aria-label="Add ${esc(p.name)} to the FanDuel slip" ${selOf(BP.id).has(rowKey(x)) ? "checked" : ""}><a class="pname" href="#/player/${p.id}" data-rpid="${esc(p.id)}" data-rmid="${esc(mid)}">${esc(p.name)}</a>
         <span class="rlstat">${esc(mkt[mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(cur.line)}</span></div>
@@ -1545,7 +1552,7 @@
     const root = document.getElementById("rl"), d = document.getElementById("sg-detail");
     if (!root || !d || (root.dataset.page !== "ind" && root.dataset.page !== "main")) return;
     const id = RL.sigs[RL.sigs.length - 1], focus = RL.focus; RL.focus = null;
-    if (!id) return; // nothing picked: the list stays at the bottom
+    if (!id || sgWide()) return; // nothing picked, or desktop: the list stays below all the tiles
     const tile = root.querySelector(`.sg-tile[data-sig="${id}"]`), cell = tile && tile.closest(".sg-cell"), grid = cell && cell.parentElement;
     if (!cell || !grid || !grid.classList.contains("sg-grid")) return;
     let last = cell; // the detail goes after the last tile on the same row (two tiles per row on a phone)
@@ -1568,15 +1575,21 @@
     RL.sigs = RL.sigs.filter((id) => RL.unlocked.has(id));
     const picked = RL.sigs.map((id) => tabs.find((t) => t.id === id));
     let det = "";
-    if (picked.length) det += picked.length === 1 && anyTog(picked[0].id) ? anyPanel(picked[0]) : recordPanel(picked);
-    det += `<div id="rl-body">${playersHtml(tabs, picked)}</div>`;
+    const rec = !picked.length ? "" : picked.length === 1 && anyTog(picked[0].id) ? anyPanel(picked[0]) : recordPanel(picked);
+    const list = `<div id="rl-body">${playersHtml(tabs, picked)}</div>`;
+    det += sgWide() ? list + rec : rec + list; // desktop: players right under the tiles, the record after them
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Signals + Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
     const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Six tiles live on Signals: Low YPC, QB Rush, Line Lag, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
     const fwdNote = RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
-    return `<section id="rl" data-page="${SGPAGE}">${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
+    SG_DRAWN = sgShape();
+    return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
   }
+  // Redraw when a resize changes the desktop shape (layout on/off or chart width).
+  let SG_DRAWN = "", sgT = 0;
+  const sgShape = () => (sgWide() ? `w${sgCols()}:${sgChartW()}` : "n");
+  window.addEventListener("resize", () => { clearTimeout(sgT); sgT = setTimeout(() => { const el = document.getElementById("rl"); if (el && el.dataset.page === "main" && sgShape() !== SG_DRAWN) redraw(); }, 150); });
   function redraw() {
     const el = document.getElementById("rl"); if (!el) return;
     el.outerHTML = html();
