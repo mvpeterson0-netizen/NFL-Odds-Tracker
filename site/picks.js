@@ -339,7 +339,7 @@
       const mk = mkt[mid];
       if (!ln) return "";
       const b = (s) => `<button class="pk-btn" data-pick="${s}" data-pid="${esc(pid)}" data-pmid="${esc(mid)}">${sideWord(s)} ${lineNum(ln.line)}</button>`;
-      return `<div class="pickbox"><div class="pk-h"><div><b>Week ${r.wk} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)} · ${esc(mk.label)}</b><div class="muted small">${fmtTime(r.ko)} · ${esc(ln.book)}</div></div>
+      return `<div class="pickbox"><div class="pk-h"><div><b>Week ${r.wk} · ${esc(rowGame(r))} · ${esc(mk.label)}</b><div class="muted small">${fmtTime(r.ko)} · ${esc(ln.book)}</div></div>
         <div class="pk-line"><b>${lineNum(ln.line)}</b></div></div><div class="pk-btns">${b("o")}${b("u")}</div><span class="muted small">Tap to save a pick to My picks (free account).</span></div>`;
     }
     const r = nextRow(pid);
@@ -355,7 +355,7 @@
     const id = `${r.wk}|${pid}|${mid}`;
     const mine = live().find((p) => p.id === id);
     const ln = offerNow(pid, mid, r);
-    const head = `<div class="pk-h"><div><b>Week ${r.wk} ${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)} · ${esc(mk.label)}</b><div class="muted small">${fmtTime(r.ko)}${ln ? ` · ${esc(ln.book)}` : ""}</div></div>
+    const head = `<div class="pk-h"><div><b>Week ${r.wk} · ${esc(rowGame(r))} · ${esc(mk.label)}</b><div class="muted small">${fmtTime(r.ko)}${ln ? ` · ${esc(ln.book)}` : ""}</div></div>
       ${ln ? `<div class="pk-line"><b>${lineNum(ln.line)}</b></div>` : ""}</div>`;
     if (!ln) return `<div class="pickbox">${head}<p class="muted small">No line posted yet for this market. Pick buttons appear once one is captured.</p></div>`;
     const btn = (s) => {

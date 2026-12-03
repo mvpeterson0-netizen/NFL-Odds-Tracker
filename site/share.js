@@ -156,7 +156,7 @@
     roundRect(ctx, PAD, y, W - 2 * PAD, 200, 20, "#f7f7f5", C.line);
     const bx = PAD + 28;
     if (d.up) {
-      text(ctx, `Week ${d.up.wk} ${d.up.ha === "home" ? "vs" : "@"} ${d.up.opp}`, bx, y + 54, f(36, 700), C.ink);
+      text(ctx, `Week ${d.up.wk} · ${rowGame(d.up)}`, bx, y + 54, f(36, 700), C.ink);
       const ln = currentLine(d.upM);
       text(ctx, "LINE", bx, y + 104, f(22, 600), C.muted);
       if (ln) {
