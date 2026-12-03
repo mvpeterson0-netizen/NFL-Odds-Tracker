@@ -1,7 +1,7 @@
 "use strict";
 // Rule check (More+ menu, NFL side, #/rules). UI only: it shows site/rulecheck.html, a self-contained page that sorts every frozen
-// rule into a status bucket with a tap-to-open detail sheet. Verdicts and test grades are read from the Frozen rules and Signal
-// tests pages; nothing in the pipeline, scoring, rules or stored data is touched.
+// rule into a status bucket with a tap-to-open detail sheet. Verdicts and test grades are read from the Frozen rules page and
+// signaltests.html (the test engine, not shown to users on its own); nothing in the pipeline, scoring, rules or stored data is touched.
 (function () {
   window.STIX_RULECHECK = {
     view() {

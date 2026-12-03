@@ -1021,6 +1021,7 @@ let LIVE = null;
 function render() {
   const hash = location.hash || "#/board";
   const [, tab, arg] = hash.split("/");
+  if (tab === "tests") { location.replace("#/rules"); return; } // Signal tests page retired 2026-12-03: old links open Rule check
   const isCfb = tab === "cfb"; // college football (cfb.js): separate tabs, data from the Stix database, sign-in + 21+ required
   document.body.classList.toggle("cfb-on", isCfb);
   document.getElementById("tabs-cfb").hidden = !isCfb;
@@ -1031,7 +1032,7 @@ function render() {
   document.body.classList.toggle("rv-on", tab === "review"); // review queue: site footer shrinks to one line (review.js)
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === (tab === "player" ? "board" : tab === "review" ? "picks" : tab)));
   // More+ menu (Results, Defense and the three Guide pages): the button is lit while one of those pages is open.
-  const moreTab = ({ leads: "leads", defense: "defense", team: "team", ledger: "ledger", rules: "rules", tests: "tests", guide: "guide", log: "guide", slots: "slots", account: "account" })[tab];
+  const moreTab = ({ leads: "leads", defense: "defense", team: "team", ledger: "ledger", rules: "rules", guide: "guide", log: "guide", slots: "slots", account: "account" })[tab];
   document.querySelectorAll("#more-menu a").forEach((a) => a.classList.toggle("on", a.dataset.tab === moreTab));
   const mb = document.getElementById("more-btn"); if (mb) mb.classList.toggle("on", !!moreTab);
   closeMore();
@@ -1061,10 +1062,6 @@ function render() {
   else if (tab === "rules") {
     try { app.innerHTML = window.STIX_RULECHECK ? window.STIX_RULECHECK.view() : `<p class="pad">Rule check didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Rule check hit an error. Try refreshing.</p>`; }
-  }
-  else if (tab === "tests") {
-    try { app.innerHTML = window.STIX_SIGTESTS ? window.STIX_SIGTESTS.view() : `<p class="pad">Signal tests didn't load. Try refreshing.</p>`; }
-    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Signal tests hit an error. Try refreshing.</p>`; }
   }
   else if (tab === "ledger") {
     try { app.innerHTML = window.STIX_LEDGER ? window.STIX_LEDGER.view() : `<p class="pad">Frozen rules didn't load. Try refreshing.</p>`; }
