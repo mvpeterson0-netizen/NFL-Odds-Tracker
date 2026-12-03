@@ -318,7 +318,7 @@
   function resRow(x) {
     const r = x.r, cls = r.outcome === "over" ? "la-hit" : r.outcome === "under" ? "la-miss" : "la-push";
     return `<div class="rlrow ${cls}"><div class="rlhead">${pLink(r)}<span class="rlstat">${esc(r.mk.short)}</span><span class="rlsize ${r.outcome === "over" ? "over" : r.outcome === "under" ? "under" : ""}">${r.outcome === "push" ? "push" : r.outcome === "over" ? "Over" : "Under"}</span></div>
-      <div class="muted small">${r.pos ? esc(r.pos) + " · " : ""}${esc(teamAbbr(r))} ${r.side === "home" ? "vs" : "@"} ${esc(abbr(r.g, r.side === "home" ? "away" : "home"))} · wk ${r.wk}</div>
+      <div class="muted small">${r.pos ? esc(r.pos) + " · " : ""}${r.side ? esc(teamAbbr(r)) + " · " : ""}${esc(matchup(r.g))} · wk ${r.wk}</div>
       <div class="rlcells"><span><span class="muted small">Line</span> <b>${num(r.main.line)}</b> <span class="muted small">${odds(r.main.over_price)} / ${odds(r.main.under_price)}</span></span><span><span class="muted small">Actual</span> <b>${num(r.act)}</b></span></div></div>`;
   }
   const sectionRows = (xs, k, title) => {
@@ -610,13 +610,13 @@
   }
   // one player row, same markup as the NFL Signals page: name, market, the bet, result when final, why it fired, game
   function sgRow(b, chips) {
-    const r = b.r, c = b.c, opp = abbr(r.g, c.side === "home" ? "away" : "home"), L = Number(r.main.line);
+    const r = b.r, c = b.c, L = Number(r.main.line);
     const why = r.mk.id === "player_pass_yds" ? `Line ${num(L)} vs ${num(c.pl)} last game (${sgn(100 * (L / c.pl - 1))}%)`
       : c.pact != null ? `Last game: ${num(c.pact)} yds vs ${num(c.pl)} line` : c.pl != null ? `Line ${num(L)} vs ${num(c.pl)} last game` : "";
     const res = b.counts ? `<span class="pk-res ${b.out}">${b.out === "hit" ? "Hit" : b.out === "miss" ? "Miss" : "Push"} · ${r.act == null ? "ruled" : num(r.act)}</span>`
       : r.g.status === "final" && r.act != null ? `<span class="pk-res" title="Graded on the first-posted line, so it is not counted in the record">Act ${num(r.act)} · uncounted</span>` : "";
     const first = r.kind === "first" ? ` · <span title="First-posted line: the line about 1 hour before kickoff wasn't captured, so this bet doesn't count in the record">1st line</span>` : "";
-    const meta = `<span class="muted small">${c.pos ? esc(c.pos) + " · " : ""}${esc(abbr(r.g, c.side))} ${c.side === "home" ? "vs" : "@"} ${esc(opp)} · ${r.g.status === "final" ? `Final ${esc(abbr(r.g, "away"))} ${r.g.away_score}–${r.g.home_score} ${esc(abbr(r.g, "home"))}` : esc(fmtKo(r.g.kickoff))}${first}</span>`;
+    const meta = `<span class="muted small">${c.pos ? esc(c.pos) + " · " : ""}${esc(matchup(r.g))} · ${r.g.status === "final" ? `Final ${esc(abbr(r.g, "away"))} ${r.g.away_score}–${r.g.home_score} ${esc(abbr(r.g, "home"))}` : esc(fmtKo(r.g.kickoff))}${first}</span>`;
     const ch = chips ? `<span class="sg-chips">${chips}</span>` : "";
     return `<div class="rlrow sg-pr"><div class="rlhead">${PK() ? PK().check(r, b.side === "over" ? "o" : "u") : ""}${pLink(r)}<span class="muted small sg-tm">${esc(abbr(r.g, c.side))}</span><span class="rlstat">${{ player_pass_yds: "Pass yds", player_rush_yds: "Rush yds", player_reception_yds: "Rec yds" }[r.mk.id]}</span><span class="chip rl-side ${b.side}">${b.side === "over" ? "Over" : "Under"} ${num(L)}</span>${res}</div>
       ${why ? `<div class="sg-m"><span class="small sg-gap">${esc(why)}</span>${ch}</div><div class="sg-m">${meta}</div>` : `<div class="sg-m">${meta}${ch}</div>`}</div>`;
