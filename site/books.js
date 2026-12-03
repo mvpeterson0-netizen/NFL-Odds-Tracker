@@ -214,6 +214,7 @@
       ${leg("o", "over", x.o, x.o[2])}${leg("u", "under", x.u, x.u[3])}
       <label class="calc-win"><span id="calc-wl">I want to win ($)</span><input id="calc-w" type="text" inputmode="decimal" autocomplete="off"></label>
       <div id="calc-res" aria-live="polite"></div>
+      <div id="calc-lock"></div>
       <p class="muted small">Type either bet, or the amount to win; the rest fills in. Check both books before betting: lines move and books can limit stakes.</p>
       <a class="nw-open" href="#/player/${esc(x.pid)}">Open player page ›</a></div>`;
     document.body.appendChild(ov);
@@ -242,15 +243,23 @@
     for (const k of ["oodds", "uodds"]) el(k).addEventListener("input", update);
     el("o").value = (100 / dec(x.o[2]) / x.S).toFixed(2); // starts at the $100 total shown on the row
     update();
+    if (window.STIX_ARBS) window.STIX_ARBS.mountLock(el("lock"), x, BOOKS, () => ({ oo: el("oodds").value, uo: el("uodds").value, so: el("o").value, su: el("u").value }));
     ov.addEventListener("click", (e) => { if (e.target === ov || e.target.closest(".nw-x")) closeCalc(); });
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCalc(); });
   window.addEventListener("hashchange", closeCalc);
 
-  function view() {
+  // Opportunities | My arbs switch at the top of the tab (#/arb and #/arb/mine).
+  function switcher(mine) {
+    if (!window.STIX_ARBS) return "";
+    const n = window.STIX_ARBS.count();
+    return `<div class="pk-filter arb-switch"><a class="pk-fbtn${mine ? "" : " on"}" href="#/arb">Opportunities</a><a class="pk-fbtn${mine ? " on" : ""}" href="#/arb/mine">My arbs${n == null ? "" : ` (${n})`}</a></div>`;
+  }
+  function view(arg) {
+    if (arg === "mine" && window.STIX_ARBS) { SHOWN = []; return `<section class="pad arb"><h2 class="gsec">Arbitrage</h2>${switcher(true)}${window.STIX_ARBS.view(BOOKS)}</section>`; }
     SHOWN = [];
     const bks = D.books || {}, any = Object.keys(bks).some((gid) => !started(gid));
-    let h = `<section class="pad arb"><h2 class="gsec">Arbitrage</h2>
+    let h = `<section class="pad arb"><h2 class="gsec">Arbitrage</h2>${switcher(false)}
       <p class="muted small">Best Over at one book and Under at another, from the same pull. "If both bet" splits $100 so either side pays the same. Tap a player for the bet calculator. Lines move: check both books before betting.</p>`;
     if (!any) return h + `<p class="muted">No lines from other books for upcoming games yet. They arrive with each game's next line check.</p></section>`;
     const seen = new Set(); for (const g of Object.values(bks)) for (const ms of Object.values(g.p || {})) for (const rows of Object.values(ms)) for (const r of rows) seen.add(r[0]);
@@ -268,6 +277,7 @@
     return h + `</section>`;
   }
   function bind() {
+    if (window.STIX_ARBS) window.STIX_ARBS.bind();
     document.querySelectorAll("[data-calc]").forEach((r) => r.addEventListener("click", (e) => {
       const x = SHOWN[Number(r.dataset.calc)]; if (!x) return;
       e.preventDefault(); e.stopPropagation(); // the name opens the calculator; the player page link is inside it

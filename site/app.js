@@ -1068,7 +1068,7 @@ function render() {
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Frozen rules hit an error. Try refreshing.</p>`; }
   }
   else if (tab === "arb") {
-    try { app.innerHTML = window.STIX_BOOKS ? window.STIX_BOOKS.view() : `<p class="pad">Arbitrage didn't load. Try refreshing.</p>`; }
+    try { app.innerHTML = window.STIX_BOOKS ? window.STIX_BOOKS.view(arg) : `<p class="pad">Arbitrage didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Arbitrage hit an error. Try refreshing.</p>`; }
   }
   else if (tab === "picks") {

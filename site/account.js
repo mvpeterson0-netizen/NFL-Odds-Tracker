@@ -246,7 +246,7 @@
   const note = () => `${A.err ? `<p class="small pk-err" role="alert">${esc(A.err)}</p>` : ""}${A.msg ? `<p class="small ac-ok" role="status">${esc(A.msg)}</p>` : ""}`;
   function privacy() {
     return `<details class="ac-priv"><summary class="small">What we store (privacy)</summary><p class="small muted">
-      Your email (to sign you in), your unit size, when you confirmed you're 21+, and the picks you make, with the line, odds and time.
+      Your email (to sign you in), your unit size, when you confirmed you're 21+, the picks you make, with the line, odds and time, and any arbs you lock in (books, lines, odds and the amounts you type).
       No password, phone number or payment details. If you use Google, Google shares your email, name and profile picture with our sign-in service (Supabase); Stix uses only your email. We don't sell or share your data. Delete your account any time from this page;
       that removes your email, every pick and your usage history. Stix also records which screens you open, for how long, and which
       buttons you tap (never what you type), linked to your account once you sign in and kept 6 months. Separately,
