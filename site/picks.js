@@ -479,8 +479,15 @@
     // Today: the cards count today's decided picks, including ones still held out of Graded (same as the Live panel's Settled line)
     if (TD.on && mode() === "acct" && window.STIX_LIVE && window.STIX_LIVE.settled) { try { R = window.STIX_LIVE.settled(); } catch (e) { console.error("today totals failed", e); } }
     let h = `<div class="pk-filter" role="group" aria-label="Filter picks"><button type="button" class="pk-fbtn${TD.on ? "" : " on"}" data-pkf="all" aria-pressed="${!TD.on}">All</button><button type="button" class="pk-fbtn${TD.on ? " on" : ""}" data-pkf="today" aria-pressed="${TD.on}">Today (${nToday})</button></div>`;
+    // Locked-in arbs (arbs.js) add their units to Profit / loss; record and hit rate stay picks only.
+    let AR = null; if (mode() === "acct" && window.STIX_ARBS) { try { AR = window.STIX_ARBS.summary(TD.on); } catch (e) { console.error("arb totals failed", e); } }
+    const arbIn = !!(AR && AR.counted);
+    const plU = (R.bets ? R.pl : 0) + (arbIn ? AR.units : 0), any = !!R.bets || arbIn;
+    const plSub = arbIn ? `${money((R.bets ? R.pl : 0) + AR.dollars / unit())} · includes ${units(AR.units)} from arbs` : R.bets ? `${money(R.pl)} at $${unit().toFixed(2)}/unit` : "";
     h += `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
-      <div class="pk-stat"><span>Profit / loss</span><b class="${R.bets && R.pl > 0 ? "pk-up" : R.bets && R.pl < 0 ? "pk-down" : ""}">${R.bets ? units(R.pl) : "—"}</b>${R.bets ? `<span>${money(R.pl)} at $${unit().toFixed(2)}/unit</span>` : ""}</div></div>`;
+      <div class="pk-stat"><span>Profit / loss</span><b class="${any && plU > 0 ? "pk-up" : any && plU < 0 ? "pk-down" : ""}">${any ? units(plU) : "—"}</b>${plSub ? `<span>${plSub}</span>` : ""}</div></div>`;
+    if (AR && AR.n) h += `<p class="small"><a href="#/arb/mine">My arbs ›</a> <span class="muted">${AR.n} locked in${AR.pending ? ` · ${AR.pending} waiting on a result (not counted yet)` : ""}</span></p>`;
+    if (AR && AR.err) h += `<p class="small pk-err">${esc(AR.err)} The profit above is picks only.</p>`;
     if (TD.on && !all.length) h += `<p class="muted small">No picks for games today.</p>`;
     const sec = (title, l, empty) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length ? l.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
     if (mode() === "acct" && window.STIX_LIVE) { try { h += window.STIX_LIVE.panel(); } catch (e) { console.error("live panel failed", e); } }
