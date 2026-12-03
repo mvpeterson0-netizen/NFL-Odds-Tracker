@@ -1072,8 +1072,9 @@
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
   const tileName = (t) => `${t.tile || t.label}${t.opts && t.optTile ? ` · ${t.optTile(RL.opt[t.id])}` : ""}`;
+  const anyName = (t) => `${t.tile || t.label} · ${t.opts.map((v) => (t.optTile || t.optFmt)(v)).join(" / ")} (any)`;
   const tileOne = (t) => { try { return (t.short ? t.short() : t.title) || ""; } catch (e) { return t.title || ""; } };
-  const tileHead = (t) => `<b>${esc(tileName(t))}</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(tileName(t))}">i</span>`;
+  const tileHead = (t) => `<b>${esc(anyTog(t.id) ? anyName(t) : tileName(t))}</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(tileName(t))}">i</span>`;
   function openInfo(id) {
     closePop();
     const tile = TABS.find((x) => x.id === id), disp = popLabel(tile) || (tile && tile.opts ? togLabel(tile) : null); // "SY · NL": tile name · toggle, as on the tiles
@@ -1116,8 +1117,9 @@
   // Tap a signal (or several) to see its run chart and week-by-week record, and to narrow the players below to those who fit
   // ANY of the picked signals (Indicators page, 2026-11-29; each player once). Below: this week's players ranked by how many signals fit them, with FanDuel checkboxes.
   // Week is the smallest level shown (no per-game split). Scoring is unchanged: same analyze() as before.
-  // Multi-select (Michael 2026-11-12): off on the Signals page, since those signals are already combinations; still on for the Indicators page.
-  const multiSelect = () => SGPAGE === "ind";
+  // Multi-select (Michael 2026-12-03, replaces the 2026-11-12 "one at a time on Signals" rule): tap or long-press several tiles on the Signals or
+  // Indicators page; the list shows players who fit ANY of them, each bet once, so the same bet isn't picked twice.
+  const multiSelect = () => SGPAGE !== "ps";
   Object.assign(RL, { sigs: [], scope: "season", q: "", opt: { ...OPT0 }, any: {} });
   // Long press a tile (Michael 2026-11-22): the list below shows players matching ANY of that tile's toggles (sub filters / sub signals), not just the one it is set to.
   // Display filter only: RL.any[id] is read by togsOf(); no rule, score, ROI or tile number changes. A tap on the tile, a toggle or a chip returns to the normal one-toggle pick.
@@ -1166,8 +1168,9 @@
   };
   // bets for the picked signals: one signal = its bets; several = bets that fit any picked signal, each counted once (same player, stat, game, side)
   function betsFor(ts) {
-    const lists = ts.map((t) => fwdList(t, sigRec(t).all));
-    if (lists.length === 1) return lists[0];
+    // a long-pressed tile counts all of its toggles, the same as the player list does
+    const lists = ts.map((t) => (anyTog(t.id) ? t.opts.flatMap((v) => withOpt(t, v, () => fwdList(t, sigRec(t).all))) : fwdList(t, sigRec(t).all)));
+    if (lists.length === 1 && !anyTog(ts[0].id)) return lists[0];
     const seen = new Set(); // Michael 2026-11-29: several picked signals = a bet that fits ANY of them, each bet counted once (same player, stat, game, side)
     return lists.flat().filter((x) => { const k = bkey(x); if (seen.has(k)) return false; seen.add(k); return true; });
   }
@@ -1347,7 +1350,7 @@
   function recordPanel(ts) {
     const bets = betsFor(ts), by = byWeek(bets), key0 = ts.map((t) => t.id).join("+");
     const many = ts.length > 1;
-    let h = `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t">${many ? `<b>Fits any of:</b>` : tileHead(ts[0])}</span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div>${many ? ts.map((t) => `<p class="muted small sg-rec-s"><span class="sg-rec-t">${tileHead(t)}</span> ${esc(tileOne(t))}</p>`).join("") : `<p class="muted small sg-rec-s">${esc(tileOne(ts[0]))}</p>`}`;
+    let h = `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t">${many ? `<b>Fits any of:</b>` : tileHead(ts[0])}</span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div>${many ? ts.map((t) => `<p class="muted small sg-rec-s"><span class="sg-rec-t">${tileHead(t)}</span> ${esc(anyTog(t.id) ? "Fits any of this tile's toggles." : tileOne(t))}</p>`).join("") : `<p class="muted small sg-rec-s">${esc(tileOne(ts[0]))}</p>`}`;
     if (!bets.length) return h + `<p class="muted small">${many ? "No graded bets fit any of these signals." : "No graded bets yet."}</p></div></div>`;
     const s = tally(bets), cls = s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : "";
     const gapSort = ts.length === 1 && ts[0].cm;
@@ -1546,11 +1549,12 @@
     const pager = pages > 1 ? `<div class="rl-pager small"><button type="button" class="linkbtn" data-rlpg="-1" ${pg === 0 ? "disabled" : ""}>‹ Prev</button><span class="muted">Page ${pg + 1} of ${pages} · ${pg * PAGE + 1}–${Math.min(rows.length, pg * PAGE + PAGE)} of ${rows.length}</span><button type="button" class="linkbtn" data-rlpg="1" ${pg === pages - 1 ? "disabled" : ""}>Next ›</button></div>` : "";
     return h + `</div>${pager}` + live;
   }
-  // Indicators and Signals pages (Michael 2026-11-27): the page is long, so the record panel + player list slide up to sit right under the picked tile's row,
+  // Indicators page (Michael 2026-11-27): the page is long, so the record panel + player list slide up to sit right under the picked tile's row,
   // and the tile scrolls to the middle of the screen. Display only: no rule, list, score or number changes.
   function placeDetail() {
     const root = document.getElementById("rl"), d = document.getElementById("sg-detail");
-    if (!root || !d || (root.dataset.page !== "ind" && root.dataset.page !== "main")) return;
+    // Signals page: the list stays below all the tiles (2026-12-03), so a second tile can be tapped without scrolling past the first one's list.
+    if (!root || !d || root.dataset.page !== "ind") return;
     const id = RL.sigs[RL.sigs.length - 1], focus = RL.focus; RL.focus = null;
     if (!id || sgWide()) return; // nothing picked, or desktop: the list stays below all the tiles
     const tile = root.querySelector(`.sg-tile[data-sig="${id}"]`), cell = tile && tile.closest(".sg-cell"), grid = cell && cell.parentElement;
@@ -1578,7 +1582,7 @@
     const rec = !picked.length ? "" : picked.length === 1 && anyTog(picked[0].id) ? anyPanel(picked[0]) : recordPanel(picked);
     const list = `<div id="rl-body">${playersHtml(tabs, picked)}</div>`;
     det += sgWide() ? list + rec : rec + list; // desktop: players right under the tiles, the record after them
-    inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Signals + Indicators: placeDetail() moves this block under the picked tile
+    inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
     const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Six tiles live on Signals: Low YPC, QB Rush, Line Lag, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
@@ -1634,6 +1638,9 @@
     let timer = 0, sx = 0, sy = 0, swallowUntil = 0, fired = false;
     const stop = () => { clearTimeout(timer); timer = 0; };
     document.addEventListener("pointerdown", (e) => {
+      // A new press clears what the last long press left behind. On some phones the release never reaches the page after the redraw,
+      // which would otherwise make the next tile tap get swallowed.
+      fired = false; swallowUntil = 0;
       const c = e.target.closest && e.target.closest(".sg-tile[data-sig]");
       if (!c || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest(".rinfo")) return;
       stop(); sx = e.clientX; sy = e.clientY;
