@@ -90,7 +90,7 @@ tfoot tr.sep th,tfoot tr.sep td{border-top:2px solid var(--line)}
 <div class="bar"><button id="copy">Copy week summary as text</button><span class="mute" id="copied"></span></div>
 <div id="detail"></div>
 <div class="notes">
-<p>Tap a card or a signal to open the props that qualified. Each bet counts once within a group even when several signals fire on it; "signals added up" counts a bet once per signal and overstates both wins and losses.</p>
+<p>Tap a card or a signal to open the props that qualified. Each bet counts once within a group even when several signals fire on it.</p>
 <p>Front page = the signals behind the tiles on the Signals page today; Indicators = the other tiles (including the folded group). Only forward results are counted.</p>
 </div>
 </section>
@@ -152,7 +152,6 @@ $('vtab').innerHTML=[['must','Adjusted p &lt; .05, 100+ forward bets and positiv
 $('sub').textContent='Every frozen signal, named as on the live site (register ID in grey), with its forward record, p-value and verdict. Updated '+D.asOf+', through week '+LW+' (rebuilt automatically as games are graded).';
 /* ---- group totals, each bet once ---- */
 function grpBets(g,w){var u={},o=[];D.rules.forEach(function(r){if(g!=='all'&&r.grp!==g)return;(r.bets[String(w)]||[]).forEach(function(b){var k=b[0]+'|'+b[1]+'|'+b[4]+'|'+b[6];if(!u[k]){u[k]=1;o.push(b)}})});return o}
-function ruleSum(g,w){var W=0,L=0,U=0;D.rules.forEach(function(r){if(g!=='all'&&r.grp!==g)return;(r.bets[String(w)]||[]).forEach(function(b){W+=b[11];L+=1-b[11];U+=b[10]})});return [W,L,U]}
 function agg(bs){var W=0,U=0;bs.forEach(function(b){W+=b[11];U+=b[10]});return [W,bs.length-W,U]}
 var GN={front:'Front page signals',ind:'Indicators',all:'All signals'};
 /* ---- bet list html ---- */
@@ -196,8 +195,8 @@ document.querySelector('#t tfoot').innerHTML=tf;
 /* ---- summary page ---- */
 var sel=LW;
 function chips(){var h='';D.weeks.slice().reverse().forEach(function(w){h+='<button data-w="'+w+'" class="'+(w===sel?'on':'')+'">Week '+w+'</button>'});$('chips').innerHTML=h;[].forEach.call($('chips').querySelectorAll('button'),function(b){b.onclick=function(){sel=+b.dataset.w;drawSummary()}})}
-function card(g){var bs=grpBets(g,sel),u=agg(bs),n=bs.length,rs=ruleSum(g,sel);
- return '<div class="card"><h3>'+GN[g]+'</h3><div class="big '+cls(u[2])+'">'+f2(u[2])+'u</div><div class="row"><b>'+u[0]+'-'+u[1]+'</b><span class="'+cls(u[2])+'">'+roi(u[2],n)+' ROI</span><span class="mute">'+n+' bets</span></div><div class="small">Signals added up: '+rs[0]+'-'+rs[1]+', '+f2(rs[2])+'u (a bet counts once per signal)</div>'+(n?'<details class="dd"><summary>Show the '+n+' props</summary>'+betRows(bs)+'</details>':'')+'</div>'}
+function card(g){var bs=grpBets(g,sel),u=agg(bs),n=bs.length;
+ return '<div class="card"><h3>'+GN[g]+'</h3><div class="big '+cls(u[2])+'">'+f2(u[2])+'u</div><div class="row"><b>'+u[0]+'-'+u[1]+'</b><span class="'+cls(u[2])+'">'+roi(u[2],n)+' ROI</span><span class="mute">'+n+' bets</span></div>'+(n?'<details class="dd"><summary>Show the '+n+' props</summary>'+betRows(bs)+'</details>':'')+'</div>'}
 function listBox(g){var rows=D.rules.filter(function(r){return (g==='all'||r.grp===g)&&(r.bets[String(sel)]||[]).length}).map(function(r){return {r:r,a:agg(r.bets[String(sel)])}}).sort(function(a,b){return b.a[2]-a.a[2]});
  var h='<div class="box"><b>'+GN[g]+': signals this week</b>';
  if(!rows.length)return h+'<div class="mute" style="padding:0 0 10px">No signal had a forward bet this week.</div></div>';
