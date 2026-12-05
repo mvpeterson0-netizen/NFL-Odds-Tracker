@@ -828,3 +828,11 @@ main:has(#rl.sg-wide) { max-width: 1840px; }
 .sg-wide #rl-body .sg-pr .sg-m .sg-chips { margin-left: auto; flex-wrap: wrap; }
 .sg-wide #rl-body .sg-pr > .sg-m:last-child { margin-top: auto; padding-top: 4px; }
 .sg-wide #rl-body .rl-fd .betbtn { max-width: 520px; }
+/* Signals on the player page (research.js playerSignals) */
+.psig .body{display:flex;flex-direction:column;gap:12px}
+.psig-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+.psig-h .chip{margin-left:0}
+.psig-stat{font-weight:600}
+.psig-chips{display:flex;flex-wrap:wrap;gap:6px}
+.psig-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 12px;font-size:13px;font-weight:600;border-radius:999px;cursor:pointer}
+.psig-chip .rinfo{margin:0;pointer-events:none}
