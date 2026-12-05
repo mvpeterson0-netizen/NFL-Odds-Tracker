@@ -97,3 +97,12 @@ body:not(.cfb-on) .mp-h {background:rgba(24,26,32,.62)!important;box-shadow:inse
   :where(body:not(.cfb-on)) .sharebtn { background: var(--panel) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   body:not(.cfb-on) .top::before, body.gl-scrolled:not(.cfb-on) .top::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask: none; mask: none; bottom: 0; }
 }
+/* game header (Michael 2026-12-05): paints the same fixed glow as the page behind it, so it blends in and still hides
+   the cards scrolling under it. clip-path trims the screen-sized layer to the header's own box. */
+body:not(.cfb-on) .mgame-h {background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;clip-path:inset(0)}
+body:not(.cfb-on) .mgame-h::before {content:"";position:fixed;left:0;right:0;top:0;height:100vh;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(90% 55% at 12% 4%,color-mix(in srgb,var(--glow) var(--glow-a),transparent),transparent 72%),
+    radial-gradient(80% 50% at 100% 22%,color-mix(in srgb,var(--glow2,#6a4fd8) var(--glow-b),transparent),transparent 75%),
+    linear-gradient(180deg,color-mix(in srgb,var(--glow) var(--glow-b),transparent),transparent 85%),
+    var(--bg)}
