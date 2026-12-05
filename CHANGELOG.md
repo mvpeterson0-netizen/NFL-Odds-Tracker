@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-04 · PR: one team color on player pages · NFL side: the player page background and header use only the team's main color (the second color no longer shows on the right side). UI only.
 - 2026-12-04 · PR: raise bottom tab bar · NFL side, phones only: the floating tab bar sits higher, at thumb height; it hovers over the page with content visible below it (bottom fade removed); menu, install bar and footer spacing moved with it. UI only.
 - 2026-12-04 · PR: NFL glass background and bottom tabs · NFL side: soft background glow, team-color header on player pages, floating bottom tab bar with icons on phones, near-solid top bar when scrolled (site/glass.css, site/glass.js). UI only.
 - 2026-12-04 · PR: Liquid Glass controls · Glass style for top tabs, NFL/CFB toggle, More+ menu, chips, buttons and on/off switches, both sides (site/liquid.css, site/liquid.js). UI only.
