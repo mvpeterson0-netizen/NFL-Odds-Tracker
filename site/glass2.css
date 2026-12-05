@@ -1,0 +1,99 @@
+/* Liquid Glass, newer style: option B, clear glass + team tint (Michael 2026-12-05). NFL side, phones in dark mode only
+   (the link tag in index.html carries the media query). Loaded last, over liquid.css and glass.css.
+   To undo, remove this file and its link tag. */
+:where(body:not(.cfb-on)) {--lg-sheen:none;--lg-rim:inset 0 0 0 .5px rgba(255,255,255,.07);--lg-drop:0 0 0 0 transparent;--lg-track:rgba(255,255,255,.075);--lg-fill:rgba(255,255,255,.14); --bg:#0b0c0e;--panel:#17181b;--line:rgba(255,255,255,.075); --edge:linear-gradient(145deg,rgba(255,255,255,.65),rgba(255,255,255,.07) 28%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.08) 72%,rgba(255,255,255,.42));}
+body:not(.cfb-on) {--glow-a:30%;--glow-b:9%}
+body.gl-player:not(.cfb-on) {--glow-a:52%;--glow-b:16%}
+body:not(.cfb-on)::before {height:62vh}
+body:not(.cfb-on) .top {border:0;background:transparent}
+body:not(.cfb-on) .top::before,
+body.gl-scrolled:not(.cfb-on) .top::before {bottom:-22px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 55%,transparent) 60%,transparent); -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent);pointer-events:none}
+body:not(.gl-scrolled):not(.cfb-on) .top::before {background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+:where(body:not(.cfb-on)) .sport,
+body:not(.cfb-on):not(.duo-on) #tabs {background:rgba(38,40,46,.52)!important;-webkit-backdrop-filter:blur(30px) saturate(2.1) brightness(1.08)!important;backdrop-filter:blur(30px) saturate(2.1) brightness(1.08)!important; box-shadow:0 0 0 .5px rgba(0,0,0,.65),0 16px 40px rgba(0,0,0,.45),inset 0 0 18px rgba(255,255,255,.045)!important}
+:where(body:not(.cfb-on)) .sport::after,
+body:not(.cfb-on):not(.duo-on) #tabs::after {content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--edge);pointer-events:none; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+body:not(.cfb-on):not(.duo-on) #tabs {left:20px;right:20px;padding:4px;gap:0}
+body:not(.cfb-on):not(.duo-on) #tabs a,
+body:not(.cfb-on):not(.duo-on) #tabs .tabbtn {color:#f2f3f5;font-weight:500;font-size:10.5px;padding:7px 1px 6px}
+body:not(.cfb-on):not(.duo-on) #tabs .on {color:#8fb6ff;font-weight:600}
+:where(body:not(.cfb-on)) #tabs .gl-ic {width:22px;height:22px}
+:where(body:not(.cfb-on)) #tabs>.lg-lens {background:rgba(255,255,255,.13)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)!important}
+:where(body:not(.cfb-on)) .sport>.lg-lens {background:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)!important}
+:where(body:not(.cfb-on)) .sport a.on {color:#fff!important}
+:where(body:not(.cfb-on)) .gchip,
+:where(body:not(.cfb-on)) .tv-tab,
+:where(body:not(.cfb-on)) .pk-btn,
+:where(body:not(.cfb-on)) .pk-fbtn,
+:where(body:not(.cfb-on)) .betbtn,
+:where(body:not(.cfb-on)) .sharebtn,
+:where(body:not(.cfb-on)) .ig-btn,
+:where(body:not(.cfb-on)) .mtabs button,
+:where(body:not(.cfb-on)) button:where(:not(.linkbtn,.info,.tabbtn,.wkchip,.sg-tile,.la-game,.qx,.nw-x,.sg-grp-btn,.tp-sum,.ad-x,.ig-x,.sortb,.wl-back,.tv-team,.sgview button,.sg-tg button)) { background-image:none!important;box-shadow:none!important;border-color:transparent!important}
+:where(body:not(.cfb-on)) .gchip,
+:where(body:not(.cfb-on)) .betbtn,
+:where(body:not(.cfb-on)) .mtabs button {background-color:rgba(255,255,255,.075)!important}
+:where(body:not(.cfb-on)) .gchip {border-radius:20px}
+:where(body:not(.cfb-on)) .gchip.on,
+:where(body:not(.cfb-on)) .mtabs button.on,
+:where(body:not(.cfb-on)) .mtabs button[aria-selected=true],
+:where(body:not(.cfb-on)) .mtabs button[aria-pressed=true] {background-color:#f2f3f5!important;color:#0b0c0e!important}
+:where(body:not(.cfb-on)) .gchip.on *,
+:where(body:not(.cfb-on)) .mtabs button.on * {color:#0b0c0e!important}
+:where(body:not(.cfb-on)) .wkslider {background:rgba(255,255,255,.075);box-shadow:none}
+:where(body:not(.cfb-on)) .wkchip.on {background:rgba(255,255,255,.17)!important;color:#fff!important;box-shadow:none!important}
+:where(body:not(.cfb-on)) input[type=search],
+:where(body:not(.cfb-on)) select {background:rgba(255,255,255,.075)!important;border-color:transparent!important;box-shadow:none!important;border-radius:999px}
+:where(body:not(.cfb-on)) .sharebtn {background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.25)!important}
+body:not(.cfb-on) .mp-h {background:transparent;box-shadow:none;padding:8px 2px;border-radius:0}
+body:not(.cfb-on) .mtiles>div {background:rgba(255,255,255,.085);background-image:none;box-shadow:none;border-radius:22px}
+body:not(.cfb-on) .mgame-h {background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:transparent;-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8)}
+:where(body:not(.cfb-on)) #app .mcard,
+:where(body:not(.cfb-on)) #app .card,
+:where(body:not(.cfb-on)) #app section.panel,
+:where(body:not(.cfb-on)) #app .panel,
+:where(body:not(.cfb-on)) #app .sig-card {border-color:transparent!important;border-radius:26px!important}
+:where(body:not(.cfb-on)) .betsave input {width:56px!important;min-width:56px!important;background:rgba(255,255,255,.18)!important;box-shadow:none!important}
+:where(body:not(.cfb-on)) .betsave input:checked {background:var(--accent)!important}
+:where(body:not(.cfb-on)) .betsave input::after {width:32px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.25)!important}
+:where(body:not(.cfb-on)) .betsave input:checked::after {transform:translateX(20px)!important}
+:where(body:not(.cfb-on)) .psig-chip {background-color:rgba(255,255,255,.085)!important;border-radius:999px!important}
+:where(body:not(.cfb-on)) #app .panel,
+:where(body:not(.cfb-on)) #app .betbox,
+:where(body:not(.cfb-on)) #app .psig,
+:where(body:not(.cfb-on)) #app .mcard {border-radius:26px!important;border-color:transparent!important}
+:where(body:not(.cfb-on)) #app .betbox {background:var(--panel)}
+body:not(.cfb-on):not(.duo-on) #tabs {background:rgba(38,40,46,.72)!important}
+body:not(.cfb-on) .mgame-h {background:color-mix(in srgb,var(--bg) 90%,transparent)}
+body:not(.cfb-on) .mp-h {background:rgba(255,255,255,.055)!important;padding:14px 12px;border-radius:28px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18)!important}
+body:not(.cfb-on) {--glow-a:52%;--glow-b:22%}
+body.gl-player:not(.cfb-on) {--glow-a:75%;--glow-b:32%}
+body:not(.cfb-on)::before {height:100vh}
+body:not(.cfb-on):not(.duo-on) #tabs {background:rgba(60,64,76,.42)!important}
+:where(body:not(.cfb-on)) #app .mcard,
+:where(body:not(.cfb-on)) #app .panel,
+:where(body:not(.cfb-on)) #app .betbox,
+:where(body:not(.cfb-on)) #app .psig,
+body:not(.cfb-on) .mp-h {background:rgba(24,26,32,.62)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.06)!important}
+:where(body:not(.cfb-on)) #app .panel .panel,
+:where(body:not(.cfb-on)) #app .psig .body {background:transparent!important}
+:where(body:not(.cfb-on)) .gchip,
+:where(body:not(.cfb-on)) .betbtn,
+:where(body:not(.cfb-on)) .mtabs button,
+:where(body:not(.cfb-on)) .psig-chip {background-color:rgba(255,255,255,.12)!important}
+:where(body:not(.cfb-on)) .gchip.on,
+:where(body:not(.cfb-on)) .mtabs button.on,
+:where(body:not(.cfb-on)) .mtabs button[aria-selected=true],
+:where(body:not(.cfb-on)) .mtabs button[aria-pressed=true] {background-color:color-mix(in srgb,var(--glow) 62%,rgba(255,255,255,.16))!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+:where(body:not(.cfb-on)) .gchip.on *,
+:where(body:not(.cfb-on)) .mtabs button.on * {color:#fff!important}
+:where(body:not(.cfb-on)) button[data-rf].on {background-color:color-mix(in srgb,var(--glow) 62%,rgba(255,255,255,.16))!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+:where(body:not(.cfb-on)) .pk-fbtn {background-color:rgba(255,255,255,.12)!important}
+:where(body:not(.cfb-on)) .pk-fbtn.on,
+:where(body:not(.cfb-on)) button[data-rf].on {background-color:color-mix(in srgb,var(--glow) 62%,rgba(255,255,255,.16))!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+@media (prefers-reduced-transparency: reduce) {
+  body:not(.cfb-on) .sport, body:not(.cfb-on):not(.duo-on) #tabs, body:not(.cfb-on) .mgame-h, body:not(.cfb-on) .mtiles > div,
+  :where(body:not(.cfb-on)) #app .mcard, :where(body:not(.cfb-on)) #app .panel, :where(body:not(.cfb-on)) #app .betbox, body:not(.cfb-on) .mp-h,
+  :where(body:not(.cfb-on)) .sharebtn { background: var(--panel) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body:not(.cfb-on) .top::before, body.gl-scrolled:not(.cfb-on) .top::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask: none; mask: none; bottom: 0; }
+}
