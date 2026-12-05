@@ -275,6 +275,23 @@
     cards.forEach((c) => { hapIO.observe(c); c.addEventListener("pointerdown", tick, { passive: true }); });
   }
 
+  // Speed (Michael 2026-12-05): the phone Board draws the top two games first, then adds the rest right after that first
+  // screen is showing. Same cards, same order.
+  let later = "";
+  function firstFirst(html) {
+    const parts = html.split(/(?=<section class="mgame">)/);
+    later = parts.length > 3 ? parts.slice(3).join("") : "";
+    return later ? parts.slice(0, 3).join("") + `<span id="m-later" hidden></span>` : html;
+  }
+  function addLater() {
+    const mark = document.getElementById("m-later"), rest = later; later = "";
+    if (!mark || !rest) return;
+    requestAnimationFrame(() => setTimeout(() => {
+      if (!mark.isConnected) return; // another page was drawn meanwhile
+      mark.insertAdjacentHTML("afterend", rest); mark.remove(); flowBind();
+    }, 0));
+  }
+
   window.STIX_MOBILE = {
     active: () => MQ.matches,
     duo: duoOn,
@@ -285,7 +302,7 @@
       duoSync();
       if (duoOn() && (tab === "player" || !tab || tab === "board" || tab === "")) return duoView(tab, arg);
       if (tab === "player") return player(arg);
-      if (!tab || tab === "board" || tab === "") return board();
+      if (!tab || tab === "board" || tab === "") return firstFirst(board());
       return null; // other tabs use the shared views
     },
     bind(tab) {
@@ -293,6 +310,7 @@
       if (back) back.addEventListener("click", (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } });
       if (document.querySelector(".duo")) duoBind();
       flowBind();
+      addLater();
     },
   };
   // Re-render when crossing the phone/desktop breakpoint (e.g. rotating a tablet), or when duo mode is switched on/off / the fold opens.
