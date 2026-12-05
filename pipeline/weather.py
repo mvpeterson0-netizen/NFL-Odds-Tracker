@@ -19,6 +19,12 @@ hours). The hour labels are Open-Meteo's own; whether a label covers the hour en
 verified here, which is why one hour either side of the window is kept. The existing columns are unchanged.
 Fixed-dome stadiums are labeled "dome" and not fetched.
 
+Hourly page data (added 2026-12-05, Michael: More+ > Weather): every forecast and pre-kickoff reading also writes the
+five hours from one hour before the kickoff hour to the end of the fourth game hour into data/weather_hourly.json
+(derived, re-creatable). Open-Meteo's precipitation, rain, showers, snowfall (snow depth, inches), gusts and precipitation
+chance cover the PRECEDING hour, so each stored hour takes those from the value stamped at its end, and temperature,
+feels-like, sustained wind and visibility from its start. weather.csv keeps its own older window, unchanged.
+
 A weather failure never fails the run: errors are logged and retried next run.
 data/weather.csv is derived data (re-creatable), not part of the prop captures.
 """
@@ -27,7 +33,7 @@ from __future__ import annotations
 import json
 from datetime import timedelta
 
-from .common import DATA, http_get, iso, parse_iso, read_csv, utcnow, write_csv
+from .common import DATA, http_get, iso, parse_iso, read_csv, read_json, utcnow, write_csv, write_json
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
@@ -98,6 +104,9 @@ STADIUMS = {
 
 BASE_HOURLY = "temperature_2m,precipitation,wind_speed_10m,wind_gusts_10m"
 EXTRA_HOURLY = ",snowfall,weather_code"
+PAGE_HOURLY = ",apparent_temperature,rain,showers,visibility"  # forecast calls only, for the Weather page
+PAGE_HOURS = 5  # one hour before the kickoff hour + four game hours
+PAGE_MISSING_HORIZON = timedelta(days=8)  # fetch a game's missing hourly rows at once only this close to kickoff
 
 
 def _fetch(url, lat, lon, start, end, forecast):
@@ -113,15 +122,27 @@ def _fetch(url, lat, lon, start, end, forecast):
         if status != 200:
             raise RuntimeError(f"Open-Meteo HTTP {status}: {body[:150]!r}")
         return body
-    try:
-        body = get(BASE_HOURLY + EXTRA_HOURLY)
-    except RuntimeError as e:
-        if "HTTP 400" not in str(e):
-            raise
-        body = get(BASE_HOURLY)
-    h = json.loads(body).get("hourly") or {}
+    tries = [BASE_HOURLY + EXTRA_HOURLY, BASE_HOURLY]
+    if forecast:
+        tries.insert(0, BASE_HOURLY + EXTRA_HOURLY + PAGE_HOURLY)
+    for n, hourly in enumerate(tries):
+        try:
+            body = get(hourly)
+            break
+        except RuntimeError as e:
+            if "HTTP 400" not in str(e) or n == len(tries) - 1:
+                raise
+    doc = json.loads(body)
+    h = doc.get("hourly") or {}
     times = h.get("time") or []
-    return {t: {k: (h.get(k) or [None] * len(times))[i] for k in h if k != "time"} for i, t in enumerate(times)}
+    out = {t: {k: (h.get(k) or [None] * len(times))[i] for k in h if k != "time"} for i, t in enumerate(times)}
+    # Open-Meteo reports visibility in feet when imperial units are requested, metres otherwise; store miles.
+    per_mile = {"ft": 5280.0, "m": 1609.344}.get((doc.get("hourly_units") or {}).get("visibility"))
+    for row in out.values():
+        v = row.pop("visibility", None)
+        if v is not None and per_mile:
+            row["visibility_mi"] = v / per_mile
+    return out
 
 
 def _window(series, ko):
@@ -149,6 +170,34 @@ def _window(series, ko):
             "wcode_hrs": ";".join(f(r.get("weather_code")) for r in detail)}
 
 
+def _hourly(series, ko):
+    """The Weather page's five hourly rows, or None if temperature, wind or the following hour is missing."""
+    first = ko.replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+    r = lambda v, d: None if v is None else (round(v, d) if d else int(round(v)))
+    out = []
+    for i in range(PAGE_HOURS):
+        begin = first + timedelta(hours=i)
+        a = series.get(begin.strftime("%Y-%m-%dT%H:%M"))
+        b = series.get((begin + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M"))
+        if not a or not b or a.get("temperature_2m") is None or a.get("wind_speed_10m") is None:
+            return None
+        wet = [b.get("rain"), b.get("showers")]
+        out.append({"t": iso(begin), "temp": r(a["temperature_2m"], 0), "feel": r(a.get("apparent_temperature"), 0),
+                    "wind": r(a["wind_speed_10m"], 0), "gust": r(b.get("wind_gusts_10m"), 0),
+                    "rain": None if all(x is None for x in wet) else round(sum(x or 0 for x in wet), 3),
+                    "snow": r(b.get("snowfall"), 2), "pp": r(b.get("precipitation_probability"), 0),
+                    "vis": r(a.get("visibility_mi"), 2), "code": r(b.get("weather_code"), 0)})
+    return out
+
+
+def hourly_path():
+    return WEATHER_PATH.with_name("weather_hourly.json")
+
+
+def load_hourly() -> dict:
+    return read_json(hourly_path(), {}) or {}
+
+
 def pre_due(ko, now, row) -> bool:
     """True when this game still needs its pre-kickoff reading and now is inside the 22-to-3-minutes-before window."""
     return not row.get("pre_wind_mph") and ko - PRE_FROM <= now < ko - PRE_TO
@@ -167,6 +216,8 @@ def _refresh(games, log) -> bool:
     now = utcnow()
     old = {r["game_id"]: r for r in read_csv(WEATHER_PATH)}
     rows = {gid: dict(r) for gid, r in old.items()}
+    hourly = load_hourly()
+    hourly_changed = False
     fc_due, obs_due, pre_due_by, fill_due = {}, {}, {}, {}
     for g in games:
         ko = parse_iso(g.get("kickoff_utc", ""))
@@ -187,7 +238,7 @@ def _refresh(games, log) -> bool:
             pre_due_by.setdefault(stadium, []).append((g, ko))
         if now < ko <= now + FORECAST_HORIZON:
             last = parse_iso(r.get("fc_fetched_utc", ""))
-            if last is None or now - last >= FORECAST_REFRESH:
+            if last is None or now - last >= FORECAST_REFRESH or (gid not in hourly and ko - now <= PAGE_MISSING_HORIZON):
                 fc_due.setdefault(stadium, []).append((g, ko))
         elif ko + timedelta(hours=GAME_HOURS) + ARCHIVE_DELAY <= now and not r.get("obs_temp_f"):
             last = parse_iso(r.get("obs_fetched_utc", ""))
@@ -230,6 +281,11 @@ def _refresh(games, log) -> bool:
                     filled += 1
                     continue
                 r[f"{kind}_fetched_utc"] = iso(now)
+                if kind in ("pre", "fc"):
+                    hours = _hourly(series, ko)
+                    if hours:
+                        hourly[g["game_id"]] = {"fetched_utc": iso(now), "kind": kind, "hours": hours}
+                        hourly_changed = True
                 w = _window(series, ko)
                 if w is None:
                     continue  # not available yet; retried later
@@ -243,10 +299,12 @@ def _refresh(games, log) -> bool:
               [{f: old.get(r["game_id"], {}).get(f, "") for f in FIELDS} for r in out]
     if changed or not WEATHER_PATH.exists():
         write_csv(WEATHER_PATH, out, FIELDS)
+    if hourly_changed:
+        write_json(hourly_path(), hourly)
     if calls or errors:
         log.append(f"weather: {calls} Open-Meteo calls" + (f", {errors} failed" if errors else "")
                    + (f", hourly detail filled for {filled} observed games" if filled else ""))
-    return changed
+    return changed or hourly_changed
 
 
 def load():

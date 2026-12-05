@@ -14,7 +14,7 @@ from statistics import mean, median
 from .common import (COLLECTION_START_UTC, DATA, SITE, iso, norm_name, parse_iso, read_csv, read_json, to_float,
                      utcnow, write_json)
 from .defense import DefenseRanks, as_fields
-from .weather import load as load_weather
+from .weather import load as load_weather, load_hourly as load_weather_hourly
 from .nflverse import PRIOR_STARTS_PATH, Data, load_sources
 from .odds import CAPTURES_PATH, LINKS_PATH, PULL_LOG_PATH, SNAPSHOTS, TRACK_DIR, WINDOW_CLOSE, WINDOW_OPEN, ptype
 from .slots import update_slots
@@ -814,6 +814,7 @@ def build(log):
         e = max(qbs, key=lambda e: (e[2], -e[3]))
         return {"id": e[0], "n": (d.player_info.get(e[0]) or {}).get("name") or e[1]}
     wx = load_weather()
+    wx_hours = load_weather_hourly()
 
     def wx_out(gid):
         w = wx.get(gid)
@@ -894,6 +895,8 @@ def build(log):
                                  "ko": g["kickoff_utc"], "final": g.get("result", "") != "",
                                  "type": g.get("game_type", ""), "loc": g.get("location", ""),
                                  "stadium": g.get("stadium", ""), "wx": wx_out(g["game_id"]),
+                                 # hourly forecast for the Weather page: current week only, to keep data.json small
+                                 **({"wxh": wx_hours[g["game_id"]]} if int(g["week"]) == cur and g["game_id"] in wx_hours else {}),
                                  # final score (nflverse schedule), only once the game is final; used for game-script research tabs
                                  "as": _int_or_none(g.get("away_score")) if g.get("result", "") != "" else None,
                                  "hs": _int_or_none(g.get("home_score")) if g.get("result", "") != "" else None,

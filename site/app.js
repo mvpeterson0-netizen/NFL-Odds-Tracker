@@ -1034,7 +1034,7 @@ function render() {
   document.body.classList.toggle("rv-on", tab === "review"); // review queue: site footer shrinks to one line (review.js)
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === (tab === "player" ? "board" : tab === "review" ? "picks" : tab)));
   // More+ menu (Results, Defense and the three Guide pages): the button is lit while one of those pages is open.
-  const moreTab = ({ leads: "leads", defense: "defense", team: "team", ledger: "ledger", rules: "rules", guide: "guide", log: "guide", slots: "slots", account: "account" })[tab];
+  const moreTab = ({ leads: "leads", defense: "defense", team: "team", weather: "weather", ledger: "ledger", rules: "rules", guide: "guide", log: "guide", slots: "slots", account: "account" })[tab];
   document.querySelectorAll("#more-menu a").forEach((a) => a.classList.toggle("on", a.dataset.tab === moreTab));
   const mb = document.getElementById("more-btn"); if (mb) mb.classList.toggle("on", !!moreTab);
   closeMore();
@@ -1060,6 +1060,10 @@ function render() {
   else if (tab === "team") {
     try { app.innerHTML = window.STIX_TEAM ? window.STIX_TEAM.view() : `<p class="pad">Team view didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Team view hit an error. Try refreshing.</p>`; }
+  }
+  else if (tab === "weather") {
+    try { app.innerHTML = window.STIX_WEATHER ? window.STIX_WEATHER.view() : `<p class="pad">Weather didn't load. Try refreshing.</p>`; }
+    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Weather hit an error. Try refreshing.</p>`; }
   }
   else if (tab === "rules") {
     try { app.innerHTML = window.STIX_RULECHECK ? window.STIX_RULECHECK.view() : `<p class="pad">Signal check didn't load. Try refreshing.</p>`; }

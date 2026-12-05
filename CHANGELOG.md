@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-05 · PR: weather page · NFL side: new More+ > Weather page: one row per game this week with hourly wind/gust, rain and snow charts; tap a game for labeled hourly bars. Pipeline: forecast calls also store five hours around kickoff in the new derived file data/weather_hourly.json; weather.csv, alerts and signals are unchanged.
 - 2026-12-04 · PR: glass pick switch, nameless arbs · NFL side: the Save to My picks switch is blue glass instead of solid green (site/liquid.css); the Arbitrage tab no longer lists a line whose player isn't in the app's player list, which showed as an ID number (site/books.js). UI only.
 - 2026-12-04 · PR: smoother taps · NFL side: tapping a stat on a player page no longer replays the slide-in; headshots already shown are reused instead of blinking blank; the tab highlight starts moving before the new page is drawn, with a short fade; the highlight bounce is gentler (both sides, site/liquid.css). New file site/smooth.js. Phone Board redraws faster: off-screen cards are laid out only when needed (site/mobile.css). UI only.
 - 2026-12-04 · PR: one team color on player pages · NFL side: the player page background and header use only the team's main color (the second color no longer shows on the right side). UI only.
