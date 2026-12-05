@@ -181,6 +181,7 @@
     if (r.ok && Array.isArray(r.data) && r.data[0]) AC.picks = AC.picks.filter((p) => p.id !== pick.id).concat(fromRow(r.data[0]));
     else { AC.picks = before; AC.err = `Pick not saved: ${r.error}`; }
     rerender();
+    if (!AC.err) cheer(1);
   }
   async function acDelete(id) {
     const before = AC.picks;
@@ -255,6 +256,9 @@
   // Refresh whichever storage is in use (and keep the GitHub copy current while it exists on this device).
   function sync() { if (mode() === "acct") acLoad(); if (cfg()) ghSync(); }
 
+  // Tells motion.js a pick was saved, so it can play its burst. Nothing about saving depends on it.
+  const cheer = (n) => { try { window.dispatchEvent(new CustomEvent("stix:pick-added", { detail: { n } })); } catch (e) { /* effect only */ } };
+
   // ---------- making a pick ----------
   function setPick(pid, mid, side, fd) { // fd = a player-page pick: use FanDuel's line when it differs (offerNow)
     const r = nextRow(pid);
@@ -276,6 +280,7 @@
     const pick = old && !old.deleted && old.side === side ? Object.assign({}, old, { deleted: true, updated_utc: t }) : fresh;
     ST.picks = ST.picks.filter((x) => x.id !== id).concat(pick);
     ST.dirty = true; saveCache(); rerender(); ghSync();
+    if (!pick.deleted) cheer(1);
   }
   // A tap on a sportsbook bet button ("Bet on FanDuel") also saves the pick (only on devices where My picks is set up), at
   // the line and odds from the link. Never removes or flips silently: it always records the side that was tapped.
@@ -295,7 +300,7 @@
     if (!pick) return;
     if (mode() === "acct") { acSave(pick, pick.src); return; }
     ST.picks = ST.picks.filter((x) => x.id !== pick.id).concat(pick);
-    ST.dirty = true; saveCache(); ghSync();
+    ST.dirty = true; saveCache(); ghSync(); cheer(1);
   }
   // Research "Add all to FanDuel slip": record every pick from one tap in a single save (one request for an account,
   // one GitHub sync), so they all go through before the phone switches to FanDuel. Same rules as recordBet per pick.
@@ -306,7 +311,7 @@
     const ids = new Set(picks.map((p) => p.id));
     if (mode() === "acct") { acSaveMany(picks, ids); return picks.length; }
     ST.picks = ST.picks.filter((x) => !ids.has(x.id)).concat(picks);
-    ST.dirty = true; saveCache(); ghSync();
+    ST.dirty = true; saveCache(); ghSync(); cheer(picks.length);
     return picks.length;
   }
   async function acSaveMany(picks, ids) {
@@ -320,6 +325,7 @@
       AC.picks = AC.picks.filter((p) => !gotIds.has(p.id)).concat(got);
     } else { AC.picks = before; AC.err = `Picks not saved: ${r.error}`; }
     rerender();
+    if (!AC.err) cheer(picks.length);
   }
   function removePick(id) {
     if (mode() === "acct") { const old = AC.picks.find((p) => p.id === id); if (old && !started(old.ko)) acDelete(id); return; }
