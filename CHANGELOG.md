@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-05 · PR: newer glass look · NFL side, phones in dark mode only, UI only: no gel shine or bevels; clearer, see-through cards over a stronger team-color glow; flat rounded chips with the selected stat chip in team color; header fades into the page; new file site/glass2.css (undo: remove it and its link tag).
 - 2026-12-05 · PR: signals on player pages · NFL side, UI only: a player page now has a Signals panel listing every signal (Signals and Indicators pages) he currently qualifies for in a game that isn't final, one line per bet; tapping a signal opens its icon pop-up on the toggle that hit. No signal, threshold, record or data changed.
 - 2026-12-05 · PR: weather page · NFL side: new More+ > Weather page: one row per game this week with hourly wind/gust, rain and snow charts; tap a game for labeled hourly bars. Pipeline: forecast calls also store five hours around kickoff in the new derived file data/weather_hourly.json; weather.csv, alerts and signals are unchanged.
 - 2026-12-04 · PR: glass pick switch, nameless arbs · NFL side: the Save to My picks switch is blue glass instead of solid green (site/liquid.css); the Arbitrage tab no longer lists a line whose player isn't in the app's player list, which showed as an ID number (site/books.js). UI only.
