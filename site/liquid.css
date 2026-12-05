@@ -24,7 +24,7 @@
 #tabs, #tabs-cfb, .sport, .sgview { position: relative; isolation: isolate; border-radius: 999px; background: var(--lg-track); padding: 3px;
   box-shadow: inset 0 0 0 .5px rgba(127,127,127,.22); }
 .sport { border: 0; }
-#tabs a, #tabs .tabbtn, #tabs-cfb a, .sport a, .sgview button { border-radius: 999px; background: transparent; transition: color .2s, transform .15s; }
+#tabs a, #tabs .tabbtn, #tabs-cfb a, .sport a, .sgview button { border-radius: 999px; background: transparent; transition: color .35s, transform .5s cubic-bezier(.25,.8,.25,1); }
 #tabs a:hover, #tabs .tabbtn:hover, .sgview button:hover { background: transparent; }
 #tabs a.on, #tabs .tabbtn.on, #tabs-cfb a.on { background: var(--lg-fill); background-image: var(--lg-sheen); box-shadow: var(--lg-rim), var(--lg-drop); }
 .sport a.on, .sgview button.on { background: var(--accent); background-image: var(--lg-sheen); box-shadow: var(--lg-rim), var(--lg-drop); color: #fff; }
@@ -34,7 +34,7 @@
 .lg-lens { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; pointer-events: none;
   background: var(--lg-fill); background-image: var(--lg-sheen); box-shadow: var(--lg-rim), var(--lg-drop); }
 .sport > .lg-lens, .sgview > .lg-lens { background-color: var(--accent); }
-.lg-lens.lg-move { will-change: transform; transition: transform .32s cubic-bezier(.3,1.08,.4,1), width .32s cubic-bezier(.3,1.08,.4,1); }
+.lg-lens.lg-move { will-change: transform; transition: transform .55s cubic-bezier(.25,.8,.25,1), width .55s cubic-bezier(.25,.8,.25,1); }
 .lg-has-lens > a.on, .lg-has-lens > button.on, #tabs.lg-has-lens > .tabbtn.on { background: transparent; box-shadow: none; }
 
 /* phone: each top tab is at least as wide as its word, so the highlight never clips "Arbitrage" */
@@ -69,7 +69,7 @@ select, input[type=search] { border-radius: 12px; box-shadow: var(--lg-rim); }
   border: 0; border-radius: 999px; background: rgba(120,128,145,.35); box-shadow: inset 0 1px 3px rgba(0,0,0,.18); vertical-align: middle; cursor: pointer; transition: background-color .25s; }
 .ac-check input#ac-duo::after, .ad-incl input::after, .calc-box .calc-free input::after, .betsave input::after, input[data-cpkfdsave]::after, #arb-edge::after {
   content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
-  background: linear-gradient(180deg, #fff, #eef0f4); box-shadow: 0 2px 5px rgba(0,0,0,.28), inset 0 0 0 .5px rgba(0,0,0,.06); transition: transform .3s cubic-bezier(.3,1.35,.5,1); }
+  background: linear-gradient(180deg, #fff, #eef0f4); box-shadow: 0 2px 5px rgba(0,0,0,.28), inset 0 0 0 .5px rgba(0,0,0,.06); transition: transform .45s cubic-bezier(.25,.8,.25,1); }
 .ac-check input#ac-duo:checked, .ad-incl input:checked, .calc-box .calc-free input:checked, .betsave input:checked, input[data-cpkfdsave]:checked, #arb-edge:checked { background: var(--over); }
 .ac-check input#ac-duo:checked::after, .ad-incl input:checked::after, .calc-box .calc-free input:checked::after, .betsave input:checked::after, input[data-cpkfdsave]:checked::after, #arb-edge:checked::after { transform: translateX(18px); }
 
@@ -82,7 +82,9 @@ select, input[type=search] { border-radius: 12px; box-shadow: var(--lg-rim); }
 
 /* press feel */
 button:not(:disabled):active, .gchip:active, .betbtn:active, .ig-btn:active, .sport a:active, #tabs a:active, #tabs-cfb a:active, .arb-switch a:active { transform: scale(.95); }
-button, .gchip, .betbtn, .ig-btn, .arb-switch a { transition: transform .15s; }
+button, .gchip, .betbtn, .ig-btn, .arb-switch a { transition: transform .5s cubic-bezier(.25,.8,.25,1); }
+/* press goes in right away; the release drifts back */
+button:not(:disabled):active, .gchip:active, .betbtn:active, .ig-btn:active, .sport a:active, #tabs a:active, #tabs-cfb a:active, .arb-switch a:active { transition-duration: .08s; }
 
 @media (prefers-reduced-motion: reduce) { .lg-lens.lg-move, button, .gchip { transition: none !important; } button:active, .gchip:active { transform: none !important; } }
 @media (prefers-reduced-transparency: reduce) { .top::before, #more-menu { background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; } }
