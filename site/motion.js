@@ -22,8 +22,8 @@
     const d = fx("mo-glow", r);
     d.style.borderRadius = getComputedStyle(el).borderRadius;
     d.style.setProperty("--x", x - r.left + "px"); d.style.setProperty("--y", y - r.top + "px");
-    run(d, [{ opacity: 0, transform: "scale(1)" }, { opacity: .85, transform: "scale(1.04)", offset: .16 }, { opacity: 0, transform: "scale(1.02)" }], { duration: 640, easing: "ease-out" });
-    el.animate([{ scale: "1" }, { scale: "1.03", offset: .25 }, { scale: "1" }], { duration: 560, easing: "ease-out" });
+    run(d, [{ opacity: 0, transform: "scale(1)" }, { opacity: .85, transform: "scale(1.04)", offset: .16 }, { opacity: 0, transform: "scale(1.02)" }], { duration: 820, easing: "ease-out" });
+    el.animate([{ scale: "1" }, { scale: "1.03", offset: .25 }, { scale: "1" }], { duration: 720, easing: "ease-out" });
   }
   const drop = () => { if (wait) { clearTimeout(wait.t); wait = null; } };
   document.addEventListener("pointerdown", (e) => {
@@ -53,13 +53,13 @@
       { transform: `translate(${dx / 2 - b.width * .05}px, ${dy / 2 - b.height * .07}px) scale(${(sx + 1) / 2 * 1.1}, ${(sy + 1) / 2 * 1.14})`, opacity: 1, offset: .5 },
       { transform: "translate(0px, 0px) scale(1, 1)", opacity: 1, offset: .85 },
       { transform: "translate(0px, 0px) scale(1, 1)", opacity: 0 },
-    ], { duration: 620, easing: DRIFT }, () => { d.remove(); box.classList.remove("mo-flying"); });
+    ], { duration: 800, easing: DRIFT }, () => { d.remove(); box.classList.remove("mo-flying"); });
     const x0 = a.left + a.width / 2, x1 = b.left + b.width / 2;
     items.forEach((it) => {
       const r = it.getBoundingClientRect(), c = r.left + r.width / 2;
       if (c < Math.min(x0, x1) - 1 || c > Math.max(x0, x1) + 1) return;
       const part = x1 === x0 ? 1 : (c - x0) / (x1 - x0);
-      it.animate([{ scale: "1" }, { scale: "1.06" }, { scale: "1" }], { duration: 380, delay: Math.max(0, part * 260 - 80), easing: "ease-in-out" });
+      it.animate([{ scale: "1" }, { scale: "1.06" }, { scale: "1" }], { duration: 480, delay: Math.max(0, part * 340 - 100), easing: "ease-in-out" });
     });
   }, true);
 
@@ -76,7 +76,7 @@
     const neck = (g, out) => {
       const n = fx("mo-neck", g.neck); n.style.zIndex = 19;
       const f = [{ transform: "scale(1.25, .5)", opacity: 1 }, { transform: "scale(.7, 1.15)", opacity: .95, offset: .5 }, { transform: "scale(.08, 1)", opacity: 0 }];
-      run(n, out ? f : f.slice().reverse().map((k, i) => ({ transform: k.transform, opacity: k.opacity, offset: i === 1 ? .5 : undefined })), { duration: out ? 540 : 400, easing: "ease-in-out" });
+      run(n, out ? f : f.slice().reverse().map((k, i) => ({ transform: k.transform, opacity: k.opacity, offset: i === 1 ? .5 : undefined })), { duration: out ? 690 : 520, easing: "ease-in-out" });
     };
     new MutationObserver(() => {
       if (still.matches) return;
@@ -91,8 +91,8 @@
             { transform: `translateY(${g.shift * .35}px) scale(.62, .72)`, borderRadius: "46px", opacity: 1, offset: .42 },
             { transform: `translateY(${g.shift * .06}px) scale(.93, .95)`, borderRadius: "26px", opacity: 1, offset: .72 },
             { transform: "translateY(0px) scale(1, 1)", opacity: 1 },
-          ], { duration: 560, easing: DRIFT });
-          [...menu.children].forEach((c, i) => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 170 + i * 28, fill: "backwards" }));
+          ], { duration: 720, easing: DRIFT });
+          [...menu.children].forEach((c, i) => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 330, delay: 220 + i * 36, fill: "backwards" }));
           neck(g, true);
         });
       } else if (last) {
@@ -103,7 +103,7 @@
           { transform: "translateY(0px) scale(1, 1)", opacity: 1 },
           { transform: `translateY(${g.shift * .4}px) scale(.55, .68)`, borderRadius: "46px", opacity: 1, offset: .55 },
           { transform: `translateY(${g.shift}px) scale(.12, .06)`, borderRadius: "999px", opacity: 0 },
-        ], { duration: 420, easing: "cubic-bezier(.45,0,.6,1)", fill: "forwards" });
+        ], { duration: 540, easing: "cubic-bezier(.45,0,.6,1)", fill: "forwards" });
         neck(g, false);
       }
     }).observe(menu, { attributes: true, attributeFilter: ["hidden"] });
