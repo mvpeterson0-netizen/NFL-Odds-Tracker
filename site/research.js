@@ -376,8 +376,17 @@
   let LIVE_PASS = false;
   const gameScope = (final, ko, now) => !final && !!ko && (LIVE_PASS ? new Date(ko).getTime() <= now : new Date(ko).getTime() > now);
 
+  // Speed (Michael 2026-12-05): while one page is being built, lists that are the same every time are worked out once, not once
+  // per tile. The cache exists only inside that single build and is thrown away after it. Display only: no rule or number changes.
+  let PASS = null;
+  const inPass = (fn) => { if (PASS) return fn(); PASS = new Map(); try { return fn(); } finally { PASS = null; } };
+  const once = (k, fn) => { if (!PASS) return fn(); if (!PASS.has(k)) PASS.set(k, fn()); return PASS.get(k); };
+  const candidates = (withExtras) => once(`c|${!!withExtras}|${LIVE_PASS}|${RL.gid}|${RL.mk}`, () => candidatesRaw(withExtras)).slice();
+  const cmGames = (final) => once(`cm|${!!final}|${LIVE_PASS}`, () => cmGamesRaw(final)).slice();
+  const sgToggleOn = () => once("tog", sgToggleRaw);
+
   // Every upcoming (not started) player × market with a line showing, plus his history. Slotted players only (the rules' universe).
-  function candidates(withExtras) {
+  function candidatesRaw(withExtras) {
     const now = Date.now(), out = [];
     for (const p of D.players) {
       if (p.extra && !withExtras) continue;
@@ -1378,7 +1387,7 @@
   // Last week / Upcoming week toggle (Michael 2026-11-16): Monday 8 AM through Wednesday (Central) the Signals page can show last week's
   // games (still to play tonight, in progress, completed) or the upcoming week's games, one at a time. Other days: no toggle, and the page
   // behaves as before (sgWk() is null, so every week filter below is a no-op). "Upcoming" = curWk() (the coming Sunday's week).
-  function sgToggleOn() {
+  function sgToggleRaw() {
     const ct = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })), dow = ct.getDay();
     if (!(dow === 2 || dow === 3 || (dow === 1 && ct.getHours() >= 8))) return false;
     return curWk() > 1 && laGames(curWk() - 1).length > 0;
@@ -1690,7 +1699,7 @@
     const a = e.target.closest && e.target.closest("[data-rmid]"); if (!a) return;
     try { S.market[a.dataset.rpid] = a.dataset.rmid; } catch (err) { console.error(err); }
   }, true);
-  function safeHtml() { try { return html(); } catch (e) { console.error("research leads failed", e); return ""; } }
+  function safeHtml() { try { return inPass(() => html()); } catch (e) { console.error("research leads failed", e); return ""; } }
 
   // ---------- Leads Analysis (Michael 2026-10-30): how one rule did in one week, optionally one game ----------
   // Scores exactly like claude/frozen-theses.md's frozen.py: slotted players, final games, graded pre-game line with
@@ -1808,7 +1817,7 @@
   // Lines are the app's pre-game line per player (DraftKings, FanDuel fallback); the audit matched the same book one calendar week
   // earlier from raw captures, so results here can differ slightly. This week's line is the latest one showing until it is captured.
   const CM_GAP = 10, CM_RECS = 3;
-  function cmGames(final) {
+  function cmGamesRaw(final) {
     const now = Date.now(), by = new Map();
     for (const p of D.players) {
       const rows = (D.rows[p.id] || []).slice().sort((a, b) => a.wk - b.wk);
@@ -2596,5 +2605,25 @@
     if (v === "") openInfo(id); else withOpt(t, +v, () => openInfo(id));
   });
 
-  window.STIX_RESEARCH = { playerSignals, ledgerInfo, ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return html(pg); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
+  // Speed (Michael 2026-12-05): a few seconds after the app loads, grade past weeks in small steps while nobody is touching the
+  // screen, so the first open of Signals has less to do. It fills the same cache (AN) the page itself uses.
+  function warm() {
+    if (typeof window.matchMedia !== "function") return; // not a browser (tools)
+    let touched = 0, jobs = null, seen = null;
+    const mark = () => { touched = Date.now(); };
+    ["pointerdown", "touchmove", "scroll", "keydown"].forEach((e) => window.addEventListener(e, mark, { passive: true }));
+    const step = () => {
+      try {
+        if (typeof D === "undefined" || !D || document.hidden || document.body.classList.contains("cfb-on") || Date.now() - touched < 1200) return void setTimeout(step, 700);
+        if (seen !== D) { seen = D; jobs = []; const wks = laWeeks().slice().reverse(); for (const t of TABS) for (const w of wks) jobs.push([t.id, w]); }
+        const t0 = performance.now();
+        inPass(() => { while (jobs.length && performance.now() - t0 < 12) { const [id, w] = jobs.shift(); AN(id, w); } });
+        if (jobs.length) setTimeout(step, 60);
+      } catch (e) { console.warn("signal warm-up stopped", e); }
+    };
+    setTimeout(step, 3000);
+  }
+  warm();
+
+  window.STIX_RESEARCH = { playerSignals, ledgerInfo, ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return inPass(() => html(pg)); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
 })();
