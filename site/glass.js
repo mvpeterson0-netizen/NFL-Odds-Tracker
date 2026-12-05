@@ -25,7 +25,7 @@
     if (key === last) return;
     last = key;
     const s = document.body.style;
-    if (key) { s.setProperty("--glow", T[key][0]); s.setProperty("--glow2", T[key][1]); } else { s.removeProperty("--glow"); s.removeProperty("--glow2"); }
+    if (key) { s.setProperty("--glow", T[key][0]); s.setProperty("--glow2", T[key][0]); } else { s.removeProperty("--glow"); s.removeProperty("--glow2"); }
     document.body.classList.toggle("gl-player", !!key);
   }
   new MutationObserver(sync).observe(document.getElementById("app"), { childList: true, subtree: true });
