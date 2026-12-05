@@ -61,6 +61,7 @@
     for (const [gid, g] of Object.entries(D.books || {})) {
       if (started(gid)) continue;
       for (const [pid, ms] of Object.entries(g.p || {})) {
+        if (!(D.players || []).some((q) => q.id === pid)) continue; // no player page or name: not listed (Michael 2026-12-04)
         for (const [mid, rows] of Object.entries(ms)) {
           if (A.mk && mid !== A.mk) continue;
           const rs = rows.filter((r) => !A.off.includes(r[0]));
@@ -108,6 +109,7 @@
     for (const [gid, g] of Object.entries(D.books || {})) {
       if (started(gid)) continue;
       for (const [pid, ms] of Object.entries(g.p || {})) {
+        if (!(D.players || []).some((q) => q.id === pid)) continue; // no player page or name: not listed (Michael 2026-12-04)
         for (const [mid, rows] of Object.entries(ms)) {
           if (A.mk && mid !== A.mk) continue;
           const rs = rows.filter((r) => !A.off.includes(r[0]));
