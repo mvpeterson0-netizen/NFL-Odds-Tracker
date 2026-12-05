@@ -1,0 +1,16 @@
+/* Motion effects (Michael 2026-12-05, from his Liquid Glass screen recording): tap glow, tab lens, More+ drip, pick-saved burst.
+   Decorative layers only; they never take a tap. To undo, remove this file and motion.js. */
+.mo-fx { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; }
+.mo-glow { overflow: hidden; background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,.55), rgba(190,210,255,.22) 45%, rgba(255,255,255,.08) 100%);
+  box-shadow: 0 0 18px rgba(170,200,255,.45), inset 0 0 0 1px rgba(255,255,255,.55); }
+.mo-lens { border-radius: 999px; transform-origin: 0 0; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 55%, rgba(255,255,255,.12));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), inset 0 0 12px rgba(255,255,255,.22), 0 6px 18px rgba(0,0,0,.28);
+  -webkit-backdrop-filter: brightness(1.3) saturate(1.8); backdrop-filter: brightness(1.3) saturate(1.8); }
+.mo-flying > .lg-lens { opacity: 0; }
+.mo-neck { border-radius: 40%; background: color-mix(in srgb, var(--accent) 35%, var(--panel)); box-shadow: 0 0 16px rgba(160,190,255,.4); }
+.mo-ghost { pointer-events: none !important; }
+.mo-edge { inset: 0; right: 0; bottom: 0; box-shadow: inset 0 0 70px 14px rgba(80,150,255,.75), inset 0 0 160px 40px rgba(120,90,255,.35); }
+.mo-ring { width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(200,225,255,.85), 0 0 34px 12px rgba(80,150,255,.65), inset 0 0 34px 10px rgba(80,150,255,.45); }
+.mo-pill { transform: translate(-50%, -50%); padding: 11px 20px; border-radius: 999px; white-space: nowrap; font-weight: 700; color: #06131f;
+  background: linear-gradient(180deg, #7fe9ff, #2fc4f5); box-shadow: 0 0 26px rgba(70,200,255,.75), inset 0 1px 0 rgba(255,255,255,.75); }

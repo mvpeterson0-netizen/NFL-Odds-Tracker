@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-05 · PR: glass motion · Tap glow, traveling tab lens, More+ menu that drips open and sucks closed, burst when a pick is saved; both sides, visual only (site/motion.js, site/motion.css; picks.js sends a signal after a save).
 - 2026-12-05 · PR: tab bar blanking fix · NFL side, phones in dark mode only, UI only: the bottom tab bar's icons, labels and rim get their own layers, meant to stop them vanishing while scrolling on iPhone (site/glass2.css).
 - 2026-12-05 · PR: game banner blend · NFL side, phones in dark mode only, UI only: the pinned game header on the Board (teams, kickoff, weather) now paints the same glow as the page instead of a darker band; cards still disappear under it when scrolling (site/glass2.css).
 - 2026-12-05 · PR: newer glass look · NFL side, phones in dark mode only, UI only: no gel shine or bevels; clearer, see-through cards over a stronger team-color glow; flat rounded chips with the selected stat chip in team color; header fades into the page; new file site/glass2.css (undo: remove it and its link tag).
