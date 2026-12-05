@@ -24,23 +24,21 @@ body:not(.cfb-on) .mp-h img { background: color-mix(in srgb, var(--glow) 30%, tr
 
 /* 4. floating bottom tab bar, phones only */
 @media (max-width: 760px) {
-  body:not(.cfb-on):not(.duo-on) #tabs { position: fixed; z-index: 15; left: 12px; right: 12px; width: auto; bottom: calc(10px + env(safe-area-inset-bottom));
+  /* --tab-b: gap under the bar, raised to thumb height (Michael 2026-12-04); the offsets below follow it */
+  body { --tab-b: calc(68px + env(safe-area-inset-bottom)); }
+  body:not(.cfb-on):not(.duo-on) #tabs { position: fixed; z-index: 15; left: 12px; right: 12px; width: auto; bottom: var(--tab-b);
     padding: 5px; gap: 2px; background: color-mix(in srgb, var(--panel) 80%, transparent);
     -webkit-backdrop-filter: blur(22px) saturate(1.9); backdrop-filter: blur(22px) saturate(1.9); box-shadow: var(--lg-rim), 0 10px 30px rgba(0,0,0,.35); }
   body:not(.cfb-on):not(.duo-on) #tabs a, body:not(.cfb-on):not(.duo-on) #tabs .tabbtn { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1 1 0; padding: 6px 2px 5px; font-size: 11px; }
   body:not(.cfb-on):not(.duo-on) #tabs a[hidden] { display: none; }
   #tabs .gl-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   body:not(.cfb-on):not(.duo-on) #tabs .on { color: var(--accent); }
-  /* content fades out under the bar */
-  body:not(.cfb-on):not(.duo-on)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 104px; z-index: 4; pointer-events: none;
-    background: linear-gradient(to top, var(--bg) 8%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, transparent); }
-  body:not(.cfb-on):not(.duo-on) .foot { padding-bottom: 100px; }
-  body:not(.cfb-on):not(.duo-on) #more-menu { top: auto !important; bottom: calc(80px + env(safe-area-inset-bottom)); right: 12px !important; left: auto !important; max-height: 70vh; overflow-y: auto; }
-  body:not(.cfb-on):not(.duo-on) .ig-bar { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  body:not(.cfb-on):not(.duo-on) .foot { padding-bottom: calc(var(--tab-b) + 90px); }
+  body:not(.cfb-on):not(.duo-on) #more-menu { top: auto !important; bottom: calc(var(--tab-b) + 70px); right: 12px !important; left: auto !important; max-height: 70vh; overflow-y: auto; }
+  body:not(.cfb-on):not(.duo-on) .ig-bar { bottom: calc(var(--tab-b) + 72px); }
   body:not(.cfb-on) .mgame-h { background: color-mix(in srgb, var(--bg) 96%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7);
     margin-left: -12px; margin-right: -12px; padding-left: 14px; padding-right: 14px; }
   body:has(.wl-pg) #tabs { display: none !important; }
-  body:has(.wl-pg)::after { display: none; }
 }
 body.cfb-on #tabs .gl-ic, body.duo-on #tabs .gl-ic { display: none; }
 @media (min-width: 761px) { #tabs .gl-ic { display: none; } }
