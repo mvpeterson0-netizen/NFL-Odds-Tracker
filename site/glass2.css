@@ -106,3 +106,8 @@ body:not(.cfb-on) .mgame-h::before {content:"";position:fixed;left:0;right:0;top
     radial-gradient(80% 50% at 100% 22%,color-mix(in srgb,var(--glow2,#6a4fd8) var(--glow-b),transparent),transparent 75%),
     linear-gradient(180deg,color-mix(in srgb,var(--glow) var(--glow-b),transparent),transparent 85%),
     var(--bg)}
+/* bottom tab bar (Michael 2026-12-05): iPhone sometimes drew the bar without its icons, labels and rim while scrolling.
+   Putting them on their own layers above the sliding highlight is meant to stop that. */
+body:not(.cfb-on):not(.duo-on) #tabs>a,
+body:not(.cfb-on):not(.duo-on) #tabs>.tabbtn {position:relative;z-index:1;will-change:transform}
+body:not(.cfb-on):not(.duo-on) #tabs::after {z-index:1;will-change:transform}

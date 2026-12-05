@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-05 · PR: tab bar blanking fix · NFL side, phones in dark mode only, UI only: the bottom tab bar's icons, labels and rim get their own layers, meant to stop them vanishing while scrolling on iPhone (site/glass2.css).
 - 2026-12-05 · PR: game banner blend · NFL side, phones in dark mode only, UI only: the pinned game header on the Board (teams, kickoff, weather) now paints the same glow as the page instead of a darker band; cards still disappear under it when scrolling (site/glass2.css).
 - 2026-12-05 · PR: newer glass look · NFL side, phones in dark mode only, UI only: no gel shine or bevels; clearer, see-through cards over a stronger team-color glow; flat rounded chips with the selected stat chip in team color; header fades into the page; new file site/glass2.css (undo: remove it and its link tag).
 - 2026-12-05 · PR: signals on player pages · NFL side, UI only: a player page now has a Signals panel listing every signal (Signals and Indicators pages) he currently qualifies for in a game that isn't final, one line per bet; tapping a signal opens its icon pop-up on the toggle that hit. No signal, threshold, record or data changed.
