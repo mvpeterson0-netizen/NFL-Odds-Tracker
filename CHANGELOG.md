@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-04 · PR: smoother taps · NFL side: tapping a stat on a player page no longer replays the slide-in; headshots already shown are reused instead of blinking blank; the tab highlight starts moving before the new page is drawn, with a short fade; the highlight bounce is gentler (both sides, site/liquid.css). New file site/smooth.js. Phone Board redraws faster: off-screen cards are laid out only when needed (site/mobile.css). UI only.
 - 2026-12-04 · PR: one team color on player pages · NFL side: the player page background and header use only the team's main color (the second color no longer shows on the right side). UI only.
 - 2026-12-04 · PR: raise bottom tab bar · NFL side, phones only: the floating tab bar sits higher, at thumb height; it hovers over the page with content visible below it (bottom fade removed); menu, install bar and footer spacing moved with it. UI only.
 - 2026-12-04 · PR: NFL glass background and bottom tabs · NFL side: soft background glow, team-color header on player pages, floating bottom tab bar with icons on phones, near-solid top bar when scrolled (site/glass.css, site/glass.js). UI only.

@@ -30,6 +30,8 @@ main { padding: 10px 12px 32px; }
 .mcard { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   padding: 10px 12px; margin-bottom: 10px; color: var(--ink); }
 .mcard:hover, .mcard:active { text-decoration: none; background: var(--hover); }
+/* Cards far off screen are not laid out until needed, so the Board redraws faster (Michael 2026-12-04: tabs lagged) */
+body:not(.duo-on):not(.cfb-on) .mcard { content-visibility: auto; contain-intrinsic-size: auto 190px; }
 .mcard-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .mname { font-weight: 650; font-size: 16px; }
 .mchev { margin-left: auto; font-size: 24px; color: var(--muted); }

@@ -34,7 +34,7 @@
 .lg-lens { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; pointer-events: none;
   background: var(--lg-fill); background-image: var(--lg-sheen); box-shadow: var(--lg-rim), var(--lg-drop); }
 .sport > .lg-lens, .sgview > .lg-lens { background-color: var(--accent); }
-.lg-lens.lg-move { transition: transform .38s cubic-bezier(.3,1.35,.5,1), width .38s cubic-bezier(.3,1.35,.5,1); }
+.lg-lens.lg-move { will-change: transform; transition: transform .32s cubic-bezier(.3,1.08,.4,1), width .32s cubic-bezier(.3,1.08,.4,1); }
 .lg-has-lens > a.on, .lg-has-lens > button.on, #tabs.lg-has-lens > .tabbtn.on { background: transparent; box-shadow: none; }
 
 /* phone: each top tab is at least as wide as its word, so the highlight never clips "Arbitrage" */
