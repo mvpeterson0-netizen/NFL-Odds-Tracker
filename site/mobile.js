@@ -171,6 +171,7 @@
           <div><span>OPP</span>${oppHtml(m)}${m && m.dav != null ? `<small>${num(m.dav)}/g allowed</small>` : ""}</div>
           <div><span>TREND</span>${trendHtml(f, true)}</div>
         </div></div>
+      ${window.STIX_RESEARCH ? window.STIX_RESEARCH.playerSignals(pid) : ""}
       <div class="mtabs">${ms.map((x) => `<button data-mid="${x.id}" class="${x.id === mid ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>
       ${typeof betBox === "function" ? betBox(pid, mid) : ""}
       ${typeof pickBoxSafe === "function" ? pickBoxSafe(pid, mid) : ""}

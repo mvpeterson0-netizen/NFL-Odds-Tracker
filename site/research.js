@@ -2547,5 +2547,54 @@
     if (!par) return openInfo(id);
     const k = Object.keys(par.members).find((q) => par.members[q] === id), old = RL.opt[par.id];
     RL.opt[par.id] = +k; try { openInfo(par.id); } finally { RL.opt[par.id] = old; } };
-  window.STIX_RESEARCH = { ledgerInfo, ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return html(pg); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
+  // Signals on the player page (Michael 2026-12-05): every Signals and Indicators signal this player currently qualifies for (games not
+  // final yet, upcoming or in progress), one line per bet. Tapping a signal opens its icon pop-up, set to the toggle that hit.
+  // Display only: uses the same compute() as the Signals page; no rule, list, score or number changes.
+  const pgMemo = { d: null, t: 0, m: null };
+  function qualifying() {
+    const tick = Math.floor(Date.now() / 60000);
+    if (pgMemo.d === D && pgMemo.t === tick) return pgMemo.m;
+    const keep = { gid: RL.gid, mk: RL.mk, pass: LIVE_PASS }, m = new Map();
+    RL.gid = ""; RL.mk = "";
+    try {
+      for (const live of [false, true]) {
+        LIVE_PASS = live;
+        for (const t of TABS.filter((x) => !x.hid && !x.challenger && (x.front || ["main", "ind"].includes(x.page || "main")))) { // not the retired "old" tiles
+          for (const v of t.opts || [null]) {
+            for (const x of atToggle(t, v, () => compute(t.id))) {
+              const side = x.side || t.side;
+              if (side !== "over" && side !== "under") continue;
+              const pid = x.c.p.id, k = `${x.c.r.gid}|${x.c.mid}|${side}`;
+              const bets = m.get(pid) || m.set(pid, new Map()).get(pid);
+              if (!bets.has(k)) bets.set(k, { ...x, side, live, sigs: [] });
+              const b = bets.get(k);
+              addSig(b, t, v);
+              const g = b.sigs.find((y) => y.id === t.id);
+              if (g.hit === undefined) g.hit = v; // first toggle that hit: the one the pop-up opens on
+            }
+          }
+        }
+      }
+    } finally { LIVE_PASS = keep.pass; RL.gid = keep.gid; RL.mk = keep.mk; }
+    pgMemo.d = D; pgMemo.t = tick; pgMemo.m = m;
+    return m;
+  }
+  function playerSignals(pid) {
+    try {
+      const bets = [...((qualifying().get(pid)) || new Map()).values()];
+      if (!bets.length) return "";
+      bets.sort((a, b) => koMs(a.c) - koMs(b.c) || b.sigs.length - a.sigs.length || a.c.mid.localeCompare(b.c.mid));
+      const rows = bets.map((x) => `<div class="psig-bet"><div class="psig-h"><span class="psig-stat">${esc(mkt[x.c.mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(x.c.cur.line)}</span><span class="muted small">W${x.c.r.wk} · ${esc(rowGame(x.c.r))}${x.live ? " · in progress" : ""}</span></div>
+        <div class="psig-chips">${x.sigs.map((t) => `<button type="button" class="psig-chip" data-psig="${t.id}|${t.hit == null ? "" : t.hit}" aria-haspopup="dialog">${chipRow(t, x)}<span class="rinfo" aria-hidden="true">i</span></button>`).join("")}</div></div>`).join("");
+      return `<div class="panel psig"><h3>Signals</h3><div class="body">${rows}</div></div>`;
+    } catch (e) { console.error("player signals failed", e); return ""; }
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-psig]"); if (!b) return;
+    e.preventDefault();
+    const [id, v] = b.dataset.psig.split("|"), t = TABS.find((x) => x.id === id); if (!t) return;
+    if (v === "") openInfo(id); else withOpt(t, +v, () => openInfo(id));
+  });
+
+  window.STIX_RESEARCH = { playerSignals, ledgerInfo, ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return html(pg); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
 })();
