@@ -156,6 +156,20 @@
       push("tap", cur.n === "board" ? "open_board" : cur.n === "search" ? "open_signals" : "open_other", pid);
     }
   }, true);
+  // ---------- replay animation (NFL side; Michael, 2026-12-06): opens, ↻ Replay presses, GIF button taps ----------
+  // Detail is "playerId|gameId" of the replay last opened. Names: replay_open, replay_again, replay_gif. Watching to the end isn't measured.
+  let lastReplay = "";
+  document.addEventListener("click", (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target : null;
+    if (!t) return;
+    const el = t.closest("[data-pace-gid]");
+    if (el && !el.closest(".pace-sheet")) {
+      if (el.classList.contains("pace-row") && t.closest("a, button, input, select, [data-note]")) return; // same rule pace.js uses
+      lastReplay = `${el.dataset.pacePid || ""}|${el.dataset.paceGid || ""}`;
+      push("tap", "replay_open", lastReplay);
+    } else if (t.closest(".pace-sheet .pace-again")) push("tap", "replay_again", lastReplay);
+    else if (t.closest(".pace-sheet .pace-gif")) push("tap", "replay_gif", lastReplay);
+  }, true);
   document.addEventListener("change", (ev) => {
     const t = ev.target;
     if (t && t.matches && t.matches("[data-rlck]")) push("tap", "signal_check");

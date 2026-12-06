@@ -22,6 +22,7 @@
   const playerName = (id) => { try { const p = typeof playerById !== "undefined" ? playerById[id] : null; return p ? `${p.name} (${p.team} ${p.pos})` : id; } catch { return id; } };
   const SCREEN = { board: "Board", player: "Player page", search: "Research", leads: "Results", defense: "Defense", guide: "Guide", picks: "Picks", admin: "Admin", slots: "Guide (slots)", log: "Guide (log)", other: "Other" };
   const TAP = { pick: "Pick Over/Under", pick_remove: "Remove pick", bet_fd: "Bet on FanDuel", share: "Share", updates: "Player updates", game_script: "Game script", research_lead: "Research lead", filter: "Research filter", board_filter: "Board filter", search_run: "Run search", all_players: "All players switch", alerts_on: "Alerts on", alerts_off: "Alerts off", signin_start: "Sign-in started", signin_done: "Signed in", signin_later: "Sign-in pop-up: Not now",
+    replay_open: "Replay opened", replay_again: "Replay: ↻ pressed again", replay_gif: "Replay: GIF tapped",
     tab_board: "Tab: Board", tab_search: "Tab: Signals", tab_leads: "Tab: Results", tab_defense: "Tab: Defense", tab_picks: "Tab: Picks", tab_arb: "Tab: Arbitrage", tab_guide: "Tab: Guide",
     week_pick: "Week chip", game_chip: "Game chip", board_search: "Board name search used", search_clear: "Board search X", open_board: "Player opened from Board", open_signals: "Player opened from Signals", open_other: "Player opened elsewhere",
     signal_tile: "Signal tile", signal_scope: "Signal time scope", signal_check: "Signal player checkbox", signal_checkall: "Signal check all/none", slip_tap: "FanDuel slip button (Signals)",
@@ -37,6 +38,7 @@
     ["Board to player", [["Opened Board", "s", "board"], ["Used name search", "t", "board_search"], ["Opened a player from Board", "t", "open_board"], ["Opened Player page", "s", "player"]], [["Week chip", "week_pick"], ["Game chip", "game_chip"], ["Search X", "search_clear"]]],
     ["Player page", [["Opened Player page", "s", "player"], ["Saw Over/Under box", "t", "pick_shown"], ["Saved a pick", "t", "pick"], ["Saw FanDuel bet buttons", "t", "bet_shown"], ["Tapped a FanDuel bet", "t", "bet_fd"]], [["Saw game script links", "script_shown"], ["Opened game script", "game_script"], ["Saw Share", "share_shown"], ["Tapped Share", "share"]]],
     ["Signals to FanDuel slip", [["Opened Signals", "s", "search"], ["Saw signal tiles", "t", "signals_shown"], ["Tapped a signal tile", "t", "signal_tile"], ["Saw FanDuel slip button", "t", "slip_shown"], ["Tapped FanDuel slip button", "t", "slip_tap"]], [["Changed time scope", "signal_scope"], ["Checked a signal player", "signal_check"], ["Check all / none", "signal_checkall"], ["Opened a player from Signals", "open_signals"]]],
+    ["Replay animation (NFL)", [["Opened Player page", "s", "player"], ["Opened a replay", "t", "replay_open"], ["Pressed ↻ Replay again", "t", "replay_again"]], [["Tapped GIF", "replay_gif"]]],
     ["Sign-in pop-ups", [["Saw sign-in (save pick)", "t", "signin_shown_pick"], ["Saw sign-in (signals)", "t", "signin_shown_signals"], ["Saw sign-in (1 minute)", "t", "signin_shown_time"], ["Started sign-in", "t", "signin_start"], ["Signed in", "t", "signin_done"]], [["Not now", "signin_later"], ["Closed with x/outside", "signin_closed"]]],
     ["What's new pop-up", [["Saw What's new", "t", "whatsnew_shown"], ["Tapped its button", "t", "whatsnew_go"], ["Tapped Got it", "t", "whatsnew_ok"]], [["Closed with x/outside", "whatsnew_closed"]]],
   ];
@@ -44,6 +46,7 @@
   const detailText = (name, d) => {
     if (!d) return "";
     if (name === "player" || name === "share" || name === "updates" || name === "pick_remove") return playerName(d.split("|").pop());
+    if (name === "replay_open" || name === "replay_again" || name === "replay_gif") { const [pid, g] = d.split("|"); return `${playerName(pid)}${g ? " · " + g : ""}`; }
     if (name === "pick" || name === "bet_fd") { const [side, mk, pid] = d.split("|"); return `${side === "o" ? "Over" : side === "u" ? "Under" : side} · ${mk} · ${playerName(pid)}`; }
     return d;
   };
