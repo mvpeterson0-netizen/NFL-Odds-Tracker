@@ -8,6 +8,7 @@
 // ITEMS — any content change shows the pop-up once more to everyone (see fingerprint below).
 (function () {
   const RELEASE_ID = "2026-12-06-replay-glass-strongest";
+  const KEY = "stix_release";
   // 2026-12-06 (Michael): new release with two picture cards: Replay last game and the new Liquid Glass look. Screenshots in site/whatsnew/
   // come from the real built site.
   const ITEMS = [
@@ -62,6 +63,7 @@
       ${ITEMS.map(card).join("")}
       <button type="button" class="wn-ok">Got it</button></div>`;
     document.body.appendChild(ov); document.body.classList.add("wn-lock");
+    markSeen(); // 2026-12-06 (Michael): counts as seen the moment it shows, so leaving or reloading without tapping Got it never shows it again
     ov.addEventListener("click", (e) => {
       if (e.target === ov || e.target.closest(".wn-x") || e.target.closest(".wn-ok") || e.target.closest(".wn-go")) close();
     });
