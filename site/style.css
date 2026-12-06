@@ -800,9 +800,8 @@ textarea.tp-in { resize: vertical; }
 .rl-dkl .rl-dkh { font-weight: 700; margin-top: 10px; padding: 2px 8px; border-left: 3px solid var(--accent); background: var(--panel); }
 .pk-rule { margin-top: 6px; }
 
-/* Tile flag (2026-12-01): small corner mark in the tile's top-left corner. Dim = Promising, solid = Must-play. Display only; the selected-tile border is untouched. */
-.sg-tile { position: relative; } .sg-tile.sg-flag-prom::before, .sg-tile.sg-flag-must::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-top-left-radius: 10px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 0 100%); pointer-events: none; }
-.sg-tile.sg-flag-prom::before { opacity: .4; } .sg-tile.sg-flag-must::before { opacity: 1; }
+/* Tile flag corner marks removed (Michael 2026-12-05). */
+.sg-tile { position: relative; }
 
 /* Signals desktop layout (2026-12-03): research.js adds .sg-wide on the main Signals page at 1100 px and up. Nothing here applies elsewhere. */
 main:has(#rl.sg-wide) { max-width: 1840px; }
@@ -836,3 +835,12 @@ main:has(#rl.sg-wide) { max-width: 1840px; }
 .psig-chips{display:flex;flex-wrap:wrap;gap:6px}
 .psig-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 12px;font-size:13px;font-weight:600;border-radius:999px;cursor:pointer}
 .psig-chip .rinfo{margin:0;pointer-events:none}
+
+/* Five Signals tiles (Michael 2026-12-05): phone 2+2+1 with the last tile centred; desktop 5 across, or 3 over 2 centred when narrower. */
+.sg-n5 > .sg-cell:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 4px); justify-self: center; }
+.sg-wide .sg-n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sg-wide .sg-n5 > .sg-cell { grid-column: span 2; width: auto; justify-self: stretch; }
+.sg-wide .sg-n5 > .sg-cell:nth-child(4) { grid-column: 2 / span 2; }
+.sg-wide .sg-n5 > .sg-cell:nth-child(5) { grid-column: 4 / span 2; }
+.sg-five .sg-n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sg-five .sg-n5 > .sg-cell, .sg-five .sg-n5 > .sg-cell:nth-child(4), .sg-five .sg-n5 > .sg-cell:nth-child(5) { grid-column: auto; width: auto; justify-self: stretch; }
