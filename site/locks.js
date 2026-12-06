@@ -3,7 +3,7 @@
 // Michael (admin) enters a parlay: one leg per person (a person may sit one out), the total wagered and the FINAL parlay price.
 // Legs are tracked live like the Picks tab (player props reuse live.js; spreads and game totals use the ESPN score it already reads).
 // Once every leg is decided: a LOST parlay's cost is split equally among the people whose legs lost (winners pay nothing);
-// a parlay that hits owes nothing. Individual leg prices are never used.
+// a parlay that hits pays its profit out equally to everyone who had a leg in it. Individual leg prices are never used.
 // Who can open it: admins plus accounts an admin grants (database function can_view_locks, supabase/023_mortal_locks.sql).
 // Granted accounts are view only; every change goes through admin-only database functions. This page only displays what the
 // database lets the signed-in account read, so hiding the menu item is a convenience, not the protection.
@@ -115,7 +115,9 @@
     const done = legs.every((x) => x.e.locked);
     const status = !done ? (miss.length ? "lost-live" : "live") : miss.length ? "lost" : hit.length ? "hit" : "refund";
     const share = done && miss.length ? Math.round((Number(p.wagered) / miss.length) * 100) / 100 : 0;
-    return { p, legs, miss, hit, done, status, share, losers: done ? miss.map((x) => x.l.member) : [] };
+    // A hit parlay's profit is split equally among everyone who had a leg in it (including legs that were voided or pushed).
+    const winShare = status === "hit" ? Math.round((profitOf(p) / legs.length) * 100) / 100 : 0;
+    return { p, legs, miss, hit, done, status, share, winShare, losers: done ? miss.map((x) => x.l.member) : [] };
   }
 
   // ---------- rendering: live / settled ----------
@@ -140,7 +142,7 @@
     const p = s.p, st = STATUS[s.status], sat = MEMBERS.filter((m) => !p.legs.some((l) => l.member === m));
     const dec = s.legs.filter((x) => x.e.locked).length;
     const result = s.status === "lost" ? `<p class="lk-owe"><b>Cost ${money(p.wagered)} split ${s.miss.length} way${s.miss.length === 1 ? "" : "s"}:</b> ${s.miss.map((x) => `${esc(x.l.member)} ${money(s.share)}`).join(" · ")}<span class="muted small"> — ${s.legs.filter((x) => x.e.st === "hit").map((x) => esc(x.l.member)).join(", ") || "nobody"} pay${s.legs.filter((x) => x.e.st === "hit").length === 1 ? "s" : ""} nothing</span></p>`
-      : s.status === "hit" ? `<p class="lk-owe"><b>Parlay hit — nobody owes.</b> <span class="muted small">Profit ${money(profitOf(p))} on ${money(p.wagered)}.</span></p>`
+      : s.status === "hit" ? `<p class="lk-owe"><b>Parlay hit — nobody owes.</b> Profit ${money(profitOf(p))} split ${s.legs.length} ways: <b>${money(s.winShare)} each</b> <span class="muted small">(${s.legs.map((x) => esc(x.l.member)).join(", ")})</span></p>`
       : s.status === "refund" ? `<p class="lk-owe"><b>Every leg pushed or voided — nobody owes.</b></p>`
       : s.status === "lost-live" ? `<p class="lk-owe muted small">Already lost (${s.miss.map((x) => esc(x.l.member)).join(", ")}). The split is set once every leg is decided.</p>` : "";
     return `<div class="panel lk-card"><h3><span>${esc(p.title || "Parlay")} <span class="muted small">· ${money(p.wagered)} to win ${money(profitOf(p))} at ${priceTxt(p.price)}</span></span><span class="lv-chip lv-${st[1]}">${st[0]}</span></h3><div class="body">
@@ -158,19 +160,20 @@
   function settledHtml() {
     const S = LK.parlays.map(parlayState).filter((s) => s.done);
     if (!S.length) return `<p class="muted pad">Nothing settled yet. A parlay moves here once every leg is decided.</p>`;
-    const T = Object.fromEntries(MEMBERS.map((m) => [m, { n: 0, w: 0, l: 0, ps: 0, owe: 0 }]));
+    const T = Object.fromEntries(MEMBERS.map((m) => [m, { n: 0, w: 0, l: 0, ps: 0, owe: 0, won: 0 }]));
     let wag = 0, won = 0;
     for (const s of S) {
-      for (const x of s.legs) { const t = T[x.l.member]; t.n++; if (x.e.st === "hit") t.w++; else if (x.e.st === "dead") { t.l++; t.owe += s.share; } else t.ps++; }
+      for (const x of s.legs) { const t = T[x.l.member]; t.n++; t.won += s.winShare; if (x.e.st === "hit") t.w++; else if (x.e.st === "dead") { t.l++; t.owe += s.share; } else t.ps++; }
       if (s.status === "lost") wag += Number(s.p.wagered); else if (s.status === "hit") won += profitOf(s.p);
     }
-    const rows = MEMBERS.map((m) => ({ m, ...T[m] })).filter((r) => r.n).sort((a, b) => b.owe - a.owe || a.m.localeCompare(b.m));
+    const rows = MEMBERS.map((m) => ({ m, ...T[m], net: T[m].won - T[m].owe })).filter((r) => r.n).sort((a, b) => a.net - b.net || a.m.localeCompare(b.m));
+    const nt = (v) => (v > 0 ? `<span class="lv-t-hit">+${money(v)}</span>` : v < 0 ? `<span class="lv-t-dead">−${money(-v)}</span>` : "$0");
     const tot = `<div class="panel lk-card"><h3>Totals · ${S.length} settled parlay${S.length === 1 ? "" : "s"}</h3><div class="body">
-      <table class="dtable lk-tot"><thead><tr><th>Person</th><th class="num">Parlays</th><th class="num">Legs W–L–P</th><th class="num">Total owed</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr><td><b>${esc(r.m)}</b></td><td class="num">${r.n}</td><td class="num">${r.w}–${r.l}–${r.ps}</td><td class="num"><b>${r.owe ? money(r.owe) : "$0"}</b></td></tr>`).join("")}
+      <table class="dtable lk-tot"><thead><tr><th>Person</th><th class="num">Legs W–L–P</th><th class="num">Won</th><th class="num">Owed</th><th class="num">Net</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td><b>${esc(r.m)}</b><br><span class="muted small">${r.n} parlay${r.n === 1 ? "" : "s"}</span></td><td class="num">${r.w}–${r.l}–${r.ps}</td><td class="num">${r.won ? money(r.won) : "$0"}</td><td class="num">${r.owe ? money(r.owe) : "$0"}</td><td class="num"><b>${nt(r.net)}</b></td></tr>`).join("")}
       </tbody></table>
       <p class="lv-sum"><span>Lost parlays cost <b>${money(wag)}</b></span><span>Hit parlays won <b>${money(won)}</b></span><span>Group net <b>${(won - wag) >= 0 ? "+" : "−"}${money(Math.abs(won - wag))}</b></span></p>
-      <p class="muted small">Total owed = each lost parlay's cost split equally among the people whose legs missed (rounded to the cent); people whose legs hit, pushed or were voided pay nothing for that parlay. Hit-parlay winnings use the final price entered and are not split among people. Results use ESPN until the app's official stats post.</p></div></div>`;
+      <p class="muted small">Owed = each lost parlay's cost split equally among the people whose legs missed (rounded to the cent); people whose legs hit, pushed or were voided pay nothing for that parlay. Won = each hit parlay's profit (from the final price entered) split equally among everyone who had a leg in it. Net = Won − Owed. Results use ESPN until the app's official stats post.</p></div></div>`;
     return tot + S.map((s) => `<details class="panel lk-card lk-det" data-key="${esc(s.p.id)}" ${LK.open[s.p.id] ? "open" : ""}><summary><b>${esc(s.p.title || "Parlay")}</b> <span class="muted small">· ${money(s.p.wagered)} at ${priceTxt(s.p.price)} · ${new Date(s.p.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
       <span class="lv-chip lv-${STATUS[s.status][1]}">${STATUS[s.status][0]}</span></summary><div class="body">${parlayCardBody(s)}</div></details>`).join("");
   }
