@@ -176,10 +176,10 @@
     if (on() && AB.loaded && Date.now() - AB.at > 15000) load(); // picks up arbs locked in on another device
   }
   // For the Picks tab totals. todayOnly = only games that kick off today (device time). null when there is no account.
-  function summary(todayOnly) {
+  function summary(todayOnly, koOk) {
     if (!on()) return null;
     if (!ensure()) return AB.err ? { err: AB.err } : { loading: true };
-    const today = (a) => { const g = D.games[a.gid]; return !!g && new Date(g.ko).toDateString() === new Date().toDateString(); };
+    const today = (a) => { const g = D.games[a.gid]; return !!g && (koOk ? koOk(g.ko) : new Date(g.ko).toDateString() === new Date().toDateString()); };
     return totals(todayOnly ? AB.list.filter(today) : AB.list);
   }
   const count = () => (ensure() ? AB.list.length : null);
