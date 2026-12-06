@@ -1403,17 +1403,35 @@
   // off that day, a "Today" button beside the page title narrows every signal card's count and the player lists to today's games.
   // No games today = no button. Display only: no rule, score, list order or stored number changes. (Internal names still say "tnf".)
   const ctDay = (d) => d.toLocaleDateString("en-US", { timeZone: "America/Chicago", weekday: "short" });
+  // Sunday slots (Michael 2026-12-06): on Sundays (Central) the single "Today" button becomes one button per kickoff window, 12p / 3p / SNF,
+  // each narrowing to the games kicking off in that window. Windows (Central kickoff hour): before 11:00 = early international game (8:30a),
+  // 11:00-13:59 = 12p, 14:00-17:59 = 3p (3:05 and 3:25), 18:00+ = SNF. A window with no games has no button. Tap the active one again to clear.
+  // Other days keep the single "Today" button. Display only: no rule, score, list order or stored number changes.
   const tnfMemo = { d: null, t: null, s: null };
-  function tnfGids() {
+  function tnfToday() { // every game kicking off today (Central)
     const t = ctDate(new Date());
     if (tnfMemo.d !== D || tnfMemo.t !== t) tnfMemo.d = D, tnfMemo.t = t, tnfMemo.s = new Set(Object.entries(D.games).filter(([, g]) => g.ko && ctDate(new Date(g.ko)) === t).map(([id]) => id));
     return tnfMemo.s;
   }
-  const todayWk = () => { const w = [...tnfGids()].map((id) => D.games[id].wk); return w.length ? Math.min(...w) : null; }; // week the day's games belong to
-  const tnfShow = () => tnfGids().size > 0;
-  const tnfOn = () => !!RL.tnf && tnfShow();
+  const tnfSun = () => ctDay(new Date()) === "Sun";
+  const SLOTS = [["am", "8:30a"], ["12p", "12p"], ["3p", "3p"], ["snf", "SNF"]];
+  const slotOf = (ko) => { const h = +new Date(ko).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "2-digit", hour12: false }) % 24; return h < 11 ? "am" : h < 14 ? "12p" : h < 18 ? "3p" : "snf"; };
+  const slotsToday = () => { const have = new Set([...tnfToday()].map((id) => slotOf(D.games[id].ko))); return SLOTS.filter(([k]) => have.has(k)); };
+  function tnfGids() { // today's games, narrowed to the chosen Sunday slot when one is on
+    const all = tnfToday();
+    if (!(RL.tnf && RL.tslot && tnfSun())) return all;
+    return new Set([...all].filter((id) => slotOf(D.games[id].ko) === RL.tslot));
+  }
+  const todayWk = () => { const w = [...tnfToday()].map((id) => D.games[id].wk); return w.length ? Math.min(...w) : null; }; // week the day's games belong to
+  const tnfShow = () => tnfToday().size > 0;
+  const tnfOn = () => !!RL.tnf && tnfShow() && (!tnfSun() || !!RL.tslot);
   const sgFilt = (list) => { if (tnfOn()) { const g = tnfGids(); return list.filter((x) => g.has(x.c.r.gid)); } const w = sgWk(); return w == null ? list : list.filter((x) => x.c.r.wk === w); };
-  const tnfBtn = () => (tnfShow() ? `<button type="button" class="sg-tnf ${tnfOn() ? "on" : ""}" data-sgtnf aria-pressed="${tnfOn()}" style="position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;padding:4px 11px;font-size:12px;font-weight:700;line-height:1;border-radius:999px">Today</button>` : "");
+  const TNF_STY = "margin:0;padding:4px 11px;font-size:12px;font-weight:700;line-height:1;border-radius:999px";
+  const tnfBtn = () => {
+    if (!tnfShow()) return "";
+    if (tnfSun()) return `<span style="position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:5px">${slotsToday().map(([k, l]) => { const on = tnfOn() && RL.tslot === k; return `<button type="button" class="sg-tnf ${on ? "on" : ""}" data-sgtnf="${k}" aria-pressed="${on}" style="position:static;transform:none;${TNF_STY}">${l}</button>`; }).join("")}</span>`;
+    return `<button type="button" class="sg-tnf ${tnfOn() ? "on" : ""}" data-sgtnf="" aria-pressed="${tnfOn()}" style="position:absolute;right:0;top:50%;transform:translateY(-50%);${TNF_STY}">Today</button>`;
+  };
   const gsecRow = (t) => `<div class="sg-ttl" style="position:relative"><h2 class="gsec" data-sgfwd style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y">${t}${RL.fwd && SGPAGE !== "ps" ? ` <span class="muted small" style="font-weight:600">· since freeze</span>` : ""}</h2>${tnfBtn()}</div>`;
   function sgToggleHtml() {
     const v = sgView(); if (v == null) return "";
@@ -1544,7 +1562,7 @@
     const hidN = HID.up + HID.live, hidNote = hidN ? `<p class="muted small">${hidN} pick${hidN === 1 ? "" : "s"} already in My picks ${hidN === 1 ? "is" : "are"} hidden here until the game is final.</p>` : "";
     if (!rows.length) return head + hidNote + `<p class="muted">${lastV ? "No players left to play from last week's games." : picked.length > 1 ? "No upcoming player fits any of those signals." : picked.length === 1 && picked[0] && picked[0].id === "wx1" ? "No open-air game has a forecast or locked wind of 15+ mph right now. Players show as Projected while the forecast is 15+ mph, then lock in or drop at the wind reading about 20 minutes before kickoff (you get an alert when it locks in)." : "No upcoming players right now. Lines for most games arrive Monday night to Tuesday; this fills in as they do."}</p>` + live;
     const per = sgWide() ? Math.max(1, rows.length) : PAGE;
-    const pages = Math.ceil(rows.length / per), key = `bp|${sgWk() ?? ""}|${picked.map((t) => t.id).join("+")}|${RL.gid || ""}|${RL.mk || ""}|${RL.q}|${tnfOn() ? "today" : ""}`, pg = Math.min(Math.max(+(RL.pg || {})[key] || 0, 0), pages - 1);
+    const pages = Math.ceil(rows.length / per), key = `bp|${sgWk() ?? ""}|${picked.map((t) => t.id).join("+")}|${RL.gid || ""}|${RL.mk || ""}|${RL.q}|${tnfOn() ? "today" + (RL.tslot || "") : ""}`, pg = Math.min(Math.max(+(RL.pg || {})[key] || 0, 0), pages - 1);
     (RL.pg = RL.pg || {})[key] = pg; RL.curKey = key;
     let h = head + hidNote + fdSlipBox(BP, rows) + `<div class="panel rlist">`;
     for (const x of rows.slice(pg * per, pg * per + per)) {
@@ -1613,7 +1631,8 @@
     const c = e.target.closest && e.target.closest("[data-sig]");
     if (c) { const id = c.dataset.sig; delete RL.any[id]; RL.sigs = RL.sigs.includes(id) ? RL.sigs.filter((x) => x !== id) : multiSelect() ? [...RL.sigs, id] : [id]; RL.focus = RL.sigs.includes(id) ? id : null; redraw(); return; }
     if (e.target.closest && e.target.closest("[data-sgclear]")) { RL.sigs = []; RL.any = {}; redraw(); return; }
-    if (e.target.closest && e.target.closest("[data-sgtnf]")) { RL.tnf = !tnfOn(); if (RL.tnf && sgToggleOn()) RL.sgView = todayWk() === curWk() ? "next" : "last"; redraw(); return; }
+    const tb = e.target.closest && e.target.closest("[data-sgtnf]");
+    if (tb) { const k = tb.dataset.sgtnf; if (k) { const same = tnfOn() && RL.tslot === k; RL.tnf = !same; RL.tslot = same ? null : k; } else { RL.tnf = !tnfOn(); RL.tslot = null; } if (RL.tnf && sgToggleOn()) RL.sgView = todayWk() === curWk() ? "next" : "last"; redraw(); return; }
     const sv = e.target.closest && e.target.closest("[data-sgview]"); if (sv) { RL.sgView = sv.dataset.sgview; if (RL.tnf && todayWk() !== (RL.sgView === "last" ? curWk() - 1 : curWk())) RL.tnf = false; redraw(); return; }
     const sc = e.target.closest && e.target.closest("[data-rscope]"); if (sc) { RL.scope = sc.dataset.rscope; redraw(); return; }
     const gb = e.target.closest && e.target.closest("[data-sggrp]"); if (gb) { const k = gb.dataset.sggrp; RL.grpOpen = RL.grpOpen || {}; RL.grpOpen[k] = !RL.grpOpen[k]; redraw(); return; }
