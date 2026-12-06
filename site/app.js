@@ -115,7 +115,11 @@ function actualCell(r, m) {
   return NA("stats pending");
 }
 // Result used by the signal records: a game with no stat result (void / pending) can have an admin ruling in m.rr (pipeline/build.py).
-function recRes(m) { return (m.res === "void" || m.res === "pending") && (m.rr === "over" || m.rr === "under") ? m.rr : m.res; }
+function recRes(m) {
+  if ((m.res === "void" || m.res === "pending") && (m.rr === "over" || m.rr === "under")) return m.rr; // admin ruling
+  if (m.res === "void" && m.line != null) return m.line > 0 ? "under" : m.line === 0 ? "push" : "over"; // did not play counts as 0 (Michael 2026-12-06)
+  return m.res;
+}
 function resultCell(m) {
   if (!m || !m.res) return "";
   return `<span class="res ${m.res}">${m.res === "pending" ? "pending" : m.res}</span>`;
