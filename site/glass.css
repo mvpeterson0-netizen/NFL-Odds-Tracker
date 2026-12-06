@@ -31,6 +31,8 @@ body:not(.cfb-on) .mp-h img { background: color-mix(in srgb, var(--glow) 30%, tr
     -webkit-backdrop-filter: blur(22px) saturate(1.9); backdrop-filter: blur(22px) saturate(1.9); box-shadow: var(--lg-rim), 0 10px 30px rgba(0,0,0,.35); }
   body:not(.cfb-on):not(.duo-on) #tabs a, body:not(.cfb-on):not(.duo-on) #tabs .tabbtn { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1 1 0; padding: 6px 2px 5px; font-size: 11px; }
   body:not(.cfb-on):not(.duo-on) #tabs a[hidden] { display: none; }
+  /* Own compositing layer: iPhone Home Screen app can leave a fixed bar stranded mid-screen after a page change + scroll */
+  body:not(.cfb-on):not(.duo-on) #tabs { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
   #tabs .gl-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   body:not(.cfb-on):not(.duo-on) #tabs .on { color: var(--accent); }
   body:not(.cfb-on):not(.duo-on) .foot { padding-bottom: calc(var(--tab-b) + 90px); }
