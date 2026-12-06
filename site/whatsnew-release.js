@@ -13,7 +13,7 @@
   const ITEMS = [
     { title: "Replay a player's last game", plain: true,
       text: "On any player page, tap <b>▶ Replay last game</b>.",
-      imgs: [["whatsnew/replay.jpg", 390, 0, "The replay of a player's last game"]] },
+      imgs: [["whatsnew/replay.gif", 390, 0, "Looping replay of a player's last game"]] },
     { title: "New Liquid Glass look", plain: true,
       text: "Clear glass tabs, buttons and menus.",
       imgs: [["whatsnew/glass.jpg", 390, 0, "The new Liquid Glass design on a player page"]] },
