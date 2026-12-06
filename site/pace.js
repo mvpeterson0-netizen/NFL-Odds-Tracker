@@ -7,12 +7,12 @@
 // row, and a "Replay last game" button. Nothing here changes any stored data; if pace.json is missing the entry points never appear.
 (function () {
   const KEYS = {
-    rec: { ym: "rec_yds", cm: "rec", yl: "rec yds", cl: "rec", cw: "Catches" },
-    rush: { ym: "rush_yds", cm: "rush_att", yl: "rush yds", cl: "car", cw: "Carries" },
-    pass: { ym: "pass_yds", cm: "pass_cmp", yl: "pass yds", cl: "cmp", cw: "Completions" },
+    rec: { ym: "rec_yds", cm: "rec", yl: "rec yds", cl: "rec", cw: "Catches", title: "Receiving yards" },
+    rush: { ym: "rush_yds", cm: "rush_att", yl: "rush yds", cl: "car", cw: "Carries", title: "Rushing yards" },
+    pass: { ym: "pass_yds", cm: "pass_cmp", yl: "pass yds", cl: "cmp", cw: "Completions", title: "Passing yards" },
   };
   const KEY_OF = { rec: "rec", rec_yds: "rec", rush_att: "rush", rush_yds: "rush", pass_yds: "pass", pass_att: "pass", pass_cmp: "pass" };
-  const DUR = 7000; // ms for the whole game
+  const DUR = 6100; // ms for the whole game (7000 ms made 15% faster, 2026-12-06)
   let PACE = null, LOADING = null, FAILED = false;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -66,10 +66,11 @@
   }
 
   // ---------- the sheet ----------
-  let SH = null, RAF = 0;
+  let SH = null, RAF = 0, GURL = null;
   function close() {
     if (RAF) cancelAnimationFrame(RAF);
     RAF = 0;
+    if (GURL) { URL.revokeObjectURL(GURL); GURL = null; }
     if (SH) { SH.remove(); SH = null; }
     document.removeEventListener("keydown", onKey);
     document.body.classList.remove("pace-open");
@@ -127,7 +128,10 @@
         <div><span class="pace-big" id="pc-n">0</span> <span class="pace-unit">${K.cl}</span>${cline != null ? ` <span class="pace-ln">line ${fmt(cline)}</span>` : ""}</div></div>
       <svg viewBox="0 0 ${W} ${H}" class="pace-svg" role="img" aria-label="${esc(K.cw)} and yards through the game">${grid}<path id="pc-path" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/><g id="pc-dots"></g></svg>
       <div class="pace-foot"><span class="muted small">Play-by-play: nflverse${yline != null ? " · Line: pre-game" : ""}</span>
-        <span><button type="button" class="pace-again">↻ Replay</button></span></div></div>`;
+        <span class="pace-acts"><button type="button" class="pace-again">↻ Replay</button><button type="button" class="pace-gif" title="Make a GIF to share">GIF</button></span></div>
+      <div class="pace-gifbox"><img class="pace-img" alt="GIF of ${esc(p.name)}'s last game">
+        <div class="pace-gifbtns"><button type="button" class="pace-share pace-main">Share…</button><a class="pace-save">Save GIF</a><button type="button" class="pace-back">Back</button></div>
+        <p class="small muted pace-msg"></p></div></div>`;
     document.body.appendChild(SH);
     document.body.classList.add("pace-open");
     document.addEventListener("keydown", onKey);
@@ -163,6 +167,39 @@
       draw(0, false); RAF = requestAnimationFrame(step);
     }
     SH.querySelector(".pace-again").addEventListener("click", play);
+    // GIF: drawn frame by frame on a canvas in this browser (site/pacegif.js), then shared or saved. Two taps (make, then share) because
+    // phones only allow the share sheet right after a tap.
+    const oppT = row.opp ? `${row.ha === "home" ? "vs" : "@"} ${row.opp}` : "";
+    let scoreT = "";
+    if (G && row.team != null) { const ts = row.ha === "home" ? G.hs : G.as, os = row.ha === "home" ? G.as : G.hs; if (ts != null && os != null) scoreT = ` · ${row.team} ${ts}, ${row.opp} ${os}`; }
+    const card = SH.querySelector(".pace-card"), gb = SH.querySelector(".pace-gif"), msg = SH.querySelector(".pace-msg");
+    const spec = { name: p.name, sub: `Week ${row.wk} ${oppT}${scoreT}`, K, ser, yline, cline, appTotal, total, maxT, ot, book: ym && ym.book };
+    const base = `stix-${String(p.name).replace(/\W+/g, "-").toLowerCase()}-wk${row.wk}-${k}`;
+    gb.addEventListener("click", async () => {
+      if (!window.STIX_PACEGIF) { gb.textContent = "GIF unavailable"; return; }
+      if (RAF) cancelAnimationFrame(RAF);
+      gb.disabled = true;
+      try {
+        const blob = await window.STIX_PACEGIF.make(spec, (f) => { gb.textContent = `Making GIF ${Math.round(f * 100)}%`; });
+        if (!SH) return;
+        if (GURL) URL.revokeObjectURL(GURL);
+        GURL = URL.createObjectURL(blob);
+        const file = new File([blob], base + ".gif", { type: "image/gif" });
+        const link = `${location.origin}${location.pathname}#/player/${pid}`;
+        SH.querySelector(".pace-img").src = GURL;
+        const sv = SH.querySelector(".pace-save"); sv.href = GURL; sv.download = base + ".gif";
+        msg.textContent = `GIF · ${(blob.size / 1048576).toFixed(1)} MB`;
+        SH.querySelector(".pace-share").onclick = async () => {
+          try {
+            if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: link });
+            else msg.textContent = "This browser can't share files. Use Save GIF.";
+          } catch (e) { if (e && e.name !== "AbortError") msg.textContent = "Share didn't go through. Use Save GIF instead."; }
+        };
+        card.classList.add("gifmode");
+      } catch (e) { console.error("gif failed", e); msg.textContent = "Couldn't make the GIF on this device."; card.classList.add("gifmode"); }
+      gb.disabled = false; gb.textContent = "GIF";
+    });
+    SH.querySelector(".pace-back").addEventListener("click", () => { card.classList.remove("gifmode"); play(); });
     play();
   }
 

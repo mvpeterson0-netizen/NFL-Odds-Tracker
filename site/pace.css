@@ -22,3 +22,13 @@ body.pace-open { overflow: hidden; }
 .pace-ln { font-size: 12px; color: var(--muted); margin-left: 4px; }
 .pace-svg { width: 100%; height: auto; display: block; }
 .pace-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.pace-acts { display: inline-flex; gap: 8px; }
+.pace-card .pace-gif { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--panel); }
+.pace-gifbox { display: none; }
+.pace-card.gifmode .pace-read, .pace-card.gifmode .pace-svg, .pace-card.gifmode .pace-foot { display: none; }
+.pace-card.gifmode .pace-gifbox { display: block; }
+.pace-img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); display: block; margin-top: 10px; background: #141517; }
+.pace-gifbtns { display: flex; gap: 8px; margin-top: 12px; }
+.pace-card .pace-gifbtns > * { flex: 1; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; background: var(--panel); }
+.pace-card .pace-gifbtns .pace-main { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+.pace-msg { margin: 8px 0 0; min-height: 1.2em; }
