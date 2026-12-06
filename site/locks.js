@@ -248,16 +248,23 @@
       ${A.list == null ? `<p class="muted small">Loading…</p>` : A.list.length ? A.list.map((a) => `<div class="lk-acc"><span>${esc(a.email)} <span class="muted small">· added ${new Date(a.added_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span></span><button type="button" class="lk-btn" data-act="revoke" data-id="${esc(a.user_id)}">Remove</button></div>`).join("") : `<p class="muted small">No one has been granted access yet.</p>`}
       </div></div>`;
   }
-  async function accessLoad() {
-    LK.acc.busy = true;
+  async function accessLoad(silent) {
+    if (silent && LK.acc.busy) return;
+    const before = JSON.stringify([LK.acc.list, LK.acc.users]);
+    if (!silent) LK.acc.busy = true;
     const [r, u] = await Promise.all([ACC().db("/rest/v1/rpc/admin_lock_access_list", { method: "POST", body: {} }), ACC().db("/rest/v1/rpc/admin_users", { method: "POST", body: {} })]);
-    LK.acc.busy = false;
-    if (r.ok && Array.isArray(r.data)) { LK.acc.list = r.data; LK.acc.err = ""; } else { LK.acc.list = []; LK.acc.err = `Couldn't load the list: ${r.error}`; }
+    if (!silent) LK.acc.busy = false;
+    if (r.ok && Array.isArray(r.data)) { LK.acc.list = r.data; LK.acc.err = ""; } else if (!silent || LK.acc.list == null) { LK.acc.list = []; LK.acc.err = `Couldn't load the list: ${r.error}`; }
     // Registered accounts that can still be added: not already granted, not an admin (they always have access), not the signed-in account.
     const have = new Set(LK.acc.list.map((a) => a.user_id)), me = ACC().user().id;
     LK.acc.users = u.ok && Array.isArray(u.data) ? u.data.filter((x) => x.email && !have.has(x.user_id) && x.user_id !== me).sort((a, b) => a.email.localeCompare(b.email)) : [];
     if (!u.ok && !LK.acc.err) LK.acc.err = `Couldn't load accounts: ${u.error}`;
-    if (onPage() && LK.tab === "access") rerender();
+    if (onPage() && LK.tab === "access" && (!silent || JSON.stringify([LK.acc.list, LK.acc.users]) !== before)) {
+      // quiet refresh: only redraw when the accounts changed, and keep the account already picked in the dropdown
+      const sel = document.getElementById("lk-acc-email"), keep = silent && sel ? sel.value : "";
+      rerender();
+      const n = document.getElementById("lk-acc-email"); if (keep && n && [...n.options].some((o) => o.value === keep)) n.value = keep;
+    }
   }
 
   // ---------- page ----------
@@ -298,6 +305,7 @@
     el.innerHTML = bodyHtml();
   }
   async function refresh() {
+    if (onPage() && LK.tab === "access" && LK.acc.list != null) accessLoad(true);
     if (!onPage() || !LK.loaded || !LIVE() || !LIVE().watch) return;
     try { await LIVE().watch(watchList()); } catch (e) { console.error("locks watch failed", e); }
     redrawBody();
@@ -333,7 +341,7 @@
   function onClick(e) {
     const b = e.target.closest("[data-act]"); if (!b) return;
     const a = b.dataset.act, m = b.dataset.m;
-    if (a === "tab") { LK.tab = b.dataset.v; if (LK.tab === "new" && !LK.form) LK.form = blankForm(); LK.confirmDel = null; rerender(); if (LK.tab === "live" || LK.tab === "settled") refresh(); }
+    if (a === "tab") { LK.tab = b.dataset.v; if (LK.tab === "new" && !LK.form) LK.form = blankForm(); LK.confirmDel = null; rerender(); if (LK.tab === "live" || LK.tab === "settled" || LK.tab === "access") refresh(); }
     else if (a === "mode") { const L = LK.form.legs[m]; L.mode = b.dataset.v; if (L.mode !== "prop") { L.pid = ""; } rerender(); }
     else if (a === "pick-player") {
       const p = playerById[b.dataset.pid], row = upcomingRow(b.dataset.pid), L = LK.form.legs[m];
@@ -399,6 +407,7 @@
     root.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.key) LK.open[d.dataset.key] = d.open; }, true);
     if (!timer) {
       timer = setInterval(() => { if (document.visibilityState === "visible" && onPage()) refresh(); }, 30000);
+      setInterval(() => { if (document.visibilityState === "visible" && onPage() && LK.tab === "access" && LK.acc.list != null) accessLoad(true); }, 10000);
       document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && onPage()) refresh(); });
     }
     refresh();
