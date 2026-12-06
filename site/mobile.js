@@ -118,7 +118,7 @@
     for (const { s, r } of items) {
       if (r.gid !== lastGid) {
         if (lastGid) h += `</section>`;
-        h += `<section class="mgame"><div class="mgame-h"><div><b>${esc(gameLabel(r.gid))}</b> <span class="muted">${fmtTime(r.ko)}</span></div><div class="small">${wxShort(r.gid)}</div></div>`;
+        h += `<section class="mgame${S.game ? " one" : ""}"><div class="mgame-h"><div><b>${esc(gameLabel(r.gid))}</b> <span class="muted">${fmtTime(r.ko)}</span></div><div class="small">${wxShort(r.gid)}</div></div>`;
         lastGid = r.gid;
       }
       const pos = s.slot.slice(0, 2);
