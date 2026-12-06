@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-05 · PR: final-hour weather · NFL side, pipeline: a game's forecast is re-pulled on every run in the hour before kickoff, as well as when it is 3+ hours old. The ~20-minute pre-kickoff reading, signal rules and file formats are unchanged.
 - 2026-12-05 · PR: calm motion · Both sides, UI only: tap glow, tab highlight, traveling lens, More+ drip, switches and button release ease more slowly with no bounce; the press itself stays immediate. Pick-saved burst and page loading unchanged.
 - 2026-12-05 · PR: glass motion · Tap glow, traveling tab lens, More+ menu that drips open and sucks closed, burst when a pick is saved; both sides, visual only (site/motion.js, site/motion.css; picks.js sends a signal after a save).
 - 2026-12-05 · PR: first content first · Speed: phone Board draws the top two games first and the rest right after; Signals and Indicators build shared lists once per page and grade past weeks in the background after load. No rule, number or stored data changes (site/mobile.js, site/research.js).

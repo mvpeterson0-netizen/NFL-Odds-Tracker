@@ -1,7 +1,8 @@
 """Game weather from Open-Meteo (free, no API key): https://open-meteo.com
 
 For every outdoor or retractable-roof game:
-- Forecast: refreshed every few hours from 16 days out until kickoff, then frozen.
+- Forecast: refreshed every few hours from 16 days out, and on every run in the last hour before kickoff
+  (Michael 2026-12-05), then frozen at kickoff.
   This is the weather picture the market had when lines were set.
 - Pre-kickoff reading (Michael 2026-11-24): one more forecast read about 20 minutes before kickoff, stored once in the
   pre_* columns and never changed afterwards. The WX1 indicator and its alert use only this reading.
@@ -47,6 +48,7 @@ FIELDS = ["game_id", "stadium", "roof",
           "pre_precip_hrs", "pre_snow_in", "pre_wcode_hrs"]
 FORECAST_HORIZON = timedelta(days=15)  # Open-Meteo allows end_date up to ~16 days out
 FORECAST_REFRESH = timedelta(hours=3)
+FINAL_HOUR = timedelta(hours=1)  # this close to kickoff every run refreshes the forecast, however new the last one is
 # Pre-kickoff reading window: the first run 22 to 3 minutes before kickoff takes it (the workflow runs about every 5 minutes, so
 # that is usually 17 to 22 minutes out; the reading's own time is stored in pre_fetched_utc). If every run in the window fails
 # or is skipped, the game simply has no pre-kickoff reading and WX1 does not fire for it.
@@ -203,6 +205,15 @@ def pre_due(ko, now, row) -> bool:
     return not row.get("pre_wind_mph") and ko - PRE_FROM <= now < ko - PRE_TO
 
 
+def fc_due_now(ko, now, last, has_hourly) -> bool:
+    """True when an upcoming game's forecast should be fetched: 3+ hours old (or never fetched), kickoff within the hour,
+    or the Weather page's hourly rows are missing close to kickoff."""
+    if not now < ko <= now + FORECAST_HORIZON:
+        return False
+    return (last is None or now - last >= FORECAST_REFRESH or ko - now <= FINAL_HOUR
+            or (not has_hourly and ko - now <= PAGE_MISSING_HORIZON))
+
+
 def refresh(games, log) -> bool:
     """Update data/weather.csv. Returns True if anything changed. Never raises."""
     try:
@@ -237,8 +248,7 @@ def _refresh(games, log) -> bool:
         if pre_due(ko, now, r):
             pre_due_by.setdefault(stadium, []).append((g, ko))
         if now < ko <= now + FORECAST_HORIZON:
-            last = parse_iso(r.get("fc_fetched_utc", ""))
-            if last is None or now - last >= FORECAST_REFRESH or (gid not in hourly and ko - now <= PAGE_MISSING_HORIZON):
+            if fc_due_now(ko, now, parse_iso(r.get("fc_fetched_utc", "")), gid in hourly):
                 fc_due.setdefault(stadium, []).append((g, ko))
         elif ko + timedelta(hours=GAME_HOURS) + ARCHIVE_DELAY <= now and not r.get("obs_temp_f"):
             last = parse_iso(r.get("obs_fetched_utc", ""))
