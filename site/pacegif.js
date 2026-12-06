@@ -5,7 +5,7 @@
 // own data: pace.json for the curve, the app's rows for the line and the final total.
 (function () {
   const W = 540, H = 675, S = 0.5;               // canvas size; drawing code uses a 1080 x 1350 design grid scaled by S
-  const FRAMES = 54, DELAY = 8, HOLD = 260;       // 54 frames at 0.08 s, last frame held 2.6 s (GIF delays are in 1/100 s)
+  const FRAMES = 47, DELAY = 8, HOLD = 260;       // 47 frames at 0.08 s (was 54; 15% faster), last frame held 2.6 s (GIF delays are in 1/100 s)
   const BG = [20, 21, 23];
   const COL = { ink: [241, 241, 239], muted: [195, 199, 206], grid: [46, 48, 53], accent: [122, 167, 255], over: [92, 201, 138], under: [255, 138, 128] };
   const rgb = (a) => `rgb(${a[0]},${a[1]},${a[2]})`;

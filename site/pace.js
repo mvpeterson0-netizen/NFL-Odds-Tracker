@@ -12,7 +12,7 @@
     pass: { ym: "pass_yds", cm: "pass_cmp", yl: "pass yds", cl: "cmp", cw: "Completions", title: "Passing yards" },
   };
   const KEY_OF = { rec: "rec", rec_yds: "rec", rush_att: "rush", rush_yds: "rush", pass_yds: "pass", pass_att: "pass", pass_cmp: "pass" };
-  const DUR = 7000; // ms for the whole game
+  const DUR = 6100; // ms for the whole game (7000 ms made 15% faster, 2026-12-06)
   let PACE = null, LOADING = null, FAILED = false;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
