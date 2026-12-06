@@ -153,6 +153,7 @@
   // Live unit estimate (not validated). zl = how far on/off track this side is, in standard deviations (see evalPlay).
   // Both directions use the same S-shaped (bell-curve style) ramp, not a straight line: barely moves near the line, steepens in the middle, flattens at the cap.
   // On track: credit up to 90% of a full win (only a settled play is a full win). Off track: debit up to a full loss.
+  const NOSTAT_GRACE = 0.1; // share of the game (about 6 min) during which a pick with no stats yet shows On track
   const CR_Z = 2.5, DB_Z = 2, CR_MAX = 0.9;
   const sstep = (t) => t * t * (3 - 2 * t);
   const sCurve = (t) => sstep(sstep(Math.max(0, Math.min(t, 1))));
@@ -201,7 +202,7 @@
       const exp = cur + (1 - fr) * rate, sd = Math.max(0.45 * line * Math.sqrt(1 - fr), 1);
       const pu = cdf((line - exp) / sd);
       p = over ? 1 - pu : pu;
-      status = p >= 0.5 || noStats ? "ok" : "risk";
+      status = p >= 0.5 || (noStats && fr < NOSTAT_GRACE) ? "ok" : "risk"; // a player with no stats yet is On track only for the first part of the game; after that the normal estimate decides (an Over still at 0 is At risk)
       zLean = (over ? exp - line : line - exp) / sd; // >0 = on track for this side, <0 = off track (in standard deviations of the rest-of-game spread)
     }
     const odds = x.odds;
