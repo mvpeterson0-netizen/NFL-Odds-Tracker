@@ -213,7 +213,7 @@ def run(log: list[str]) -> bool:
 # ---------- arbitrage alerts (Michael 2026-10-29) ----------
 # After each build: from data.json "books" (each upcoming game's latest multi-book pull), the best Over at one book +
 # Under at another for each player/stat (Over line <= Under line), same math as the Arbitrage tab (site/books.js).
-# An opportunity whose profit on $100 total, split so either side pays the same, is at least $0.01 is alerted once
+# An opportunity whose profit on $100 total, split so either side pays the same, is at least ARB_ALERT_MIN (2%, i.e. $2 per $100) is alerted once
 # (key: game, player, stat, both books and lines). State: data/arb_alert_state.json (pruned after kickoff).
 # Arbitrage of $3+ per $100 also sends Michael a separate ntfy ("draft a tweet"), once per opportunity (state key "tweeted").
 ARB_STATE = DATA / "arb_alert_state.json"
@@ -268,6 +268,7 @@ def arb_message(new: list[dict], d: dict) -> tuple[str, str]:
     return title, "\n".join(lines)
 
 
+ARB_ALERT_MIN = 2.0  # Michael 2026-12-06: arbitrage alerts (phone + web push) only when the guaranteed return is at least 2% (profit per $100, rounded to cents)
 ARB_TWEET_MIN = 3.0  # Michael 2026-11-09: a guaranteed return of at least $3 per $100 (rounded to cents) also sends him a "tweet this" ntfy
 
 
@@ -284,7 +285,7 @@ def arb_run(log: list[str]) -> bool:
     state = read_json(ARB_STATE, {}) or {}
     seen = state.get("alerted", {})
     tweeted = state.get("tweeted", {})
-    found = arbs(d, now)
+    found = [x for x in arbs(d, now) if round(x["ret"] * 10000) / 100 >= ARB_ALERT_MIN]
     key = lambda x: f"{x['gid']}|{x['pid']}|{x['mid']}|{x['o'][0]}|{x['o'][1]}|{x['u'][0]}|{x['u'][1]}"
     stamp = iso(now)
     changed = False

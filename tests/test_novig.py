@@ -98,6 +98,25 @@ class ArbitrageAlertTests(unittest.TestCase):
         title, body = notify.arb_message(found, {"players": [{"id": "p1", "name": "Test Receiver"}], "markets": [{"id": "rec_yds", "label": "Rec yds"}]})
         self.assertIn("Novig +150", body)
 
+    def test_alerts_only_at_two_percent_or_more(self):
+        import tempfile, pathlib
+        from unittest import mock
+        def book(o_odds, u_odds):
+            return {"games": {"g": {"ko": KO.strftime("%Y-%m-%dT%H:%M:%SZ")}}, "players": [{"id": "p1", "name": "T"}], "markets": [{"id": "rec_yds", "label": "Rec yds"}],
+                    "books": {"g": {"cap": "x", "p": {"p1": {"rec_yds": [["novig", 30.5, o_odds, -400], ["draftkings", 30.5, -400, u_odds]]}}}}}
+        for odds, expect in ((150, 1), (102, 0)):  # +150/+150 is a large arb; +102/+102 is about 1%
+            d = book(odds, odds)
+            ret = notify.arbs(d, NOW)[0]["ret"]
+            with tempfile.TemporaryDirectory() as tmp:
+                tp = pathlib.Path(tmp)
+                (tp / "data.json").write_text(__import__("json").dumps(d))
+                sent = []
+                with mock.patch.object(notify, "SITE", tp.parent / "x"), mock.patch.object(notify, "read_json", side_effect=lambda p, dflt: d if str(p).endswith("data.json") else {}), \
+                     mock.patch.object(notify, "write_json"), mock.patch.object(notify, "utcnow", return_value=NOW), \
+                     mock.patch.object(notify, "send", side_effect=lambda *a, **k: sent.append(a)), mock.patch.dict("os.environ", {"NTFY_TOPIC": "t"}):
+                    notify.arb_run([])
+            self.assertEqual(len([s for s in sent if "arbitrage" in s[1]]), expect, f"ret {ret:.4f}")
+
 
 if __name__ == "__main__":
     unittest.main()
