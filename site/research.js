@@ -1594,36 +1594,10 @@
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
-    setTimeout(fillStrongest, 0);
-    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Five tiles live on Signals: Low YPC, QB Rush, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>${strongestCard()}`;
+    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Five tiles live on Signals: Low YPC, QB Rush, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
     const fwdNote = RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
     SG_DRAWN = sgShape();
     return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : sgCols() === 5 ? " sg-five" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
-  }
-  // "Strongest" card (2026-12-06, Michael): the signals the Signal check page lists under "Winning forward, no failed test" (20+ forward bets,
-  // winning, no failed test). Display only. WHICH signals are listed is a snapshot of Signal check on 2026-12-06 (through week 13); their W-L and
-  // ROI are recomputed from data/ledger.json each time. It does not change any tile, record or score. Update STRONG when Signal check's list changes.
-  const STRONG = [["TR-UP3-R", "TR-UP3 · Line +10%"], ["SP2", "Big Dog · Catch"], ["SP1", "Big Dog · Yds"], ["NQB-1", "New QB · Start 1"]];
-  let STRONG_L = null;
-  function strongestCard() {
-    return `<div class="sg-strong" id="sg-strong"><div class="sg-st-h"><b>Strongest</b><a href="#/rules">Signal check ›</a></div>
-      <div class="muted small">Winning forward with no failed test, as of Dec 6. Not proof: none has passed the forward test yet.</div>
-      ${STRONG.map(([id, n]) => `<a class="sg-st-r" href="#/rules"><span>${n}</span><span class="sg-st-wl" data-st="${id}"></span><b data-st-roi="${id}"></b></a>`).join("")}</div>`;
-  }
-  function fillStrongest() {
-    const go = (L) => {
-      if (!L || !document.getElementById("sg-strong")) return;
-      STRONG.forEach(([id]) => {
-        const r = (L.rules || []).find((x) => x.id === id); if (!r) return;
-        let n = 0, w = 0, u = 0;
-        Object.values(r.bets || {}).forEach((bs) => bs.forEach((b) => { n++; w += b[11]; u += b[10]; }));
-        const a = document.querySelector(`[data-st="${id}"]`), b = document.querySelector(`[data-st-roi="${id}"]`);
-        if (a) a.textContent = n ? `${w}-${n - w}` : "no bets";
-        if (b) { b.textContent = n ? `${u >= 0 ? "+" : ""}${(u / n * 100).toFixed(1)}%` : ""; b.className = u > 0.005 ? "pos" : u < -0.005 ? "neg" : ""; }
-      });
-    };
-    if (STRONG_L) return go(STRONG_L);
-    fetch(`data/ledger.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((L) => { STRONG_L = L; go(L); }).catch(() => {});
   }
   // Redraw when a resize changes the desktop shape (layout on/off or chart width).
   let SG_DRAWN = "", sgT = 0;
