@@ -196,9 +196,19 @@
         const c = best(x, side);
         return c ? `<span title="${esc(c.book)} · ${esc(fmtTime(c.cap || x.cap))}"><b>${num(c.line)}</b> <span class="muted">${esc(c.book)}</span></span>` : `<span class="muted">—</span>`;
       };
-      const lines = [];
-      if (m.lstat === "ok") lines.push({ chip: `<span class="chip" title="Graded pre-game line (${esc(m.book)}) · ${esc(fmtTime(m.cap))}">Pre-game</span>`, x: m });
-      for (const x of (m.snaps || []).slice().reverse()) lines.push({ chip: snapChip(x), x });
+      // Only three lines are shown (Michael 2026-12-06): the first line pulled, the most recent, and one in the middle if there is one
+      // (the stored line closest in time to halfway between the first and the most recent). All stored lines are kept in the data.
+      const all = (m.snaps || []).map((x) => ({ chip: snapChip(x), x })); // oldest first
+      if (m.lstat === "ok") all.push({ chip: `<span class="chip" title="Graded pre-game line (${esc(m.book)}) · ${esc(fmtTime(m.cap))}">Pre-game</span>`, x: m });
+      let picked = all;
+      if (all.length > 3) {
+        const ts = all.map((l) => Date.parse(l.x.cap));
+        const half = (ts[0] + ts[ts.length - 1]) / 2;
+        let mi = 1;
+        for (let i = 2; i < all.length - 1; i++) if (Math.abs(ts[i] - half) < Math.abs(ts[mi] - half)) mi = i;
+        picked = [all[0], all[mi], all[all.length - 1]];
+      }
+      const lines = picked.slice().reverse(); // newest on top
       h += `<div class="panel"><h3>Line movement (W${cur.wk})</h3><div class="body mlist lmgrid"><div class="lmrow lmh"><span></span><span><b class="legtag over">OVER</b></span><span><b class="legtag under">UNDER</b></span></div>`;
       lines.forEach((l, i) => { h += `<div class="lmrow${i === 0 ? " cur" : ""}"${i === 0 ? ` title="Current line"` : ""}>${l.chip}${cell(l.x, "op")}${cell(l.x, "up")}</div>`; });
       h += `</div></div>`;
