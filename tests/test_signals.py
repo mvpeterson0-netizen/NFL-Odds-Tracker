@@ -196,13 +196,13 @@ class ForwardGrading(unittest.TestCase):
         rows = {"p1": [
             {"gid": "a", "pid": "p1", "wk": 10, "final": True, "played": True, "m": {"rush_yds": {"act": 40}}},
             {"gid": "b", "pid": "p1", "wk": 10, "final": True, "played": True, "m": {"rush_yds": {"act": 50}}},   # push
-            {"gid": "c", "pid": "p1", "wk": 10, "final": True, "played": False, "m": {"rush_yds": {"act": 0}}},   # void
+            {"gid": "c", "pid": "p1", "wk": 10, "final": True, "played": False, "m": {"rush_yds": {"act": 0}}},   # did not play: counts as 0, the Under wins (Michael 2026-12-06)
         ]}
         rep = S.forward_report(recs, rows)
         one = rep["bases"]["active"]["1"]
-        self.assertEqual((one["bets"], one["W"], one["L"], one["P"]), (2, 1, 0, 1))
-        self.assertAlmostEqual(one["units"], 100 / 110, places=3)
-        self.assertEqual(rep["by_signal"]["L2"]["bets"], 2)    # graded once per prop-side (under side only fired)
+        self.assertEqual((one["bets"], one["W"], one["L"], one["P"]), (3, 2, 0, 1))
+        self.assertAlmostEqual(one["units"], 2 * 100 / 110, places=3)
+        self.assertEqual(rep["by_signal"]["L2"]["bets"], 3)    # graded once per prop-side (under side only fired)
 
     def test_each_prop_side_once_and_counts_by_group(self):
         recs = {"a|p1|rush_yds": self.rec("a", 50.5, ["L2", "L4", "SP5"])}

@@ -500,7 +500,9 @@ def _result(rec, game_rows):
     if r.get("played") is not True or act is None:   # no stat result: an admin ruling (data "rr") decides it, else void / not graded yet
         if mm.get("rr") in ("over", "under"):
             return mm["rr"]
-        return "void" if r.get("played") is False else None
+        if r.get("played") is not False:
+            return None
+        act = 0.0   # did not play counts as 0 (Michael 2026-12-06): an Under wins, an Over loses
     line = rec["quote"]["line"]
     return "over" if act > line else "under" if act < line else "push"
 
