@@ -81,10 +81,12 @@
     if (!typing && h > maxH) { maxH = h; if (sa) lsSet(key, h); }
     const off = !typing && maxH - h >= (sa ? 30 : 120) ? maxH - h : 0;
     document.documentElement.style.setProperty("--kb-stuck", off + "px");
-    // The visible part of the page (visual viewport) can sit higher or lower than the layout screen the bar is fixed to; if so, move the bar by the difference so it stays at the bottom of what you see. 0 normally.
-    const v = window.visualViewport;
-    let dv = !typing && v ? Math.round(v.offsetTop + v.height - h) : 0;
-    if (Math.abs(dv) < 3 || Math.abs(dv) > 700) dv = 0;
+    // A zero-size fixed probe at bottom:0 shows where the bottom of the "fixed" area really is. If iPhone has shrunk that area
+    // (seen: inner 873 but fixed area 528 after the keyboard closed), the bar is moved down by the shortfall. 0 normally.
+    let probe = document.getElementById("kb-probe");
+    if (!probe) { probe = document.createElement("div"); probe.id = "kb-probe"; probe.setAttribute("aria-hidden", "true"); probe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;pointer-events:none"; document.body.appendChild(probe); }
+    let dv = typing ? 0 : Math.round(h - probe.getBoundingClientRect().bottom);
+    if (dv < 3 || dv > 700) dv = 0;
     document.documentElement.style.setProperty("--vv-off", dv + "px");
     if (dbgOn()) dbg(off, sa);
     else { const d = document.getElementById("kb-dbg"); if (d) d.remove(); }
@@ -97,12 +99,12 @@
     if (!p) { p = document.createElement("pre"); p.id = "kb-log"; p.style.cssText = "position:absolute;left:4px;top:calc(env(safe-area-inset-top) + 26px);z-index:99;margin:0;font:10px/1.25 monospace;color:#fff;background:rgba(0,0,0,.75);padding:3px 5px;white-space:pre-wrap;max-width:92vw;pointer-events:none"; document.body.appendChild(p); }
     const v = window.visualViewport, r = tabs && tabs.getBoundingClientRect();
     const f = (x) => (x == null ? "-" : Math.round(x));
-    const line = "inner " + innerHeight + " vv " + f(v && v.height) + " vvTop " + f(v && v.offsetTop) + " vvPage " + f(v && v.pageTop) + " scrollY " + f(scrollY) + " max " + maxH + " stuck " + off + " vvOff " + document.documentElement.style.getPropertyValue("--vv-off") + " scr " + screen.height + " bar " + (r ? f(r.top) + "-" + f(r.bottom) : "-");
+    const line = "inner " + innerHeight + " vv " + f(v && v.height) + " vvTop " + f(v && v.offsetTop) + " vvPage " + f(v && v.pageTop) + " scrollY " + f(scrollY) + " max " + maxH + " stuck " + off + " fixedShort " + document.documentElement.style.getPropertyValue("--vv-off") + " probe " + f((document.getElementById("kb-probe") || { getBoundingClientRect: () => ({}) }).getBoundingClientRect().bottom) + " scr " + screen.height + " bar " + (r ? f(r.top) + "-" + f(r.bottom) : "-");
     nSamples++;
-    d.textContent = "g4 " + (sa ? "app" : "tab") + " " + line;
-    const dev = Math.abs((v ? v.offsetTop : 0) + (v ? v.height : innerHeight) - innerHeight) + Math.abs(maxH - innerHeight);
+    d.textContent = "g5 " + (sa ? "app" : "tab") + " " + line;
+    const dev = (parseInt(document.documentElement.style.getPropertyValue("--vv-off")) || 0) + Math.abs(maxH - innerHeight);
     if (!worst || dev > worst.dev) worst = { dev, line, at: new Date().toLocaleTimeString() };
-    p.textContent = "g4 log (scroll to top to read) samples " + nSamples + "\nnow:   " + line + "\nworst: " + worst.line + " @ " + worst.at;
+    p.textContent = "g5 log (scroll to top to read) samples " + nSamples + "\nnow:   " + line + "\nworst: " + worst.line + " @ " + worst.at;
   }
   (function () {
     const st = document.getElementById("status"); let t = 0;
