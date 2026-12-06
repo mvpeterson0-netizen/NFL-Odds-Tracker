@@ -18,6 +18,7 @@
   // ---------- formatting ----------
   const fmtN = (v) => (Number.isInteger(v) ? String(v) : (Math.round(v * 100) / 100).toString());
   const money = (v) => { const r = Math.round(v * 100) / 100; return "$" + (Number.isInteger(r) ? r.toLocaleString("en-US") : r.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); };
+  const clean = (v) => String(v ?? "").replace(/[\u2212\u2013\u2014\uFF0D]/g, "-").replace(/\uFF0B/g, "+"); // phone keyboards can type a real minus sign
   const priceTxt = (p) => (p > 0 ? `+${p}` : String(p));
   const signed = (v) => (v > 0 ? `+${fmtN(v)}` : fmtN(v));
   const profitOf = (p) => Number(p.wagered) * (p.price > 0 ? p.price / 100 : 100 / -p.price);
@@ -214,7 +215,7 @@
       const g = D.games[L.gid];
       body = `<select class="lk-in" data-f="gid" data-m="${m}">${gameOptions(L.gid)}</select>
         <div class="lk-row"><select class="lk-in" data-f="team" data-m="${m}"><option value="">Team…</option>${g ? [g.away, g.home].map((t) => `<option ${t === L.team ? "selected" : ""}>${esc(t)}</option>`).join("") : ""}</select>
-        <input class="lk-in lk-num" type="text" inputmode="decimal" placeholder="Spread, e.g. -8.5" value="${esc(L.line)}" data-f="line" data-m="${m}"></div>`;
+        <span class="lk-sg lk-sg-n"><input class="lk-in" type="text" inputmode="text" autocapitalize="off" autocorrect="off" placeholder="Spread, e.g. -8.5" value="${esc(L.line)}" data-f="line" data-m="${m}"><button type="button" class="lk-btn lk-flip" data-act="flip" data-fld="line" data-m="${m}" title="Switch + / −" aria-label="Switch plus or minus">+/−</button></span></div>`;
     } else if (L.mode === "total") {
       body = `<select class="lk-in" data-f="gid" data-m="${m}">${gameOptions(L.gid)}</select>
         <div class="lk-row"><select class="lk-in" data-f="side" data-m="${m}"><option value="o" ${L.side === "o" ? "selected" : ""}>Over</option><option value="u" ${L.side === "u" ? "selected" : ""}>Under</option></select>
@@ -224,11 +225,11 @@
   }
   function formHtml() {
     const f = LK.form, n = MEMBERS.filter((m) => f.legs[m].mode !== "out").length;
-    const wg = parseFloat(f.wagered), pr = parseInt(f.price, 10), win = wg > 0 && Math.abs(pr) >= 100 ? wg * (pr > 0 ? pr / 100 : 100 / -pr) : null;
+    const wg = parseFloat(f.wagered), pr = parseInt(clean(f.price).replace(/[+\s]/g, ""), 10), win = wg > 0 && Math.abs(pr) >= 100 ? wg * (pr > 0 ? pr / 100 : 100 / -pr) : null;
     return `<div class="panel lk-card"><h3>${f.id ? "Edit parlay" : "New parlay"}</h3><div class="body lk-form">
       <input class="lk-in" type="text" placeholder="Name (optional), e.g. Week 13 Sunday" value="${esc(f.title)}" data-f="title">
       <div class="lk-row"><label class="lk-lab">Total wagered ($)<input class="lk-in" type="text" inputmode="decimal" placeholder="20" value="${esc(f.wagered)}" data-f="wagered"></label>
-        <label class="lk-lab">Final parlay price<input class="lk-in" type="text" inputmode="numeric" placeholder="+1200" value="${esc(f.price)}" data-f="price"></label></div>
+        <label class="lk-lab">Final parlay price<span class="lk-sg"><input class="lk-in" type="text" inputmode="text" autocapitalize="off" autocorrect="off" placeholder="+1200 or -150" value="${esc(f.price)}" data-f="price"><button type="button" class="lk-btn lk-flip" data-act="flip" data-fld="price" title="Switch + / −" aria-label="Switch plus or minus">+/−</button></span></label></div>
       <p class="muted small" id="lk-towin">${win != null ? `To win ${money(win)} (profit) if every leg hits.` : "Enter the total wagered and the final price (American odds) shown on the sportsbook slip."}</p>
       ${MEMBERS.map((m) => legForm(m, f.legs[m])).join("")}
       <p class="muted small">One leg per person at most; anyone can sit a parlay out. A parlay needs at least 2 legs (${n} so far). Lines are entered by hand as they appear on the slip.</p>
@@ -301,9 +302,9 @@
   // ---------- actions ----------
   async function rpc(name, body) { return ACC().db(`/rest/v1/rpc/${name}`, { method: "POST", body }); }
   function legPayload(m, L) {
-    const line = parseFloat(String(L.line).replace(/[^\d.+-]/g, ""));
+    const line = parseFloat(clean(L.line).replace(/[^\d.+-]/g, ""));
     if (L.mode === "out") return null;
-    if (!isFinite(line) || String(L.line).trim() === "") throw new Error(`${m}: enter the line.`);
+    if (!isFinite(line) || clean(L.line).trim() === "") throw new Error(`${m}: enter the line.`);
     if (L.mode === "prop") { if (!L.pid || !L.mid || !L.gid) throw new Error(`${m}: choose a player and a stat.`); return { member: m, kind: "prop", game_id: L.gid, player_id: L.pid, player_name: L.pname, pos: L.pos, market: L.mid, side: L.side, line, ruling: L.ruling || "" }; }
     if (!L.gid) throw new Error(`${m}: choose a game.`);
     if (L.mode === "spread") { if (!L.team) throw new Error(`${m}: choose the team.`); return { member: m, kind: "spread", game_id: L.gid, team: L.team, line, ruling: L.ruling || "" }; }
@@ -312,7 +313,7 @@
   async function save() {
     const f = LK.form; if (LK.saving) return;
     try {
-      const wagered = parseFloat(String(f.wagered).replace(/[$,\s]/g, "")), price = parseInt(String(f.price).replace(/[+\s]/g, ""), 10);
+      const wagered = parseFloat(String(f.wagered).replace(/[$,\s]/g, "")), price = parseInt(clean(f.price).replace(/[+\s]/g, ""), 10);
       if (!(wagered > 0)) throw new Error("Enter the total wagered.");
       if (!isFinite(price) || Math.abs(price) < 100) throw new Error("Enter the final parlay price as American odds, like +1200 or -150.");
       const legs = MEMBERS.map((m) => legPayload(m, f.legs[m])).filter(Boolean);
@@ -337,6 +338,12 @@
       const mk = (D.markets || []).filter((x) => x.pos.includes(p.pos)), lead = mk.find((x) => row && PK() && PK().lineNow(row.m[x.id])) || mk[0];
       L.mid = lead ? lead.id : ""; const ln = row && lead && PK() ? PK().lineNow(row.m[lead.id]) : null; L.line = ln ? String(ln.line) : "";
       rerender();
+    }
+    else if (a === "flip") {
+      const m2 = b.dataset.m, fld = b.dataset.fld, cur = clean(m2 ? LK.form.legs[m2].line : LK.form[fld]).trim();
+      const nv = cur.startsWith("-") ? "+" + cur.slice(1) : cur.startsWith("+") ? "-" + cur.slice(1) : "-" + cur;
+      if (m2) LK.form.legs[m2].line = nv; else LK.form[fld] = nv;
+      const inp = b.parentNode.querySelector("input"); if (inp) { inp.value = nv; inp.dispatchEvent(new Event("input", { bubbles: true })); }
     }
     else if (a === "retry") { LK.err = ""; load(true); rerender(); }
     else if (a === "save") save();
@@ -370,7 +377,7 @@
     }
     if (LK.form && ["title", "wagered", "price"].includes(f)) {
       LK.form[f] = t.value;
-      if (f !== "title") { const wg = parseFloat(String(LK.form.wagered).replace(/[$,\s]/g, "")), pr = parseInt(String(LK.form.price).replace(/[+\s]/g, ""), 10), el = document.getElementById("lk-towin");
+      if (f !== "title") { const wg = parseFloat(String(LK.form.wagered).replace(/[$,\s]/g, "")), pr = parseInt(clean(LK.form.price).replace(/[+\s]/g, ""), 10), el = document.getElementById("lk-towin");
         if (el) el.textContent = wg > 0 && isFinite(pr) && Math.abs(pr) >= 100 ? `To win ${money(wg * (pr > 0 ? pr / 100 : 100 / -pr))} (profit) if every leg hits.` : "Enter the total wagered and the final price (American odds) shown on the sportsbook slip."; }
       return;
     }
