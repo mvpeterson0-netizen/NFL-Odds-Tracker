@@ -1,0 +1,32 @@
+/* 🔒 Mortal Locks (locks.js). Reuses the Live panel look (live.css) for leg rows. */
+.lk-head { margin: 4px 0 6px; } .lk-title { margin: 0; font-size: 18px; }
+.lk-tabs { margin: 6px 0 10px; flex-wrap: wrap; }
+.lk-card h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lk-card h3 > span:first-child { min-width: 0; }
+.lk-owe { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--chip); font-size: 14px; }
+.lk-admin { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.lk-btn { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.lk-btn:hover { border-color: var(--accent); } .lk-btn:disabled { opacity: .5; cursor: default; }
+.lk-save { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.lk-danger { border-color: var(--under); color: var(--under); font-weight: 600; }
+.lk-err { color: var(--under); font-size: 14px; }
+.lk-form { display: flex; flex-direction: column; gap: 10px; }
+.lk-in { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box; }
+.lk-num { max-width: 150px; }
+.lk-row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; } .lk-row .lk-in { flex: 1 1 110px; width: auto; }
+.lk-lab { display: flex; flex-direction: column; gap: 3px; flex: 1 1 140px; font-size: 12px; color: var(--muted); }
+.lk-leg { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.lk-leg-h { display: flex; flex-direction: column; gap: 6px; }
+.lk-modes { display: flex; flex-wrap: wrap; gap: 6px; } .lk-modes .gchip { padding: 5px 10px; white-space: nowrap; }
+.lk-hits { display: flex; flex-direction: column; gap: 4px; }
+.lk-hit { text-align: left; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.lk-hit:hover { border-color: var(--accent); }
+.lk-acc { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.lk-rule select { font-size: 12px; padding: 2px 4px; }
+.lk-tot { width: 100%; }
+.lk-det > summary { cursor: pointer; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; list-style: none; }
+.lk-det > summary::-webkit-details-marker { display: none; }
+.lk-det .body { border-top: 1px solid var(--line); }
+
+.lk-ruleD { margin-top: 10px; } .lk-ruleD summary { cursor: pointer; } .lk-rule { display: inline-flex; align-items: center; gap: 6px; margin: 6px 12px 0 0; }
+.lk-lab .lk-in { flex: none; width: 100%; }
