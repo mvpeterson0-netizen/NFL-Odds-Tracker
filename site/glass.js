@@ -65,22 +65,38 @@
   // We remember the tallest screen height seen while no field was focused (per screen width, so turning the phone resets it).
   // If the height is now shorter by 120 px or more and no field is focused, the shortfall goes into --kb-stuck, and the bottom
   // offsets in glass.css subtract it. Global: it follows the whole app, so every current and future page gets it.
+  // Home Screen app: the tallest height seen is also saved on the phone (per screen width), so the right bottom is known even if
+  // the app is opened already stuck. In that app anything 30 px or more short counts as stuck; in a Safari tab 120 px (Safari's
+  // own toolbar changes the height by about 40 px). Long-press the "Last updated" text for 0.6 s to show or hide the readout.
+  const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   let maxH = 0, maxW = 0;
+  const lsGet = (k) => { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) {} };
+  const dbgOn = () => /[?&]dbg\b/.test(location.search) || lsGet("stix_dbg") === 1;
   function calib() {
     if (!phone.matches) { document.documentElement.style.setProperty("--kb-stuck", "0px"); return; }
-    const w = window.innerWidth, h = window.innerHeight, typing = isField(document.activeElement);
-    if (w !== maxW) { maxW = w; maxH = 0; }
-    if (!typing && h > maxH) maxH = h;
-    const off = !typing && maxH - h >= 120 ? maxH - h : 0;
+    const w = window.innerWidth, h = window.innerHeight, typing = isField(document.activeElement), sa = standalone();
+    const key = "stix_maxh_" + w;
+    if (w !== maxW) { maxW = w; maxH = sa ? lsGet(key) : 0; }
+    if (!typing && h > maxH) { maxH = h; if (sa) lsSet(key, h); }
+    const off = !typing && maxH - h >= (sa ? 30 : 120) ? maxH - h : 0;
     document.documentElement.style.setProperty("--kb-stuck", off + "px");
-    if (/[?&]dbg\b/.test(location.search)) dbg(off);
+    if (dbgOn()) dbg(off, sa);
+    else { const d = document.getElementById("kb-dbg"); if (d) d.remove(); }
   }
-  function dbg(off) {
+  function dbg(off, sa) {
     let d = document.getElementById("kb-dbg");
-    if (!d) { d = document.createElement("div"); d.id = "kb-dbg"; d.style.cssText = "position:fixed;left:4px;top:" + "calc(env(safe-area-inset-top) + 2px)" + ";z-index:99;font:10px/1.2 monospace;color:#fff;background:rgba(0,0,0,.7);padding:2px 4px;pointer-events:none"; document.body.appendChild(d); }
+    if (!d) { d = document.createElement("div"); d.id = "kb-dbg"; d.style.cssText = "position:fixed;left:4px;top:calc(env(safe-area-inset-top) + 2px);z-index:99;font:10px/1.2 monospace;color:#fff;background:rgba(0,0,0,.7);padding:2px 4px;pointer-events:none"; document.body.appendChild(d); }
     const v = window.visualViewport, r = tabs && tabs.getBoundingClientRect();
-    d.textContent = "inner " + innerHeight + " vv " + (v ? Math.round(v.height) : "-") + " max " + maxH + " stuck " + off + " screen " + screen.height + " bar " + (r ? Math.round(r.bottom) : "-");
+    d.textContent = "g3 " + (sa ? "app" : "tab") + " inner " + innerHeight + " vv " + (v ? Math.round(v.height) : "-") + " max " + maxH + " stuck " + off + " screen " + screen.height + " bar " + (r ? Math.round(r.bottom) : "-");
   }
+  (function () {
+    const st = document.getElementById("status"); let t = 0;
+    if (!st) return;
+    const stop = () => clearTimeout(t);
+    st.addEventListener("touchstart", () => { t = setTimeout(() => { lsSet("stix_dbg", dbgOn() ? 0 : 1); calib(); }, 600); }, { passive: true });
+    ["touchend", "touchmove", "touchcancel"].forEach((ev) => st.addEventListener(ev, stop, { passive: true }));
+  })();
   ["resize", "scroll", "focusin", "focusout", "pageshow"].forEach((ev) => window.addEventListener(ev, () => setTimeout(calib, ev === "focusout" ? 400 : 60), { passive: true }));
   if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(calib, 60));
   new MutationObserver(() => setTimeout(calib, 60)).observe(document.getElementById("app") || document.body, { childList: true });
