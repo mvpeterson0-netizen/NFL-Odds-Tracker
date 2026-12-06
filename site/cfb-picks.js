@@ -419,8 +419,10 @@
       return { ...base, cur, status: st, chip: { hit: "Hit", dead: over ? "Miss" : "Dead", push: "Push", void: "Void" }[st], room, units, locked: true, clock: "Final",
         pct: cur == null ? 0 : Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, unitsTxt: units == null ? "no odds saved" : uTxt(units) + " locked" };
     }
-    if (!ls || !ls.inBox) return ev && ev.state === "in" ? { ...base, chip: "In progress", room: "No stat yet", unitsTxt: "" } : base;
-    const cur = ls.v, out = { ...base, cur, pct: Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, pace: f == null ? null : f * 0.8 * 100 };
+    // Game is live but this player has no stats yet: treat him as having 0 so far, run the normal estimate, and show On track
+    const noStats = (!ls || !ls.inBox) && !!ev && ev.state === "in";
+    if ((!ls || !ls.inBox) && !noStats) return base;
+    const cur = noStats ? 0 : ls.v, out = { ...base, cur, pct: Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, pace: f == null ? null : f * 0.8 * 100 };
     const final = ev && ev.state === "post";
     let pr, status, locked = false;
     if (over && cur > line) { status = "hit"; pr = 1; locked = true; }
@@ -435,7 +437,7 @@
       const exp = cur + (1 - fr) * rate, sd = Math.max(0.45 * line * Math.sqrt(1 - fr), 1);
       const pu = cdf((line - exp) / sd);
       pr = over ? 1 - pu : pu;
-      status = pr >= 0.5 ? "ok" : "risk";
+      status = pr >= 0.5 || noStats ? "ok" : "risk";
     }
     let units = null;
     if (status === "push") units = 0;
