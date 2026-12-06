@@ -16,7 +16,8 @@ def grade(entry,decision,rows):
     q=entry['quote'];side=decision['side'];odds=q['op' if side=='over' else 'up']
     if r.get('played') is not True or act is None:   # no stat result: an admin ruling (data 'rr') decides it, else void / not graded yet
         if mm.get('rr') in ('over','under'):return payout(odds) if mm['rr']==side else -1.
-        return 'void' if r.get('played') is False else None
+        if r.get('played') is not False:return None
+        act=0.   # did not play counts as 0 (Michael 2026-12-06): an Under wins, an Over loses
     return 0. if act==q['line'] else payout(odds) if (act>q['line'])==(side=='over') else -1.
 
 def stats(bets):
