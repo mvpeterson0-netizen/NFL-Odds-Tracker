@@ -97091,6 +97091,74 @@
    },
    "wk": 13
   },
+  "2026_13_CIN_CLE|00-0041037|rec": {
+   "decisions": {},
+   "feature_snapshot": {
+    "away": 0.0,
+    "fall3": 0.0,
+    "last_ratio": 0.4,
+    "line": 2.5,
+    "line_delta_ratio": null,
+    "market_p": 0.43327556325823224,
+    "mean3_ratio": 1.7333333333333332,
+    "mean5_ratio": 1.3599999999999999,
+    "nprior": 10,
+    "rise3": 0.0,
+    "share": null,
+    "share_change": null,
+    "snap_change": null,
+    "surprise": null,
+    "usage_delta": -6.467628097477236,
+    "usage_last": 5.0
+   },
+   "gid": "2026_13_CIN_CLE",
+   "ko": "2026-12-06T18:00:00Z",
+   "mid": "rec",
+   "observed_at": "2026-12-06T16:52:46Z",
+   "pid": "00-0041037",
+   "quote": {
+    "book": "DraftKings",
+    "cap": "2026-12-06T16:52:35Z",
+    "line": 2.5,
+    "op": 118.0,
+    "up": -150.0
+   },
+   "wk": 13
+  },
+  "2026_13_CIN_CLE|00-0041037|rec_yds": {
+   "decisions": {},
+   "feature_snapshot": {
+    "away": 0.0,
+    "fall3": 0.0,
+    "last_ratio": 0.5614035087719298,
+    "line": 28.5,
+    "line_delta_ratio": null,
+    "market_p": 0.5,
+    "mean3_ratio": 1.7660818713450293,
+    "mean5_ratio": 1.3543859649122807,
+    "nprior": 10,
+    "rise3": 0.0,
+    "share": null,
+    "share_change": null,
+    "snap_change": null,
+    "surprise": null,
+    "usage_delta": -6.467628097477236,
+    "usage_last": 5.0
+   },
+   "gid": "2026_13_CIN_CLE",
+   "ko": "2026-12-06T18:00:00Z",
+   "mid": "rec_yds",
+   "observed_at": "2026-12-06T16:52:46Z",
+   "pid": "00-0041037",
+   "quote": {
+    "book": "DraftKings",
+    "cap": "2026-12-06T16:52:35Z",
+    "line": 28.5,
+    "op": -112.0,
+    "up": -112.0
+   },
+   "wk": 13
+  },
   "2026_13_CIN_CLE|00-0041116|rec": {
    "decisions": {},
    "feature_snapshot": {
@@ -97942,6 +98010,74 @@
     "line": 14.5,
     "op": -111.0,
     "up": -113.0
+   },
+   "wk": 13
+  },
+  "2026_13_DET_ATL|00-0039917|pass_yds": {
+   "decisions": {},
+   "feature_snapshot": {
+    "away": 0.0,
+    "fall3": 0.0,
+    "last_ratio": 0.7829977628635347,
+    "line": 223.5,
+    "line_delta_ratio": 0.1732283464566929,
+    "market_p": 0.5021058838394474,
+    "mean3_ratio": 0.9291573452647278,
+    "mean5_ratio": 0.8599552572706934,
+    "nprior": 9,
+    "rise3": 0.0,
+    "share": 1.0,
+    "share_change": 0.0,
+    "snap_change": 0.0,
+    "surprise": -0.08376963350785338,
+    "usage_delta": 0.7142857142857082,
+    "usage_last": 100.0
+   },
+   "gid": "2026_13_DET_ATL",
+   "ko": "2026-12-06T18:00:00Z",
+   "mid": "pass_yds",
+   "observed_at": "2026-12-06T16:52:46Z",
+   "pid": "00-0039917",
+   "quote": {
+    "book": "DraftKings",
+    "cap": "2026-12-06T16:52:35Z",
+    "line": 223.5,
+    "op": -113.0,
+    "up": -111.0
+   },
+   "wk": 13
+  },
+  "2026_13_DET_ATL|00-0039917|rush_yds": {
+   "decisions": {},
+   "feature_snapshot": {
+    "away": 0.0,
+    "fall3": 1.0,
+    "last_ratio": 1.619047619047619,
+    "line": 10.5,
+    "line_delta_ratio": 0.4,
+    "market_p": 0.5,
+    "mean3_ratio": 3.0476190476190474,
+    "mean5_ratio": 2.019047619047619,
+    "nprior": 9,
+    "rise3": 0.0,
+    "share": 0.16666666666666666,
+    "share_change": -0.01675485008818342,
+    "snap_change": 0.0,
+    "surprise": -0.43333333333333335,
+    "usage_delta": 0.7142857142857082,
+    "usage_last": 100.0
+   },
+   "gid": "2026_13_DET_ATL",
+   "ko": "2026-12-06T18:00:00Z",
+   "mid": "rush_yds",
+   "observed_at": "2026-12-06T16:52:46Z",
+   "pid": "00-0039917",
+   "quote": {
+    "book": "DraftKings",
+    "cap": "2026-12-06T16:52:35Z",
+    "line": 10.5,
+    "op": -112.0,
+    "up": -112.0
    },
    "wk": 13
   },
