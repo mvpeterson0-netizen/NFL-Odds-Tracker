@@ -30,3 +30,6 @@
 
 .lk-ruleD { margin-top: 10px; } .lk-ruleD summary { cursor: pointer; } .lk-rule { display: inline-flex; align-items: center; gap: 6px; margin: 6px 12px 0 0; }
 .lk-lab .lk-in { flex: none; width: 100%; }
+
+.lk-sg { display: flex; gap: 6px; align-items: stretch; flex: 1 1 150px; min-width: 0; } .lk-sg .lk-in { flex: 1 1 auto; min-width: 0; width: auto; } .lk-flip { padding: 0 12px; flex: none; font-weight: 600; }
+.lk-lab .lk-sg .lk-in { flex: 1 1 auto; width: auto; }
