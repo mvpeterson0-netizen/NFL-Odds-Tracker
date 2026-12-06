@@ -510,6 +510,8 @@ function chartSVG(rows, mid, o = {}) {
     if (p.r.played === false) g += `<text x="${x}" y="${ys(min) - 6}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">DNP</text>`;
   });
   g += placeLabels(labels, pts, { xs, ys, W, H, B, fs });
+  // Player pages pass o.pace = { pid, gid }: the latest finished game's point gets the "replay this game" marker (site/pace.js)
+  if (o.pace && window.STIX_PACE) pts.forEach((p, i) => { if (p.act != null && p.r.gid === o.pace.gid) g += window.STIX_PACE.chartMark(xs(i), ys(p.act), o.pace.pid, mid, o.pace.gid); });
   return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
 }
 
@@ -617,6 +619,7 @@ function viewPlayer(pid) {
   const ms = marketsFor(p.pos);
   const mid = S.market[pid] && ms.some((m) => m.id === S.market[pid]) ? S.market[pid] : ms[0].id;
   const curSlot = [...D.slots].filter((s) => s.pid === pid).sort((a, b) => b.wk - a.wk)[0];
+  const pg = window.STIX_PACE ? window.STIX_PACE.gid(pid, rows, mid) : ""; // game id of his latest finished game when a replay exists for this market
   let h = `<p class="small"><a href="#/board">← Board</a></p>
     <div class="ph">${headshot(pid, 92)}<h2>${esc(p.name)}</h2>${window.STIX_NEWS ? window.STIX_NEWS.icon(pid) : ""}<span class="chip">${esc(p.team)} · ${esc(p.pos)}</span><button class="sharebtn" data-share="${esc(pid)}" title="Share as image" aria-label="Share as image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     ${curSlot ? `<span class="muted">Week ${curSlot.wk}: <b>${curSlot.slot}</b> — ${esc(curSlot.basis)}</span>` : ""}</div>
@@ -626,7 +629,7 @@ function viewPlayer(pid) {
     <span style="flex:1"></span><button id="an-toggle" class="${S.showAn ? "on" : ""}">${S.showAn ? "Hide analysis" : "Show analysis"}</button></div>
     ${betBox(pid, mid)}
     ${pickBoxSafe(pid, mid)}
-    <div class="panel"><div class="chart">${chartSVG(rows, mid, { edgeAbove: true })}</div>
+    <div class="panel">${pg ? `<div class="pace-bar">${window.STIX_PACE.btn(pid, mid, pg)}</div>` : ""}<div class="chart">${chartSVG(rows, mid, { edgeAbove: true, pace: pg ? { pid, gid: pg } : null })}</div>
     <div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line (green = over hit, red = under)</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Latest snapshot (Mon / Thu / Sun AM, or a later line check), until the pre-game line arrives</span></div></div>
     <div class="panel scroll"><table class="ptable"><thead><tr><th>Wk</th><th>Opponent</th><th title="Opponent defense rank in this stat vs. this position, using only games before this one. 1 = fewest allowed (toughest).">Opp D rank</th><th title="Label · temperature (°F) · wind · precipitation. Hover for details.">Weather</th><th>Slot</th><th class="num" title="Pre-game line captured ~3 h before kickoff (graded). Before that, the latest snapshot is shown with a yellow Mon / Thu / Sun AM / Check chip (not graded).">Line</th>
     <th class="num" title="Over / Under odds">Odds</th><th title="Book · which pull (hover for the exact time and line movement)">Book</th><th class="num">Actual</th><th>Result</th>
@@ -634,7 +637,7 @@ function viewPlayer(pid) {
   for (const r of rows) {
     const m = r.m[mid];
     const nt = notes(r, m, null);
-    h += `<tr><td>${r.wk}</td><td title="${esc(fmtTime(r.ko))}">${window.STIX_RESEARCH ? window.STIX_RESEARCH.oppLink(r.gid, r.team, p.pos, pid, `${r.ha === "home" ? "vs." : "@"} ${esc(r.opp)}`) : `${r.ha === "home" ? "vs." : "@"} ${esc(r.opp)}`} ${window.STIX_RESEARCH ? window.STIX_RESEARCH.badge(r.gid, r.team, p.pos, pid) : ""}</td>
+    h += `<tr${pg && r.gid === pg ? ` class="pace-row" ${window.STIX_PACE.rowTag(pid, mid, pg)}` : ""}><td>${r.wk}</td><td title="${esc(fmtTime(r.ko))}">${window.STIX_RESEARCH ? window.STIX_RESEARCH.oppLink(r.gid, r.team, p.pos, pid, `${r.ha === "home" ? "vs." : "@"} ${esc(r.opp)}`) : `${r.ha === "home" ? "vs." : "@"} ${esc(r.opp)}`} ${window.STIX_RESEARCH ? window.STIX_RESEARCH.badge(r.gid, r.team, p.pos, pid) : ""}</td>
       <td class="small">${drankCell(m, p.pos, mkt[mid], r.opp)}</td>
       <td class="small">${wxCompact(r.gid)}</td>
       <td>${r.slot ? esc(r.slot) : '<span class="na">N/A</span>'}</td>
@@ -642,7 +645,7 @@ function viewPlayer(pid) {
       <td class="small">${bookCompact(m)}</td>
       <td class="num">${actualCompact(r, m)}</td><td>${resultCell(m)}</td>
       <td class="num small">${snapUse(r, p.pos, mid)}</td>
-      <td>${nt ? `<button class="info" data-note title="Show notes" aria-label="Show notes">ⓘ</button>` : ""}</td></tr>`;
+      <td>${pg && r.gid === pg ? window.STIX_PACE.rowBtn(pid, mid, pg) : ""}${nt ? `<button class="info" data-note title="Show notes" aria-label="Show notes">ⓘ</button>` : ""}</td></tr>`;
     if (nt) h += `<tr class="noterow" hidden><td></td><td colspan="11" class="note">${nt}</td></tr>`;
   }
   h += `</tbody></table></div>`;

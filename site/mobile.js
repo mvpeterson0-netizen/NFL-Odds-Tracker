@@ -136,15 +136,17 @@
   }
 
   // Game log panel (phone player page; also the review queue card, review.js). max = newest rows to show.
-  function gameLog(pid, mid, rows, max = Infinity) {
+  function gameLog(pid, mid, rows, max = Infinity, withPace = false) {
     const p = playerById[pid];
     const showT = TGT_POS.includes(p.pos) && TGT_MARKETS.includes(mid); // targets only for Receptions / Rec yds
     let h = `<div class="panel"><h3>Game log</h3><div class="mlog"><div class="mlog-r mhead ${showT ? "t" : ""}"><span>Wk</span><span>Opp</span><span>Line</span><span>Act</span>${showT ? "<span>Tgt</span>" : ""}<span>Snap</span></div>`;
+    const pg = withPace && window.STIX_PACE ? window.STIX_PACE.gid(pid, rows, mid) : ""; // latest finished game's replay (player page only)
     for (const r of [...rows].reverse().slice(0, max)) {
       const mm = r.m[mid] || {};
       const w = D.games[r.gid] && D.games[r.gid].wx ? wxSummary(D.games[r.gid].wx) : null;
       const em = D.games[r.gid] && D.games[r.gid].wx && D.games[r.gid].wx.roof === "dome" ? "🏟️" : w ? (w.label.match(/\p{Extended_Pictographic}/u) || [""])[0] : "";
-      h += `<div class="mlog-r ${showT ? "t" : ""}"><span>${r.wk}</span><span>${window.STIX_RESEARCH ? window.STIX_RESEARCH.oppLink(r.gid, r.team, p.pos, pid, `${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)}`) : `${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)}`} ${oppHtml(mm)} ${em}${window.STIX_RESEARCH ? window.STIX_RESEARCH.badge(r.gid, r.team, p.pos, pid) : ""}${STARTER_SLOTS.includes(r.slot) ? "" : ` <span class="muted small">${esc(r.slot || "not slotted")}</span>`}</span>
+      const pr = pg && r.gid === pg;
+      h += `<div class="mlog-r ${showT ? "t" : ""}${pr ? " pace-row" : ""}"${pr ? ` ${window.STIX_PACE.rowTag(pid, mid, pg)}` : ""}><span>${r.wk}</span><span>${window.STIX_RESEARCH ? window.STIX_RESEARCH.oppLink(r.gid, r.team, p.pos, pid, `${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)}`) : `${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)}`} ${oppHtml(mm)} ${em}${window.STIX_RESEARCH ? window.STIX_RESEARCH.badge(r.gid, r.team, p.pos, pid) : ""}${STARTER_SLOTS.includes(r.slot) ? "" : ` <span class="muted small">${esc(r.slot || "not slotted")}</span>`}</span>
         <span>${lineHtml(mm, true)}</span><span>${actualCell(r, mm)}</span>${showT ? `<span>${r.tgt == null ? "" : num(r.tgt, 0) + `<span class="tsh">${pctS(r.tshare)}</span>`}</span>` : ""}<span>${snapCell(r)}</span></div>`;
     }
     return h + `</div></div>`;
@@ -162,6 +164,7 @@
     // a week the viewer picked on the Board takes priority.
     const cur = (S.wkUser && rows.find((r) => r.wk === S.wk)) || rows.find((r) => !r.final) || rows[rows.length - 1];
     const m = cur ? cur.m[mid] : null;
+    const pg = window.STIX_PACE ? window.STIX_PACE.gid(pid, rows, mid) : ""; // latest finished game's replay for this market, or ""
     const f = cur ? form(pid, mid, p.pos, cur.wk) : { n: 0, avg: null, trend: null };
     let h = `<div class="mplayer">
       <div class="mp-top"><a href="#/board" class="mback" id="m-back">‹ Board</a><button class="sharebtn" data-share="${esc(pid)}" title="Share as image" aria-label="Share as image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>
@@ -175,7 +178,7 @@
       <div class="mtabs">${ms.map((x) => `<button data-mid="${x.id}" class="${x.id === mid ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>
       ${typeof betBox === "function" ? betBox(pid, mid) : ""}
       ${typeof pickBoxSafe === "function" ? pickBoxSafe(pid, mid) : ""}
-      <div class="panel"><h3>${esc(mk.label)} by week</h3><div class="chart">${chartSVG(rows, mid, { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true })}</div>
+      <div class="panel"><h3>${esc(mk.label)} by week${pg ? window.STIX_PACE.btn(pid, mid, pg) : ""}</h3><div class="chart">${chartSVG(rows, mid, { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true, pace: pg ? { pid, gid: pg } : null })}</div>
         <div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Snapshot</span></div></div>`;
     // Line movement for this week's game
     if (m && (m.snaps || m.lstat === "ok")) {
@@ -201,7 +204,7 @@
       h += `</div></div>`;
     }
     // Game log
-    h += gameLog(pid, mid, rows);
+    h += gameLog(pid, mid, rows, Infinity, true);
     // Context: weather only
     h += `<div class="panel"><h3>Matchup &amp; context</h3><div class="body mlist">
       ${cur ? `<div>Weather: ${wxCell(cur.gid)}</div>` : ""}
