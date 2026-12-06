@@ -437,7 +437,7 @@
       const exp = cur + (1 - fr) * rate, sd = Math.max(0.45 * line * Math.sqrt(1 - fr), 1);
       const pu = cdf((line - exp) / sd);
       pr = over ? 1 - pu : pu;
-      status = pr >= 0.5 || noStats ? "ok" : "risk";
+      status = pr >= 0.5 || (noStats && fr < 0.1) ? "ok" : "risk"; // no stats yet is On track only in the first ~6 min; after that the normal estimate decides
     }
     let units = null;
     if (status === "push") units = 0;
