@@ -201,11 +201,13 @@
           outcome = act > line ? "over" : act < line ? "under" : "push";
         } else outcome = "nomatch";
       }
+      let dnp = false;
+      if (outcome === "nomatch" && Number(main.line) > 0 && !C.rulings[ruleKey(g.game_id, norm(main.player_name), main.market)]) { outcome = "under"; dnp = true; } // did not play counts as 0: Under wins, Over loses (Michael 2026-12-06)
       let ruled = false;
       if (outcome === "nomatch") { const ru = C.rulings[ruleKey(g.game_id, norm(main.player_name), main.market)]; if (ru === "over" || ru === "under") { outcome = ru; ruled = true; } } // admin ruling: only where the box score has no result
       const side = res ? sideOf(g, res.team_name) : null;
       rows.push({ g, wk, mk, name: main.player_name, key: norm(main.player_name), team: res ? res.team_name : "", side, pos: res ? res.pos : "",
-        main, books, kind, act, outcome, ruled });
+        main, books, kind, act, outcome, ruled, dnp });
     }
     rows.sort((a, b) => a.g.kickoff.localeCompare(b.g.kickoff) || a.g.game_id.localeCompare(b.g.game_id) || (a.side || "").localeCompare(b.side || "") || a.name.localeCompare(b.name) || MK.indexOf(a.mk) - MK.indexOf(b.mk)); // same player, same game: Passing, Rushing, Receiving
     return rows;
@@ -241,7 +243,7 @@
 
   // ---------- shared bits ----------
   const resCell = (r) => (r.outcome === "nomatch" ? `<span class="muted small" title="No player with this name in the box score (did not play, or the name is written differently)">no match</span>`
-    : r.outcome ? `<span class="res ${r.outcome}">${r.outcome}</span>${r.ruled ? ` <span class="muted small" title="Ruled by an admin: the box score had no result">ruled</span>` : ""}` : "");
+    : r.outcome ? `<span class="res ${r.outcome}">${r.outcome}</span>${r.ruled ? ` <span class="muted small" title="Ruled by an admin: the box score had no result">ruled</span>` : ""}${r.dnp ? ` <span class="muted small" title="Not in the box score: counted as 0, so the Under wins">dnp</span>` : ""}` : "");
   const pLink = (r) => `<a class="pname" href="#/cfb/player-${esc(r.key.replace(/ /g, "_"))}"><b>${esc(r.name)}</b></a>`;
   const mkTabs = (cur, attr, withAll) => `<span class="mtabs">${withAll ? `<button class="gchip ${cur === "" ? "on" : ""}" ${attr}=""><b>All</b></button>` : ""}${MK.map((m) => `<button class="gchip ${cur === m.id ? "on" : ""}" ${attr}="${m.id}"><b>${m.short}</b></button>`).join("")}</span>`;
   const foot = `<p class="muted small">Power 4 games (ACC, Big Ten, Big 12, SEC, Notre Dame). Lines: The Odds API, graded on the line captured about 1 hour before kickoff (DraftKings first, then FanDuel; every book is on the player's card). Results: ESPN box scores; a player in the box score with no entry for a stat counts as 0. Research tool only.</p>`;

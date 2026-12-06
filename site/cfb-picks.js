@@ -269,6 +269,8 @@
 
   // ---------- grading ----------
   // Admin ruling (supabase/021): applies to the prop, so a Hit for an Under is a Miss for an Over. Used only when the box score gives no result.
+  // Michael 2026-12-06: a player who did not play counts as 0, so an Under wins and an Over loses (instead of void). An admin ruling still wins.
+  const dflt = (p, base) => (p.line > 0 ? { st: p.side === "u" ? "hit" : "miss", act: null, dflt: true, why: base.why } : base);
   function ruled(p, base) {
     const ru = CFB() && CFB().rulings ? CFB().rulings.get(p.gid, norm(p.name), p.mk) : null;
     if (!ru) return base;
@@ -282,7 +284,7 @@
       const rs = P.results[p.gid];
       if (!rs || !rs.n) return ruled(p, { st: "locked", why: "waiting for stats" });
       const x = (p.aid && rs.byId[p.aid]) || rs.byName[norm(p.name)];
-      if (!x && !playedInPlays(p, P.live.box[p.gid])) return ruled(p, { st: "void", why: "did not play" }); // not in the box score and never named in a play (an admin ruling can still decide it)
+      if (!x && !playedInPlays(p, P.live.box[p.gid])) return ruled(p, dflt(p, { st: "void", why: "did not play" })); // not in the box score and never named in a play (an admin ruling can still decide it)
       const v = x ? x[MK[p.mk].stat] : null, act = v == null ? 0 : Number(v); // in the box score with no entry for this stat = 0; named in a play with no stat = 0
       if (act === p.line) return { st: "push", act };
       return { st: (p.side === "o") === act > p.line ? "hit" : "miss", act };
@@ -413,9 +415,9 @@
     const p = x.p, gr = x.g, ev = P.live.ev[p.gid], ls = liveStat(p), f = frac(ev), over = p.side === "o", line = p.line;
     const base = { gr, p, ev, clock: clockTxt(ev), cur: null, status: "wait", chip: "No stats yet", room: "", units: null, unitsTxt: "", locked: false, pct: 0, pace: null };
     if (gr && ["hit", "miss", "push", "void"].includes(gr.st)) { // the official grade (final box score saved by the pipeline) wins once it exists
-      const win_ = gr.st === "hit", st = gr.st === "miss" ? "dead" : gr.st === "hit" ? "hit" : gr.st, cur = gr.act == null ? null : gr.act;
+      const win_ = gr.st === "hit", st = gr.st === "miss" ? "dead" : gr.st === "hit" ? "hit" : gr.st, cur = gr.act != null ? gr.act : gr.dflt ? 0 : null;
       const units = st === "push" || st === "void" ? 0 : p.odds != null && isFinite(p.odds) && p.odds !== 0 ? (win_ ? payout(p.odds) : -1) : null;
-      const room = gr.ruled ? "Ruled by admin" : st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${num(cur - line)}` : `Short by ${num(line - cur)}`) : (win_ ? `Under by ${num(line - cur)}` : `Over by ${num(cur - line)}`);
+      const room = gr.ruled ? "Ruled by admin" : gr.dflt ? "Did not play: counted as 0" : st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${num(cur - line)}` : `Short by ${num(line - cur)}`) : (win_ ? `Under by ${num(line - cur)}` : `Over by ${num(cur - line)}`);
       return { ...base, cur, status: st, chip: { hit: "Hit", dead: over ? "Miss" : "Dead", push: "Push", void: "Void" }[st], room, units, locked: true, clock: "Final",
         pct: cur == null ? 0 : Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, unitsTxt: units == null ? "no odds saved" : uTxt(units) + " locked" };
     }
@@ -487,7 +489,7 @@
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> · ${esc(mk.label)}
       <span class="muted small">${gm ? `Wk ${esc(gm.week)} ${esc(matchupOf(gm))} · ${esc(fmtKo(gm.kickoff))}` : esc(p.gid)}</span>
-      <div class="small"><b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
+      <div class="small"><b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.dflt ? ` · <span class="muted">did not play, counted as 0</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
   }
   function view() {
     if (!ready()) return `<p class="muted pad">Sign in to see your college picks.</p>`;
@@ -518,7 +520,7 @@
     if (P.admin !== true || !g || !gm || gm.status !== "final") return "";
     const d = `data-cpkrule-gid="${esc(p.gid)}" data-cpkrule-name="${esc(p.name)}" data-cpkrule-mk="${esc(p.mk)}" data-cpkrule-side="${esc(p.side)}"`;
     if (g.ruled) return `<div class="small pk-rule"><button class="gchip" data-cpkrule="clear" ${d}>Clear ruling</button></div>`;
-    if (g.st === "void" || (g.st === "locked" && g.why === "waiting for stats")) return `<div class="small pk-rule"><span class="muted">Admin:</span> <button class="gchip" data-cpkrule="hit" ${d}>Rule Hit</button> <button class="gchip" data-cpkrule="miss" ${d}>Rule Miss</button></div>`;
+    if (g.st === "void" || g.dflt || (g.st === "locked" && g.why === "waiting for stats")) return `<div class="small pk-rule"><span class="muted">Admin:</span> <button class="gchip" data-cpkrule="hit" ${d}>Rule Hit</button> <button class="gchip" data-cpkrule="miss" ${d}>Rule Miss</button></div>`;
     return "";
   }
   async function ruleClick(b) {
