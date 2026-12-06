@@ -51,10 +51,9 @@
   }
   function rowTag(pid, mid, g) { return `${attrs(pid, mid, g)} title="Tap to replay this game"`; }
   function rowBtn(pid, mid, g) { return `<button type="button" class="pace-play" ${attrs(pid, mid, g)} title="Replay this game" aria-label="Replay this game">▶</button>`; }
-  function chartMark(x, y, pid, mid, g) {
+  function chartMark(x, y, pid, mid, g) { // just a dashed ring around the latest game's dot (the Replay button and the table row say what it does)
     return `<g class="pace-mk" ${attrs(pid, mid, g)} role="button" aria-label="Replay this game"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/>` +
-      `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 2"/>` +
-      `<g transform="translate(${x + 17},${y + 1})"><circle r="8.5" fill="var(--accent)"/><path d="M-2.6,-4.2L4.2,0L-2.6,4.2Z" fill="var(--panel)"/></g><title>Replay this game</title></g>`;
+      `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 2"/><title>Replay this game</title></g>`;
   }
   // Remove entry points for players with no animation (after pace.json loads).
   function sync() {
