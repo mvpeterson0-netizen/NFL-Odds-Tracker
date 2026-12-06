@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import cfb, espn, espn_box, history, history_2025, nflverse, notify, odds, rec_detail, script, spread_lock, supa, weather
+from . import cfb, espn, espn_box, history, history_2025, nflverse, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -87,6 +87,11 @@ def main() -> int:
         except Exception as ex:
             rec_changed = False
             log.append(f"rec detail: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+
+        try:  # optional source: pace of each player's latest finished game for the tap-to-animate view (site/data/pace.json)
+            pace.refresh(log)
+        except Exception as ex:
+            log.append(f"pace: skipped ({type(ex).__name__}: {str(ex)[:80]})")
 
         changed = nflverse.changed_datasets()
         if changed:
