@@ -297,7 +297,7 @@ add("TR-UP3", "FRZ", "U", trok, "WR/TE/RB rec or rec yds Under when targets per 
 add("TR-UP3-R", "FRZ", "U", trok & ~nan(f["tr_baseline"]) & (f["tr_baseline"] > 0) & (L / f["tr_baseline"] - 1 >= 0.1), "TR-UP3 and this week's line 10%+ above the average of his lines in his earlier games", FRZ_O)
 cu = isin(POS, ("WR", "TE")) & eq(MID, "rec") & ~nan(f["lpl"]) & (L > f["lpl"])
 add("Catch Up", "FRZ", "U", cu, "WR/TE receptions Under when the line is above his line at his previous game played (Catch Up tile)", FRZ_O)
-add("RP1", "FRZ", "U", WRTERB & eq(MID, "rec") & (UP <= -130) & (UP >= -149), "WR/TE/RB receptions Under when the Under price is -130 to -149", FRZ_O)
+add("RP1", "FRZ", "U", isin(POS, ("WR", "TE")) & eq(MID, "rec") & (UP <= -130) & (UP >= -149), "WR/TE receptions Under when the Under price is -130 to -149", FRZ_O)
 nq = isin(POS, ("WR", "TE")) & isin(MID, ("rec_yds", "rec")) & ~nan(f["nqb_prev"])
 add("NQB-2", "FRZ", "U", nq & (f["nqb_cur"] < 2) & (f["nqb_prev"] < 4), "WR/TE rec yds and receptions Under when this game's QB has at most 1 earlier start this season and 3 or fewer last season", FRZ_O)
 add("NQB-1", "FRZ", "U", nq & (f["nqb_cur"] < 1) & (f["nqb_prev"] < 1), "WR/TE rec yds and receptions Under when this game's QB has no earlier start this season and none last season", FRZ_O)

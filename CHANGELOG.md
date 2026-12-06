@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-05 · PR: Price 130-149 WR/TE · NFL side, signal scoring (site only, pipeline and stored data untouched): RP1 now counts WR and TE receptions Unders only; running backs removed (Michael). Freeze date and first forward week unchanged. App text and study figures (459-260, +9.7%), ledger.json and its fallback snapshot, Signal tests data (RP1 row only) and research/three_season/rules.py updated.
 - 2026-12-05 · PR: final-hour weather · NFL side, pipeline: a game's forecast is re-pulled on every run in the hour before kickoff, as well as when it is 3+ hours old. The ~20-minute pre-kickoff reading, signal rules and file formats are unchanged.
 - 2026-12-05 · PR: calm motion · Both sides, UI only: tap glow, tab highlight, traveling lens, More+ drip, switches and button release ease more slowly with no bounce; the press itself stays immediate. Pick-saved burst and page loading unchanged.
 - 2026-12-05 · PR: glass motion · Tap glow, traveling tab lens, More+ menu that drips open and sucks closed, burst when a pick is saved; both sides, visual only (site/motion.js, site/motion.css; picks.js sends a signal after a save).
