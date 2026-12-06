@@ -34,8 +34,14 @@
   const now = () => Date.now();
   const started = (ko) => !ko || new Date(ko).getTime() <= now();
   // Picks tab "Today" filter: only picks whose game kicks off today (device time). Not remembered between visits.
-  const TD = { on: false };
-  const isToday = (ko) => { if (!ko) return false; const d = new Date(ko), n = new Date(); return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate(); };
+  // Sundays (Michael 2026-12-06): the Today button becomes one button per kickoff window (same windows as the Signals tab, Central kickoff hour):
+  // before 11:00 = 8:30a (early international game), 11:00-13:59 = 12p, 14:00-17:59 = 3p, 18:00 on = SNF. Windows with no picks today are not shown.
+  const TD = { on: false, slot: null };
+  const SLOTS = [["am", "8:30a"], ["12p", "12p"], ["3p", "3p"], ["snf", "SNF"]];
+  const isSun = () => new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", weekday: "short" }) === "Sun";
+  const slotOf = (ko) => { const h = +new Date(ko).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "2-digit", hour12: false }) % 24; return h < 11 ? "am" : h < 14 ? "12p" : h < 18 ? "3p" : "snf"; };
+  const isDay = (ko) => { if (!ko) return false; const d = new Date(ko), n = new Date(); return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate(); };
+  const isToday = (ko) => isDay(ko) && (!(TD.on && TD.slot && isSun()) || slotOf(ko) === TD.slot);
   const live = () => (mode() === "acct" ? AC.picks : ST.picks.filter((p) => !p.deleted));
   const sideWord = (s) => (s === "o" ? "Over" : "Under");
   const lineNum = (v) => (v == null ? "" : Number.isInteger(v) ? String(v) : v.toFixed(1));
@@ -473,7 +479,9 @@
   }
   function picksView(list, statusTxt, lockNote) {
     const full = list.map((p) => ({ p, g: grade(p) })).sort((a, b) => (a.p.ko || "").localeCompare(b.p.ko || "") || a.p.name.localeCompare(b.p.name));
-    const nToday = full.filter((x) => isToday(x.p.ko)).length;
+    const sunMode = isSun(), dayRows = full.filter((x) => isDay(x.p.ko)), nToday = dayRows.length;
+    const slotBtns = sunMode ? SLOTS.map(([k, l]) => [k, l, dayRows.filter((x) => slotOf(x.p.ko) === k).length]).filter((x) => x[2] > 0) : [];
+    if (sunMode && TD.on && !TD.slot) TD.on = false; // a leftover plain Today from a non-Sunday visit
     const all = TD.on ? full.filter((x) => isToday(x.p.ko)) : full;
     const open = all.filter((x) => x.g.st === "open");
     const inLive = window.STIX_LIVE ? window.STIX_LIVE.pickIds() : new Set(); // in-progress picks are shown in the Live panel instead
@@ -484,9 +492,9 @@
     let R = rec(graded);
     // Today: the cards count today's decided picks, including ones still held out of Graded (same as the Live panel's Settled line)
     if (TD.on && mode() === "acct" && window.STIX_LIVE && window.STIX_LIVE.settled) { try { R = window.STIX_LIVE.settled(); } catch (e) { console.error("today totals failed", e); } }
-    let h = `<div class="pk-filter" role="group" aria-label="Filter picks"><button type="button" class="pk-fbtn${TD.on ? "" : " on"}" data-pkf="all" aria-pressed="${!TD.on}">All</button><button type="button" class="pk-fbtn${TD.on ? " on" : ""}" data-pkf="today" aria-pressed="${TD.on}">Today (${nToday})</button></div>`;
+    let h = `<div class="pk-filter" role="group" aria-label="Filter picks"><button type="button" class="pk-fbtn${TD.on ? "" : " on"}" data-pkf="all" aria-pressed="${!TD.on}">All</button>${sunMode ? slotBtns.map(([k, l, n]) => `<button type="button" class="pk-fbtn${TD.on && TD.slot === k ? " on" : ""}" data-pkf="${k}" aria-pressed="${TD.on && TD.slot === k}">${l} (${n})</button>`).join("") : `<button type="button" class="pk-fbtn${TD.on ? " on" : ""}" data-pkf="today" aria-pressed="${TD.on}">Today (${nToday})</button>`}</div>`;
     // Locked-in arbs (arbs.js) add their units to Profit / loss; record and hit rate stay picks only.
-    let AR = null; if (mode() === "acct" && window.STIX_ARBS) { try { AR = window.STIX_ARBS.summary(TD.on); } catch (e) { console.error("arb totals failed", e); } }
+    let AR = null; if (mode() === "acct" && window.STIX_ARBS) { try { AR = window.STIX_ARBS.summary(TD.on, TD.on ? isToday : null); } catch (e) { console.error("arb totals failed", e); } }
     const arbIn = !!(AR && AR.counted);
     const plU = (R.bets ? R.pl : 0) + (arbIn ? AR.units : 0), any = !!R.bets || arbIn;
     const plSub = arbIn ? `${money((R.bets ? R.pl : 0) + AR.dollars / unit())} · includes ${units(AR.units)} from arbs` : R.bets ? `${money(R.pl)} at $${unit().toFixed(2)}/unit` : "";
@@ -588,7 +596,7 @@
     const fs = document.getElementById("fd-save");
     if (fs) fs.addEventListener("change", () => { try { localStorage.setItem("stix_fd_save", fs.checked ? "1" : "0"); } catch (e) { /* not remembered */ } });
     document.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => removePick(b.dataset.del)));
-    document.querySelectorAll("[data-pkf]").forEach((b) => b.addEventListener("click", () => { const on = b.dataset.pkf === "today"; if (on !== TD.on) { TD.on = on; rerender(); } }));
+    document.querySelectorAll("[data-pkf]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.pkf, on = k !== "all", slot = k === "today" || k === "all" ? null : k; if (on !== TD.on || slot !== TD.slot) { TD.on = on; TD.slot = slot; rerender(); } }));
     const rt = document.getElementById("pk-retry"); if (rt) rt.addEventListener("click", sync);
     const sh = document.getElementById("pk-share");
     if (sh) sh.addEventListener("click", () => {
