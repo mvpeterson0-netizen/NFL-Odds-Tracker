@@ -33,5 +33,18 @@
   const scrolled = () => document.body.classList.toggle("gl-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", scrolled, { passive: true });
   scrolled();
+  // Phone tab bar: keep it out of the sticky header. A fixed bar nested inside a sticky, blurred header
+  // can drift up the screen while scrolling on iPhone, so on phones (NFL side) it lives directly under <body>.
+  const hdr = document.querySelector("header.top"), tabs = document.getElementById("tabs"), menu = document.getElementById("more-menu");
+  const cfbNav = document.getElementById("tabs-cfb"), phone = window.matchMedia("(max-width: 760px)");
+  function place() {
+    if (!hdr || !tabs || !menu || !cfbNav) return;
+    const b = document.body, out = phone.matches && !b.classList.contains("cfb-on") && !b.classList.contains("duo-on");
+    if (out && tabs.parentNode !== b) { b.appendChild(tabs); b.appendChild(menu); }
+    else if (!out && tabs.parentNode !== hdr) { hdr.insertBefore(tabs, cfbNav); hdr.insertBefore(menu, cfbNav); }
+  }
+  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  (phone.addEventListener ? phone.addEventListener("change", place) : phone.addListener(place));
+  place();
   window.dispatchEvent(new Event("resize"));
 })();
