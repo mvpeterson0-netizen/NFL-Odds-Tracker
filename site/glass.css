@@ -39,6 +39,10 @@ body:not(.cfb-on) .mp-h img { background: color-mix(in srgb, var(--glow) 30%, tr
   body:not(.cfb-on):not(.duo-on) .foot { padding-bottom: calc(var(--tab-b) + 90px); }
   body:not(.cfb-on):not(.duo-on) #more-menu { top: auto !important; bottom: calc(var(--tab-b) + 70px); right: 12px !important; left: auto !important; max-height: 70vh; overflow-y: auto; }
   body:not(.cfb-on):not(.duo-on) .ig-bar { bottom: calc(var(--tab-b) + 72px); }
+  /* --kb-stuck (glass.js): how far iPhone left the screen height short after the keyboard closed; 0 normally */
+  body:not(.cfb-on):not(.duo-on) #tabs { bottom: calc(var(--tab-b) - var(--kb-stuck, 0px)); }
+  body:not(.cfb-on):not(.duo-on) #more-menu { bottom: calc(var(--tab-b) + 70px - var(--kb-stuck, 0px)); }
+  body:not(.cfb-on):not(.duo-on) .ig-bar { bottom: calc(var(--tab-b) + 72px - var(--kb-stuck, 0px)); }
   body:not(.cfb-on) .mgame-h { background: color-mix(in srgb, var(--bg) 96%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7);
     margin-left: -12px; margin-right: -12px; padding-left: 14px; padding-right: 14px; }
   body:has(.wl-pg) #tabs { display: none !important; }

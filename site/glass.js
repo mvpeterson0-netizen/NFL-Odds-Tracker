@@ -60,6 +60,31 @@
       const y = window.scrollY; window.scrollTo(0, y + 1); window.scrollTo(0, y);
     }, 250);
   });
+  // Stuck-height guard (2026-12-06): after the keyboard closes, iPhone (mostly the Home Screen app) can keep the screen height
+  // short, so anything fixed to the bottom, like the tab bar, sits one keyboard-height too high on EVERY page until a reload.
+  // We remember the tallest screen height seen while no field was focused (per screen width, so turning the phone resets it).
+  // If the height is now shorter by 120 px or more and no field is focused, the shortfall goes into --kb-stuck, and the bottom
+  // offsets in glass.css subtract it. Global: it follows the whole app, so every current and future page gets it.
+  let maxH = 0, maxW = 0;
+  function calib() {
+    if (!phone.matches) { document.documentElement.style.setProperty("--kb-stuck", "0px"); return; }
+    const w = window.innerWidth, h = window.innerHeight, typing = isField(document.activeElement);
+    if (w !== maxW) { maxW = w; maxH = 0; }
+    if (!typing && h > maxH) maxH = h;
+    const off = !typing && maxH - h >= 120 ? maxH - h : 0;
+    document.documentElement.style.setProperty("--kb-stuck", off + "px");
+    if (/[?&]dbg\b/.test(location.search)) dbg(off);
+  }
+  function dbg(off) {
+    let d = document.getElementById("kb-dbg");
+    if (!d) { d = document.createElement("div"); d.id = "kb-dbg"; d.style.cssText = "position:fixed;left:4px;top:" + "calc(env(safe-area-inset-top) + 2px)" + ";z-index:99;font:10px/1.2 monospace;color:#fff;background:rgba(0,0,0,.7);padding:2px 4px;pointer-events:none"; document.body.appendChild(d); }
+    const v = window.visualViewport, r = tabs && tabs.getBoundingClientRect();
+    d.textContent = "inner " + innerHeight + " vv " + (v ? Math.round(v.height) : "-") + " max " + maxH + " stuck " + off + " screen " + screen.height + " bar " + (r ? Math.round(r.bottom) : "-");
+  }
+  ["resize", "scroll", "focusin", "focusout", "pageshow"].forEach((ev) => window.addEventListener(ev, () => setTimeout(calib, ev === "focusout" ? 400 : 60), { passive: true }));
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(calib, 60));
+  new MutationObserver(() => setTimeout(calib, 60)).observe(document.getElementById("app") || document.body, { childList: true });
+  calib();
   place();
   window.dispatchEvent(new Event("resize"));
 })();
