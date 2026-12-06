@@ -177,11 +177,11 @@
         pct: cur == null ? 0 : Math.max(Math.min((cur / line) * 0.8, 1), 0) * 100, pace: null, tgt: tg, tgtShare: share, clock: "Final",
         unitsTxt: units == null ? "no odds saved" : uTxt(units) + " locked" };
     }
-    if (!bx) return base;
-    const id = bx.idx[`${x.team}|${normName(x.name)}`], pl = id ? bx.players[id] : null;
-    if (!pl) return base;
-    const cur = pl.s[stat] == null ? 0 : pl.s[stat];
-    if (stat === "receptions" || stat === "receiving_yards") {
+    // Game is live but this player has no stats yet (no box score, or not in it): treat him as having 0 so far, run the normal estimate, and show On track
+    const isLive = !!ev && ev.state === "in", id = bx ? bx.idx[`${x.team}|${normName(x.name)}`] : null, pl = id ? bx.players[id] : null, noStats = isLive && !pl;
+    if (!pl && !noStats) return base;
+    const cur = pl ? (pl.s[stat] == null ? 0 : pl.s[stat]) : 0;
+    if (pl && (stat === "receptions" || stat === "receiving_yards")) {
       const tg = pl.s.targets, tot = bx.tt[x.team];
       if (tg != null) { base.tgt = tg; base.tgtShare = tot ? Math.round((100 * tg) / tot) : null; }
     }
@@ -200,7 +200,7 @@
       const exp = cur + (1 - fr) * rate, sd = Math.max(0.45 * line * Math.sqrt(1 - fr), 1);
       const pu = cdf((line - exp) / sd);
       p = over ? 1 - pu : pu;
-      status = p >= 0.5 ? "ok" : "risk";
+      status = p >= 0.5 || noStats ? "ok" : "risk";
       zLean = (over ? exp - line : line - exp) / sd; // >0 = on track for this side, <0 = off track (in standard deviations of the rest-of-game spread)
     }
     const odds = x.odds;
