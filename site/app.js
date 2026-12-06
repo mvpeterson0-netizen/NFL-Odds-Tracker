@@ -1038,7 +1038,7 @@ function render() {
   document.body.classList.toggle("rv-on", tab === "review"); // review queue: site footer shrinks to one line (review.js)
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === (tab === "player" ? "board" : tab === "review" ? "picks" : tab)));
   // More+ menu (Results, Defense and the three Guide pages): the button is lit while one of those pages is open.
-  const moreTab = ({ leads: "leads", defense: "defense", team: "team", weather: "weather", ledger: "ledger", rules: "rules", guide: "guide", log: "guide", slots: "slots", account: "account" })[tab];
+  const moreTab = ({ leads: "leads", defense: "defense", team: "team", weather: "weather", ledger: "ledger", locks: "locks", rules: "rules", guide: "guide", log: "guide", slots: "slots", account: "account" })[tab];
   document.querySelectorAll("#more-menu a").forEach((a) => a.classList.toggle("on", a.dataset.tab === moreTab));
   const mb = document.getElementById("more-btn"); if (mb) mb.classList.toggle("on", !!moreTab);
   closeMore();
@@ -1077,6 +1077,10 @@ function render() {
     try { app.innerHTML = window.STIX_LEDGER ? window.STIX_LEDGER.view() : `<p class="pad">Signal ledger didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Signal ledger hit an error. Try refreshing.</p>`; }
   }
+  else if (tab === "locks") {
+    try { app.innerHTML = window.STIX_LOCKS ? window.STIX_LOCKS.view() : `<p class="pad">Mortal Locks didn't load. Try refreshing.</p>`; }
+    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Mortal Locks hit an error. Try refreshing.</p>`; }
+  }
   else if (tab === "arb") {
     try { app.innerHTML = window.STIX_BOOKS ? window.STIX_BOOKS.view(arg) : `<p class="pad">Arbitrage didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Arbitrage hit an error. Try refreshing.</p>`; }
@@ -1113,6 +1117,7 @@ function render() {
   if (window.STIX_PICKS) { try { window.STIX_PICKS.bind(tab, arg); } catch (e) { console.error(e); } }
   if (tab === "review" && window.STIX_REVIEW) { try { window.STIX_REVIEW.bind(tab); } catch (e) { console.error(e); } }
   if (tab === "admin" && window.STIX_ADMIN) { try { window.STIX_ADMIN.bind(); } catch (e) { console.error(e); } }
+  if (tab === "locks" && window.STIX_LOCKS) { try { window.STIX_LOCKS.bind(); } catch (e) { console.error(e); } }
   if (tab === "arb" && window.STIX_BOOKS) { try { window.STIX_BOOKS.bind(); } catch (e) { console.error(e); } }
 }
 function bind(tab, arg) {

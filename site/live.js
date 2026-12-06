@@ -17,6 +17,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const FEED = { ev: {}, box: {}, mapAt: 0, at: 0, err: "", busy: false };
   let timer = null;
+  let EXTRA = []; // extra plays to poll while the 🔒 Mortal Locks page is open (locks.js); ignored on every other page
 
   // ---------- ESPN fetch + parse ----------
   async function getJson(url) {
@@ -278,7 +279,7 @@
     if (FEED.busy || typeof D === "undefined" || !D) return;
     FEED.busy = true;
     try {
-      const ps = plays(true);
+      const ps = plays(true).concat((location.hash || "").startsWith("#/locks") ? EXTRA : []);
       if (!ps.length) return;
       const gids = [...new Set(ps.map((p) => p.gid))];
       if (gids.some((g) => !FEED.ev[g] || FEED.ev[g].state === "pre") && Date.now() - FEED.mapAt > MAP_MS) {
@@ -313,5 +314,7 @@
   }
   // Age text ticks every 5 s without refetching
   setInterval(() => { const a = document.getElementById("lv-age"); if (a && active() && FEED.at && !FEED.err) a.textContent = `updated ${Math.max(0, Math.round((Date.now() - FEED.at) / 1000))}s ago`; }, 5000);
-  window.STIX_LIVE = { panel, bind, pickIds, settled, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf } };
+  // locks.js hands over the legs it wants polled (plays shaped like plays(), or just { gid } for a spread / total leg) and refreshes now.
+  const watch = (list) => { EXTRA = Array.isArray(list) ? list : []; return tick(); };
+  window.STIX_LIVE = { panel, bind, pickIds, settled, watch, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf, clockTxt } };
 })();
