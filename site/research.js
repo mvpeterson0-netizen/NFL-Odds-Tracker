@@ -56,7 +56,7 @@
     // Combined tiles (Michael 2026-11-20): each toggle position is one of the original signals, scored exactly as before (same rule, list,
     // grading and audit numbers); the tile just shows whichever one is toggled. Info (i) opens that signal's own explanation.
     ...[
-      ["cm1", 6, "CM1", ["cm1te", "cm120"], ["TE", "All"], "QB line drop, receivers' lines don't follow", "Line Lag"],
+      ["cm1", 6, "CM1", ["cm1te", "cm120"], ["TE", "All"], "QB line drop, receivers' lines don't follow", "Line Lag", null, "ind"],
       ["gs", 2, "GS", ["sc2", "sc1"], ["RB", "WR/TE"], "Over after a lopsided game script", "Game Script", null, "ind"],
       ["sy", 29, "↓YPC", ["syc40", "syl45", "syypc"], ["N=40", "45+", "Spike"], "Short-yardage receiver after a big Over", "Low YPC"],
       ["fh", 32, "1H", ["fhr30", "fhnl"], ["+30%", "No Long"], "First-half Over, line raised", "1st Half", null, "ind"],
@@ -67,7 +67,7 @@
       // WX tile (Michael 2026-11-28): replaces WX1 on the page. Two toggles, each its own signal and record; a player in a game with both shows under both.
       ["wx", 36, "WX", ["wx18", "wxr3"], ["Wind 18+", "Rain 0.3+"], "Outdoor game with strong wind or heavy rain", "WX", null, "ind"],
       // Catch ↑+ (Michael 2026-12-01): Catch ↑ narrowed to downfield (aDOT) or high-share (WOPR) receivers. Each toggle is its own signal and record. Forward from Wk 13.
-      ["cup", 47, "Rec ↑+", ["cuadot", "cuwopr"], ["aDOT", "WOPR"], "Catches line raised for a downfield or high-share receiver", "Catch ↑+", null, "ind"],
+      ["cup", 47, "Rec ↑", ["rrwt", "cuadot", "cuwopr"], ["All", "aDOT", "WOPR"], "Catches line raised (all receivers, or only downfield or high-share ones)", "Catch ↑"],
     ].map(([id, n, label, mem, lbl, what, tile, lblT, pg, spr]) => ({
       id, n, side: "under", label, tile, page: pg || undefined, spread: !!spr, optTile: (v) => (lblT || lbl)[v - 1], opts: mem.map((_, i) => i + 1), optFmt: (v) => lbl[v - 1], members: Object.fromEntries(mem.map((m, i) => [i + 1, m])), cm: id === "cm1",
       short: () => memTab(id).short(), title: `${what} (${lbl.join(" / ")})`, why: "", desc: () => memTab(id).desc(),
@@ -135,7 +135,7 @@
       title: "Team a 3 to 6.5 point underdog → rushing Under", why: "Small underdogs play from slightly behind and may run less.",
       desc: () => `Bet a QB's or RB's <b>rushing yards Under</b> when his team is a <b>3 to 6.5 point underdog</b>. ${SPREAD_NOTE}` },
     // ---- Catches Raised (2026-11-27): WR/TE receptions Under when this week's line is higher than his line at his previous game PLAYED. Slotted players (as in the replay). ----
-    { id: "rrwt", front: true, n: 42, side: "under", label: "Rec ↑", tile: "Catch ↑", short: () => "WR/TE receptions Under when the line is higher than his last game's",
+    { id: "rrwt", hid: true, n: 42, side: "under", label: "Rec ↑", tile: "Catch ↑", short: () => "WR/TE receptions Under when the line is higher than his last game's",
       title: "WR/TE receptions Under when his line went up from his last game", why: "A raised catches line may overshoot.",
       desc: () => `Bet a WR's or TE's <b>receptions Under</b> when this week's receptions line is <b>higher</b> than his receptions line in his <b>previous game played</b>.<div class="sg-sub"><b>Where it comes from:</b> the position cut (WR and TE only; RBs left out) was chosen after seeing the 2025 and 2026 weeks 1 to 11 results, so those weeks are discovery, not a clean test. There are no 2024 receptions lines. The forward record starts at zero.</div>` },
     // ---- Late-yardage indicators (2026-11-16, Michael's picks from the 2026-11-15 late-yardage study; receiving yards, WR/TE/RB) ----
@@ -1076,7 +1076,7 @@
     return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
-  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑+", ["High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
+  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑", ["All receivers", "High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
   const popLabel = (t) => { const e = t && POPN[t.id]; if (!e) return null; const v = RL.opt[t.id], o = e[1] ? (Array.isArray(e[1]) ? e[1][v - 1] : e[1][v]) : null; return o ? `${e[0]} · ${o}` : e[0]; };
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
@@ -1189,7 +1189,7 @@
   // Desktop layout (Michael 2026-12-03): Signals main page on a screen 1100 px or wider: all tiles across the top (6 in a row from 1350 px, else 3),
   // every matching player below, no paging. Phones, duo mode, the Indicators page and CFB are unchanged. Display only.
   const sgWide = () => SGPAGE === "main" && !!window.matchMedia && matchMedia("(min-width: 1100px)").matches && !document.body.classList.contains("duo-on");
-  const sgCols = () => (document.documentElement.clientWidth >= 1330 ? 6 : 3);
+  const sgCols = () => (document.documentElement.clientWidth >= 1330 ? (SGPAGE === "main" && visibleTabs().length === 5 ? 5 : 6) : 3); // 5 Signals tiles = 5 columns
   const sgChartW = () => { const n = sgCols(), main = Math.min(document.documentElement.clientWidth, 1840) - 40; return Math.floor((main - (n - 1) * 10) / n) - 22; };
   function spark(by, band, hOverride) {
     let W = 0, L = 0, U = 0; const pts = by.map(({ w, list }) => {
@@ -1302,7 +1302,7 @@
     // Michael 2026-11-13: every Signals tile is open to everyone; no sign-in gate. (FREE_TILES / placeGate / the sign-in box stay in the file, unused.)
     const gate = false;
     RL.unlocked = new Set(rows.filter((x, i) => !gate || i < FREE_TILES).map((x) => x.t.id));
-    const gridOf = (rs) => `<div class="sg-grid">${rs.map((x) => tileHtml(x.t, x, !RL.unlocked.has(x.t.id))).join("")}</div>`;
+    const gridOf = (rs) => `<div class="sg-grid${SGPAGE === "main" && rs.length === 5 ? " sg-n5" : ""}">${rs.map((x) => tileHtml(x.t, x, !RL.unlocked.has(x.t.id))).join("")}</div>`;
     let body = gridOf(rows);
     if (SGPAGE === "ind") { // grouped by how each held up (2026-11-27); a tile not named in a group goes into a last "Other" group so none is lost
       const used = new Set(), grp = (ttl, note, rs, fold) => {
@@ -1594,10 +1594,10 @@
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
-    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Six tiles live on Signals: Low YPC, QB Rush, Line Lag, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
+    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Five tiles live on Signals: Low YPC, QB Rush, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
     const fwdNote = RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
     SG_DRAWN = sgShape();
-    return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
+    return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : sgCols() === 5 ? " sg-five" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
   }
   // Redraw when a resize changes the desktop shape (layout on/off or chart width).
   let SG_DRAWN = "", sgT = 0;
