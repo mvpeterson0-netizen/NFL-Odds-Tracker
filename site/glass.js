@@ -45,6 +45,21 @@
   }
   new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   (phone.addEventListener ? phone.addEventListener("change", place) : phone.addListener(place));
+  // Keyboard guard (2026-12-06): on iPhone, opening the keyboard or a picker (Mortal Locks form, search boxes) can leave the
+  // fixed bottom bar stranded mid-screen after it closes. While a field is focused the bar is hidden; when focus leaves, it is
+  // shown again after a forced re-layout and a one-pixel scroll nudge so iOS recomputes where "bottom" is.
+  const isField = (el) => el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(checkbox|radio|button|submit|range)$/.test(el.type || "");
+  let kbT = 0;
+  document.addEventListener("focusin", (e) => { if (isField(e.target) && phone.matches) { clearTimeout(kbT); document.body.classList.add("kb-open"); } });
+  document.addEventListener("focusout", () => {
+    clearTimeout(kbT);
+    kbT = setTimeout(() => {
+      if (isField(document.activeElement)) return;
+      document.body.classList.remove("kb-open");
+      if (tabs) { tabs.style.display = "none"; void tabs.offsetHeight; tabs.style.display = ""; }
+      const y = window.scrollY; window.scrollTo(0, y + 1); window.scrollTo(0, y);
+    }, 250);
+  });
   place();
   window.dispatchEvent(new Event("resize"));
 })();

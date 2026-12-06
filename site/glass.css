@@ -33,6 +33,7 @@ body:not(.cfb-on) .mp-h img { background: color-mix(in srgb, var(--glow) 30%, tr
   body:not(.cfb-on):not(.duo-on) #tabs a[hidden] { display: none; }
   /* Own compositing layer: iPhone Home Screen app can leave a fixed bar stranded mid-screen after a page change + scroll */
   body:not(.cfb-on):not(.duo-on) #tabs { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  body.kb-open:not(.cfb-on):not(.duo-on) #tabs { display: none !important; }
   #tabs .gl-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   body:not(.cfb-on):not(.duo-on) #tabs .on { color: var(--accent); }
   body:not(.cfb-on):not(.duo-on) .foot { padding-bottom: calc(var(--tab-b) + 90px); }
