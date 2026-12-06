@@ -198,7 +198,8 @@
       };
       // Only three lines are shown (Michael 2026-12-06): the first line pulled, the most recent, and one in the middle if there is one
       // (the stored line closest in time to halfway between the first and the most recent). All stored lines are kept in the data.
-      const all = (m.snaps || []).map((x) => ({ chip: snapChip(x), x })); // oldest first
+      // m.first = the very first pull when later fill-ins of the same type replaced it (pipeline/build.py); oldest first.
+      const all = (m.first ? [m.first] : []).concat(m.snaps || []).map((x) => ({ chip: snapChip(x), x }));
       if (m.lstat === "ok") all.push({ chip: `<span class="chip" title="Graded pre-game line (${esc(m.book)}) · ${esc(fmtTime(m.cap))}">Pre-game</span>`, x: m });
       let picked = all;
       if (all.length > 3) {

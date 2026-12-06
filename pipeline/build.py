@@ -653,6 +653,7 @@ def build(log):
                         if inj_txt:
                             m["lnote"] += f"; {inj_txt}"
                 snaps = []
+                shown_first = None  # earliest pull time among the snapshot lines shown below
                 for t, (label, *_r) in SNAPSHOTS.items():
                     sc = snaps_by.get((gid, pid, okey, t))
                     if sc:
@@ -662,6 +663,7 @@ def build(log):
                             if c["captured_utc"] > latest.get(c["book"], ""):
                                 latest[c["book"]] = c["captured_utc"]
                         sc = [c for c in sc if c["captured_utc"] == latest[c["book"]]]
+                        shown_first = min(shown_first or "9", min(c["captured_utc"] for c in sc))
                         sm, _alts = choose_main(sc)
                         snaps.append({"t": t, "label": label, "line": to_float(sm["line"]),
                                       "op": to_float(sm["over_price"]), "up": to_float(sm["under_price"]),
@@ -677,6 +679,17 @@ def build(log):
                         snap_alt(snaps[-1], _alts)
                 if snaps:
                     m["snaps"] = snaps
+                    # First line pulled (Michael 2026-12-06): the lines above keep only each book's latest pull of a type, so
+                    # Monday fill-ins hid the true first pull. Additive field "first": the earliest pull of any snapshot type,
+                    # added only when it is earlier than every line shown above. Stored data is unchanged.
+                    allc = [c for t in SNAPSHOTS for c in snaps_by.get((gid, pid, okey, t), [])]
+                    t0 = min((c["captured_utc"] for c in allc), default=None)
+                    if t0 and shown_first and t0 < shown_first:
+                        fm, _alts = choose_main([c for c in allc if c["captured_utc"] == t0])
+                        m["first"] = {"t": "first", "label": "First", "line": to_float(fm["line"]),
+                                      "op": to_float(fm["over_price"]), "up": to_float(fm["under_price"]),
+                                      "book": BOOK_NAMES.get(fm["book"], fm["book"]), "cap": fm["captured_utc"]}
+                        snap_alt(m["first"], _alts)
                 if m.get("lstat") == "ok":
                     if played is True and m.get("act") is not None and m.get("line") is not None:
                         a, ln = m["act"], m["line"]
