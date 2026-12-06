@@ -12,7 +12,7 @@
   const ACC = () => window.STIX_ACCOUNT, LIVE = () => window.STIX_LIVE, PK = () => window.STIX_PICKS;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const LK = { access: null, admin: false, uid: null, parlays: [], loaded: false, loading: false, err: "", tab: "live", form: null, saving: false,
-    confirmDel: null, open: {}, acc: { list: null, err: "", msg: "", busy: false } };
+    confirmDel: null, open: {}, acc: { list: null, users: null, err: "", msg: "", busy: false } };
   let timer = null;
 
   // ---------- formatting ----------
@@ -242,17 +242,21 @@
     const A = LK.acc;
     if (A.list == null && !A.busy) accessLoad();
     return `<div class="panel lk-card"><h3>Who can open 🔒 Mortal Locks</h3><div class="body">
-      <p class="muted small">Admins always can. Add anyone else by the email they sign in to Stix with (they must have signed in once). Granted accounts can only view.</p>
-      <div class="lk-row"><input class="lk-in" type="email" placeholder="email@example.com" id="lk-acc-email" autocomplete="off"><button type="button" class="lk-btn" data-act="grant" ${A.busy ? "disabled" : ""}>Add</button></div>
+      <p class="muted small">Admins always can. Pick anyone with a Stix account to give access. Granted accounts can only view.</p>
+      <div class="lk-row"><select class="lk-in" id="lk-acc-email" ${A.users && A.users.length ? "" : "disabled"}><option value="">${A.users == null ? "Loading accounts…" : A.users.length ? "Choose an account…" : "No other accounts to add"}</option>${(A.users || []).map((u) => `<option value="${esc(u.email)}">${esc(u.email)}</option>`).join("")}</select><button type="button" class="lk-btn" data-act="grant" ${A.busy || !(A.users && A.users.length) ? "disabled" : ""}>Add</button></div>
       ${A.err ? `<p class="lk-err">${esc(A.err)}</p>` : A.msg ? `<p class="small">${esc(A.msg)}</p>` : ""}
       ${A.list == null ? `<p class="muted small">Loading…</p>` : A.list.length ? A.list.map((a) => `<div class="lk-acc"><span>${esc(a.email)} <span class="muted small">· added ${new Date(a.added_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span></span><button type="button" class="lk-btn" data-act="revoke" data-id="${esc(a.user_id)}">Remove</button></div>`).join("") : `<p class="muted small">No one has been granted access yet.</p>`}
       </div></div>`;
   }
   async function accessLoad() {
     LK.acc.busy = true;
-    const r = await ACC().db("/rest/v1/rpc/admin_lock_access_list", { method: "POST", body: {} });
+    const [r, u] = await Promise.all([ACC().db("/rest/v1/rpc/admin_lock_access_list", { method: "POST", body: {} }), ACC().db("/rest/v1/rpc/admin_users", { method: "POST", body: {} })]);
     LK.acc.busy = false;
     if (r.ok && Array.isArray(r.data)) { LK.acc.list = r.data; LK.acc.err = ""; } else { LK.acc.list = []; LK.acc.err = `Couldn't load the list: ${r.error}`; }
+    // Registered accounts that can still be added: not already granted, not an admin (they always have access), not the signed-in account.
+    const have = new Set(LK.acc.list.map((a) => a.user_id)), me = ACC().user().id;
+    LK.acc.users = u.ok && Array.isArray(u.data) ? u.data.filter((x) => x.email && !have.has(x.user_id) && x.user_id !== me).sort((a, b) => a.email.localeCompare(b.email)) : [];
+    if (!u.ok && !LK.acc.err) LK.acc.err = `Couldn't load accounts: ${u.error}`;
     if (onPage() && LK.tab === "access") rerender();
   }
 
