@@ -1,0 +1,24 @@
+/* "Replay last game" (site/pace.js): entry points on the player page and the animation sheet. NFL side only. */
+.pace-btn { font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: transparent; font-weight: 700; white-space: nowrap; }
+.pace-bar { display: flex; justify-content: flex-end; padding: 8px 10px 0; }
+h3 .pace-btn { float: right; margin-top: -2px; }
+.pace-mk { cursor: pointer; }
+.pace-row { cursor: pointer; }
+.pace-row:hover td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.pace-play { padding: 0 7px; font-size: 12px; line-height: 22px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: transparent; margin-right: 4px; }
+.mlog-r.pace-row { position: relative; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.mlog-r.pace-row::after { content: "▶"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--accent); }
+body.pace-open { overflow: hidden; }
+.pace-sheet { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .55); display: flex; align-items: flex-end; justify-content: center; }
+.pace-card { width: 100%; max-width: 520px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(0, 0, 0, .35); }
+@media (min-width: 700px) { .pace-sheet { align-items: center; } .pace-card { border-radius: 16px; } }
+.pace-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.pace-name { font-size: 18px; font-weight: 800; }
+.pace-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pace-x { border: 0; background: transparent; font-size: 18px; color: var(--muted); padding: 4px 8px; }
+.pace-read { display: flex; gap: 28px; align-items: baseline; margin: 10px 0 2px; }
+.pace-big { font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.pace-unit { font-size: 14px; color: var(--muted); font-weight: 700; }
+.pace-ln { font-size: 12px; color: var(--muted); margin-left: 4px; }
+.pace-svg { width: 100%; height: auto; display: block; }
+.pace-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
