@@ -844,3 +844,10 @@ main:has(#rl.sg-wide) { max-width: 1840px; }
 .sg-wide .sg-n5 > .sg-cell:nth-child(5) { grid-column: 4 / span 2; }
 .sg-five .sg-n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sg-five .sg-n5 > .sg-cell, .sg-five .sg-n5 > .sg-cell:nth-child(4), .sg-five .sg-n5 > .sg-cell:nth-child(5) { grid-column: auto; width: auto; justify-self: stretch; }
+
+/* Strongest card on Signals (research.js) */
+.sg-strong { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.sg-st-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; } .sg-st-h a { font-size: 12px; font-weight: 700; }
+.sg-st-r { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.sg-st-r:first-of-type { margin-top: 6px; } .sg-st-r span:first-child { flex: 1; min-width: 0; font-weight: 600; } .sg-st-wl { font-variant-numeric: tabular-nums; } .sg-st-r b { min-width: 56px; text-align: right; font-variant-numeric: tabular-nums; }
+.sg-st-r b.pos { color: var(--pos, #16794a); } .sg-st-r b.neg { color: var(--neg, #b3321f); }
