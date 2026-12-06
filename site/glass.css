@@ -26,6 +26,8 @@ body:not(.cfb-on) .mp-h img { background: color-mix(in srgb, var(--glow) 30%, tr
 @media (max-width: 760px) {
   /* --tab-b: gap under the bar, raised to thumb height (Michael 2026-12-04); the offsets below follow it */
   body { --tab-b: calc(68px + env(safe-area-inset-bottom)); }
+  /* In a Safari tab the page already ends above Safari's own toolbar, so only a small gap is needed (Michael 2026-12-06); the Home Screen app keeps the thumb-height gap above. */
+  @media (display-mode: browser) { body { --tab-b: calc(12px + env(safe-area-inset-bottom)); } }
   body:not(.cfb-on):not(.duo-on) #tabs { position: fixed; z-index: 15; left: 12px; right: 12px; width: auto; bottom: var(--tab-b);
     padding: 5px; gap: 2px; background: color-mix(in srgb, var(--panel) 80%, transparent);
     -webkit-backdrop-filter: blur(22px) saturate(1.9); backdrop-filter: blur(22px) saturate(1.9); box-shadow: var(--lg-rim), 0 10px 30px rgba(0,0,0,.35); }
