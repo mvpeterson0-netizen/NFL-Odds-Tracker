@@ -82,7 +82,7 @@
       const over = act > p.line;
       return { st: (p.side === "o") === over ? "hit" : "miss", act };
     }
-    if (r && r.final && r.played === false) return ruled(p, { st: "void", why: "did not play" });
+    if (r && r.final && r.played === false) return ruled(p, dflt(p, { st: "void", why: "did not play" }));
     if (r && r.final) return ruled(p, { st: "locked", why: "waiting for stats" });
     return { st: "locked", why: "in progress" };
   }
@@ -122,6 +122,8 @@
       if (AC.admin === null) { const a = await ACC().db("/rest/v1/rpc/is_admin", { method: "POST", body: {} }); if (a.ok) AC.admin = a.data === true; }
     } catch { /* rulings are optional; picks grade as before */ }
   }
+  // Michael 2026-12-06: a player who did not play counts as 0, so an Under wins and an Over loses (instead of void). An admin ruling still wins.
+  const dflt = (p, base) => (p.line > 0 ? { st: p.side === "u" ? "hit" : "miss", act: null, dflt: true, why: base.why } : base);
   const ruled = (p, base) => {
     const ru = AC.rulings[ruleKey(p.gid, p.pid, p.mid)];
     return ru === "over" || ru === "under" ? { st: (p.side === "o") === (ru === "over") ? "hit" : "miss", act: null, ruled: true } : base;
@@ -439,7 +441,7 @@
     if (mode() !== "acct" || AC.admin !== true || !g) return "";
     const d = `data-pkrule-gid="${esc(p.gid)}" data-pkrule-pid="${esc(p.pid)}" data-pkrule-name="${esc(p.name)}" data-pkrule-mid="${esc(p.mid)}" data-pkrule-side="${esc(p.side)}"`;
     if (g.ruled) return `<div class="small pk-rule"><button class="gchip" data-pkrule="clear" ${d}>Clear ruling</button></div>`;
-    if (g.st === "void" || (g.st === "locked" && g.why === "waiting for stats")) return `<div class="small pk-rule"><span class="muted">Admin:</span> <button class="gchip" data-pkrule="hit" ${d}>Rule Hit</button> <button class="gchip" data-pkrule="miss" ${d}>Rule Miss</button></div>`;
+    if (g.st === "void" || g.dflt || (g.st === "locked" && g.why === "waiting for stats")) return `<div class="small pk-rule"><span class="muted">Admin:</span> <button class="gchip" data-pkrule="hit" ${d}>Rule Hit</button> <button class="gchip" data-pkrule="miss" ${d}>Rule Miss</button></div>`;
     return "";
   }
   async function ruleClick(b) {
@@ -467,7 +469,7 @@
     const right = g.st === "open" && !readOnly ? `<button class="pk-del" data-del="${esc(p.id)}" aria-label="Remove pick" title="Remove" ${p.saving ? "disabled" : ""}>✕</button>` : chip || `<span class="muted small">${esc(g.why || (g.st === "open" ? "open" : ""))}</span>`;
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/player/${esc(p.pid)}">${esc(p.name)}</a> · ${esc(mk ? mk.label : p.mid)} <span class="muted small">W${p.wk} ${esc(vs)} · ${fmtTime(p.ko)}</span>
-      <div class="small"><b>${sideWord(p.side)} ${lineNum(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span>${g.act != null ? ` · actual <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl)}</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
+      <div class="small"><b>${sideWord(p.side)} ${lineNum(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span>${g.act != null ? ` · actual <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${g.dflt ? ` <span class="muted">· did not play, counted as 0</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl)}</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
   }
   function rec(list) {
     const c = { hit: 0, miss: 0, push: 0 };

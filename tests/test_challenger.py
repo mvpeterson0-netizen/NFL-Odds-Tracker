@@ -45,7 +45,9 @@ class ChallengerTests(unittest.TestCase):
         entry={'pid':'p','gid':'g','mid':'rec','quote':{'line':3.5,'op':-110,'up':120}}
         decision={'side':'under'};rows={('p','g'):{'final':True,'played':True,'m':{'rec':{'act':3}}}}
         self.assertEqual(report.grade(entry,decision,rows),1.2)
-        rows[('p','g')]['played']=False;self.assertEqual(report.grade(entry,decision,rows),'void')
+        rows[('p','g')]['played']=False;self.assertEqual(report.grade(entry,decision,rows),1.2)   # did not play counts as 0: Under wins (Michael 2026-12-06)
+        self.assertEqual(report.grade(entry,{'side':'over'},rows),-1.)
+        rows[('p','g')]['played']=None;self.assertIsNone(report.grade(entry,decision,rows))   # unknown stays ungraded
 
     def test_uncertainty_not_reported_with_one_week(self):
         self.assertIsNone(report.stats([{'week':8,'return':1.}])['interval'])
