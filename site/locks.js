@@ -146,8 +146,12 @@
     if (!LK.admin || s.status !== "lost" || !(s.share > 0)) return "";
     const who = s.miss.map((x) => x.l.member).filter((m) => VENMO[m]); if (!who.length) return "";
     const amt = s.share.toFixed(2), note = encodeURIComponent(`${s.p.title || "Parlay"} - Mortal Locks`);
-    const group = `venmo://paycharge?txn=charge&recipients=${who.map((m) => encodeURIComponent(VENMO[m])).join(",")}&amount=${amt}&note=${note}`;
-    return `<div class="lk-venmo"><a class="lk-btn lk-save" href="${esc(group)}">Request ${money(s.share)} from ${who.length === 1 ? esc(who[0]) : `all ${who.length}`} on Venmo</a>
+    // Venmo's group request treats the amount as a TOTAL, split evenly among the recipients plus "You" (included by default).
+    // Michael lost: send the whole stake, so he stays in the split. Michael did not lose: send share x people, and he taps the minus on "You".
+    const meLost = s.miss.some((x) => x.l.member === "Michael"), total = meLost ? Number(s.p.wagered) : s.share * who.length;
+    const group = `venmo://paycharge?txn=charge&recipients=${who.map((m) => encodeURIComponent(VENMO[m])).join(",")}&amount=${total.toFixed(2)}&note=${note}`;
+    return `<div class="lk-venmo"><a class="lk-btn lk-save" href="${esc(group)}">Request ${money(s.share)} each from ${who.length === 1 ? esc(who[0]) : `all ${who.length}`} on Venmo</a>
+      ${who.length > 1 && !meLost ? `<span class="muted small">In Venmo, tap the − on “You” so you're not charged a share.</span>` : ""}
       ${who.length > 1 ? `<span class="muted small">Or one at a time: ${who.map((m) => `<a href="${esc(`https://venmo.com/${encodeURIComponent(VENMO[m])}?txn=charge&amount=${amt}&note=${note}`)}">${esc(m)}</a>`).join(" · ")}</span>` : ""}</div>`;
   }
   function parlayCard(s) {
