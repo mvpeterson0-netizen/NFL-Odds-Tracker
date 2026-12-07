@@ -146,7 +146,7 @@
   function venmoHtml(s) {
     if (!LK.admin || s.status !== "lost" || !(s.share > 0)) return "";
     const who = s.miss.map((x) => x.l.member).filter((m) => VENMO[m]); if (!who.length) return "";
-    const amt = s.share.toFixed(2), note = encodeURIComponent(`${s.p.title || "Parlay"} - Mortal Locks`);
+    const amt = s.share.toFixed(2), note = encodeURIComponent(`Mortal-Locks-${(s.p.title || "Parlay").trim().replace(/\s+/g, "-")}`); // no spaces: Venmo turned encoded spaces into literal + signs in the note
     return `<div class="lk-venmo"><span class="muted small">Request on Venmo (${money(s.share)} each):</span><div class="lk-vrow">${who.map((m) => `<a class="lk-btn lk-save" href="${esc(`https://venmo.com/${encodeURIComponent(VENMO[m])}?txn=charge&amount=${amt}&note=${note}`)}">${esc(m)}</a>`).join("")}</div></div>`;
   }
   function parlayCard(s) {

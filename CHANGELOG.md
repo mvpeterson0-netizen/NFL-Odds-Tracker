@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-06 · PR: Mortal Locks Venmo note without plus signs · NFL side, UI only (site/locks.js): the Venmo request note showed + where spaces were, so the note is now written with hyphens (e.g. Mortal-Locks-12/6-NFL).
 - 2026-12-06 · PR: temporary Venmo link test page (site/venmotest.html) · NFL side, new standalone page, not linked from the app; removed again in the per-person Venmo PR.
 - 2026-12-06 · PR: Mortal Locks Venmo one button per person · NFL side, UI only (site/locks.js, site/locks.css): Venmo did not find the usernames in a multi-person link, so a lost parlay now shows one Request button per person who owes (each opens a single Venmo request for their share). Michael is never a recipient.
 - 2026-12-06 · PR: Mortal Locks Venmo group amount fix · NFL side, UI only (site/locks.js): Venmo reads the group request amount as a total split evenly with "You" included, so the button now sends share x people (or the full stake if Michael lost) and a note says to tap the minus on "You" otherwise.
