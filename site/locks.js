@@ -9,6 +9,8 @@
 // database lets the signed-in account read, so hiding the menu item is a convenience, not the protection.
 (function () {
   const MEMBERS = ["Michael", "Matt", "Austin", "Mike", "Carter", "Brad"];
+  // Venmo usernames (Michael, 2026-12-06: fixed, hard-coded on purpose). Michael is the one who requests, so he is never a recipient.
+  const VENMO = { Matt: "MBiggs05", Austin: "Austin-Hilbrands", Mike: "Michael-Orness", Carter: "Carter-Rau-1", Brad: "Brad-Biegger" };
   const ACC = () => window.STIX_ACCOUNT, LIVE = () => window.STIX_LIVE, PK = () => window.STIX_PICKS;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const LK = { access: null, admin: false, uid: null, parlays: [], loaded: false, loading: false, err: "", tab: "live", form: null, saving: false,
@@ -139,6 +141,15 @@
       <div class="lv-l2 small muted"><span>${esc(e.now || gameName(l.game_id))}</span></div></div>`;
   }
   const STATUS = { live: ["Live", "ok"], "lost-live": ["Lost · others still live", "dead"], lost: ["Lost", "dead"], hit: ["Hit", "hit"], refund: ["Refunded", "push"] };
+  // One-tap Venmo requests for a lost parlay: one group request to everyone who owes, plus a single link per person as a backup.
+  function venmoHtml(s) {
+    if (!LK.admin || s.status !== "lost" || !(s.share > 0)) return "";
+    const who = s.miss.map((x) => x.l.member).filter((m) => VENMO[m]); if (!who.length) return "";
+    const amt = s.share.toFixed(2), note = encodeURIComponent(`${s.p.title || "Parlay"} - Mortal Locks`);
+    const group = `venmo://paycharge?txn=charge&recipients=${who.map((m) => encodeURIComponent(VENMO[m])).join(",")}&amount=${amt}&note=${note}`;
+    return `<div class="lk-venmo"><a class="lk-btn lk-save" href="${esc(group)}">Request ${money(s.share)} from ${who.length === 1 ? esc(who[0]) : `all ${who.length}`} on Venmo</a>
+      ${who.length > 1 ? `<span class="muted small">Or one at a time: ${who.map((m) => `<a href="${esc(`https://venmo.com/${encodeURIComponent(VENMO[m])}?txn=charge&amount=${amt}&note=${note}`)}">${esc(m)}</a>`).join(" · ")}</span>` : ""}</div>`;
+  }
   function parlayCard(s) {
     const p = s.p, st = STATUS[s.status], sat = MEMBERS.filter((m) => !p.legs.some((l) => l.member === m));
     const dec = s.legs.filter((x) => x.e.locked).length;
@@ -148,7 +159,7 @@
       : s.status === "lost-live" ? `<p class="lk-owe muted small">Already lost (${s.miss.map((x) => esc(x.l.member)).join(", ")}). The split is set once every leg is decided.</p>` : "";
     return `<div class="panel lk-card"><h3><span>${esc(p.title || "Parlay")} <span class="muted small">· ${money(p.wagered)} to win ${money(profitOf(p))} at ${priceTxt(p.price)}</span></span><span class="lv-chip lv-${st[1]}">${st[0]}</span></h3><div class="body">
       <div class="lv-sum"><span>${dec} of ${s.legs.length} legs decided · ${s.hit.length} hit${s.miss.length ? ` · ${s.miss.length} missed` : ""}</span>${sat.length ? `<span class="muted small">Sat out: ${sat.map(esc).join(", ")}</span>` : ""}</div>
-      ${s.legs.map(legRow).join("")}${result}
+      ${s.legs.map(legRow).join("")}${result}${venmoHtml(s)}
       ${LK.admin ? `<details class="lk-ruleD small"><summary class="muted">Rule a leg by hand</summary>${s.legs.map((x) => `<label class="lk-rule">${esc(x.l.member)} <select data-f="rule" data-leg="${esc(x.l.id)}">${[["", "Automatic"], ["hit", "Hit"], ["miss", "Miss"], ["push", "Push"], ["void", "Void"]].map(([v, t]) => `<option value="${v}" ${(x.l.ruling || "") === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`).join("")}</details>
       <div class="lk-admin"><button type="button" class="lk-btn" data-act="edit" data-id="${esc(p.id)}">Edit</button>
         <button type="button" class="lk-btn ${LK.confirmDel === p.id ? "lk-danger" : ""}" data-act="del" data-id="${esc(p.id)}">${LK.confirmDel === p.id ? "Tap again to delete" : "Delete"}</button></div>` : ""}</div></div>`;
