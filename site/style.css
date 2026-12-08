@@ -187,6 +187,11 @@ button.badd { font-size: 12px; padding: 3px 10px; }
 .pk-fbtn { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
 .pk-fbtn.on { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
 .pk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 720px; margin-bottom: 6px; }
+.pk-slim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pk-slim .pk-stat { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 5px 10px; }
+.pk-slim .pk-stat span { font-size: 12px; }
+.pk-slim .pk-stat b { font-size: 17px; white-space: nowrap; }
+.pk-sub { margin: 0 0 8px; }
 .pk-up { color: var(--over); }
 .pk-down { color: var(--under); }
 .pk-stat { border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; }

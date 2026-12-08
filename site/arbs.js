@@ -47,11 +47,11 @@
     ob: r.over_book, ol: Number(r.over_line), oo: Number(r.over_odds), os: Number(r.over_stake),
     ub: r.under_book, ul: Number(r.under_line), uo: Number(r.under_odds), us: Number(r.under_stake), unit: Number(r.unit_size), at: r.placed_at });
   function totals(list) {
-    const t = { n: list.length, staked: 0, dollars: 0, units: 0, counted: 0, pending: 0 };
+    const t = { n: list.length, staked: 0, dollars: 0, units: 0, counted: 0, pending: 0, stakeU: 0 };
     for (const a of list) {
       const s = status(a); t.staked += a.os + a.us;
       if (s.pl == null) { t.pending++; continue; }
-      t.counted++; t.dollars += s.pl; t.units += s.pl / a.unit;
+      t.counted++; t.dollars += s.pl; t.units += s.pl / a.unit; t.stakeU += (a.os + a.us) / a.unit;
     }
     return t;
   }
