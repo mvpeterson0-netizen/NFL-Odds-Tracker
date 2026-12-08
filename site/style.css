@@ -844,3 +844,21 @@ main:has(#rl.sg-wide) { max-width: 1840px; }
 .sg-wide .sg-n5 > .sg-cell:nth-child(5) { grid-column: 4 / span 2; }
 .sg-five .sg-n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sg-five .sg-n5 > .sg-cell, .sg-five .sg-n5 > .sg-cell:nth-child(4), .sg-five .sg-n5 > .sg-cell:nth-child(5) { grid-column: auto; width: auto; justify-self: stretch; }
+
+/* Long-press edit of an open pick's line and price (pickedit.js) */
+.pk-edit { display: inline-block; cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; border-bottom: 1px dotted var(--muted); }
+.pk-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pk-edit-hint { margin: 0 0 6px; }
+.pke-box { max-width: 380px; }
+.pke-who { display: flex; flex-direction: column; gap: 2px; margin: 12px 0; }
+.pke-f { display: block; margin: 0 0 12px; }
+.pke-f > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.pke-f input[type="text"] { width: 100%; min-height: 44px; font-size: 18px; box-sizing: border-box; padding: 0 10px; }
+.pke-price { display: flex; gap: 8px; align-items: stretch; }
+.pke-price input { flex: 1; min-width: 0; }
+.pke-sign { display: flex; gap: 4px; }
+.pke-sign button { min-width: 44px; min-height: 44px; font-size: 20px; }
+.pke-sign button.on { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+.pke-btns { display: flex; gap: 8px; margin-top: 6px; }
+.pke-btns button { flex: 1; min-height: 44px; }
+.pke-btns .wn-ok { margin-top: 0; width: auto; display: inline-block; }

@@ -335,6 +335,25 @@
     rerender();
     if (!AC.err) cheer(picks.length);
   }
+  // Long-press edit (pickedit.js): change the line and price of an open pick, e.g. after getting a better number at another book.
+  // The pick keeps its side, game and pick time; its label becomes "Edited" and the old capture time is dropped, since the new number
+  // did not come from a captured line. The database refuses the change once the game has started.
+  function editPickInfo(id) {
+    const acct = mode() === "acct";
+    const old = acct ? AC.picks.find((x) => x.id === id) : ST.picks.find((x) => x.id === id && !x.deleted);
+    if (!old || old.saving || started(old.ko)) return null;
+    const mk = mkt[old.mid];
+    return { title: `${old.name} · ${mk ? mk.label : old.mid}`, sub: `${sideWord(old.side)} · currently ${lineNum(old.line)} ${oddsTxt(old.odds)}`.trim(), line: old.line, odds: old.odds,
+      save(line, odds) {
+        const cur = acct ? AC.picks.find((x) => x.id === id) : ST.picks.find((x) => x.id === id && !x.deleted);
+        if (!cur || started(cur.ko)) return;
+        const t = new Date().toISOString(), next = Object.assign({}, cur, { line, odds, src: "Edited", cap: null, updated_utc: t });
+        if (acct) { acSave(next, "manual"); return; }
+        ST.picks = ST.picks.filter((x) => x.id !== id).concat(next);
+        ST.dirty = true; saveCache(); rerender(); ghSync();
+      } };
+  }
+  if (window.STIX_PICKEDIT) window.STIX_PICKEDIT.register("nfl", editPickInfo);
   function removePick(id) {
     if (mode() === "acct") { const old = AC.picks.find((p) => p.id === id); if (old && !started(old.ko)) acDelete(id); return; }
     const old = ST.picks.find((p) => p.id === id);
@@ -469,7 +488,7 @@
     const right = g.st === "open" && !readOnly ? `<button class="pk-del" data-del="${esc(p.id)}" aria-label="Remove pick" title="Remove" ${p.saving ? "disabled" : ""}>✕</button>` : chip || `<span class="muted small">${esc(g.why || (g.st === "open" ? "open" : ""))}</span>`;
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/player/${esc(p.pid)}">${esc(p.name)}</a> · ${esc(mk ? mk.label : p.mid)} <span class="muted small">W${p.wk} ${esc(vs)} · ${fmtTime(p.ko)}</span>
-      <div class="small"><b>${sideWord(p.side)} ${lineNum(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span>${g.act != null ? ` · actual <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${g.dflt ? ` <span class="muted">· did not play, counted as 0</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl)}</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
+      <div class="small">${g.st === "open" && !readOnly && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="nfl" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${sideWord(p.side)} ${lineNum(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span></span>${g.act != null ? ` · actual <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${g.dflt ? ` <span class="muted">· did not play, counted as 0</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl)}</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
   }
   function rec(list) {
     const c = { hit: 0, miss: 0, push: 0 };
@@ -505,11 +524,12 @@
     if (AR && AR.n) h += `<p class="small"><a href="#/arb/mine">My arbs ›</a> <span class="muted">${AR.n} locked in${AR.pending ? ` · ${AR.pending} waiting on a result (not counted yet)` : ""}</span></p>`;
     if (AR && AR.err) h += `<p class="small pk-err">${esc(AR.err)} The profit above is picks only.</p>`;
     if (TD.on && !all.length) h += `<p class="muted small">No picks for games today.</p>`;
-    const sec = (title, l, empty) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length ? l.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
+    const sec = (title, l, empty, note) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length && note ? note : ""}${l.length ? l.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
     if (mode() === "acct" && window.STIX_LIVE) { try { h += window.STIX_LIVE.panel(); } catch (e) { console.error("live panel failed", e); } }
     const nShare = full.filter((x) => x.g.st === "open").length + lockedOf(full).length + inLive.size; // sharing is not affected by the Today filter
     if (nShare && window.STIX_SHARE && window.STIX_SHARE.openPicks) h += `<p class="pk-sharerow"><button id="pk-share" class="sh-main" type="button">Share this week's picks (${nShare})</button></p>`;
-    h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player page and tap Over or Under.");
+    const editHint = `<p class="muted small pk-edit-hint">Got a better number at another book? Hold a pick's line to edit the line and price.</p>`;
+    h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player page and tap Over or Under.", editHint);
     h += sec("Locked · game started", locked, "Picks move here at kickoff. They can't be changed or removed after that.");
     h += `<details class="panel pk-graded" ${ST.gradedOpen ? "open" : ""}><summary><b>Graded (${graded.length})</b> <span class="muted small">· tap to show${nHeld ? ` · ${nHeld} from this week move here Tuesday` : ""}</span></summary><div class="body">${graded.length ? graded.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">Graded picks appear here once the game's stats are published.</p>`}</div></details>`;
     h += `<p class="muted small">Picks are graded against the line saved when you made the pick (a Mon / Thu / Sun AM snapshot, a line check, or the pre-game line), not the app's graded line.
@@ -577,7 +597,8 @@
       if (g) return g;
       if (!AC.loaded) { if (!AC.loading) setTimeout(acLoad, 0); return `<p class="muted pad">Loading your picks…</p>`; }
       const st = AC.saving ? "Saving…" : AC.err ? `<span class="pk-err">${esc(AC.err)}</span> <button id="pk-retry">Retry</button>` : "Saved to your account";
-      return picksView(AC.picks, st, "Locks are enforced by the Stix server at the scheduled kickoff, so a device's clock can't change them.") + ghLegacy();
+      // the Picks tab only shows a save message when something went wrong (an edit or remove the server refused), so the pick doesn't just snap back silently
+      return (AC.err ? `<p class="small">${st}</p>` : "") + picksView(AC.picks, st, "Locks are enforced by the Stix server at the scheduled kickoff, so a device's clock can't change them.") + ghLegacy();
     }
     if (acc && !acc.signedIn()) return signedOutView(acc);
     if (cfg()) return (acc ? `<div class="panel ac"><div class="body"><p class="small"><b>New:</b> sign in with your email to keep your picks in a Stix account, on every device. <a href="#/picks" id="pk-goacct">Sign in</a></p></div></div>` : "") + ghView();
