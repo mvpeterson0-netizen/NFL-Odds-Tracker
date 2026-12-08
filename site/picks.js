@@ -496,7 +496,7 @@
     const n = c.hit + c.miss;
     let pl = 0, noOdds = 0;
     for (const x of list) { const v = profit(x.p, x.g); if (v == null) { if (x.g.st === "hit") noOdds++; } else pl += v; }
-    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", n: c.hit + c.miss + c.push, pl, noOdds, bets: list.length };
+    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", n: c.hit + c.miss + c.push, pl, noOdds, bets: list.length, stk: c.hit + c.miss - noOdds };
   }
   function picksView(list, statusTxt, lockNote) {
     const full = list.map((p) => ({ p, g: grade(p) })).sort((a, b) => (a.p.ko || "").localeCompare(b.p.ko || "") || a.p.name.localeCompare(b.p.name));
@@ -518,10 +518,14 @@
     let AR = null; if (mode() === "acct" && window.STIX_ARBS) { try { AR = window.STIX_ARBS.summary(TD.on, TD.on ? isToday : null); } catch (e) { console.error("arb totals failed", e); } }
     const arbIn = !!(AR && AR.counted);
     const plU = (R.bets ? R.pl : 0) + (arbIn ? AR.units : 0), any = !!R.bets || arbIn;
-    const plSub = arbIn ? `${money((R.bets ? R.pl : 0) + AR.dollars / unit())} · includes ${units(AR.units)} from arbs` : R.bets ? `${money(R.pl)} at $${unit().toFixed(2)}/unit` : "";
-    h += `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
-      <div class="pk-stat"><span>Profit / loss</span><b class="${any && plU > 0 ? "pk-up" : any && plU < 0 ? "pk-down" : ""}">${any ? units(plU) : "—"}</b>${plSub ? `<span>${plSub}</span>` : ""}</div></div>`;
-    if (AR && AR.n) h += `<p class="small"><a href="#/arb/mine">My arbs ›</a> <span class="muted">${AR.n} locked in${AR.pending ? ` · ${AR.pending} waiting on a result (not counted yet)` : ""}</span></p>`;
+    // ROI = profit / units staked (1 u per won or lost pick with saved odds, plus the stake on arbs that have a result).
+    const stkU = (R.stk || 0) + (arbIn ? AR.stakeU : 0), roi = stkU > 0 ? (plU / stkU) * 100 : null;
+    const pctTxt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`, upDn = (v) => (v > 0 ? "pk-up" : v < 0 ? "pk-down" : "");
+    const plSub = arbIn ? `${money((R.bets ? R.pl : 0) + AR.dollars / unit())}` : R.bets ? `${money(R.pl)} at $${unit().toFixed(2)}/unit` : "";
+    const arbSub = AR && AR.n ? `<a href="#/arb/mine">Arbs ›</a> ${AR.n}${arbIn ? ` · ${units(AR.units).replace(" u", "u")}` : ""}${AR.pending ? ` · ${AR.pending} pending` : ""}` : "";
+    h += `<div class="pk-stats pk-slim"><div class="pk-stat"><span>Record</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
+      <div class="pk-stat"><span>P/L</span><b class="${any ? upDn(plU) : ""}">${any ? units(plU).replace(" u", "u") : "—"}</b></div><div class="pk-stat"><span>ROI</span><b class="${roi != null ? upDn(roi) : ""}">${roi != null ? pctTxt(roi) : "—"}</b></div></div>`;
+    if (plSub || arbSub) h += `<p class="small muted pk-sub">${plSub}${plSub && arbSub ? " · " : ""}${arbSub}</p>`;
     if (AR && AR.err) h += `<p class="small pk-err">${esc(AR.err)} The profit above is picks only.</p>`;
     if (TD.on && !all.length) h += `<p class="muted small">No picks for games today.</p>`;
     const sec = (title, l, empty, note) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length && note ? note : ""}${l.length ? l.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
@@ -586,8 +590,8 @@
         clearInterval(window.__stixPkIntroWait); window.__stixPkIntroWait = null; openIntro();
       }, 700);
     }
-    return `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>0–0–0</b></div><div class="pk-stat"><span>Hit rate</span><b>—</b></div>
-      <div class="pk-stat"><span>Profit / loss</span><b>—</b></div></div>
+    return `<div class="pk-stats pk-slim"><div class="pk-stat"><span>Record</span><b>0–0–0</b></div><div class="pk-stat"><span>Hit rate</span><b>—</b></div>
+      <div class="pk-stat"><span>P/L</span><b>—</b></div><div class="pk-stat"><span>ROI</span><b>—</b></div></div>
       <p class="small"><a href="#/picks" id="pk-whatis">What is this tab?</a></p>` + (acc.gate() || "");
   }
   function view() {

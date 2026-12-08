@@ -261,7 +261,7 @@
     let w = 0, l = 0, ps = 0, pl = 0, noOdds = 0;
     rows.forEach((r) => { if (r.status === "hit") { w++; if (r.units == null) noOdds++; } else if (r.status === "dead") l++; else if (r.status === "push") ps++; pl += r.units || 0; });
     const n = w + l;
-    return { txt: `${w}–${l}–${ps}`, pct: n ? `${Math.round((w / n) * 100)}%` : "—", pl, noOdds, bets: rows.length };
+    return { txt: `${w}–${l}–${ps}`, pct: n ? `${Math.round((w / n) * 100)}%` : "—", pl, noOdds, bets: rows.length, stk: n - noOdds };
   }
   const pickIds = () => { try { return new Set(plays(true).filter((x) => x.pickId).map((x) => x.pickId)); } catch (e) { return new Set(); } };
   function redraw() {
