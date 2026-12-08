@@ -129,6 +129,26 @@
   }
 
   // ---------- save / remove ----------
+  // Long-press edit (pickedit.js): change the line and price of an open pick, e.g. after getting a better number at another book.
+  // Keeps side, game and pick time; the old capture time is dropped. The database refuses the change once the game has started.
+  async function editSave(id, line, odds) {
+    const cur = P.picks.find((p) => p.id === id), gm = cur && P.games[cur.gid];
+    if (!cur || !gm || started(gm) || !ready()) return;
+    const next = Object.assign({}, cur, { line, odds, cap: null }), before = P.picks;
+    P.picks = P.picks.filter((p) => p.id !== id).concat(Object.assign({}, next, { saving: true }));
+    P.saving++; P.err = ""; rerender();
+    const r = await ACC().db("/rest/v1/cfb_picks?on_conflict=user_id,pick_key", { method: "POST", body: toRow(next), prefer: "resolution=merge-duplicates,return=representation" });
+    P.saving--;
+    if (r.ok && Array.isArray(r.data) && r.data[0]) P.picks = P.picks.filter((p) => p.id !== id).concat(fromRow(r.data[0]));
+    else { P.picks = before; P.err = `Pick not saved: ${r.error}`; }
+    rerender();
+  }
+  function editInfo(id) {
+    const old = P.picks.find((p) => p.id === id), gm = old && P.games[old.gid], mk = old && MK[old.mk];
+    if (!old || !gm || !mk || old.saving || started(gm) || !ready()) return null;
+    return { title: `${old.name} · ${mk.label}`, sub: `${sideWord(old.side)} · currently ${num(old.line)} ${oddsTxt(old.odds)}`.trim(), line: old.line, odds: old.odds, save: (line, odds) => editSave(id, line, odds) };
+  }
+  if (window.STIX_PICKEDIT) window.STIX_PICKEDIT.register("cfb", editInfo);
   async function remove(id) {
     const before = P.picks;
     P.picks = P.picks.filter((p) => p.id !== id);
@@ -489,7 +509,7 @@
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> · ${esc(mk.label)}
       <span class="muted small">${gm ? `Wk ${esc(gm.week)} ${esc(matchupOf(gm))} · ${esc(fmtKo(gm.kickoff))}` : esc(p.gid)}</span>
-      <div class="small"><b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.dflt ? ` · <span class="muted">did not play, counted as 0</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
+      <div class="small">${g.st === "open" && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="cfb" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span></span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.dflt ? ` · <span class="muted">did not play, counted as 0</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
   }
   function view() {
     if (!ready()) return `<p class="muted pad">Sign in to see your college picks.</p>`;
@@ -506,9 +526,10 @@
     let h = `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
       <div class="pk-stat"><span>Profit / loss</span><b class="${R.bets && R.pl > 0 ? "pk-up" : R.bets && R.pl < 0 ? "pk-down" : ""}">${R.bets ? unitsTxt(R.pl) : "—"}</b>${R.bets ? `<span>${money(R.pl)} at $${unit().toFixed(2)}/unit${R.noOdds ? ` · ${R.noOdds} win${R.noOdds === 1 ? "" : "s"} with no odds saved aren't counted` : ""}</span>` : ""}</div></div>
       <p class="muted small">${status}</p>`;
-    const sec = (title, l, empty, fn) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length ? l.map(fn || ((x) => row(x.p, x.g))).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
+    const sec = (title, l, empty, fn, note) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length && note ? note : ""}${l.length ? l.map(fn || ((x) => row(x.p, x.g))).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
     h += livePanel(tracked);
-    h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player's card or the Signals page and tap Over or Under.");
+    const editHint = `<p class="muted small pk-edit-hint">Got a better number at another book? Hold a pick's line to edit the line and price.</p>`;
+    h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player's card or the Signals page and tap Over or Under.", undefined, editHint);
     h += sec("Locked · game started", locked, "Picks move here at kickoff. They can't be changed or removed after that.");
     h += `<details class="panel pk-graded" ${P.gradedOpen ? "open" : ""}><summary><b>Graded (${graded.length})</b> <span class="muted small">· tap to show${nHeld ? ` · ${nHeld} from this week move here Tuesday` : ""}</span></summary><div class="body">${graded.length ? graded.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">Graded picks appear here after the final box score is saved.</p>`}</div></details>`;
     return h + `<p class="muted small">College picks are separate from your NFL picks. Graded against the line and odds saved when you picked (the book's line, not the Board's graded line). Over hits when the actual is above that line; equal = push; a player not in the box score is void unless ESPN's play-by-play names him in a play (then he played with 0 and the pick grades as usual). 1 unit per pick. Locks are enforced by the Stix server at kickoff. Research tool only.</p>`;
