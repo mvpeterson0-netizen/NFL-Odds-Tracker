@@ -318,7 +318,7 @@
     const n = c.hit + c.miss;
     let pl = 0, noOdds = 0;
     for (const x of list) { const v = profit(x.p, x.g); if (v == null) { if (x.g.st === "hit") noOdds++; } else pl += v; }
-    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", pl, noOdds, bets: list.filter((x) => ["hit", "miss", "push"].includes(x.g.st)).length };
+    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", pl, noOdds, bets: list.filter((x) => ["hit", "miss", "push"].includes(x.g.st)).length, stk: c.hit + c.miss - noOdds };
   }
 
   // ---------- live numbers (ESPN) ----------
@@ -523,8 +523,12 @@
     const nHeld = tracked.filter((x) => ["hit", "miss", "push", "void"].includes(x.g.st)).length;
     const R = rec(graded);
     const status = P.saving ? "Saving…" : P.err ? `<span class="pk-err">${esc(P.err)}</span> <button id="cpk-retry">Retry</button>` : "Saved to your account";
-    let h = `<div class="pk-stats"><div class="pk-stat"><span>Record (W–L–P)</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
-      <div class="pk-stat"><span>Profit / loss</span><b class="${R.bets && R.pl > 0 ? "pk-up" : R.bets && R.pl < 0 ? "pk-down" : ""}">${R.bets ? unitsTxt(R.pl) : "—"}</b>${R.bets ? `<span>${money(R.pl)} at $${unit().toFixed(2)}/unit${R.noOdds ? ` · ${R.noOdds} win${R.noOdds === 1 ? "" : "s"} with no odds saved aren't counted` : ""}</span>` : ""}</div></div>
+    // ROI = profit / units staked (1 u per won or lost pick with saved odds; pushes stake nothing).
+    const roi = R.stk > 0 ? (R.pl / R.stk) * 100 : null, upDn = (v) => (v > 0 ? "pk-up" : v < 0 ? "pk-down" : "");
+    const pctTxt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
+    let h = `<div class="pk-stats pk-slim"><div class="pk-stat"><span>Record</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
+      <div class="pk-stat"><span>P/L</span><b class="${R.bets ? upDn(R.pl) : ""}">${R.bets ? unitsTxt(R.pl).replace(" u", "u") : "—"}</b></div><div class="pk-stat"><span>ROI</span><b class="${roi != null ? upDn(roi) : ""}">${roi != null ? pctTxt(roi) : "—"}</b></div></div>
+      ${R.bets ? `<p class="small muted pk-sub">${money(R.pl)} at $${unit().toFixed(2)}/unit${R.noOdds ? ` · ${R.noOdds} win${R.noOdds === 1 ? "" : "s"} with no odds saved aren't counted` : ""}</p>` : ""}
       <p class="muted small">${status}</p>`;
     const sec = (title, l, empty, fn, note) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length && note ? note : ""}${l.length ? l.map(fn || ((x) => row(x.p, x.g))).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
     h += livePanel(tracked);
