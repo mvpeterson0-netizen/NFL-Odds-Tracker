@@ -5,7 +5,10 @@
 // Under, consensus) and the Arbitrage tab (#/arb).
 (function () {
   const BOOKS = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", fanatics: "Fanatics",
-    betrivers: "BetRivers", espnbet: "theScore Bet", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff", novig: "Novig" };
+    betrivers: "BetRivers", espnbet: "theScore Bet", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff", novig: "Novig", pinnacle: "Pinnacle (ref)" };
+  // Reference-only books (2026-12-09): shown in the all-books table and counted in the consensus, but never starred as best
+  // price or used on the Arbitrage tab, because they are not open to US bettors.
+  const REF = ["pinnacle"];
   const bname = (b) => BOOKS[b] || b;
   const LS_OFF = "stix_arb_off"; // books the viewer switched off on the Arbitrage tab (this browser only)
   const LS_MID = "stix_arb_mid"; // minimum middle size (% of the line) chosen on the Arbitrage tab (this browser only)
@@ -36,7 +39,8 @@
   function box(pid, mid) {
     const x = rowsFor(pid, mid);
     if (!x || x.rows.length < 2) return "";
-    const withO = x.rows.filter((r) => r[2] != null), withU = x.rows.filter((r) => r[3] != null);
+    const withO = x.rows.filter((r) => r[2] != null && !REF.includes(r[0])), withU = x.rows.filter((r) => r[3] != null && !REF.includes(r[0]));
+    if (!withO.length || !withU.length) return "";
     const bestO = [...withO].sort((a, b) => a[1] - b[1] || dec(b[2]) - dec(a[2]))[0];
     const bestU = [...withU].sort((a, b) => b[1] - a[1] || dec(b[3]) - dec(a[3]))[0];
     const cons = median(x.rows.map((r) => r[1]));
@@ -64,7 +68,7 @@
         if (!(D.players || []).some((q) => q.id === pid)) continue; // no player page or name: not listed (Michael 2026-12-04)
         for (const [mid, rows] of Object.entries(ms)) {
           if (A.mk && mid !== A.mk) continue;
-          const rs = rows.filter((r) => !A.off.includes(r[0]));
+          const rs = rows.filter((r) => !A.off.includes(r[0]) && !REF.includes(r[0]));
           let best = null;
           for (const o of rs) for (const u of rs) {
             if (o[0] === u[0] || o[2] == null || u[3] == null || o[1] > u[1]) continue;
@@ -112,7 +116,7 @@
         if (!(D.players || []).some((q) => q.id === pid)) continue; // no player page or name: not listed (Michael 2026-12-04)
         for (const [mid, rows] of Object.entries(ms)) {
           if (A.mk && mid !== A.mk) continue;
-          const rs = rows.filter((r) => !A.off.includes(r[0]));
+          const rs = rows.filter((r) => !A.off.includes(r[0]) && !REF.includes(r[0]));
           let best = null;
           for (const o of rs) for (const u of rs) {
             if (o[0] === u[0] || o[2] == null || u[3] == null || !(u[1] > o[1])) continue;
@@ -275,7 +279,7 @@
     let h = `<section class="pad arb"><h2 class="gsec">Arbitrage</h2>${switcher(false)}
       <p class="muted small">Best Over at one book and Under at another, from the same pull. "If both bet" splits $100 so either side pays the same. Tap a player for the bet calculator. Lines move: check both books before betting.</p>`;
     if (!any) return h + `<p class="muted">No lines from other books for upcoming games yet. They arrive with each game's next line check.</p></section>`;
-    const seen = new Set(); for (const g of Object.values(bks)) for (const ms of Object.values(g.p || {})) for (const rows of Object.values(ms)) for (const r of rows) seen.add(r[0]);
+    const seen = new Set(); for (const g of Object.values(bks)) for (const ms of Object.values(g.p || {})) for (const rows of Object.values(ms)) for (const r of rows) if (!REF.includes(r[0])) seen.add(r[0]);
     h += `<div class="arb-books">${[...seen].sort((a, b) => bname(a).localeCompare(bname(b))).map((b) => `<button type="button" class="gchip ${A.off.includes(b) ? "" : "on"}" data-arbbook="${esc(b)}">${esc(bname(b))}</button>`).join("")}</div>
       <div class="filters"><label>Stat <select id="arb-mk"><option value="">All stats</option>${D.markets.map((m) => `<option value="${m.id}" ${m.id === A.mk ? "selected" : ""}>${esc(m.label)}</option>`).join("")}</select></label></div>`;
     const arbs = compute().filter((x) => cents(x.ret) > 0); // arbs at 0% or lower are hidden (Michael 2026-11-23)

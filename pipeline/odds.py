@@ -55,7 +55,12 @@ assert len(BOOKS) + len(EXTRA_BOOKS) <= 10  # more than 10 books would count as 
 # history, which must not change. Still 10 books = 1 request group. Probe 2026-11-17: novig+draftkings+fanduel, 7 markets
 # = 7 credits (same as DK+FD alone); cost with the full 10 not yet observed.
 NOVIG = "novig"
-NFL_EXTRA_BOOKS = [NOVIG if b == "williamhill_us" else b for b in EXTRA_BOOKS]
+# Pinnacle (Michael 2026-12-09) replaces Fanatics in NFL pulls: Fanatics returned the fewest rows of any book (180-1,938 a
+# week in data/other_books, weeks 8-14). Probe 2026-12-09 (branch probe/pinnacle-props): pinnacle returns all 7 prop markets;
+# pinnacle+draftkings cost 7 credits, same as one book. Pinnacle is a sharp reference (not open to US bettors), so the
+# Arbitrage tab, arbitrage alerts and the player-page best-price stars leave it out. CFB keeps EXTRA_BOOKS unchanged.
+PINNACLE = "pinnacle"
+NFL_EXTRA_BOOKS = [NOVIG if b == "williamhill_us" else PINNACLE if b == "fanatics" else b for b in EXTRA_BOOKS]
 assert len(BOOKS) + len(NFL_EXTRA_BOOKS) <= 10
 OTHER_DIR = DATA / "other_books"
 # One-time catch-up: games that already had lines get one line check after this time, so other books show up
