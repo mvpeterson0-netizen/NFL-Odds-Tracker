@@ -1,0 +1,19 @@
+# Throwaway probe (2026-12-09). Runs once when this branch is pushed. Never merge to main.
+name: probe-pinnacle
+on:
+  push:
+    branches: [probe/pinnacle-props]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python research/probe_pinnacle.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY_20K: ${{ secrets.ODDS_API_KEY_20K }}
