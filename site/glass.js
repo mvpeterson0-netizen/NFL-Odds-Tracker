@@ -49,8 +49,8 @@
   // fixed bottom bar stranded mid-screen after it closes. While a field is focused the bar is hidden; when focus leaves, it is
   // shown again after a forced re-layout and a one-pixel scroll nudge so iOS recomputes where "bottom" is.
   const isField = (el) => el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(checkbox|radio|button|submit|range)$/.test(el.type || "");
-  let kbT = 0;
-  document.addEventListener("focusin", (e) => { if (isField(e.target) && phone.matches) { clearTimeout(kbT); document.body.classList.add("kb-open"); } });
+  let kbT = 0, kbAt = 0;
+  document.addEventListener("focusin", (e) => { if (isField(e.target) && phone.matches) { clearTimeout(kbT); kbAt = Date.now(); document.body.classList.add("kb-open"); } });
   document.addEventListener("focusout", () => {
     clearTimeout(kbT);
     kbT = setTimeout(() => {
@@ -79,14 +79,20 @@
     const key = "stix_maxh_" + w;
     if (w !== maxW) { maxW = w; maxH = sa ? lsGet(key) : 0; }
     if (!typing && h > maxH) { maxH = h; if (sa) lsSet(key, h); }
-    const off = !typing && maxH - h >= (sa ? 30 : 120) ? maxH - h : 0;
+    // Self-heal (2026-12-11): the bar was gone after a half-height sheet (replay GIF share sheet). (1) A shortfall of 45% of the screen or more is a
+    // smaller window or sheet, not a keyboard stuck open, so it is ignored (before, the bar was pushed 400+ px below the screen). (2) If the keyboard
+    // flag is still on but no field has focus (iPhone can skip the focusout when the field's page is closed), it is cleared.
+    const cap = 0.45 * Math.max(maxH, h);
+    if (!typing && Date.now() - kbAt > 600 && document.body.classList.contains("kb-open")) document.body.classList.remove("kb-open");
+    let off = !typing && maxH - h >= (sa ? 30 : 120) ? maxH - h : 0;
+    if (off > cap) off = 0;
     document.documentElement.style.setProperty("--kb-stuck", off + "px");
     // A zero-size fixed probe at bottom:0 shows where the bottom of the "fixed" area really is. If iPhone has shrunk that area
     // (seen: inner 873 but fixed area 528 after the keyboard closed), the bar is moved down by the shortfall. 0 normally.
     let probe = document.getElementById("kb-probe");
     if (!probe) { probe = document.createElement("div"); probe.id = "kb-probe"; probe.setAttribute("aria-hidden", "true"); probe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;pointer-events:none"; document.body.appendChild(probe); }
     let dv = typing ? 0 : Math.round(h - probe.getBoundingClientRect().bottom);
-    if (dv < 3 || dv > 700) dv = 0;
+    if (dv < 3 || dv > 700 || dv > cap) dv = 0;
     document.documentElement.style.setProperty("--vv-off", dv + "px");
     if (dbgOn()) dbg(off, sa);
     else { const d = document.getElementById("kb-dbg"); if (d) d.remove(); }
@@ -113,10 +119,16 @@
     st.addEventListener("touchstart", () => { t = setTimeout(() => { lsSet("stix_dbg", dbgOn() ? 0 : 1); calib(); }, 600); }, { passive: true });
     ["touchend", "touchmove", "touchcancel"].forEach((ev) => st.addEventListener(ev, stop, { passive: true }));
   })();
-  ["resize", "scroll", "focusin", "focusout", "pageshow"].forEach((ev) => window.addEventListener(ev, () => setTimeout(calib, ev === "focusout" ? 400 : 60), { passive: true }));
+  ["resize", "scroll", "focusin", "focusout", "pageshow", "focus", "orientationchange"].forEach((ev) => window.addEventListener(ev, () => setTimeout(calib, ev === "focusout" ? 400 : 60), { passive: true }));
+  // Self-heal triggers (2026-12-11): re-measure when the app comes back from a sheet or another app, and on a touch (at most every 300 ms),
+  // so a leftover correction from a sheet can't stay until a reload.
+  let touchAt = 0;
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { setTimeout(calib, 60); setTimeout(calib, 700); } });
+  window.addEventListener("touchstart", () => { const n = Date.now(); if (n - touchAt > 300) { touchAt = n; setTimeout(calib, 60); } }, { passive: true });
   if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(calib, 60));
   window.addEventListener("scroll", () => { if (dbgOn()) calib(); }, { passive: true });
   new MutationObserver(() => setTimeout(calib, 60)).observe(document.getElementById("app") || document.body, { childList: true });
+  new MutationObserver(() => setTimeout(calib, 120)).observe(document.body, { childList: true }); // a sheet or pop-up opened or closed
   calib();
   place();
   window.dispatchEvent(new Event("resize"));
