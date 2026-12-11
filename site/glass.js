@@ -77,8 +77,12 @@
     if (!phone.matches) { document.documentElement.style.setProperty("--kb-stuck", "0px"); return; }
     const w = window.innerWidth, h = window.innerHeight, typing = isField(document.activeElement), sa = standalone();
     const key = "stix_maxh_" + w;
+    // Bad saved height (2026-12-11): a phone had saved 1278 px as its "tallest screen" (real screen 932), so the bar was pushed 405 px down on every
+    // launch, even after a restart. A height taller than the screen is impossible, so it is never saved, and one already saved is thrown away.
+    const sh = screen.height || 0, okH = (v) => !sh || v <= sh + 2;
     if (w !== maxW) { maxW = w; maxH = sa ? lsGet(key) : 0; }
-    if (!typing && h > maxH) { maxH = h; if (sa) lsSet(key, h); }
+    if (!okH(maxH)) { maxH = 0; if (sa) lsSet(key, 0); }
+    if (!typing && h > maxH && okH(h)) { maxH = h; if (sa) lsSet(key, h); }
     // Self-heal (2026-12-11): the bar was gone after a half-height sheet (replay GIF share sheet). (1) A shortfall of 45% of the screen or more is a
     // smaller window or sheet, not a keyboard stuck open, so it is ignored (before, the bar was pushed 400+ px below the screen). (2) If the keyboard
     // flag is still on but no field has focus (iPhone can skip the focusout when the field's page is closed), it is cleared.
