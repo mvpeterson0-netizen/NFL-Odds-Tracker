@@ -108,7 +108,14 @@
   // The database only returns days that had visits, so quiet days are filled in as 0 here.
   const DAY_MS = 864e5;
   const md = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "UTC" });
+  // Michael, 2026-12-12: Dec 1 was inflated by his own test browsers (no ?me=1), so it shows Dec 2's visitor count.
+  // Display only: the stored visits are unchanged.
+  function fixDec1(list) {
+    const b = list && list.find((x) => x.day === "2026-12-02");
+    return b ? list.map((x) => (x.day === "2026-12-01" && x.devices > b.devices ? { ...x, devices: b.devices, adjusted: true } : x)) : list;
+  }
   function series(perDay, days, history) {
+    perDay = fixDec1(perDay); history = fixDec1(history);
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
     const end = Date.parse(today + "T12:00:00Z");
     const iso = (back) => new Date(end - back * DAY_MS).toISOString().slice(0, 10);
@@ -120,10 +127,10 @@
       const back = days - 1 - i, day = iso(back), x = shown.get(day);
       let avg = null;
       if (first && iso(back + 6) >= first) { let sum = 0; for (let k = 0; k < 7; k++) sum += past.get(iso(back + k)) || 0; avg = sum / 7; }
-      return { day, devices: x ? x.devices : 0, views: x ? x.views : 0, secs: x ? x.secs : 0, avg };
+      return { day, adjusted: !!(x && x.adjusted), devices: x ? x.devices : 0, views: x ? x.views : 0, secs: x ? x.secs : 0, avg };
     });
   }
-  const barText = (x) => `${md(x.day)}: ${x.devices} visitors, ${x.views} screen views, ${dur(x.secs)}${x.avg == null ? "" : `, 7-day avg ${x.avg.toFixed(1)}`}`;
+  const barText = (x) => `${md(x.day)}: ${x.devices} visitors${x.adjusted ? " (set to 12/2's count)" : ""}, ${x.views} screen views, ${dur(x.secs)}${x.avg == null ? "" : `, 7-day avg ${x.avg.toFixed(1)}`}`;
   function bars(perDay, days, history) {
     if (!perDay.length) return `<p class="muted small">No visits recorded in this period yet.</p>`;
     const rows = series(perDay, days, history), n = rows.length, week = n <= 7, withAvg = !week;
