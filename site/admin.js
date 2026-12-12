@@ -6,7 +6,7 @@
   const ACC = () => window.STIX_ACCOUNT;
   const inclKey = "stix_admin_include_me";
   const getIncl = () => { try { return localStorage.getItem(inclKey) === "1"; } catch { return false; } };
-  const AD = { incl: getIncl(), days: 7, traffic: null, users: null, err: "", denied: false, loading: false, loadedFor: null, loadedAt: 0, sel: null, activity: null, actErr: "", tab: (() => { try { return localStorage.getItem("stix_admin_tab") === "tweets" ? "tweets" : "traffic"; } catch { return "traffic"; } })() };
+  const AD = { incl: getIncl(), days: 7, traffic: null, history: null, users: null, err: "", denied: false, loading: false, loadedFor: null, loadedAt: 0, sel: null, activity: null, actErr: "", tab: (() => { try { return localStorage.getItem("stix_admin_tab") === "tweets" ? "tweets" : "traffic"; } catch { return "traffic"; } })() };
   // Read-only admin requests: give up on a hung connection after 12 s and retry once (safe to repeat). Writes never retry.
   const RD = { timeoutMs: 12000, retries: 1 };
   const STALE_MS = 120000; // coming back to the app within 2 minutes does not reload anything
@@ -54,9 +54,12 @@
   async function load(keep) {
     if (!ACC() || !ACC().signedIn() || AD.loading) return;
     AD.loading = true; AD.err = ""; AD.denied = false; if (!keep) rerender();
-    const [t, u] = await Promise.all([
+    // h is the same traffic call reaching 7 days further back, so the first bars also have a full 7-day average.
+    const days = AD.days;
+    const [t, u, h] = await Promise.all([
       ACC().db("/rest/v1/rpc/admin_traffic", { method: "POST", body: { p_days: AD.days, p_include_admins: AD.incl }, ...RD }),
       ACC().db("/rest/v1/rpc/admin_users", { method: "POST", body: {}, ...RD }),
+      days > 7 ? ACC().db("/rest/v1/rpc/admin_traffic", { method: "POST", body: { p_days: days + 7, p_include_admins: AD.incl }, ...RD }) : null,
     ]);
     AD.loading = false; AD.loadedFor = `${ACC().user().id}|${AD.days}|${AD.incl}`;
     if ((!t.ok || !u.ok) && keep && AD.traffic && !AD.denied && ![t, u].some((x) => x.status === 401 || x.status === 403)) { rerender(); return; } // background refresh failed: keep showing the earlier numbers
@@ -64,7 +67,7 @@
       const e = (!t.ok ? t : u);
       if (/not allowed|permission|42501|404/i.test(`${e.error} ${e.status}`)) AD.denied = true; else AD.err = e.error || "Couldn't load.";
       AD.traffic = null; AD.users = null;
-    } else { AD.traffic = t.data; AD.users = u.data || []; AD.loadedAt = Date.now(); }
+    } else { AD.history = h && h.ok ? h.data.per_day || [] : null; AD.traffic = t.data; AD.users = u.data || []; AD.loadedAt = Date.now(); }
     rerender();
   }
   async function loadActivity(uid) {
@@ -101,14 +104,41 @@
 
   // ---------- pieces ----------
   const card = (label, value, sub) => `<div class="ad-card"><div class="ad-l">${esc(label)}</div><div class="ad-v">${value}</div>${sub ? `<div class="ad-s">${sub}</div>` : ""}</div>`;
-  function bars(perDay) {
+  // Visitors per day: the whole period fits the screen width, with a 7-day average on 30 and 90 days.
+  // The database only returns days that had visits, so quiet days are filled in as 0 here.
+  const DAY_MS = 864e5;
+  const md = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "UTC" });
+  function series(perDay, days, history) {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+    const end = Date.parse(today + "T12:00:00Z");
+    const iso = (back) => new Date(end - back * DAY_MS).toISOString().slice(0, 10);
+    const shown = new Map(perDay.map((x) => [x.day, x]));
+    const past = new Map((history || []).map((x) => [x.day, x.devices]));
+    // No average until there are 7 days since the first recorded visit, so days before tracking don't count as 0.
+    const first = history && history.length ? history.map((x) => x.day).sort()[0] : null;
+    return Array.from({ length: days }, (_, i) => {
+      const back = days - 1 - i, day = iso(back), x = shown.get(day);
+      let avg = null;
+      if (first && iso(back + 6) >= first) { let sum = 0; for (let k = 0; k < 7; k++) sum += past.get(iso(back + k)) || 0; avg = sum / 7; }
+      return { day, devices: x ? x.devices : 0, views: x ? x.views : 0, secs: x ? x.secs : 0, avg };
+    });
+  }
+  const barText = (x) => `${md(x.day)}: ${x.devices} visitors, ${x.views} screen views, ${dur(x.secs)}${x.avg == null ? "" : `, 7-day avg ${x.avg.toFixed(1)}`}`;
+  function bars(perDay, days, history) {
     if (!perDay.length) return `<p class="muted small">No visits recorded in this period yet.</p>`;
-    const max = Math.max(1, ...perDay.map((x) => x.devices));
-    return `<div class="ad-bars" role="img" aria-label="Visitors per day">${perDay.map((x) => {
-      const h = Math.max(3, Math.round((x.devices / max) * 100));
-      const lab = new Date(x.day + "T12:00:00").toLocaleDateString("en-US", { month: "numeric", day: "numeric" });
-      return `<div class="ad-bar" title="${esc(lab)}: ${x.devices} visitors, ${x.views} screen views, ${dur(x.secs)}"><span class="ad-bn">${x.devices}</span><i style="height:${h}%"></i><span class="ad-bl">${esc(lab)}</span></div>`;
-    }).join("")}</div>`;
+    const rows = series(perDay, days, history), n = rows.length, week = n <= 7, withAvg = !week;
+    const max = Math.max(1, ...rows.map((x) => Math.max(x.devices, x.avg || 0)));
+    const at = (i) => ((i + 0.5) / n) * 100;
+    const cols = rows.map((x) => `<button type="button" class="ad-bar" data-adbar="${esc(barText(x))}" title="${esc(barText(x))}" aria-label="${esc(barText(x))}">${week ? `<span class="ad-bn">${x.devices}</span>` : ""}<i style="height:${(x.devices / max) * 100}%"></i></button>`).join("");
+    const pts = rows.map((x, i) => (x.avg == null ? null : `${at(i).toFixed(2)},${(100 - (x.avg / max) * 100).toFixed(2)}`)).filter(Boolean).join(" ");
+    const line = withAvg && pts ? `<svg class="ad-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>` : "";
+    const step = week ? 1 : Math.ceil(n / 5);
+    const labels = rows.map((x, i) => ((n - 1 - i) % step ? "" : `<span style="left:${at(i)}%">${md(x.day)}</span>`)).join("");
+    const note = !withAvg ? "" : !history ? " The 7-day average couldn't load; tap Refresh." : !pts ? " The 7-day average needs 7 days of visits." : "";
+    return `<div class="ad-key small muted"><span><b class="ad-k1"></b>Visitors</span>${line ? `<span><b class="ad-k2"></b>7-day average</span>` : ""}${week ? "" : `<span class="ad-peak">Top of chart: ${Math.round(max)}</span>`}</div>
+      <div class="ad-chart ${week ? "wk" : n > 30 ? "dense" : ""}" role="group" aria-label="Visitors per day">
+        <div class="ad-plot">${cols}${line}</div><div class="ad-axis">${labels}</div></div>
+      <p class="muted small" id="ad-pick">Tap a bar for that day's numbers. Today is still in progress.${note}</p>`;
   }
   const table = (head, rows) => `<div class="ad-tw"><table class="ad-t"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${head.length}" class="muted">None yet</td></tr>`}</tbody></table></div>`;
 
@@ -178,7 +208,7 @@
         ${card("Time in app", dur(t.view_secs), "visible time")}
         ${card("Taps", fmtN(t.taps), "tracked buttons")}
       </div>
-      <div class="panel"><h3>Visitors per day</h3><div class="body">${bars(t.per_day || [])}</div></div>
+      <div class="panel"><h3>Visitors per day</h3><div class="body">${bars(t.per_day || [], AD.days, AD.history)}</div></div>
       <div class="panel"><h3>Devices</h3><div class="body">${table(["Device", "Visitors"], plats)}</div></div>
       <div class="panel"><h3>Users (${fmtN(users.length)})</h3><div class="body">
         ${table(["Email", "Sign-in", "Joined", "Last active", "Picks", "Views", "Time", "Taps", "21+"], urows)}
@@ -379,6 +409,10 @@
     document.querySelectorAll("[data-addays]").forEach((b) => b.addEventListener("click", () => { AD.days = Number(b.dataset.addays); AD.sel = null; load(); }));
     const inc = document.getElementById("ad-incl");
     if (inc) inc.addEventListener("change", () => { AD.incl = inc.checked; try { localStorage.setItem(inclKey, AD.incl ? "1" : "0"); } catch { /* ignore */ } AD.sel = null; load(); });
+    document.querySelectorAll("[data-adbar]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-adbar].on").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on"); const p = document.getElementById("ad-pick"); if (p) p.textContent = b.dataset.adbar;
+    }));
     const r = document.getElementById("ad-refresh"); if (r) r.addEventListener("click", () => { AD.loadedFor = null; load(); });
     document.querySelectorAll("[data-aduser]").forEach((tr) => {
       const go = () => loadActivity(tr.dataset.aduser);
