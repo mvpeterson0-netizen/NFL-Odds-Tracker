@@ -211,7 +211,7 @@ button.badd { font-size: 12px; padding: 3px 10px; }
 .ac { max-width: 560px; }
 .ac-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 8px 0; }
 .ac-form label { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 200px; }
-.ac-form input[type=email], .ac-form input[type=number], .ac-form input[inputmode=numeric] { font: inherit; font-size: 16px; padding: 8px 10px;
+.ac-form input[type=email], .ac-form input[type=number], .ac-form input[type=date], .ac-form input[inputmode=numeric] { font: inherit; font-size: 16px; padding: 8px 10px;
   border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
 .ac-form button { min-height: 40px; }
 .ac-form .ac-check { flex-direction: row; align-items: center; gap: 8px; font-size: 15px; min-width: 0; }

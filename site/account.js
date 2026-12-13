@@ -198,7 +198,7 @@
   function restart() { A.pending = null; lsSet(LS_PENDING, null); A.err = ""; changed(); }
   async function signOut() {
     if (signedIn()) await raw("/auth/v1/logout", { method: "POST" });
-    saveSession(null); A.profile = null; A.confirmDelete = false; A.msg = "Signed out."; changed();
+    saveSession(null); A.profile = null; A.log = null; A.confirmDelete = false; A.msg = "Signed out."; changed();
   }
 
   // ---------- profile ----------
@@ -207,7 +207,74 @@
     const r = await db(`/rest/v1/profiles?select=unit_size,age_confirmed_at&id=eq.${encodeURIComponent(user().id)}`);
     if (r.ok && Array.isArray(r.data)) A.profile = r.data[0] || { unit_size: 10, age_confirmed_at: null };
     else if (signedIn()) A.err = `Couldn't load your account: ${r.error}`;
+    await loadChanges();
     changed();
+  }
+  // ---------- unit change log (supabase/024_unit_changes.sql) ----------
+  // A.log = [{start_date, unit_size}] oldest first; null = not available (not loaded, or the table isn't there yet),
+  // and then the single unit size works as before.
+  const BASE_DATE = "2000-01-01"; // the row holding the unit used before the first change
+  const ymd = (t) => { const d = t ? new Date(t) : new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  async function loadChanges() {
+    if (!signedIn()) return;
+    const r = await db("/rest/v1/unit_changes?select=start_date,unit_size&order=start_date.asc");
+    A.log = r.ok && Array.isArray(r.data) ? r.data : null;
+    await syncToday();
+  }
+  const hasLog = () => !!(A.log && A.log.length);
+  // Unit size for a bet placed at time t (device date). No log = the account's unit size.
+  function unitOn(t) {
+    if (!hasLog()) return unitSize();
+    const day = ymd(t);
+    let u = A.log[0].unit_size;
+    for (const c of A.log) if (c.start_date <= day) u = c.unit_size;
+    return Number(u);
+  }
+  // Keeps profiles.unit_size equal to today's unit (new arbs and the admin page read it).
+  async function syncToday() {
+    if (hasLog() && A.profile && unitOn() !== Number(A.profile.unit_size)) await patchProfile({ unit_size: unitOn() });
+  }
+  const money2 = (v) => { const n = Math.round(Number(v) * 100) / 100; return isFinite(n) && n > 0 && n <= 100000 ? n : null; };
+  async function addChange(next, date, before) {
+    A.msg = ""; A.err = "";
+    const n = money2(next), b = hasLog() ? null : money2(before);
+    if (n == null || (!hasLog() && b == null)) A.err = "Unit size must be between $0.01 and $100,000.";
+    else if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > ymd() || date <= BASE_DATE) A.err = "Pick a start date that is today or earlier.";
+    if (A.err) return changed();
+    const rows = [{ start_date: date, unit_size: n }];
+    if (b != null) rows.unshift({ start_date: BASE_DATE, unit_size: b });
+    const r = await db("/rest/v1/unit_changes?on_conflict=user_id,start_date", { method: "POST", body: rows, prefer: "resolution=merge-duplicates,return=minimal" });
+    if (!r.ok) { A.err = `Couldn't save: ${r.error}`; return changed(); }
+    await loadChanges();
+    if (!A.err) A.msg = `Saved: $${n.toFixed(2)} per unit from ${date}.`;
+    changed();
+  }
+  async function removeChange(date) {
+    A.msg = ""; A.err = "";
+    const left = A.log.filter((c) => c.start_date !== date && c.start_date !== BASE_DATE);
+    const base = A.log.find((c) => c.start_date === BASE_DATE);
+    // Removing the last change also removes the "before" row, and the account goes back to that unit.
+    const q = left.length ? `start_date=eq.${encodeURIComponent(date)}` : `user_id=eq.${encodeURIComponent(user().id)}`;
+    const r = await db(`/rest/v1/unit_changes?${q}`, { method: "DELETE" });
+    if (!r.ok) { A.err = `Couldn't remove it: ${r.error}`; return changed(); }
+    if (!left.length && base) await patchProfile({ unit_size: Number(base.unit_size) });
+    await loadChanges();
+    changed();
+  }
+  function unitBox() {
+    const note_ = `<p class="small muted">Every pick counts as 1 unit. Dollars = units × your unit size.</p>`;
+    if (!A.log) return `<form id="ac-unit" class="ac-form"><label class="small">Unit size ($ per pick) <input id="ac-unit-in" type="number" inputmode="decimal" min="0.01" step="0.01" value="${unitSize()}"></label>
+        <button type="submit">Save</button></form>${note_}`;
+    const nice = (d) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const rows = [...A.log].reverse().map((c) => `<div class="pk-row"><div class="small"><b>$${Number(c.unit_size).toFixed(2)}</b> ${c.start_date === BASE_DATE ? '<span class="muted">before your first change</span>' : `from ${nice(c.start_date)}`}</div>${c.start_date === BASE_DATE ? "" : `<button type="button" class="pk-del" data-unitdel="${esc(c.start_date)}" aria-label="Remove this unit change" title="Remove">✕</button>`}</div>`).join("");
+    const inp = (id, v) => `<input id="${id}" type="number" inputmode="decimal" min="0.01" step="0.01" value="${v}">`;
+    return `<p class="small">Unit size today: <b>$${unitOn().toFixed(2)}</b></p>
+      <form id="ac-unit-add" class="ac-form"><label class="small">New unit size ($) ${inp("ac-unit-new", "")}</label>
+        <label class="small">Starting on <input id="ac-unit-date" type="date" value="${ymd()}" max="${ymd()}"></label>
+        ${hasLog() ? "" : `<label class="small">Unit size before that date ($) ${inp("ac-unit-before", unitSize())}</label>`}
+        <button type="submit">Save change</button></form>
+      <p class="small muted">Bets you placed on or after the start date count at the new unit, including ones already made. Earlier bets keep the old unit.</p>
+      ${rows ? `<h4 class="small">Unit change log</h4>${rows}` : ""}${note_}`;
   }
   async function patchProfile(fields) {
     const r = await db(`/rest/v1/profiles?id=eq.${encodeURIComponent(user().id)}`, { method: "PATCH", body: fields, prefer: "return=representation" });
@@ -246,7 +313,7 @@
   const note = () => `${A.err ? `<p class="small pk-err" role="alert">${esc(A.err)}</p>` : ""}${A.msg ? `<p class="small ac-ok" role="status">${esc(A.msg)}</p>` : ""}`;
   function privacy() {
     return `<details class="ac-priv"><summary class="small">What we store (privacy)</summary><p class="small muted">
-      Your email (to sign you in), your unit size, when you confirmed you're 21+, the picks you make, with the line, odds and time, and any arbs you lock in (books, lines, odds and the amounts you type).
+      Your email (to sign you in), your unit size and any dated unit changes, when you confirmed you're 21+, the picks you make, with the line, odds and time, and any arbs you lock in (books, lines, odds and the amounts you type).
       No password, phone number or payment details. If you use Google, Google shares your email, name and profile picture with our sign-in service (Supabase); Stix uses only your email. We don't sell or share your data. Delete your account any time from this page;
       that removes your email, every pick and your usage history. Stix also records which screens you open, for how long, and which
       buttons you tap (never what you type), linked to your account once you sign in and kept 6 months. Separately,
@@ -294,9 +361,7 @@
       : `<button id="ac-del" class="ac-link">Delete my account</button>`;
     return `<div class="panel ac"><h3>Account</h3><div class="body">
       <p class="small">Signed in as <b>${esc(user().email)}</b> <button id="ac-out">Sign out</button></p>
-      <form id="ac-unit" class="ac-form"><label class="small">Unit size ($ per pick) <input id="ac-unit-in" type="number" inputmode="decimal" min="0.01" step="0.01" value="${unitSize()}"></label>
-        <button type="submit">Save</button></form>
-      <p class="small muted">Every pick counts as 1 unit. Results are tracked in units; dollars = units × your unit size, so changing it rescales your whole record.</p>
+      ${unitBox()}
       <label class="ac-check small"><input type="checkbox" id="ac-duo" ${duoPref() ? "checked" : ""}> iPhone duo mode (foldable iPhone: player list and details side by side)</label>
       <p class="small muted">Saved on this device. It switches on when the screen is wide (an unfolded foldable, or a phone turned sideways); on a narrow screen you still get the normal phone layout. NFL side only.</p>
       ${note()}
@@ -325,6 +390,8 @@
     on("ac-age", "submit", (e) => { e.preventDefault(); if ($("ac-age-in").checked) confirmAge(); });
     on("ac-duo", "change", (e) => setDuo(e.target.checked));
     on("ac-unit", "submit", (e) => { e.preventDefault(); setUnit($("ac-unit-in").value); });
+    on("ac-unit-add", "submit", (e) => { e.preventDefault(); addChange($("ac-unit-new").value, $("ac-unit-date").value, $("ac-unit-before") && $("ac-unit-before").value); });
+    document.querySelectorAll("[data-unitdel]").forEach((b) => b.addEventListener("click", () => removeChange(b.dataset.unitdel)));
     on("ac-del", "click", () => { A.confirmDelete = true; A.err = ""; A.msg = ""; changed(); });
     on("ac-del-no", "click", () => { A.confirmDelete = false; changed(); });
     on("ac-del-yes", "click", deleteAccount);
@@ -341,7 +408,7 @@
     catch { return Promise.resolve(null); }
   }
 
-  window.STIX_ACCOUNT = { signedIn, ready, user, unitSize, gate, accountBox, bind, onChange, db, loadProfile, googleBlock, bindGoogle, helpLine, beacon,
+  window.STIX_ACCOUNT = { signedIn, ready, user, unitSize, unitOn, hasLog, gate, accountBox, bind, onChange, db, loadProfile, googleBlock, bindGoogle, helpLine, beacon,
     error: () => A.err, clearNotes: () => { A.msg = ""; A.err = ""; } };
   if (signedIn()) loadProfile();
 })();
