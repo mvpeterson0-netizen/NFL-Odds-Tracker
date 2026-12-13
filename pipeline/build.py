@@ -314,6 +314,17 @@ def book_lines(name_index, games_by_id, now):
         line, op, up = picked[(gid, pid, mid, book)]
         gout = out.setdefault(gid, {"cap": latest[gid], "p": {}})
         gout["p"].setdefault(pid, {}).setdefault(mid, []).append([book, line, op, up])
+    # Kalshi's newest prices (every run) sit beside the pull's rows: the player page shows them; the Arbitrage tab and
+    # alerts keep using same-pull rows, so prices from different times are never paired.
+    from .kalshi import LATEST_PATH
+    for r in read_csv(LATEST_PATH):
+        gout = out.get(r.get("game_id"))
+        mid = okey_to_mid.get(r.get("market"))
+        if not gout or not mid or r["captured_utc"] <= gout["cap"]:
+            continue
+        gout["kcap"] = r["captured_utc"]
+        gout.setdefault("k", {}).setdefault(r["gsis_id"], {})[mid] = [
+            "kalshi", to_float(r["line"]), to_float(r["over_price"]), to_float(r["under_price"])]
     return out
 
 

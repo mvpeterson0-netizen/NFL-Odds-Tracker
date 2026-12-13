@@ -1,6 +1,7 @@
 """Kalshi tests. All data here is SYNTHETIC test stubs (made-up players, lines and prices); they check logic only."""
 import unittest
 from datetime import datetime, timezone
+from unittest.mock import patch
 
 from pipeline import kalshi
 
@@ -35,6 +36,19 @@ class Kalshi(unittest.TestCase):
         self.assertEqual(run([mkt(29.5, .60, .50)]), [])
         self.assertEqual(run([mkt(29.5, .50, .52, event="26DEC20JACLAR")]), [])
         self.assertEqual(run([mkt(29.5, .50, .52, name="Nobody Here")]), [])
+
+    def test_refresh_writes_latest_prices_for_upcoming_games_only(self):
+        game = {**GAME, "gameday": "2026-12-13"}
+        cache_load = {"KXNFLRECYDS": (1.0, [mkt(39.5, .50, .52)])}
+        written = []
+        now = datetime(2026, 12, 13, 12, tzinfo=timezone.utc)
+        with patch.object(kalshi, "load_markets", lambda cache: cache_load), \
+                patch.object(kalshi, "read_csv", lambda f: []), \
+                patch.object(kalshi, "write_csv", lambda path, rows, fields: written.extend(rows)):
+            self.assertTrue(kalshi.refresh([game], lambda g: {"test player": "p1"}, [], now))
+            later = datetime(2026, 12, 14, tzinfo=timezone.utc)
+            self.assertFalse(kalshi.refresh([game], lambda g: {}, [], later))
+        self.assertEqual([(r["pull_type"], r["line"]) for r in written], [("latest", 39.5)])
 
 
 if __name__ == "__main__":

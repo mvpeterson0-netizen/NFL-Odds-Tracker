@@ -14,10 +14,12 @@ import json
 import math
 import time
 
-from .common import http_get, iso, norm_name, parse_iso
+from .common import DATA, http_get, iso, norm_name, parse_iso, read_csv, utcnow, write_csv
 
 API = "https://api.elections.kalshi.com/trade-api/v2"
 BOOK = "kalshi"
+LATEST_PATH = DATA / "kalshi_latest.csv"  # newest prices only, rewritten every run (Michael 2026-12-13); not history
+REFRESH_DAYS = 7  # games kicking off within this many days
 SERIES = {"KXNFLPASSYDS": "player_pass_yds", "KXNFLRSHATT": "player_rush_attempts",
           "KXNFLRSHYDS": "player_rush_yds", "KXNFLREC": "player_receptions", "KXNFLRECYDS": "player_reception_yds",
           "KXNFLPASSATT": "player_pass_attempts", "KXNFLPASSCOMP": "player_pass_completions"}
@@ -121,3 +123,30 @@ def rows(game, book_rows, name_index, pull_type, captured, mins, in_window, cach
                     "market": key[0], "player_book_name": name, "gsis_id": key[1], "line": line, "over_price": over,
                     "under_price": under, "book_last_update": "", "source": "Kalshi API"})
     return out
+
+
+def refresh(games, name_index_for_game, log, now=None):
+    """Every pipeline run: rewrite LATEST_PATH with current Kalshi prices for upcoming games (free, no credits).
+    Returns True if the file was written. On any Kalshi failure the old file stays, with its old time."""
+    from .odds import CAPTURE_FIELDS, CAPTURES_PATH, TRACK_DIR
+    now = now or utcnow()
+    soon = [g for g in games if (ko := parse_iso(g.get("kickoff_utc", ""))) and 0 < (ko - now).total_seconds()
+            <= REFRESH_DAYS * 86400]
+    if not soon:
+        return False
+    newest = {}  # (game, book, market, player) -> latest sportsbook line, to choose which Kalshi line to show
+    for f in [CAPTURES_PATH] + sorted(TRACK_DIR.glob("*.csv")):
+        for r in read_csv(f):
+            k = (r.get("game_id"), r.get("book"), r.get("market"), r.get("gsis_id"))
+            if k not in newest or r["captured_utc"] >= newest[k]["captured_utc"]:
+                newest[k] = r
+    cache, out = {}, []
+    for g in soon:
+        ref = [r for k, r in newest.items() if k[0] == g["game_id"]]
+        mins = round((parse_iso(g["kickoff_utc"]) - now).total_seconds() / 60)
+        out += rows(g, ref, name_index_for_game(g), "latest", now, mins, "n/a", cache)
+    if not out:
+        return False
+    write_csv(LATEST_PATH, out, CAPTURE_FIELDS)
+    log.append(f"kalshi: {len(out)} current lines")
+    return True
