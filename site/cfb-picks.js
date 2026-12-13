@@ -485,9 +485,10 @@
     if (!rows.length) return "";
     const room = (r) => (r.cur == null ? 1e9 : r.p.line - r.cur);
     const alive = rows.filter((r) => r.status === "ok" || r.status === "risk"), done = rows.filter((r) => r.locked || r.status === "void"), wait = rows.filter((r) => r.status === "wait");
-    const by = (a, b) => room(a) - room(b) || a.p.name.localeCompare(b.p.name);
+    const game = (r) => `${(P.games[r.p.gid] || {}).kickoff || "9999"} ${r.p.gid}`; // kickoff order; the id keeps same-time games apart
+    const by = (a, b) => game(a).localeCompare(game(b)) || room(a) - room(b) || a.p.name.localeCompare(b.p.name);
     const secs = [["Needs attention", alive.filter((r) => r.status === "risk").sort(by)], ["On track", alive.filter((r) => r.status === "ok").sort(by)],
-      ["Settled", done.sort((a, b) => (a.status === "dead") - (b.status === "dead") || by(a, b))], ["No live stats yet", wait]];
+      ["Settled", done.sort((a, b) => (a.status === "dead") - (b.status === "dead") || by(a, b))], ["No live stats yet", wait.sort(by)]];
     const sum = rows.reduce((s, r) => s + (r.units || 0), 0);
     // W/L: settled = decided picks (pushes counted apart); on pace = settled + live picks counted by current lean (On track = W, At risk = L)
     const wl = (pace) => { let w = 0, l = 0, ps = 0; rows.forEach((r) => { if (r.status === "hit" || (pace && r.status === "ok")) w++; else if (r.status === "dead" || (pace && r.status === "risk")) l++; else if (r.status === "push") ps++; }); const n = w + l;
