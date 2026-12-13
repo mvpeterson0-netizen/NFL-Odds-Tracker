@@ -1047,7 +1047,7 @@ function render() {
   const mb = document.getElementById("more-btn"); if (mb) mb.classList.toggle("on", !!moreTab);
   closeMore();
   // NFL data (data.json) may still be downloading: college football pages draw without it; NFL pages wait.
-  if (!D && !isCfb) { app.innerHTML = D_ERR ? `<p class="pad">Could not load data (${esc(D_ERR)}).</p>` : `<p class="pad muted">Loading…</p>`; return; }
+  if (!D && !isCfb) { app.innerHTML = D_ERR ? loadFailed() : `<p class="pad muted">Loading…</p>`; return; }
   // Phone layout (mobile.js) may take over the Board and player pages on narrow screens.
   // If it is missing or throws, the normal desktop view renders instead.
   let mobileHtml = null;
@@ -1216,12 +1216,18 @@ async function readStamp() {
 const EXTRA_KEYS = ["analysis", "week_pulls", "pull_log", "runs"];
 const hasExtra = () => !!(D && EXTRA_KEYS.every((k) => k in D));
 async function downloadData() { // core.json (or data.json), keeps a copy on the device, returns the parsed data
-  let r = await fetch(`data/core.json?t=${Date.now()}`, { cache: "no-store" }).catch(() => null);
-  if (!r || !r.ok) r = await fetch(`data/data.json?t=${Date.now()}`, { cache: "no-store" });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const text = await r.text(), d = JSON.parse(text);
-  if (d && d.generated_utc) DCACHE.put("nfl-core", d.generated_utc, text);
-  return d;
+  let err;
+  // An empty or cut-off core.json (seen 2026-12-13: the host served 0-byte files with "200 OK") falls through to data.json.
+  for (const file of ["core", "data"]) {
+    try {
+      const r = await fetch(`data/${file}.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const text = await r.text(), d = JSON.parse(text);
+      if (d && d.generated_utc) DCACHE.put("nfl-core", d.generated_utc, text);
+      return d;
+    } catch (e) { err = e; }
+  }
+  throw err;
 }
 let extraLoading = null;
 function loadExtra() { // fills D's extra parts (device copy if it matches, else extra.json); redraws pages that use them
@@ -1254,6 +1260,8 @@ let EXTRA_ERR = "";
 const extraWait = (what) => { if (!extraLoading && !EXTRA_ERR) setTimeout(loadExtra, 0); // after a failure: retried on the next data refresh or page load, not in a loop
   return EXTRA_ERR ? `<p class="muted small">${esc(what)} couldn't load (${esc(EXTRA_ERR)}). Try refreshing.</p>` : `<p class="muted small">Loading ${esc(what)}…</p>`; };
 
+const loadFailed = () => `<div class="pad"><p>Could not load data (${esc(D_ERR)}).</p><p><button type="button" onclick="location.reload()">Retry</button></p></div>`;
+
 (async function init() {
   // College football doesn't use data.json, so a #/cfb page draws right away instead of waiting for the NFL download.
   const cfbFirst = () => /^#\/cfb/.test(location.hash || "");
@@ -1273,7 +1281,7 @@ const extraWait = (what) => { if (!extraLoading && !EXTRA_ERR) setTimeout(loadEx
     D = d;
   } catch (e) {
     D_ERR = e.message || "error";
-    if (!cfbFirst()) app.innerHTML = `<p class="pad">Could not load data (${esc(D_ERR)}).</p>`;
+    if (!cfbFirst()) app.innerHTML = loadFailed();
     document.getElementById("status").textContent = "No data";
     return;
   }
