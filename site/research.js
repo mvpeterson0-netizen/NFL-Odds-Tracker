@@ -1118,7 +1118,7 @@
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
   const tileName = (t) => `${t.tile || t.label}${t.opts && t.optTile ? ` · ${t.optTile(RL.opt[t.id])}` : ""}`;
-  const anyName = (t) => `${t.tile || t.label} · ${t.opts.map((v) => (t.optTile || t.optFmt)(v)).join(" / ")} (any)`;
+  const anyName = (t) => `${t.tile || t.label} · ${RL.any[t.id].map((v) => (t.optTile || t.optFmt)(v)).join(" / ")} (any)`;
   const tileOne = (t) => { try { return (t.short ? t.short() : t.title) || ""; } catch (e) { return t.title || ""; } };
   const tileHead = (t) => `<b>${esc(anyTog(t.id) ? anyName(t) : tileName(t))}</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(tileName(t))}">i</span>`;
   function openInfo(id) {
@@ -1165,7 +1165,8 @@
   const multiSelect = () => SGPAGE !== "ps";
   Object.assign(RL, { sigs: [], scope: "season", q: "", opt: { ...OPT0 }, any: {} });
   // Long press a tile (Michael 2026-11-22): the list below shows players matching ANY of that tile's toggles (sub filters / sub signals), not just the one it is set to.
-  // Display filter only: RL.any[id] is read by togsOf(); no rule, score, ROI or tile number changes. A tap on the tile, a toggle or a chip returns to the normal one-toggle pick.
+  // Display filter only: RL.any[id] (the list of toggles showing) is read by togsOf(); no rule, score, ROI or tile number changes. A tap on the tile or a chip returns to the normal one-toggle pick.
+  // Two of three (Michael 2026-12-13): on a three-toggle tile each toggle switches on or off by itself, so any one, two or all three can show; one always stays on.
   const anyTog = (id) => !!(RL.any && RL.any[id] && RL.sigs.includes(id));
   const BE = 52.38; // break-even hit rate (%) at -110
   const memo = { d: null, m: new Map() };
@@ -1212,7 +1213,7 @@
   // bets for the picked signals: one signal = its bets; several = bets that fit any picked signal, each counted once (same player, stat, game, side)
   function betsFor(ts) {
     // a long-pressed tile counts all of its toggles, the same as the player list does
-    const lists = ts.map((t) => (anyTog(t.id) ? t.opts.flatMap((v) => withOpt(t, v, () => fwdList(t, sigRec(t).all))) : fwdList(t, sigRec(t).all)));
+    const lists = ts.map((t) => (anyTog(t.id) ? RL.any[t.id].flatMap((v) => withOpt(t, v, () => fwdList(t, sigRec(t).all))) : fwdList(t, sigRec(t).all)));
     if (lists.length === 1 && !anyTog(ts[0].id)) return lists[0];
     const seen = new Set(); // Michael 2026-11-29: several picked signals = a bet that fits ANY of them, each bet counted once (same player, stat, game, side)
     return lists.flat().filter((x) => { const k = bkey(x); if (seen.has(k)) return false; seen.add(k); return true; });
@@ -1286,7 +1287,7 @@
     const cnt = sgFilt(compute(t.id)).length + computeLiveCount(t.id) + doneBets(t.id).length; // this week's players: upcoming + in progress + completed
     const t3 = !!t.opts || !!t.front, ttl = t.tile || t.label, roiSpan = `<span class="sg-roi ${cls}">${s.n ? `${s.roi > 0 ? "+" : s.roi < 0 ? "−" : ""}${Math.abs(s.roi).toFixed(Math.abs(s.roi) >= 100 ? 0 : 1)}%` : "—"}</span>`; // 3-way toggle tiles: ROI sits in the title row, toggles go under it
     const optN = (v) => withOpt(t, v, () => sgFilt(compute(t.id)).length + computeLiveCount(t.id) + doneBets(t.id).length); // this week's props for that toggle
-    const tg = t.opts ? `<span class="sg-tg" role="group" aria-label="${esc(ttl)} threshold">${t.opts.map((v) => `<button type="button" class="${RL.opt[t.id] === v || anyTog(t.id) ? "on" : ""}" data-sgopt="${t.id}:${v}" ${locked ? "tabindex=\"-1\"" : ""}>${(t.optTile || t.optFmt)(v)} <span class="sg-n">${optN(v)}</span></button>`).join("")}</span>` : "";
+    const tg = t.opts ? `<span class="sg-tg" role="group" aria-label="${esc(ttl)} threshold">${t.opts.map((v) => `<button type="button" class="${(anyTog(t.id) ? RL.any[t.id].includes(v) : RL.opt[t.id] === v) ? "on" : ""}" data-sgopt="${t.id}:${v}" ${locked ? "tabindex=\"-1\"" : ""}>${(t.optTile || t.optFmt)(v)} <span class="sg-n">${optN(v)}</span></button>`).join("")}</span>` : "";
     return `<div class="sg-cell${t.opts ? " sg-cell3" : t.front ? " sg-cell3 sg-ntg" : ""}${locked ? " sg-locked" : ""}"${locked ? ' aria-hidden="true"' : ""}><button type="button" class="sg-tile ${on ? "on" : ""}${anyTog(t.id) ? " any" : ""}${(() => { const f = flagOf(t); return f ? " sg-flag-" + f : ""; })()}" data-sig="${t.id}" aria-pressed="${on}" ${locked ? "tabindex=\"-1\"" : ""}>
       <div class="sg-hd"><b class="sg-ttl2" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}">${esc(ttl)}</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}" ${locked ? "tabindex=\"-1\"" : ""}>i</span>${t3 ? roiSpan : ""}</div>
       <div class="sg-r2">${t3 ? "" : roiSpan}<span class="small sg-st">${s.n ? recTxt(s) : `<span class="muted">no bets</span>`}<br><span class="sg-wk"><b>${cnt}</b> ${tnfOn() ? "today" : (sgView() === "last" ? "last" : sgView() === "next" ? "next" : "this") + " wk"}</span></span></div>
@@ -1393,7 +1394,7 @@
   function recordPanel(ts) {
     const bets = betsFor(ts), by = byWeek(bets), key0 = ts.map((t) => t.id).join("+");
     const many = ts.length > 1;
-    let h = `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t">${many ? `<b>Fits any of:</b>` : tileHead(ts[0])}</span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div>${many ? ts.map((t) => `<p class="muted small sg-rec-s"><span class="sg-rec-t">${tileHead(t)}</span> ${esc(anyTog(t.id) ? "Fits any of this tile's toggles." : tileOne(t))}</p>`).join("") : `<p class="muted small sg-rec-s">${esc(tileOne(ts[0]))}</p>`}`;
+    let h = `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t">${many ? `<b>Fits any of:</b>` : tileHead(ts[0])}</span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div>${many ? ts.map((t) => `<p class="muted small sg-rec-s"><span class="sg-rec-t">${tileHead(t)}</span> ${esc(anyTog(t.id) ? "Fits any of the toggles that are on." : tileOne(t))}</p>`).join("") : `<p class="muted small sg-rec-s">${esc(tileOne(ts[0]))}</p>`}`;
     if (!bets.length) return h + `<p class="muted small">${many ? "No graded bets fit any of these signals." : "No graded bets yet."}</p></div></div>`;
     const s = tally(bets), cls = s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : "";
     const gapSort = ts.length === 1 && ts[0].cm;
@@ -1408,7 +1409,7 @@
       <details class="sg-weeks" data-wopen ${RL.wopen ? "open" : ""}><summary>Week by week (${by.filter((x) => x.list.length).length} weeks)</summary>${weeks}</details></div></div>`;
   }
   // Long-press view: the record panel is per toggle, so while a tile shows all its toggles this slim header stands in for it.
-  const anyPanel = (t) => `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t"><b>${esc(t.tile || t.label)} · ${t.opts.map((v) => esc((t.optTile || t.optFmt)(v))).join(" / ")} (any)</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(t.tile || t.label)}">i</span></span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div><p class="muted small">Players below fit any of this tile's toggles. Tap a toggle to see one setting's record.</p></div></div>`;
+  const anyPanel = (t) => `<div class="panel sg-rec"><div class="body"><div class="sg-rec-h"><span class="sg-rec-t"><b>${esc(t.tile || t.label)} · ${RL.any[t.id].map((v) => esc((t.optTile || t.optFmt)(v))).join(" / ")} (any)</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(t.tile || t.label)}">i</span></span> <button type="button" class="linkbtn" data-sgclear>Clear</button></div><p class="muted small">Players below fit any of the toggles that are on. Leave one toggle on to see its record.</p></div></div>`;
   const BP = { id: "bp", n: 0, side: "mixed", title: "Players" };
   // Players who fit the picked signals. live=false: games not started yet (the main list). live=true: games that have started but
   // are not final (the "Game in progress" list). Same rules and sorting either way; only the games looked at differ.
@@ -1481,7 +1482,7 @@
   }
   // Option A (Michael 2026-11-20): below the tiles, a tile that isn't picked lists the props that fit ANY of its toggles; each row's chip names
   // the toggle(s) that hit. Picking a tile narrows the list to the toggle it is set to. Display only: no rule, score or number changes.
-  const togsOf = (t, picked) => (!t.opts ? [null] : picked.some((q) => q.id === t.id) ? (anyTog(t.id) ? t.opts : [RL.opt[t.id]]) : t.opts);
+  const togsOf = (t, picked) => (!t.opts ? [null] : picked.some((q) => q.id === t.id) ? (anyTog(t.id) ? RL.any[t.id] : [RL.opt[t.id]]) : t.opts);
   const chipTxt = (t) => esc(t.label) + (t.tog && t.tog.length ? ` · ${t.tog.map(esc).join(", ")}` : "");
   // WX1 chip on an upcoming row says Projected while only the forecast wind is behind it (display only).
   const chipRow = (t, x) => chipTxt(t) + ((t.id === "wx1" && x.c && obsWind(x.c.r.gid) == null && projWind(x.c.r.gid, x.c.r.ko) != null) || (t.id === "wx" && x.c && ["wx18", "wxr3"].some((id) => { const w = wxVal(id, x.c.r); return w && w.proj && w.v >= WX_BAR[id][1]; })) ? " · Projected" : "");
@@ -1659,9 +1660,22 @@
     const el = document.getElementById("rl"); if (!el) return;
     el.outerHTML = html();
   }
+  // A toggle tap. Two-toggle tiles switch, as before. Three-toggle tiles add or remove that toggle (never the last one); two or more on picks the tile.
+  function tapToggle(k, v) {
+    const t = TABS.find((x) => x.id === k);
+    (RL.optTouched = RL.optTouched || {})[k] = true;
+    if (!t || t.opts.length < 3) { delete RL.any[k]; RL.opt[k] = v; return; }
+    const cur = anyTog(k) ? RL.any[k] : [RL.opt[k]];
+    const next = !cur.includes(v) ? t.opts.filter((x) => x === v || cur.includes(x)) : cur.length > 1 ? cur.filter((x) => x !== v) : cur;
+    if (!next.includes(RL.opt[k])) RL.opt[k] = next[0]; // the tile's own numbers follow one toggle that is still on
+    if (next.length < 2) { delete RL.any[k]; return; }
+    RL.any[k] = next;
+    if (!RL.sigs.includes(k)) RL.sigs = [...RL.sigs, k];
+    RL.focus = k;
+  }
   document.addEventListener("click", (e) => {
     const o = e.target.closest && e.target.closest("[data-sgopt]");
-    if (o) { const [k, v] = o.dataset.sgopt.split(":"); delete RL.any[k]; RL.opt[k] = +v; (RL.optTouched = RL.optTouched || {})[k] = true; redraw(); return; }
+    if (o) { const [k, v] = o.dataset.sgopt.split(":"); tapToggle(k, +v); redraw(); return; }
     const c = e.target.closest && e.target.closest("[data-sig]");
     if (c) { const id = c.dataset.sig; delete RL.any[id]; RL.sigs = RL.sigs.includes(id) ? RL.sigs.filter((x) => x !== id) : multiSelect() ? [...RL.sigs, id] : [id]; RL.focus = RL.sigs.includes(id) ? id : null; redraw(); return; }
     if (e.target.closest && e.target.closest("[data-sgclear]")) { RL.sigs = []; RL.any = {}; redraw(); return; }
@@ -1710,8 +1724,8 @@
         timer = 0;
         const id = c.dataset.sig, t = TABS.find((x) => x.id === id); if (!t) return;
         fired = true; // the click that ends this press is swallowed (see pointerup below)
-        if (anyTog(id)) { RL.sigs = RL.sigs.filter((x) => x !== id); delete RL.any[id]; }
-        else { RL.sigs = multiSelect() ? [...new Set([...RL.sigs, id])] : [id]; if (t.opts) RL.any[id] = true; else delete RL.any[id]; }
+        if (anyTog(id) && RL.any[id].length === t.opts.length) { RL.sigs = RL.sigs.filter((x) => x !== id); delete RL.any[id]; }
+        else { RL.sigs = multiSelect() ? [...new Set([...RL.sigs, id])] : [id]; if (t.opts) RL.any[id] = t.opts.slice(); else delete RL.any[id]; }
         try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) { /* not supported */ }
         RL.focus = RL.sigs.includes(id) ? id : null;
         redraw();
