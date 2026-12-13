@@ -46,12 +46,14 @@
   const fromRow = (r) => ({ id: r.id, gid: r.game_id, wk: r.week, pid: r.player_id, name: r.player_name, pos: r.pos, mid: r.market,
     ob: r.over_book, ol: Number(r.over_line), oo: Number(r.over_odds), os: Number(r.over_stake),
     ub: r.under_book, ul: Number(r.under_line), uo: Number(r.under_odds), us: Number(r.under_stake), unit: Number(r.unit_size), at: r.placed_at });
+  // The unit for an arb: the dated log when there is one, else the unit saved when it was locked in.
+  const unitFor = (a) => (ACC().hasLog && ACC().hasLog() ? ACC().unitOn(a.at) : a.unit);
   function totals(list) {
     const t = { n: list.length, staked: 0, dollars: 0, units: 0, counted: 0, pending: 0, stakeU: 0 };
     for (const a of list) {
       const s = status(a); t.staked += a.os + a.us;
       if (s.pl == null) { t.pending++; continue; }
-      t.counted++; t.dollars += s.pl; t.units += s.pl / a.unit; t.stakeU += (a.os + a.us) / a.unit;
+      t.counted++; t.dollars += s.pl; t.units += s.pl / unitFor(a); t.stakeU += (a.os + a.us) / unitFor(a);
     }
     return t;
   }
@@ -132,7 +134,7 @@
         const saved = fromRow(r.data[0]), s = status(saved);
         if (AB.loaded) AB.list = AB.list.concat(saved);
         done = true;
-        el.innerHTML = `<p class="small"><b class="pk-up">✓ Locked in.</b> Over ${dollars(saved.os)}, Under ${dollars(saved.us)}${s.pl != null ? `; ${units(s.pl / saved.unit)} counted in My picks` : "; counts after the game"}. <a href="#/arb/mine">See My arbs ›</a></p>`;
+        el.innerHTML = `<p class="small"><b class="pk-up">✓ Locked in.</b> Over ${dollars(saved.os)}, Under ${dollars(saved.us)}${s.pl != null ? `; ${units(s.pl / unitFor(saved))} counted in My picks` : "; counts after the game"}. <a href="#/arb/mine">See My arbs ›</a></p>`;
         redraw();
       } else { failed = r.error || "nothing was saved"; btn.textContent = "I placed this: lock it in"; preview(); }
     });
@@ -148,10 +150,10 @@
     const leg = (side, b, l, o, st) => `<span><b class="legtag ${side}">${side.toUpperCase()}</b> <b>${num(l)}</b> ${esc(bn(b))} ${odds(o)} · <b>${dollars(st)}</b></span>`;
     const res = s.pl == null
       ? `${started(a.gid) ? "Waiting for the result" : "Waiting for the game"}: ${money(s.min)} to ${money(s.max)} · not counted yet${started(a.gid) && !gradable(a.gid, a.pid, a.mid) ? " (Stix has no stat for this market)" : ""}`
-      : `${s.st === "sure" ? "Guaranteed minimum, counted" : s.st === "void" ? "Void (did not play)" : s.ruled ? "Final (ruled by admin)" : `Final, actual ${num(s.act)}`}: <b class="${cls(s.pl)}">${money(s.pl)} (${units(s.pl / a.unit)})</b>`;
+      : `${s.st === "sure" ? "Guaranteed minimum, counted" : s.st === "void" ? "Void (did not play)" : s.ruled ? "Final (ruled by admin)" : `Final, actual ${num(s.act)}`}: <b class="${cls(s.pl)}">${money(s.pl)} (${units(s.pl / unitFor(a))})</b>`;
     return `<div class="pk-row"><div><a class="pname" href="#/player/${esc(a.pid)}">${esc(a.name)}</a> · ${esc(mkLabel(a.mid))} <span class="muted small">${esc(game(a.gid))} · ${fmtTime((D.games[a.gid] || {}).ko)}</span>
       <div class="arb-legs small">${leg("over", a.ob, a.ol, a.oo, a.os)}${leg("under", a.ub, a.ul, a.uo, a.us)}</div>
-      <div class="small">${res} <span class="muted">· unit ${dollars(a.unit)}</span></div></div>
+      <div class="small">${res} <span class="muted">· unit ${dollars(unitFor(a))}</span></div></div>
       ${started(a.gid) ? `<span class="muted small" title="Locked at kickoff">🔒</span>` : `<button type="button" class="pk-del" data-arbdel="${esc(a.id)}" aria-label="Remove arb" title="Remove">✕</button>`}</div>`;
   }
   function view(books) {
@@ -168,7 +170,7 @@
       return `<tr><td>${w}</td><td>${x.n}${x.pending ? ` <span class="muted">(${x.pending} waiting)</span>` : ""}</td><td>${dollars(x.staked)}</td><td class="${cls(x.dollars)}">${x.counted ? money(x.dollars) : "—"}</td><td class="${cls(x.units)}">${x.counted ? units(x.units) : "—"}</td><td class="${cls(run)}">${units(run)}</td></tr>`; });
     h += `<div class="panel"><h3>By week</h3><div class="body arb-weeks"><table class="small"><thead><tr><th>Wk</th><th>Arbs</th><th>Staked</th><th>Profit</th><th>Units</th><th>Running</th></tr></thead><tbody>${lines.join("")}</tbody></table></div></div>`;
     for (const w of [...weeks].reverse()) h += `<div class="panel"><h3>Week ${w}</h3><div class="body">${AB.list.filter((a) => a.wk === w).reverse().map((a) => row(a, books)).join("")}</div></div>`;
-    return h + `<p class="muted small">Only you can see these. Amounts and odds are what you typed. A bet that can't lose counts its smallest profit right away; after the game it changes to the actual result (a push returns that bet; a player who doesn't play returns both, so 0). Your sportsbooks' own settlement is final. Units = profit ÷ your unit size when you locked it in.</p>`;
+    return h + `<p class="muted small">Only you can see these. Amounts and odds are what you typed. A bet that can't lose counts its smallest profit right away; after the game it changes to the actual result (a push returns that bet; a player who doesn't play returns both, so 0). Your sportsbooks' own settlement is final. Units = profit ÷ your unit size on the day you locked it in (your unit change log, if you have one).</p>`;
   }
   function bind() {
     document.querySelectorAll("[data-arbdel]").forEach((b) => b.addEventListener("click", () => remove(b.dataset.arbdel, b)));

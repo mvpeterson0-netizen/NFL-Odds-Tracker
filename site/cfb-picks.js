@@ -36,7 +36,9 @@
   const payout = (o) => (o > 0 ? o / 100 : 100 / Math.abs(o));
   const unitsTxt = (u) => `${u >= 0 ? "+" : "−"}${Math.abs(u).toFixed(2)} u`;
   const unit = () => (ACC() && ACC().unitSize ? ACC().unitSize() : 10);
-  const money = (u) => `${u >= 0 ? "+" : "−"}$${Math.abs(u * unit()).toFixed(2)}`;
+  const unitFor = (p) => (ACC() && ACC().unitOn ? ACC().unitOn(p.picked) : unit());
+  const logged = () => !!(ACC() && ACC().hasLog && ACC().hasLog());
+  const dollarTxt = (d) => `${d >= 0 ? "+" : "−"}$${Math.abs(d).toFixed(2)}`;
   const inList = (a) => "(" + a.map((x) => encodeURIComponent(x)).join(",") + ")";
   const ready = () => !!(ACC() && ACC().signedIn() && ACC().ready());
   const pickKey = (gid, name, mk) => `${gid}|${norm(name).replace(/ /g, "_")}|${mk}`;
@@ -316,9 +318,9 @@
     const c = { hit: 0, miss: 0, push: 0 };
     for (const x of list) if (c[x.g.st] != null) c[x.g.st]++;
     const n = c.hit + c.miss;
-    let pl = 0, noOdds = 0;
-    for (const x of list) { const v = profit(x.p, x.g); if (v == null) { if (x.g.st === "hit") noOdds++; } else pl += v; }
-    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", pl, noOdds, bets: list.filter((x) => ["hit", "miss", "push"].includes(x.g.st)).length, stk: c.hit + c.miss - noOdds };
+    let pl = 0, noOdds = 0, usd = 0;
+    for (const x of list) { const v = profit(x.p, x.g); if (v == null) { if (x.g.st === "hit") noOdds++; } else { pl += v; usd += v * unitFor(x.p); } }
+    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", pl, usd, noOdds, bets: list.filter((x) => ["hit", "miss", "push"].includes(x.g.st)).length, stk: c.hit + c.miss - noOdds };
   }
 
   // ---------- live numbers (ESPN) ----------
@@ -509,7 +511,7 @@
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> · ${esc(mk.label)}
       <span class="muted small">${gm ? `Wk ${esc(gm.week)} ${esc(matchupOf(gm))} · ${esc(fmtKo(gm.kickoff))}` : esc(p.gid)}</span>
-      <div class="small">${g.st === "open" && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="cfb" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span></span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.dflt ? ` · <span class="muted">did not play, counted as 0</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
+      <div class="small">${g.st === "open" && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="cfb" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span></span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.dflt ? ` · <span class="muted">did not play, counted as 0</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}${logged() ? ` (${dollarTxt(pl * unitFor(p))})` : ""}</span>` : ""}${logged() ? ` <span class="muted">· $${unitFor(p).toFixed(2)} unit</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
   }
   function view() {
     if (!ready()) return `<p class="muted pad">Sign in to see your college picks.</p>`;
@@ -528,7 +530,7 @@
     const pctTxt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
     let h = `<div class="pk-stats pk-slim"><div class="pk-stat"><span>Record</span><b>${R.txt}</b></div><div class="pk-stat"><span>Hit rate</span><b>${R.pct}</b></div>
       <div class="pk-stat"><span>P/L</span><b class="${R.bets ? upDn(R.pl) : ""}">${R.bets ? unitsTxt(R.pl).replace(" u", "u") : "—"}</b></div><div class="pk-stat"><span>ROI</span><b class="${roi != null ? upDn(roi) : ""}">${roi != null ? pctTxt(roi) : "—"}</b></div></div>
-      ${R.bets ? `<p class="small muted pk-sub">${money(R.pl)} at $${unit().toFixed(2)}/unit${R.noOdds ? ` · ${R.noOdds} win${R.noOdds === 1 ? "" : "s"} with no odds saved aren't counted` : ""}</p>` : ""}
+      ${R.bets ? `<p class="small muted pk-sub">${dollarTxt(R.usd)} ${logged() ? "at each pick's unit size" : `at $${unit().toFixed(2)}/unit`}${R.noOdds ? ` · ${R.noOdds} win${R.noOdds === 1 ? "" : "s"} with no odds saved aren't counted` : ""}</p>` : ""}
       <p class="muted small">${status}</p>`;
     const sec = (title, l, empty, fn, note) => `<div class="panel"><h3>${title} (${l.length})</h3><div class="body">${l.length && note ? note : ""}${l.length ? l.map(fn || ((x) => row(x.p, x.g))).join("") : `<p class="muted small">${empty}</p>`}</div></div>`;
     h += livePanel(tracked);
