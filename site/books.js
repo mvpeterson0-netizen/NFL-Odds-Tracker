@@ -5,7 +5,7 @@
 // Under, consensus) and the Arbitrage tab (#/arb).
 (function () {
   const BOOKS = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", fanatics: "Fanatics",
-    betrivers: "BetRivers", espnbet: "theScore Bet", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff", novig: "Novig", pinnacle: "Pinnacle (ref)" };
+    betrivers: "BetRivers", espnbet: "theScore Bet", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff", novig: "Novig", pinnacle: "Pinnacle (ref)", kalshi: "Kalshi" };
   // Reference-only books (2026-12-09): shown in the all-books table and counted in the consensus, but never starred as best
   // price or used on the Arbitrage tab, because they are not open to US bettors.
   const REF = ["pinnacle"];
@@ -30,14 +30,16 @@
   function rowsFor(pid, mid) {
     for (const [gid, g] of Object.entries(D.books || {})) {
       const r = ((g.p || {})[pid] || {})[mid];
-      if (r && r.length && !started(gid)) return { gid, cap: g.cap, rows: r };
+      if (r && r.length && !started(gid)) return { gid, cap: g.cap, rows: r, k: ((g.k || {})[pid] || {})[mid], kcap: g.kcap };
     }
     return null;
   }
 
   // ---------- player page box ----------
   function box(pid, mid) {
-    const x = rowsFor(pid, mid);
+    let x = rowsFor(pid, mid);
+    // Kalshi refreshes every run, so its row here can be newer than the other books' pull.
+    if (x && x.k) x = { ...x, rows: [...x.rows.filter((r) => r[0] !== "kalshi"), x.k] };
     if (!x || x.rows.length < 2) return "";
     const withO = x.rows.filter((r) => r[2] != null && !REF.includes(r[0])), withU = x.rows.filter((r) => r[3] != null && !REF.includes(r[0]));
     if (!withO.length || !withU.length) return "";
@@ -50,7 +52,7 @@
       const best = side === "o" ? r === bestO : r === bestU;
       return `<td class="${best ? "bk-best" : ""}">${px(r[0], p)}${best ? " ★" : ""}</td>`;
     };
-    return `<div class="bkbox"><div class="bk-h"><b>Lines at other books</b><span class="muted small">${x.rows.length} books · ${fmtTime(x.cap)}</span></div>
+    return `<div class="bkbox"><div class="bk-h"><b>Lines at other books</b><span class="muted small">${x.rows.length} books · ${fmtTime(x.cap)}${x.k ? ` · Kalshi ${fmtTime(x.kcap)}` : ""}</span></div>
       <div class="bk-sum small">Best Over <b>${num(bestO[1])}</b> ${esc(bname(bestO[0]))} ${px(bestO[0], bestO[2])} · Best Under <b>${num(bestU[1])}</b> ${esc(bname(bestU[0]))} ${px(bestU[0], bestU[3])} · Consensus <b>${num(cons)}</b></div>
       <details><summary class="small">All ${x.rows.length} books</summary><table class="bk-t small"><thead><tr><th>Book</th><th>Line</th><th>Over</th><th>Under</th></tr></thead><tbody>
       ${rows.map((r) => `<tr><td>${esc(bname(r[0]))}</td><td>${num(r[1])}</td>${cell(r, "o")}${cell(r, "u")}</tr>`).join("")}</tbody></table></details></div>`;

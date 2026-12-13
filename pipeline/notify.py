@@ -223,7 +223,7 @@ ARB_WEB_PUSH = True  # also send to everyone who turned on Stix alerts (web push
 ARB_MAX_LINES = 8
 BOOK_LABEL = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
               "fanatics": "Fanatics", "betrivers": "BetRivers", "espnbet": "theScore Bet", "hardrockbet": "Hard Rock",
-              "ballybet": "Bally Bet", "fliff": "Fliff", "novig": "Novig", "pinnacle": "Pinnacle"}
+              "ballybet": "Bally Bet", "fliff": "Fliff", "novig": "Novig", "pinnacle": "Pinnacle", "kalshi": "Kalshi"}
 
 
 def _dec(o):

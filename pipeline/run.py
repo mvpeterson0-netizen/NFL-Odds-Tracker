@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import cfb, espn, espn_box, history, history_2025, nflverse, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
+from . import kalshi, cfb, espn, espn_box, history, history_2025, nflverse, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -62,6 +62,12 @@ def main() -> int:
         except Exception as ex:
             log.append(f"cfb: skipped ({type(ex).__name__}: {str(ex)[:80]})")
 
+        try:  # current Kalshi prices every run (free); never fails the run
+            kalshi_changed = kalshi.refresh(games, idx_for, log)
+        except Exception as ex:
+            kalshi_changed = False
+            log.append(f"kalshi: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+
         weather_changed = weather.refresh(games, log)
 
         try:  # optional source: a problem here must never stop the run
@@ -98,7 +104,7 @@ def main() -> int:
             log.append("nflverse updated: " + ", ".join(changed))
         state = read_json(DATA / "build_state.json", {}) or {}
         challenger_version = (read_json(DATA / 'challenger' / 'active.json', {}) or {}).get('version')
-        need = (sched_changed or odds_changed or history_changed or weather_changed or espn_changed or box_changed or script_changed or rec_changed or changed or not out_path.exists()
+        need = (sched_changed or odds_changed or kalshi_changed or history_changed or weather_changed or espn_changed or box_changed or script_changed or rec_changed or changed or not out_path.exists()
                 or state.get('challenger_version') != challenger_version
                 or state.get("version") != BUILD_VERSION or os.environ.get("FORCE_BUILD") == "1")
         if need:
