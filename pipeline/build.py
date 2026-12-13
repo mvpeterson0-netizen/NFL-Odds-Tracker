@@ -163,6 +163,39 @@ def snap_alt(snap, alts):
                         "op": to_float(a["over_price"]), "up": to_float(a["under_price"])} for a in alts]
 
 
+def line_span(x):
+    """(lowest, highest) line across the books of one stored pull."""
+    ls = [y["line"] for y in [x] + x.get("alt", []) if y.get("line") is not None]
+    return (min(ls), max(ls)) if ls else None
+
+
+def line_checks(by_cap, kickoff, shown, graded):
+    """Pick the line checks the Line movement panel needs: the first, the latest and one in between (preferring a line that
+    differs from both ends, else the closest in time to halfway). shown = pulls already listed; graded = pre-game line."""
+    if not by_cap:
+        return []
+    have = {x["cap"] for x in shown}
+    pulls = []
+    for cap in sorted(by_cap):
+        if cap in have or cap >= kickoff or (graded and cap >= graded["cap"]):
+            continue
+        cm, alts = choose_main(by_cap[cap])
+        x = {"t": "track", "label": "Check", "line": to_float(cm["line"]), "op": to_float(cm["over_price"]),
+             "up": to_float(cm["under_price"]), "book": BOOK_NAMES.get(cm["book"], cm["book"]), "cap": cap}
+        snap_alt(x, alts)
+        pulls.append(x)
+    if not pulls:
+        return []
+    every = sorted(shown + pulls + ([graded] if graded else []), key=lambda x: x["cap"])
+    first, last = every[0], every[-1]
+    ends = (line_span(first), line_span(last))
+    half = (parse_iso(first["cap"]).timestamp() + parse_iso(last["cap"]).timestamp()) / 2
+    inner = [x for x in pulls if first["cap"] < x["cap"] < last["cap"]]
+    mid = min(inner, key=lambda x: (line_span(x) in ends, abs(parse_iso(x["cap"]).timestamp() - half)), default=None)
+    keep = {pulls[0]["cap"], pulls[-1]["cap"]} | ({mid["cap"]} if mid else set())
+    return [x for x in pulls if x["cap"] in keep]
+
+
 def bet_links(name_index, games_by_id, now):
     """Bet-slip links for games that haven't kicked off: {player: {market id: {book: {o, u, point, cap, gid}}}}.
     One point per player/market/book (the one with both sides and prices closest to even money).
@@ -456,6 +489,7 @@ def build(log):
     # latest check per player/market so it can show as the newest line-movement snapshot (Michael 2026-11-14; before this
     # the app showed only Mon / Thu / Sun AM lines even when a later check had moved the line). Not graded.
     chk_by = {}  # (game, player, market) -> (captured_utc, [rows at that capture time])
+    chk_all = defaultdict(lambda: defaultdict(list))  # (game, player, market) -> captured_utc -> rows (Line movement panel)
     for wk_ in sorted({int(g["week"]) for g in games if parse_iso(g["kickoff_utc"]) > now}):
         chk_path = TRACK_DIR / f"week_{wk_:02d}.csv"
         if not chk_path.exists():
@@ -464,6 +498,7 @@ def build(log):
             if not c.get("gsis_id"):
                 continue
             k = (c["game_id"], c["gsis_id"], c["market"])
+            chk_all[k][c["captured_utc"]].append(c)
             cur_ = chk_by.get(k)
             if cur_ is None or c["captured_utc"] > cur_[0]:
                 chk_by[k] = (c["captured_utc"], [c])
@@ -690,6 +725,14 @@ def build(log):
                                       "op": to_float(fm["over_price"]), "up": to_float(fm["under_price"]),
                                       "book": BOOK_NAMES.get(fm["book"], fm["book"]), "cap": fm["captured_utc"]}
                         snap_alt(m["first"], _alts)
+                # Line checks for the Line movement panel (Michael 2026-12-13): only the newest check was kept, so a move
+                # seen between two checks showed as one line. Additive field "chk" (at most 3: first, a middle one, latest);
+                # "snaps" and "first" are unchanged, so signals and searches read the same data as before.
+                shown = (m.get("snaps") or []) + ([m["first"]] if m.get("first") else [])
+                chk = line_checks(chk_all.get((gid, pid, okey)), g["kickoff_utc"], shown,
+                                  m if m.get("lstat") == "ok" else None)
+                if chk:
+                    m["chk"] = chk
                 if m.get("lstat") == "ok":
                     if played is True and m.get("act") is not None and m.get("line") is not None:
                         a, ln = m["act"], m["line"]

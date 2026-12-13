@@ -181,7 +181,7 @@
       <div class="panel"><h3>${esc(mk.label)} by week${pg ? window.STIX_PACE.btn(pid, mid, pg) : ""}</h3><div class="chart">${chartSVG(rows, mid, { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true, pace: pg ? { pid, gid: pg } : null })}</div>
         <div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Snapshot</span></div></div>`;
     // Line movement for this week's game
-    if (m && (m.snaps || m.lstat === "ok")) {
+    if (m && (m.snaps || m.chk || m.lstat === "ok")) {
       // One row per line: the best Over number (lowest line) and the best Under number (highest line) across DraftKings and FanDuel, newest
       // on top with a box around the current line, oldest at the bottom (Michael 2026-11-24). Ties go to the better price. Lines only;
       // hover a cell for the time. Snapshots carry the second book in x.alt.
@@ -196,17 +196,21 @@
         const c = best(x, side);
         return c ? `<span title="${esc(c.book)} · ${esc(fmtTime(c.cap || x.cap))}"><b>${num(c.line)}</b> <span class="muted">${esc(c.book)}</span></span>` : `<span class="muted">—</span>`;
       };
-      // Only three lines are shown (Michael 2026-12-06): the first line pulled, the most recent, and one in the middle if there is one
-      // (the stored line closest in time to halfway between the first and the most recent). All stored lines are kept in the data.
+      // Three lines are shown when available (Michael 2026-12-06, 2026-12-13): the first line pulled, the most recent, and one in the
+      // middle: one that differs from both ends if the line went somewhere else in between, else the closest in time to halfway.
+      // m.chk = line checks between scheduled pulls. All stored lines are kept in the data.
       // m.first = the very first pull when later fill-ins of the same type replaced it (pipeline/build.py); oldest first.
-      const all = (m.first ? [m.first] : []).concat(m.snaps || []).map((x) => ({ chip: snapChip(x), x }));
+      const all = (m.first ? [m.first] : []).concat(m.snaps || [], m.chk || []).sort((a, b) => Date.parse(a.cap) - Date.parse(b.cap)).map((x) => ({ chip: snapChip(x), x }));
       if (m.lstat === "ok") all.push({ chip: `<span class="chip" title="Graded pre-game line (${esc(m.book)}) · ${esc(fmtTime(m.cap))}">Pre-game</span>`, x: m });
       let picked = all;
       if (all.length > 3) {
         const ts = all.map((l) => Date.parse(l.x.cap));
         const half = (ts[0] + ts[ts.length - 1]) / 2;
+        const span = (x) => { const v = [x].concat(x.alt || []).map((y) => y.line).filter((v) => v != null); return Math.min(...v) + "/" + Math.max(...v); };
+        const ends = [span(all[0].x), span(all[all.length - 1].x)];
+        const rank = (i) => (ends.includes(span(all[i].x)) ? 1 : 0);
         let mi = 1;
-        for (let i = 2; i < all.length - 1; i++) if (Math.abs(ts[i] - half) < Math.abs(ts[mi] - half)) mi = i;
+        for (let i = 2; i < all.length - 1; i++) if ((rank(i) - rank(mi) || Math.abs(ts[i] - half) - Math.abs(ts[mi] - half)) < 0) mi = i;
         picked = [all[0], all[mi], all[all.length - 1]];
       }
       const lines = picked.slice().reverse(); // newest on top
