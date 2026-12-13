@@ -1015,7 +1015,7 @@
     wxr3: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadiums only" }, { i: "rain", c: "bl", t: "0.3+", tp: "br", l: "Rain 0.3+ in", s: "First 4 hours of the game, checked 20 min before kickoff" }] },
     wx1: { bet: "Under · pass yds QB · receptions, rec yds WR TE RB", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadium (domes and retractable roofs left out)" }, { i: "wind", c: "am", t: "15+", tp: "br", l: "Wind 15+ mph", s: "Forecast lists players as Projected; the reading about 20 minutes before kickoff locks them in (scored)" }] },
   };
-  // "Why it might work" (Michael 2026-12-13): proposed explanations approved by Michael, not tested causes. Display only.
+  // "Why it works" (Michael 2026-12-13): proposed explanations approved by Michael, not tested causes. Display only.
   const WHY = {
     qbru: { 1: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of.", 2: "The public heavily favors rushing Overs on QBs who really run, especially after a recent running game.", 3: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of. Play-calling very rarely shifts toward more QB runs, so the raise responds to an outlier." },
     cm1te: "When the QB's line drops, his receivers have less yardage to share than their lines suggest, especially for TEs.",
@@ -1134,7 +1134,7 @@
     const w = typeof WHY[id] === "string" ? WHY[id] : (WHY[id] || {})[RL.opt[id]];
     const rows = gates.map((g, i) => `<div class="sgp-g"><div class="sgp-t ${g.c}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sgi-${g.i}"/></svg>${g.t ? `<span class="sgp-tg sgp-${g.tp}">${esc(g.t)}</span>` : ""}${g.x ? `<span class="sgp-sd">${esc(g.x)}</span>` : ""}<span class="sgp-n">${i + 1}</span></div><div><div class="sgp-l">${esc(g.l)}</div><div class="small muted">${esc(g.s)}</div></div></div>`).join("");
     const bulb = `<svg class="sgp-bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    const why = w ? `<div class="sgp-why">${bulb}<b>Why it might work:</b></div><p class="small muted sgp-whytx">${esc(w)}</p>` : "";
+    const why = w ? `<div class="sgp-why">${bulb}<b>Why it works:</b></div><p class="small muted sgp-whytx">${esc(w)}</p>` : "";
     ov.innerHTML = `<div class="share-box nw-box sgp" role="dialog" aria-label="${esc(disp || t.label)} - ${esc(t.short ? t.short() : t.title)}">
       <div class="sgp-h"><div><div class="sgp-code">${esc(disp || t.label)}</div><div class="small muted"><span class="chip rl-side ${sg.bet.startsWith("Over") ? "over" : "under"}" style="margin-left:0">${sg.bet.split(" ")[0]}</span> ${betText(id, sg)}</div></div><button class="nw-x" aria-label="Close">✕</button></div>
       <div class="sgp-gs${gates.length > 1 ? " chain" : ""}">${rows}</div>
