@@ -150,6 +150,28 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
+  # Publishing check (2026-12-13): the host served empty files after a publish. If a key file is empty or broken, the same
+  # upload is published once more. A separate job, so the alerts below are never held back by it.
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: https://www.sharpstix.com/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live files
+        id: first
+        continue-on-error: true
+        run: python3 -m pipeline.check_live
+      - name: Publish the same upload again
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - name: Check again (a failure here marks the run failed)
+        if: steps.first.outcome == 'failure'
+        run: python3 -m pipeline.check_live
+
   # Michael's "2-hour lines are live" ntfy (2026-11-19; decided in pipeline/notify.py two_hour_run). Sent only after the
   # new data is deployed (or when no deploy was needed), so the site already shows the new lines when it arrives.
   alert:
