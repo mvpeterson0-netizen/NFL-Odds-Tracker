@@ -237,9 +237,10 @@
     if (!rows.length) return "";
     const room = (r) => (r.cur == null ? 1e9 : r.x.line - r.cur);
     const alive = rows.filter((r) => r.status === "ok" || r.status === "risk"), done = rows.filter((r) => r.locked), wait = rows.filter((r) => r.status === "wait");
-    const by = (a, b) => room(a) - room(b) || a.x.name.localeCompare(b.x.name);
+    const game = (r) => `${(D.games[r.x.gid] || {}).ko || "9999"} ${r.x.gid}`; // kickoff order; the id keeps same-time games apart
+    const by = (a, b) => game(a).localeCompare(game(b)) || room(a) - room(b) || a.x.name.localeCompare(b.x.name);
     const secs = [["Needs attention", alive.filter((r) => r.status === "risk").sort(by)], ["On track", alive.filter((r) => r.status === "ok").sort(by)],
-      ["Settled", done.sort((a, b) => (a.status === "dead") - (b.status === "dead") || by(a, b))], ["No live stats yet", wait]];
+      ["Settled", done.sort((a, b) => (a.status === "dead") - (b.status === "dead") || by(a, b))], ["No live stats yet", wait.sort(by)]];
     const sum = (list) => list.reduce((s, r) => s + (r.units || 0), 0), pk = rows.filter((r) => r.x.pickId); // totals count every play saved to My picks (a saved signal counts); unsaved signals stay listed but are not counted
     // W/L: settled = decided plays (pushes counted apart); on pace = settled + live plays counted by current lean (On track = W, At risk = L)
     const wl = (list, pace) => { let w = 0, l = 0, ps = 0; list.forEach((r) => { if (r.status === "hit" || (pace && r.status === "ok")) w++; else if (r.status === "dead" || (pace && r.status === "risk")) l++; else if (r.status === "push") ps++; }); const n = w + l;
