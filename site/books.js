@@ -5,7 +5,7 @@
 // Under, consensus) and the Arbitrage tab (#/arb).
 (function () {
   const BOOKS = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", fanatics: "Fanatics",
-    betrivers: "BetRivers", espnbet: "theScore Bet", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff", novig: "Novig", pinnacle: "Pinnacle (ref)" };
+    betrivers: "BetRivers", espnbet: "theScore Bet", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff", novig: "Novig", pinnacle: "Pinnacle (ref)", kalshi: "Kalshi" };
   // Reference-only books (2026-12-09): shown in the all-books table and counted in the consensus, but never starred as best
   // price or used on the Arbitrage tab, because they are not open to US bettors.
   const REF = ["pinnacle"];

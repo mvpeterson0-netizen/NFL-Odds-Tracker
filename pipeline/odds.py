@@ -38,6 +38,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from . import kalshi
 from .credit_policy import floor_for, pick_live
 from .common import (DATA, TEAM_NAME_TO_ABBR, append_csv, http_get, iso, norm_name, parse_iso, read_csv,
                      redact, utcnow, write_csv, write_json, COLLECTION_START_UTC)
@@ -553,6 +554,7 @@ def run(keys, games, name_index_for_game, log):
         log.append("odds: no API keys configured; skipped")
         return False
     test_wrote = False
+    kalshi_cache = {}  # Kalshi markets, fetched once per run
     try:  # the one-time link test must never stop the regular pulls
         test_wrote = link_test(keys, games, name_index_for_game, log)
     except Exception as ex:
@@ -731,6 +733,10 @@ def run(keys, games, name_index_for_game, log):
         all_caps = narrow_novig(all_caps)  # Novig only: its ladder of lines cut to the useful rungs
         caps = [c for c in all_caps if c["book"] in BOOKS]  # DraftKings/FanDuel: unchanged destination and rules
         others = [c for c in all_caps if c["book"] not in BOOKS]
+        try:  # Kalshi comes from its own public API (pipeline/kalshi.py); a problem there never costs the other lines
+            others += kalshi.rows(g, caps, name_index_for_game(g), pt, captured, mins, in_window, kalshi_cache)
+        except Exception as ex:
+            log.append(f"odds: Kalshi skipped ({type(ex).__name__}: {str(ex)[:80]})")
         other_note = ""
         if others:
             try:  # other books are extra: a problem here must never cost the DK/FD lines
