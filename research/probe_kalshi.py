@@ -1,40 +1,37 @@
-"""Throwaway probe (2026-12-13, Michael): does The Odds API return Kalshi NFL player props?
-One game, Kalshi only (7 markets). Writes nothing to the repo. Prints counts and samples only; never the key."""
-import json, os, urllib.request, urllib.parse
-from datetime import datetime, timezone
-API = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl"
-MARKETS = ["player_pass_yds", "player_rush_attempts", "player_rush_yds", "player_receptions",
-           "player_reception_yds", "player_pass_attempts", "player_pass_completions"]
-key = os.environ.get("ODDS_API_KEY_20K") or os.environ["ODDS_API_KEY"]
+"""Throwaway probe (2026-12-13, Michael: test Kalshi player matching). Public Kalshi market data only, no key.
+Dumps open NFL player-prop markets to the run log as gzip+base64. Writes nothing to the repo."""
+import base64, gzip, json, time, urllib.request, urllib.parse
+API = "https://api.elections.kalshi.com/trade-api/v2"
 
-def get(url, params):
-    q = urllib.parse.urlencode({"apiKey": key, **params})
-    with urllib.request.urlopen(f"{url}?{q}", timeout=30) as r:
-        h = {k: r.headers.get(k) for k in ("x-requests-last", "x-requests-remaining")}
-        return json.load(r), h
+def get(path, params):
+    for i in range(5):
+        try:
+            with urllib.request.urlopen(f"{API}{path}?{urllib.parse.urlencode(params)}", timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as ex:
+            if ex.code != 429 or i == 4:
+                raise
+            time.sleep(2 * (i + 1))
 
-events, _ = get(f"{API}/events", {})
-now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-ev = next(e for e in sorted(events, key=lambda e: e["commence_time"]) if e["commence_time"] > now)
-print(f"{ev['away_team']} at {ev['home_team']}  kickoff {ev['commence_time']}")
-d, h = get(f"{API}/events/{ev['id']}/odds", {"bookmakers": "kalshi", "markets": ",".join(MARKETS), "oddsFormat": "american"})
-print("credits:", h)
-if not d.get("bookmakers"):
-    print("no Kalshi data returned")
-for bm in d.get("bookmakers", []):
-    for m in bm["markets"]:
-        oc = m["outcomes"]
-        rungs = {(o.get("description"), o.get("point")) for o in oc}
-        two = sum(1 for r in rungs if {o["name"] for o in oc if (o.get("description"), o.get("point")) == r} >= {"Over", "Under"})
-        print(f"{m['key']}: {len({r[0] for r in rungs})} players, {len(rungs)} lines, {two} with both sides")
-        for o in oc[:6]:
-            print(f"    {o.get('description')} {o['name']} {o.get('point')} {o['price']}")
-
-print("\n--- direct Kalshi read (no key) ---")
-try:
-    u = "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=open&limit=5"
-    with urllib.request.urlopen(u, timeout=30) as r:
-        for m in json.load(r).get("markets", []):
-            print(m.get("title"), "| bid", m.get("yes_bid_dollars", m.get("yes_bid")), "ask", m.get("yes_ask_dollars", m.get("yes_ask")))
-except Exception as ex:
-    print("failed:", type(ex).__name__, str(ex)[:150])
+series = [s for s in get("/series", {"category": "Sports"}).get("series", []) if s["ticker"].startswith("KXNFL")]
+words = ("yard", "reception", "rush", "completion", "attempt", "passing", "receiving")
+props = [s for s in series if any(w in s.get("title", "").lower() for w in words)]
+out = {"series": [[s["ticker"], s.get("title")] for s in props], "markets": {}, "sample": {}}
+for s in props:
+    ms, cur = [], ""
+    while True:
+        d = get("/markets", {"series_ticker": s["ticker"], "status": "open", "limit": 1000, **({"cursor": cur} if cur else {})})
+        ms += d.get("markets", [])
+        cur = d.get("cursor")
+        time.sleep(0.3)
+        if not cur:
+            break
+    if ms:
+        out["sample"][s["ticker"]] = ms[0]
+        out["markets"][s["ticker"]] = [[m.get("ticker"), m.get("title"), m.get("floor_strike"), m.get("yes_bid_dollars"),
+            m.get("yes_ask_dollars"), m.get("no_bid_dollars"), m.get("no_ask_dollars"), m.get("yes_ask_size_fp"),
+            m.get("yes_bid_size_fp"), m.get("volume_fp")] for m in ms]
+    print(s["ticker"], len(ms), s.get("title"))
+b = base64.b64encode(gzip.compress(json.dumps(out).encode())).decode()
+for i in range(0, len(b), 4000):
+    print("DUMP", b[i:i + 4000])
