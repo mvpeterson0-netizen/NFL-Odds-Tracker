@@ -690,8 +690,8 @@ function betBox(pid, mid) {
   const a = (side, c) => c ? `<a class="betbtn" href="${esc(c.x.url)}" target="_blank" rel="noopener" title="Opens ${c.book === "draftkings" ? "DraftKings" : "FanDuel"} with this bet on the slip"
     data-bet="${side === "Over" ? "o" : "u"}" data-book="${c.book}" data-pid="${esc(pid)}" data-bmid="${esc(mid)}">${side} ${num(c.ent.point)} <span class="muted">${c.x.price == null ? "" : odds(c.x.price)}</span>${anyDk ? ` <span class="bk-tag">${c.book === "draftkings" ? "DK" : "FD"} ↗</span>` : " ↗"}</a>` : "";
   // Signed-in / set-up devices get a "Save to My picks" checkbox (on by default) that replaces the separate pick box.
-  const opt = window.STIX_PICKS && window.STIX_PICKS.fdOptions ? window.STIX_PICKS.fdOptions(pid, mid) : "";
-  return `<div class="betbox${anyDk ? " bk2" : ""}"><span class="betlbl">${anyDk ? "Bet at the better book" : "Bet on FanDuel"}</span>${a("Over", o)}${a("Under", u)}${opt}</div>`;
+  const opt = window.STIX_PICKS && window.STIX_PICKS.fdOptions ? window.STIX_PICKS.fdOptions(pid, mid) : { label: "", note: "" };
+  return `<div class="betbox${anyDk ? " bk2" : ""}"><div class="bethead"><span class="betlbl">${anyDk ? "Bet at the better book" : "Bet on FanDuel"}</span>${opt.label}</div>${a("Over", o)}${a("Under", u)}${opt.note}</div>`;
 }
 // Tapping an Over/Under button also records the pick in My picks (picks.js) at the line and odds shown here
 // (Michael's choice), then the link opens FanDuel or DraftKings as usual. DraftKings taps save as DraftKings / "Bet on DK".

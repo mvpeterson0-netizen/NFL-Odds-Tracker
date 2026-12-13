@@ -2641,6 +2641,13 @@
     pgMemo.d = D; pgMemo.t = tick; pgMemo.m = m;
     return m;
   }
+  // Closed by default (Michael 2026-12-13). An opened section stays open through re-renders, and closes again on leaving the page.
+  const PSIG_OPEN = new Set();
+  document.addEventListener("toggle", (e) => {
+    const d = e.target; if (!d || !d.dataset || d.dataset.psbox == null) return;
+    if (d.open) PSIG_OPEN.add(d.dataset.psbox); else PSIG_OPEN.delete(d.dataset.psbox);
+  }, true);
+  window.addEventListener("hashchange", () => PSIG_OPEN.clear());
   function playerSignals(pid) {
     try {
       const bets = [...((qualifying().get(pid)) || new Map()).values()];
@@ -2648,7 +2655,7 @@
       bets.sort((a, b) => koMs(a.c) - koMs(b.c) || b.sigs.length - a.sigs.length || a.c.mid.localeCompare(b.c.mid));
       const rows = bets.map((x) => `<div class="psig-bet"><div class="psig-h"><span class="psig-stat">${esc(mkt[x.c.mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(x.c.cur.line)}</span><span class="muted small">W${x.c.r.wk} · ${esc(rowGame(x.c.r))}${x.live ? " · in progress" : ""}</span></div>
         <div class="psig-chips">${x.sigs.map((t) => `<button type="button" class="psig-chip" data-psig="${t.id}|${t.hit == null ? "" : t.hit}" aria-haspopup="dialog">${chipRow(t, x)}<span class="rinfo" aria-hidden="true">i</span></button>`).join("")}</div></div>`).join("");
-      return `<div class="panel psig"><h3>Signals</h3><div class="body">${rows}</div></div>`;
+      return `<details class="panel psig" data-psbox="${esc(pid)}"${PSIG_OPEN.has(pid) ? " open" : ""}><summary><h3>Signals</h3></summary><div class="body">${rows}</div></details>`;
     } catch (e) { console.error("player signals failed", e); return ""; }
   }
   document.addEventListener("click", (e) => {
