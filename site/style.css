@@ -264,7 +264,8 @@ details.rgame table { margin-top: 8px; }
 .betbox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .betlbl { font-weight: 600; font-size: 14px; }
 .betbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-weight: 600; white-space: nowrap; }
-.betsave { flex-basis: 100%; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.bethead { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.betsave { display: flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
 .betsave input { width: 18px; height: 18px; margin: 0; }
 .betnote { flex-basis: 100%; }
 .betrm { padding: 0 8px; min-height: 26px; font-size: 12px; margin-left: 6px; }
@@ -878,3 +879,10 @@ main:has(#rl.sg-wide) { max-width: 1840px; }
 .pke-btns { display: flex; gap: 8px; margin-top: 6px; }
 .pke-btns button { flex: 1; min-height: 44px; }
 .pke-btns .wn-ok { margin-top: 0; width: auto; display: inline-block; }
+/* Player page Signals: tap the title to open (closed by default) */
+details.psig > summary { display: block; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+details.psig > summary::-webkit-details-marker { display: none; }
+details.psig > summary h3 { display: flex; align-items: center; justify-content: space-between; }
+details.psig > summary h3::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details.psig[open] > summary h3::after { transform: rotate(-135deg); }
+details.psig:not([open]) > summary h3 { border-bottom: 0; margin-bottom: 0; }

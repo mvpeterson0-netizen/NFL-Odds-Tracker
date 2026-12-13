@@ -407,16 +407,16 @@
     // Free visitors (offer mode, not signed in / 21+ not done) get the same checkbox, so the Bet box is the one section for them
     // too; a tap with it ticked remembers the pick and asks them to sign in (recordBet). No saved-pick note until they can save.
     if (!enabled()) {
-      if (!offer()) return "";
+      if (!offer()) return { label: "", note: "" };
       let on0 = true; try { on0 = localStorage.getItem("stix_fd_save") !== "0"; } catch (e) { /* default on */ }
-      return `<label class="betsave"><input type="checkbox" id="fd-save" ${on0 ? "checked" : ""}> Save to My picks</label>`;
+      return { label: `<label class="betsave"><input type="checkbox" id="fd-save" ${on0 ? "checked" : ""}> Save to My picks</label>`, note: "" };
     }
     const r = nextRow(pid);
     const id = r ? `${r.wk}|${pid}|${mid}` : null;
     const mine = id ? live().find((p) => p.id === id) : null;
     let on = true; try { on = localStorage.getItem("stix_fd_save") !== "0"; } catch (e) { /* default on */ }
     const note = mine ? `<div class="betnote small">Saved: <b>${sideWord(mine.side)} ${lineNum(mine.line)}</b> ${oddsTxt(mine.odds)} (${esc(mine.src)}, ${esc(mine.book)}) <button class="betrm" data-del="${esc(id)}" ${mine.saving ? "disabled" : ""}>Remove</button> ${saveBadge()}</div>` : "";
-    return `<label class="betsave"><input type="checkbox" id="fd-save" ${on ? "checked" : ""}> Save to My picks</label>${note}`;
+    return { label: `<label class="betsave"><input type="checkbox" id="fd-save" ${on ? "checked" : ""}> Save to My picks</label>`, note };
   }
   function saveBadge() {
     if (mode() === "acct") {
