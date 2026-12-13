@@ -2587,7 +2587,7 @@
     try {
       for (const live of [false, true]) {
         LIVE_PASS = live;
-        for (const t of TABS.filter((x) => !x.hid && !x.challenger && (x.front || ["main", "ind"].includes(x.page || "main")))) { // not the retired "old" tiles
+        for (const t of TABS.filter((x) => !x.hid && !x.challenger && (x.front || (x.page || "main") === "main"))) { // front Signals page tiles only (Michael 2026-12-13)
           for (const v of t.opts || [null]) {
             for (const x of atToggle(t, v, () => compute(t.id))) {
               const side = x.side || t.side;
