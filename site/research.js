@@ -918,7 +918,7 @@
     if (!x) return `The audit did not test this setting (${t.optFmt(RL.opt[t.id])}), so there is no interval for it.`;
     const y = AUDIT_YR[t.id], yr = y && (t.opts ? y[RL.opt[t.id]] : y);
     const seasons = yr ? `2025: <b>${pc(yr[0])}</b> ROI<br>2026: <b>${pc(yr[1])}</b> ROI<br>` : "";
-    return `<b>Audit replay</b><br>${seasons}Both seasons: <b>${x.rec}</b>, <b>${pc(x.roi)}</b> ROI, 95% interval <b>${pc(x.lo)} to ${pc(x.hi)}</b>${x.note ? ` (${x.note})` : ""}.`;
+    return `<b>Audit replay</b> (2025 wk 1–18 + 2026 wk 1–9)<br>${seasons}Both seasons: <b>${x.rec}</b>, <b>${pc(x.roi)}</b> ROI, 95% interval <b>${pc(x.lo)} to ${pc(x.hi)}</b>${x.note ? ` (${x.note})` : ""}.`;
   }
   // ---------- Signal info popup (Michael 2026-11-17 redesign) ----------
   // Display only: the same rules, wording taken from each tab's desc() above, shown as gate cards plus a results chart.
@@ -1015,6 +1015,43 @@
     wxr3: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadiums only" }, { i: "rain", c: "bl", t: "0.3+", tp: "br", l: "Rain 0.3+ in", s: "First 4 hours of the game, checked 20 min before kickoff" }] },
     wx1: { bet: "Under · pass yds QB · receptions, rec yds WR TE RB", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadium (domes and retractable roofs left out)" }, { i: "wind", c: "am", t: "15+", tp: "br", l: "Wind 15+ mph", s: "Forecast lists players as Projected; the reading about 20 minutes before kickoff locks them in (scored)" }] },
   };
+  // "Why it might work" (Michael 2026-12-13): proposed explanations approved by Michael, not tested causes. Display only.
+  const WHY = {
+    qbru: { 1: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of.", 2: "The public heavily favors rushing Overs on QBs who really run, especially after a recent running game.", 3: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of. Play-calling very rarely shifts toward more QB runs, so the raise responds to an outlier." },
+    cm1te: "When the QB's line drops, his receivers have less yardage to share than their lines suggest, especially for TEs.",
+    cm120: "When the QB's line drops, his receivers have less yardage to share than their lines suggest.",
+    sc2: "Extra carries from playing ahead may not repeat.",
+    sc1: "Catch-up passing may have inflated last game's yards.",
+    syc40: "A short-catch receiver's big game is likely above his norm, yet the line rises.",
+    syl45: "A line this high asks a short-catch player for a lot of catches.",
+    syypc: "Unusually long gains per catch tend not to repeat.",
+    fhr30: "A fast first half can drive a big raise that overshoots.",
+    fhnl: "Beating the line by halftime may reflect an early game plan that won't recur.",
+    sp1: "A struggling offense may not produce the catch-up yards the line expects.",
+    sp2: "A heavy underdog may sustain fewer drives, leaving fewer catches.",
+    tr3r: "The line has chased a three-game target surge that may fade.",
+    tr3: "The public has seen a recent target surge and is responding to it. Catches are flukier, so regression to the mean is more likely.",
+    nqb2: "Receiver lines may not fully discount an inexperienced QB.",
+    nqb1: "With no recent starts, timing with receivers may be poor and hard to price.",
+    wx18: "Strong wind makes throws less accurate, especially downfield.",
+    wxr3: "A wet ball and poor footing can mean more drops and fewer throws.",
+    rrwt: "One catch can be a big line move, sometimes 50% or more. The price accounts for some of that, but the Under was still profitable in replay.",
+    cuadot: "Deep targets vary the most, so a raised catch line for a deep receiver is likely a public reaction.",
+    cuwopr: "A featured receiver's line may be priced for his peak usage.",
+    qbch: "Lines may still reflect the previous QB's connection with his receivers.",
+    l9: "A streak can push the line past the player's true level.",
+    s03: "Three straight increases invite bettors to expect a fourth.",
+    sp3: "A much stronger team may move the ball through the air more than priced.",
+    sp5: "Modest underdogs may fall behind and run less.",
+    sy25: "A short-catch player's big game has driven a large raise.",
+    synl: "Even a volume-driven big game may not repeat at the new line.",
+    bl200: "A huge game can anchor the next line too high.",
+    nlu20: "Yards built on many short catches depend on volume that can dry up.",
+    gr1: "Grass may give runners slightly slower footing than the line assumes.",
+    gr1d: "Slower footing plus a likely deficit may both cut rushing yards.",
+    sp6: "An overmatched offense may gain fewer receiving yards than priced.",
+    rp1: "A moderately expensive Under may still be priced too cheaply.",
+  };
   // Positions in the popup header, best ROI first (Michael 2026-11-18). The last one is the position to drop first and is not bold.
   // Order = each position's historical-replay ROI (2025 wk 2-18 + 2026 wk 2-10); see claude/late-yardage-by-position-2026-11-17.md
   // and claude/signals-by-position-2026-11-18.md. Display only: no rule, list, score or number changes.
@@ -1040,11 +1077,11 @@
   }
   const col0 = (v) => (v >= 0 ? "var(--over)" : "var(--under)");
   // Results chart: one shared, zero-centered axis (±40, widened in steps of 20 only if a value needs it).
-  function sgpResults(t) {
+  function sgpResults(t, why) {
     const d = sgpData(t);
-    if (!d && t.id === "wx1") return `<div class="sgp-res"><p class="small muted">${NO_REPLAY}</p></div>`;
-    if (!d) return `<div class="sgp-res"><p class="small muted">${esc(`The audit did not test this setting (${t.optFmt ? t.optFmt(RL.opt[t.id]) : ""}), so there is no interval for it.`)}</p></div>`;
-    if (d.lo == null || d.hi == null) return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col0(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div><p class="small muted">Too few games for an interval.</p></div>`;
+    if (!d && t.id === "wx1") return `${why}<div class="sgp-res"><p class="small muted">${NO_REPLAY}</p></div>`;
+    if (!d) return `${why}<div class="sgp-res"><p class="small muted">${esc(`The audit did not test this setting (${t.optFmt ? t.optFmt(RL.opt[t.id]) : ""}), so there is no interval for it.`)}</p></div>`;
+    if (d.lo == null || d.hi == null) return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col0(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div><p class="small muted">Too few games for an interval.</p></div>`;
     const vals = [d.roi, d.lo, d.hi].concat(d.yr || []);
     const A = Math.max(40, Math.ceil(Math.max(...vals.map((v) => Math.abs(v))) / 20) * 20);
     const P = (v) => ((v + A) / (2 * A)) * 100;
@@ -1073,7 +1110,7 @@
     (d.yr ? d.yrl || ["2025", "2026"] : []).forEach((y, i) => { h += `<span class="sgp-row" style="top:${centers[i] - 8}px">${y}</span>`; });
     h += `<span class="sgp-row sgp-tot" style="top:${tc - 8}px">Total</span><span class="sgp-row sgp-sm" style="top:${tc + 14}px">95% CI</span>`;
     h += `<div class="sgp-axis">${[-A, -A / 2, 0, A / 2, A].map((k) => `<span style="left:${P(k)}%">${k > 0 ? "+" : k < 0 ? "−" : ""}${Math.abs(k)}${k === -A || k === A ? "%" : ""}</span>`).join("")}</div></div>`;
-    return `<div class="sgp-res"><div class="muted small">${esc(d.win)}</div><div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
+    return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
   const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑", ["All receivers", "High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
@@ -1094,20 +1131,17 @@
     ov.id = "scr-ov"; ov.className = "share-ov";
     if (!document.getElementById("sgi-sprite")) document.body.insertAdjacentHTML("beforeend", SGI_SPRITE);
     const gates = sg.g();
-    const lead = gates.length === 1 ? "Must pass 1 gate" : gates.length === 2 ? "Must pass both gates" : `Must pass all ${gates.length} gates`;
+    const w = typeof WHY[id] === "string" ? WHY[id] : (WHY[id] || {})[RL.opt[id]];
     const rows = gates.map((g, i) => `<div class="sgp-g"><div class="sgp-t ${g.c}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sgi-${g.i}"/></svg>${g.t ? `<span class="sgp-tg sgp-${g.tp}">${esc(g.t)}</span>` : ""}${g.x ? `<span class="sgp-sd">${esc(g.x)}</span>` : ""}<span class="sgp-n">${i + 1}</span></div><div><div class="sgp-l">${esc(g.l)}</div><div class="small muted">${esc(g.s)}</div></div></div>`).join("");
     const bulb = `<svg class="sgp-bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const why = w ? `<div class="sgp-why">${bulb}<b>Why it might work:</b></div><p class="small muted sgp-whytx">${esc(w)}</p>` : "";
     ov.innerHTML = `<div class="share-box nw-box sgp" role="dialog" aria-label="${esc(disp || t.label)} - ${esc(t.short ? t.short() : t.title)}">
       <div class="sgp-h"><div><div class="sgp-code">${esc(disp || t.label)}</div><div class="small muted"><span class="chip rl-side ${sg.bet.startsWith("Over") ? "over" : "under"}" style="margin-left:0">${sg.bet.split(" ")[0]}</span> ${betText(id, sg)}</div></div><button class="nw-x" aria-label="Close">✕</button></div>
-      <div class="small muted sgp-lead">${lead}</div>
       <div class="sgp-gs${gates.length > 1 ? " chain" : ""}">${rows}</div>
-      ${id === "syypc" ? `<div class="small muted sgp-why">${bulb}<span>Fluke long catches tend not to repeat.</span></div>` : ""}
-      ${id === "syc40" ? `<div class="small muted sgp-why">${bulb}<span>A receiver with a long record of short catches who just had a big game may be priced for a repeat.</span></div>` : ""}
-      ${id === "syl45" ? `<div class="small muted sgp-why">${bulb}<span>A big line after a big game for a short-catch receiver may overshoot.</span></div>` : ""}
       ${id === "syc40" || id === "syl45" || id === "syypc" ? `<div class="small muted">These three signals overlap: in the replay, about 70% of Spike and 45+ bets were also 40+ catches bets.</div>` : ""}
       ${id === "cuwopr" ? `<div class="small muted sgp-why">${bulb}<span><b>What is WOPR?</b> Weighted Opportunity Rating, from nflverse: 1.5 × his share of the team's targets + 0.7 × his share of the team's air yards. The higher it is, the more of the passing game runs through him. The gate uses his average over this season's games before this one.</span></div>` : ""}
       ${id === "wx18" || id === "wxr3" ? wxWeekHtml(id) : ""}
-      ${sgpResults(t)}
+      ${sgpResults(t, why)}
       <details class="sgp-how"><summary>How we measured this</summary><p class="small">${auditLine(t)}</p>
       <p class="small"><b>What the interval means:</b> the range of ROI you would plausibly get if the same signal were run on other weeks (made by resampling whole weeks 4,000 times). If it reaches below 0%, the result could be luck.${STUDY[t.id] || r3(t) ? "" : " It does not account for picking the best hypotheses out of many tried, so it is likely optimistic."}</p></details></div>`;
     document.body.appendChild(ov);
