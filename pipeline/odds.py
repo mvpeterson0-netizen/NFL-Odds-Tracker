@@ -21,12 +21,14 @@ Snapshot pulls (line movement; displayed, never graded), per NFL week, Central t
   sun  - Sunday 8:00 AM (same retry rule)
 Each applies to that week's games that have not kicked off. Snapshot pulls only
 spend credits that are not needed for the remaining pre-game pulls this month.
-Since 2026-10-29 (Michael) the Monday pull retries every 15 minutes instead of hourly (empty answers cost 0).
+Since 2026-10-29 (Michael) the Monday pull retries every 15 minutes instead of hourly (empty answers cost 0). Once it
+returns lines it is not repeated (Michael 2026-12-14; the old 12-hour fill-in for thin games was removed).
 
 Line checks (pull type "track", Michael 2026-10-29): once a game has lines from any pull, it is pulled again
-  - 3 times a day (8:00 AM, 2:00 PM, 8:00 PM Central) until 4 hours before kickoff,
+  - before game day, once a day at 2:00 PM Central (Michael 2026-12-14),
+  - on game day, 8:00 AM, 2:00 PM and 8:00 PM Central until 4 hours before kickoff,
   - then at 4:00 and 2:30 before kickoff (every 90 min), 2:00 (Michael 2026-11-19: the pull his "2-hour lines are
-    live" alert is sent for, see notify.two_hour_run), and 1:00, 0:30 and 0:15 before kickoff.
+    live" alert is sent for, see notify.two_hour_run), and 1:00 and 0:30 before kickoff.
 A check is skipped when the game was already pulled (any type) since that time, so the Mon/Thu/Sun snapshots,
 the graded ~3 h pre-game pull and the sweeps count toward it. Line checks are never graded; their lines go to
 data/line_checks/week_NN.csv (one file per NFL week), not prop_captures.csv. Same credit guard as snapshots.
@@ -92,12 +94,8 @@ SNAP_RETRY = timedelta(hours=1)
 RETRY_SLACK = timedelta(minutes=5)
 SNAP_MAX_TRIES = 3  # for thu/sun; mon keeps trying until it gets props (or the thu pull starts)
 MON_RETRY = timedelta(minutes=15)  # Monday "waiting for lines" retry (Michael 2026-10-29); one run per ~15 min
-# Monday fill-in: books post props gradually, so a Monday pull can come back "thin". If fewer than
-# FILL_MIN_COVERAGE of the game's starters (FILL_SLOTS) have a Monday line, pull again every FILL_EVERY
-# until coverage is reached or the Thursday 2 PM snapshot takes over.
+# Starters checked by the pre-kickoff sweeps below.
 FILL_SLOTS = ("QB1", "RB1", "WR1", "WR2", "TE1")
-FILL_MIN_COVERAGE = 0.75
-FILL_EVERY = timedelta(hours=12)
 SLOTS_PATH = DATA / "slots.csv"
 # Pre-kickoff sweeps: after the ~3 h pre-game pull, check again in these windows (time before kickoff).
 # If any starter (FILL_SLOTS) still has no pre-game line, pull the game again. Lines captured at ~3 h
@@ -110,7 +108,8 @@ CAPTURES_PATH = DATA / "prop_captures.csv"
 # Line checks (see module docstring): Central-time daily slots, the cut-over to kickoff-relative checks, and those checks.
 TRACK_DAILY_CT = [(8, 0), (14, 0), (20, 0)]
 TRACK_DAILY_UNTIL = timedelta(hours=4)
-TRACK_OFFSETS = [timedelta(minutes=m) for m in (240, 150, 120, 60, 30, 15)]  # before kickoff, largest first (120 added 2026-11-19)
+TRACK_EARLY_CT = [(14, 0)]  # days before game day (Central): one check a day
+TRACK_OFFSETS = [timedelta(minutes=m) for m in (240, 150, 120, 60, 30)]  # before kickoff, largest first (120 added 2026-11-19)
 TRACK_DIR = DATA / "line_checks"
 
 
@@ -161,25 +160,6 @@ def snapshot_anchor(week_games, t):
     mon = week_monday(week_games)
     d = (mon + timedelta(days=days)).date()
     return datetime(d.year, d.month, d.day, hh, mm, tzinfo=CT)
-
-
-def starter_coverage(pull_type):
-    """{game_id: (starters with at least one line of this pull type, starters)} for FILL_SLOTS players."""
-    starters = defaultdict(set)  # (week, team) -> gsis ids
-    for r in read_csv(SLOTS_PATH):
-        if r.get("slot") in FILL_SLOTS and r.get("gsis_id"):
-            starters[(str(int(r["week"])), r["team"])].add(r["gsis_id"])
-    have = defaultdict(set)
-    for c in read_csv(CAPTURES_PATH):
-        if ptype(c) == pull_type and c.get("gsis_id"):
-            have[c["game_id"]].add(c["gsis_id"])
-    out = {}
-    from .nflverse import schedule  # local import keeps module load light
-    for g in schedule():
-        ids = starters.get((g["week"], g["home_team"]), set()) | starters.get((g["week"], g["away_team"]), set())
-        if ids:
-            out[g["game_id"]] = (len(ids & have.get(g["game_id"], set())), len(ids))
-    return out
 
 
 def _sweep_player(r):
@@ -249,7 +229,6 @@ def plan_snapshots(games, now=None):
         if parse_iso(g.get("kickoff_utc", "")) and g.get("week"):
             by_week[g["week"]].append(g)
     logs = {t: _pulls_by_game(t) for t in SNAPSHOTS}
-    cov = None  # loaded only if a Monday pull needs checking
     due = []
     for wk, wg in by_week.items():
         anchors = {t: snapshot_anchor(wg, t) for t in SNAPSHOTS}
@@ -266,18 +245,6 @@ def plan_snapshots(games, now=None):
                     continue  # Sunday pull takes over for Sunday/Monday games
                 rows = logs[t].get(g["game_id"], [])
                 if _has_ok(rows):
-                    if t != "mon":
-                        continue
-                    # Monday fill-in for thin games
-                    if cov is None:
-                        cov = starter_coverage("mon")
-                    have, total = cov.get(g["game_id"], (0, 0))
-                    if total == 0 or have / total >= FILL_MIN_COVERAGE:
-                        continue
-                    last = max((parse_iso(r.get("attempted_utc", "")) for r in rows), default=None)
-                    if last and now - last < FILL_EVERY:
-                        continue
-                    due.append((g, t))
                     continue
                 tries = [r for r in rows if r["status"] in ("empty", "error")]
                 if tries:
@@ -299,9 +266,10 @@ def track_target(ko, now):
     phases start)."""
     if ko - now > TRACK_DAILY_UNTIL:
         local = now.astimezone(CT)
+        game_day = ko.astimezone(CT).date()
         for back in (0, 1):
             d = (local - timedelta(days=back)).date()
-            for hh, mm in reversed(TRACK_DAILY_CT):
+            for hh, mm in reversed(TRACK_DAILY_CT if d == game_day else TRACK_EARLY_CT):
                 t = datetime(d.year, d.month, d.day, hh, mm, tzinfo=CT)
                 if t <= now:
                     return t
