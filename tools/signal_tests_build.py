@@ -109,7 +109,9 @@ def main():
         c = rows.get(ALIAS.get(rid, rid))
         if c:
             seasons = []
-            for y in ("2024", "2025", "2026"):
+            for y in ("2023", "2024", "2025", "2026"):
+                if y == "2023" and not c.get("rec2023"):
+                    continue          # 2023 lines exist for receptions and receiving yards only
                 seasons.append({"y": y, "n": rec_n(c["rec" + y]), "rec": c["rec" + y], "roi": num(c["roi" + y])})
             e["hist"] = {
                 "side": c["side"], "family": c["family"], "bets": int(c["bets"]), "w": int(c["w"]), "l": int(c["l"]), "units": num(c["units"]),
@@ -118,7 +120,8 @@ def main():
                 "loo": {t: {"roi": num(c.get("loo_" + t)), "who": c.get("loo_" + t + "_who"), "n": num(c.get("loo_" + t + "_n"))} for t in ("player", "team", "week")}, "roi": num(c["roi"]), "lo": num(c["lo"]), "hi": num(c["hi"]),
                 "p1": num(c["p1"]), "q_family": num(c["q_family"]), "q_global": num(c["q_global"]), "base": num(c["base"]), "roi_m10": num(c["roi_m10"]),
                 "seasons": seasons,
-                "oos": None if not c["oos_n"] else {"n": int(float(c["oos_n"])), "rec": c["oos_rec"], "roi": num(c["oos_roi"]), "p1": num(c["oos_p1"]), "def": c["oos_def"]},
+                "found": c.get("found") or None,
+                "oos": None if not int(float(c["oos_n"] or 0)) else {"n": int(float(c["oos_n"])), "rec": c["oos_rec"], "roi": num(c["oos_roi"]), "p1": num(c["oos_p1"]), "def": c["oos_def"]},
             }
         if rid in REALITY_CHECK:
             e["rc"] = REALITY_CHECK[rid]

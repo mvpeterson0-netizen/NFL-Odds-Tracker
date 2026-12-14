@@ -8,6 +8,7 @@ from collections import defaultdict
 import numpy as np
 np.seterr(all="ignore")
 
+from . import found
 from .features import build
 
 F = build()
@@ -325,7 +326,7 @@ for side in "UO":
                     BASEROI[(side, s, p_, m_)] = (UNITS[side][mk].sum(), mk.sum())
 
 
-def stats(mask, side):
+def stats(mask, side, cut=None):
     u = UNITS[side][mask]
     n = int(mask.sum())
     if n == 0:
@@ -343,6 +344,9 @@ def stats(mask, side):
     keys, counts = np.unique(np.stack([S[mask].astype(str), POS[mask], MID[mask]]), axis=1, return_counts=True)
     for (s, p_, m_), k in zip(keys.T, counts):
         tu, tn = BASEROI[(side, int(s), str(p_), str(m_))]
+        if cut is not None and int(s) == 2026:      # the market over the same weeks as the signal's history
+            mk = (S == 2026) & (WK <= cut) & (POS == p_) & (MID == m_)
+            tu, tn = UNITS[side][mk].sum(), mk.sum()
         bu_ += k * tu / tn; bn_ += k
     out["base"] = 100 * bu_ / bn_
     for s in (2024, 2025, 2026):
@@ -423,20 +427,65 @@ def oos_mask(i, fam):
     return None, "none (new, pre-specified 2026-11-22; all three seasons are fresh)"
 
 
+# Signal check grading (Michael 2026-12-14), for the signals on the ledger only:
+#   1. their historical tests stop before the forward window, so no forward bet is counted twice;
+#   2. held-out = every bet outside the data the signal was found on (found.py), plus 2023.
+CUT = found.cuts()
+Y23 = json.loads((found.ROOT / "research/history_2023/weekly.json").read_text())
+
+
+def held_out(i, mk):
+    """Held-out bets of a ledger signal: the unseen 2024-26 bets in mk plus 2023, resampled by week."""
+    unseen = mk.copy()
+    for y, last in found.FOUND[i].items():
+        seen = (S == y) & (WK <= last)
+        if y == 2024:
+            seen &= MID != "rec"      # 2024 receptions were pulled 2026-12-13, after every signal was chosen
+        unseen &= ~seen
+    b23 = list(Y23.get(i, {}).values())                                   # [units, bets, wins, pushes] per week of 2023
+    cu = np.concatenate([np.bincount(CI_[unseen], weights=UNITS[side][unseen], minlength=K), [x[0] for x in b23]])
+    cn = np.concatenate([np.bincount(CI_[unseen], minlength=K), [x[1] for x in b23]]).astype(float)
+    n = int(cn.sum())
+    wins = int(WIN[side][unseen].sum()) + sum(x[2] for x in b23)
+    push = int(PUSH[unseen].sum()) + sum(x[3] for x in b23)
+    _, last_txt = found.label(i)
+    txt = "bets not used to find the signal (found on %s; never looked at: %s)" % (found.label(i)[0], ", ".join(map(str, last_txt)) or "no full season")
+    if not n:
+        return {"oos_n": 0, "oos_roi": None, "oos_rec": "", "oos_p1": None, "oos_def": "none (every bet is in the data the signal was found on)"}
+    w_ = np.random.default_rng(20261214).multinomial(len(cn), [1 / len(cn)] * len(cn), size=B).astype(float)
+    bu, bn = w_ @ cu, w_ @ cn
+    roib = np.where(bn > 0, bu / np.maximum(bn, 1), 0)
+    return {"oos_n": n, "oos_roi": 100 * cu.sum() / n, "oos_rec": f"{wins}-{n - wins - push}",
+            "oos_p1": float((np.sum(roib <= 0) + 1) / (B + 1)), "oos_def": txt}
+
+
 rows = []
 for i, fam, side, mask, desc, origin in R:
-    st = stats(mask, side)
-    om, otxt = oos_mask(i, fam)
+    graded = i in CUT and i in found.FOUND
+    if graded:
+        mask = mask & ~((S == 2026) & (WK > CUT[i]))
+    st = stats(mask, side, CUT[i] if graded else None)
     if st is not None:
         st.update(loo(mask, side))
-        st["oos_def"] = otxt
-        if om is not None:
-            mk = mask & om
-            k = int(mk.sum())
-            st["oos_n"] = k
-            st["oos_roi"] = 100 * UNITS[side][mk].sum() / k if k else None
-            st["oos_rec"] = f"{int(WIN[side][mk].sum())}-{int(k - WIN[side][mk].sum() - PUSH[mk].sum())}" if k else ""
-            st["oos_p1"] = stats(mk, side)["p1"] if k else None
+        if graded:
+            st.update(held_out(i, mask))
+            b23 = list(Y23.get(i, {}).values())
+            n23 = sum(x[1] for x in b23)
+            w23 = sum(x[2] for x in b23)
+            st["n2023"] = n23
+            st["roi2023"] = 100 * sum(x[0] for x in b23) / n23 if n23 else None
+            st["rec2023"] = f"{w23}-{n23 - w23 - sum(x[3] for x in b23)}" if n23 else ""
+            st["found"] = found.label(i)[0]
+        else:
+            om, otxt = oos_mask(i, fam)
+            st["oos_def"] = otxt
+            if om is not None:
+                mk = mask & om
+                k = int(mk.sum())
+                st["oos_n"] = k
+                st["oos_roi"] = 100 * UNITS[side][mk].sum() / k if k else None
+                st["oos_rec"] = f"{int(WIN[side][mk].sum())}-{int(k - WIN[side][mk].sum() - PUSH[mk].sum())}" if k else ""
+                st["oos_p1"] = stats(mk, side)["p1"] if k else None
     if st is None:
         rows.append({"id": i, "family": fam, "side": side, "desc": desc, "origin": origin, "bets": 0})
         continue
@@ -452,7 +501,7 @@ for fam in {r["family"] for r in scored}:
 json.dump(rows, open("/tmp/three_season_rules.json", "w"))
 with open("/tmp/three_season_rules.csv", "w", newline="") as fh:
     keys = ["id", "family", "side", "bets", "w", "l", "p", "units", "roi", "lo", "hi", "p1", "q_family", "q_global", "base", "roi_m10",
-            "rec2024", "roi2024", "rec2025", "roi2025", "rec2026", "roi2026", "rec26f", "roi26f", "oos_rec", "oos_roi", "oos_n", "oos_p1", "oos_def", "wks", "pct_wk_pos", "players", "desc", "origin",
+            "rec2023", "roi2023", "found", "rec2024", "roi2024", "rec2025", "roi2025", "rec2026", "roi2026", "rec26f", "roi26f", "oos_rec", "oos_roi", "oos_n", "oos_p1", "oos_def", "wks", "pct_wk_pos", "players", "desc", "origin",
             "loo_player", "loo_player_who", "loo_player_n", "loo_team", "loo_team_who", "loo_team_n", "loo_week", "loo_week_who", "loo_week_n"]
     w = csv.DictWriter(fh, keys, extrasaction="ignore")
     w.writeheader()
