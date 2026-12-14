@@ -131,6 +131,30 @@ def conditions(g, team, ha):
             "west_early_away": (not home) and team in PACIFIC and kw == "early"}
 
 
+def wind_2026(cut=12):
+    """WX-W 2026 bets as published: the app's stored wind reading (data.json), not the nflverse game file (blank for 2026)."""
+    D = json.load(open(ROOT / "site/data/data.json"))
+    pos = {p["id"]: p["pos"] for p in D["players"]}
+    out = []
+    for pid, rows in D["rows"].items():
+        for r in rows:
+            if pos.get(pid) not in ("WR", "TE") or not r.get("final") or r["wk"] > cut or r.get("played") is not True:
+                continue
+            w = D["games"][r["gid"]].get("wx") or {}
+            v = next((w[k] for k in ("pre_wind_mph", "fc_wind_mph", "obs_wind_mph") if w.get(k) not in (None, "")), None)
+            if w.get("roof") != "open" or v is None or float(v) < 18:
+                continue
+            for mk in MK:
+                m = (r.get("m") or {}).get(mk)
+                if not m or m.get("lstat") != "ok" or m.get("line") is None or m.get("act") is None:
+                    continue
+                a, ln, pr = m["act"], m["line"], m["up"]
+                res = "p" if a == ln else "w" if a < ln else "l"
+                u = 0.0 if res == "p" else (pr / 100 if pr > 0 else 100 / -pr) if res == "w" else -1.0
+                out.append((2026, r["wk"], mk, float(u), res))
+    return out
+
+
 def main():
     g23 = load("/tmp/ts23.pkl", "1")          # 2023: Low YPC career = 2022 (seed) + 2023 games before the bet
     g46 = load("/tmp/three_season.pkl", "0")  # 2024-26: unchanged, as published
@@ -147,8 +171,13 @@ def main():
         r["post"] = stat(bets(g23, mask & ~reg, side))
         r["mkt"] = {k: stat([b for b in all23 if b[2] == k]) for k in MK}
         mask46, _ = m46[name]
-        cut = 8 if name.startswith("CU-") else 11
-        old = bets(g46, mask46 & ((g46["S"] < 2026) | (g46["WK"] <= cut)), side)
+        cut = 8 if name.startswith("CU-") else 12 if name == "WX-W" else 11
+        keep = (g46["S"] < 2026) | (g46["WK"] <= cut)
+        if name == "WX-W":   # the site's published wind window leaves out the 2024 receptions added 2026-12-13
+            keep = keep & ~((g46["S"] == 2024) & (g46["F"]["mid"] == "rec"))
+        old = bets(g46, mask46 & keep, side)
+        if name == "WX-W":
+            old = [b for b in old if b[0] < 2026] + wind_2026(cut)
         r["cut"] = cut
         r["old"], r["new"] = stat(old), stat(old + all23)
         r["old_mkt"] = {k: stat([b for b in old if b[2] == k]) for k in MK}

@@ -99,6 +99,7 @@ tfoot tr.sep th,tfoot tr.sep td{border-top:2px solid var(--line)}
 <script>
 (function(){
 var BL=null; /* 2024 receptions blind test, data/blind_2024_rec.json */
+var BT=null; /* 2023 back test, data/backtest_2023.json */
 /* The page reads data/ledger.json (rebuilt by the site's update run after games are graded); the JSON block below is only a fallback snapshot from 2026-12-01. */
 var EMB=JSON.parse(document.getElementById('ledger-data').textContent);
 function asOfTxt(g){if(!g)return null;try{return new Date(g).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' CT'}catch(e){return null}}
@@ -159,7 +160,7 @@ var GN={front:'Front page signals',ind:'Indicators',all:'All signals'};
 function betRows(bs){return bs.slice().sort(function(a,b){return b[10]-a[10]}).map(function(b){var ok=b[11];
  return '<div class="bl"><span class="'+(ok?'pos':'neg')+'">'+(ok?'&#10003;':'&#10007;')+'</span><span><span class="m">'+esc(b[2])+'</span> '+esc(b[3])+' '+esc(b[6])+' '+esc(b[7])+' <span class="mute">('+esc(b[8])+')</span> &middot; actual '+esc(b[9])+'</span><span class="r '+cls(b[10])+'">'+f2(b[10])+'u</span><span class="g">'+esc(b[5])+(b[12]?' &middot; '+esc(b[12]):'')+'</span></div>'}).join('')}
 /* ---- table page ---- */
-var th='<tr><th>Signal</th><th>Frozen<small>2026</small></th><th>Before forward<small>W-L, units, ROI</small></th><th>2024 receptions<small>blind test</small></th>';
+var th='<tr><th>Signal</th><th>Frozen<small>2026</small></th><th>Before forward<small>W-L, units, ROI</small></th><th>Back tests<small>2024 receptions; 2023</small></th>';
 D.weeks.forEach(function(w){th+='<th>Wk '+w+'<small>forward</small></th>'});
 th+='<th>Forward W-L</th><th>Forward units</th><th>Forward ROI</th><th>p-value<small>ROI &gt; 0</small></th><th>Adj. p<small>&times;'+K+' signals</small></th><th>Closeness</th><th>Verdict</th><th>Did the latest week change it?</th></tr>';
 document.querySelector('#t thead').innerHTML=th;
@@ -170,7 +171,7 @@ D.rules.forEach(function(r){var s=r.s,n=s.n,v=r.v;
  var pn=r.pre[0]+r.pre[1];
  var h='<th scope="row"><span class="nm'+(canInfo&&r.app?' ci':'')+'"'+(canInfo&&r.app?' data-app="'+esc(r.app)+'" role="button" tabindex="0" title="What this signal is"':'')+'>'+esc(r.name)+'</span>'+(r.id!==r.name?'<span class="rid">'+esc(r.id)+'</span>':'')+'</th>';
  h+='<td>'+esc(r.frozen)+'</td><td class="pre">'+wl(r.pre)+'<span class="u mute">'+roi(r.pre[2],pn)+'</span></td>';
- var bt=BL&&BL.rules[r.id];h+=bt?'<td class="wrapc">'+bt.w+'-'+bt.l+'<span class="u '+cls(bt.roi)+'">'+(bt.roi>=0?'+':'')+bt.roi+'%</span><span class="sm">'+esc(bt.verdict)+(bt.clean==='part'?' (partial)':'')+'</span></td>':'<td><span class="na">—</span></td>';
+ var bt=BL&&BL.rules[r.id],b3=BT&&BT.rules[r.id];var x3=b3&&b3.all?'<span class="sm">2023: '+b3.all.w+'-'+b3.all.l+', <span class="'+cls(b3.all.roi)+'">'+(b3.all.roi>=0?'+':'')+b3.all.roi+'%</span>, '+esc(b3.verdict)+'</span>':'';h+=bt?'<td class="wrapc">'+bt.w+'-'+bt.l+'<span class="u '+cls(bt.roi)+'">'+(bt.roi>=0?'+':'')+bt.roi+'%</span><span class="sm">2024 rec: '+esc(bt.verdict)+(bt.clean==='part'?' (partial)':'')+'</span>'+x3+'</td>':'<td class="wrapc">'+(x3||'<span class="na">—</span>')+'</td>';
  D.weeks.forEach(function(w){var bs=r.bets[String(w)],dag=(r.partial.indexOf(w)>=0)?'<sup>†</sup>':'',c;
   if(bs&&bs.length){var a=agg(bs);c=wl(a)+dag}else if(w>=r.fwdFrom||(r.partial.indexOf(w)>=0&&w<=LW))c='<span class="nb">0 bets</span>'+dag;else c='<span class="na">—</span>';h+='<td>'+c+'</td>'});
  if(!n)h+='<td class="tot first-tot"><span class="nb">0-0</span></td><td class="tot"><span class="nb">0.00</span></td><td class="tot"><span class="nb">n/a</span></td>';
@@ -288,7 +289,7 @@ function route(){var h=location.hash==='#summary'?'summary':'table';$('p-summary
  if(h==='table'&&!fitted){fitted=true;if(window.innerWidth<700)$('zf').click()}}
 window.addEventListener('hashchange',route);drawSummary();route();
 }
-fetch('data/blind_2024_rec.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){BL=j},function(){}).then(function(){return fetch('data/ledger.json?t='+Date.now(),{cache:'no-store'})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.rules||!j.rules.length)throw 0;start(j)},function(){start(EMB)});
+fetch('data/backtest_2023.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){BT=j},function(){}).then(function(){return fetch('data/blind_2024_rec.json?t='+Date.now(),{cache:'no-store'})}).then(function(r){return r.ok?r.json():null}).then(function(j){BL=j},function(){}).then(function(){return fetch('data/ledger.json?t='+Date.now(),{cache:'no-store'})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.rules||!j.rules.length)throw 0;start(j)},function(){start(EMB)});
 })();
 </script>
 
