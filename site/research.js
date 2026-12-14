@@ -1183,13 +1183,13 @@
   // Tap a signal (or several) to see its run chart and week-by-week record, and to narrow the players below to those who fit
   // ANY of the picked signals (Indicators page, 2026-11-29; each player once). Below: this week's players ranked by how many signals fit them, with FanDuel checkboxes.
   // Week is the smallest level shown (no per-game split). Scoring is unchanged: same analyze() as before.
-  // Multi-select (Michael 2026-12-03, replaces the 2026-11-12 "one at a time on Signals" rule): tap or long-press several tiles on the Signals or
-  // Indicators page; the list shows players who fit ANY of them, each bet once, so the same bet isn't picked twice.
+  // Multi-select (Michael 2026-12-03, replaces the 2026-11-12 "one at a time on Signals" rule): long-press several tiles on the Signals or
+  // Indicators page (a tap picks just one, 2026-12-14); the list shows players who fit ANY of them, each bet once, so the same bet isn't picked twice.
   const multiSelect = () => SGPAGE !== "ps";
   Object.assign(RL, { sigs: [], scope: "season", q: "", opt: { ...OPT0 }, any: {} });
   // Long press a tile (Michael 2026-11-22): the list below shows players matching ANY of that tile's toggles (sub filters / sub signals), not just the one it is set to.
-  // Display filter only: RL.any[id] (the list of toggles showing) is read by togsOf(); no rule, score, ROI or tile number changes. A tap on the tile or a chip returns to the normal one-toggle pick.
-  // Two of three (Michael 2026-12-13): on a three-toggle tile each toggle switches on or off by itself, so any one, two or all three can show; one always stays on.
+  // Display filter only: RL.any[id] (the list of toggles showing) is read by togsOf(); no rule, score, ROI or tile number changes. A tap on the tile, a toggle or a chip returns to the normal one-toggle pick.
+  // Two of three (Michael 2026-12-13): any one, two or all three toggles can show; since 2026-12-14 they are added by long press.
   const anyTog = (id) => !!(RL.any && RL.any[id] && RL.sigs.includes(id));
   const BE = 52.38; // break-even hit rate (%) at -110
   const memo = { d: null, m: new Map() };
@@ -1683,24 +1683,33 @@
     const el = document.getElementById("rl"); if (!el) return;
     el.outerHTML = html();
   }
-  // A toggle tap. Two-toggle tiles switch, as before. Three-toggle tiles add or remove that toggle (never the last one); two or more on picks the tile.
+  // Tap vs long press (Michael 2026-12-14): a tap leaves only the tapped tile or toggle picked. A long press is the only way to pick
+  // more than one tile or toggle. Display only.
   function tapToggle(k, v) {
-    const t = TABS.find((x) => x.id === k);
     (RL.optTouched = RL.optTouched || {})[k] = true;
-    if (!t || t.opts.length < 3) { delete RL.any[k]; RL.opt[k] = v; return; }
-    const cur = anyTog(k) ? RL.any[k] : [RL.opt[k]];
-    const next = !cur.includes(v) ? t.opts.filter((x) => x === v || cur.includes(x)) : cur.length > 1 ? cur.filter((x) => x !== v) : cur;
+    RL.opt[k] = v; RL.any = {}; RL.sigs = [k]; RL.focus = k;
+  }
+  // A long press on a toggle adds it to what is picked, or takes it off; taking off a tile's last one unpicks the tile.
+  function pressToggle(k, v) {
+    const t = TABS.find((x) => x.id === k); if (!t) return;
+    (RL.optTouched = RL.optTouched || {})[k] = true;
+    const cur = !RL.sigs.includes(k) ? [] : anyTog(k) ? RL.any[k] : [RL.opt[k]];
+    const next = t.opts.filter((x) => (x === v ? !cur.includes(v) : cur.includes(x)));
+    delete RL.any[k];
+    if (!next.length) { RL.sigs = RL.sigs.filter((x) => x !== k); RL.focus = null; return; }
     if (!next.includes(RL.opt[k])) RL.opt[k] = next[0]; // the tile's own numbers follow one toggle that is still on
-    if (next.length < 2) { delete RL.any[k]; return; }
-    RL.any[k] = next;
-    if (!RL.sigs.includes(k)) RL.sigs = [...RL.sigs, k];
+    if (next.length > 1) RL.any[k] = next;
+    if (!RL.sigs.includes(k)) RL.sigs = multiSelect() ? [...RL.sigs, k] : [k];
     RL.focus = k;
   }
   document.addEventListener("click", (e) => {
     const o = e.target.closest && e.target.closest("[data-sgopt]");
     if (o) { const [k, v] = o.dataset.sgopt.split(":"); tapToggle(k, +v); redraw(); return; }
     const c = e.target.closest && e.target.closest("[data-sig]");
-    if (c) { const id = c.dataset.sig; delete RL.any[id]; RL.sigs = RL.sigs.includes(id) ? RL.sigs.filter((x) => x !== id) : multiSelect() ? [...RL.sigs, id] : [id]; RL.focus = RL.sigs.includes(id) ? id : null; redraw(); return; }
+    if (c) { // only this one; tapping the sole picked tile again clears it
+      const id = c.dataset.sig, again = RL.sigs.length === 1 && RL.sigs[0] === id && !anyTog(id);
+      RL.any = {}; RL.sigs = again ? [] : [id]; RL.focus = again ? null : id; redraw(); return;
+    }
     if (e.target.closest && e.target.closest("[data-sgclear]")) { RL.sigs = []; RL.any = {}; redraw(); return; }
     const tb = e.target.closest && e.target.closest("[data-sgtnf]");
     if (tb) { const k = tb.dataset.sgtnf; if (k) { const same = tnfOn() && RL.tslot === k; RL.tnf = !same; RL.tslot = same ? null : k; } else { RL.tnf = !tnfOn(); RL.tslot = null; } if (RL.tnf && sgToggleOn()) RL.sgView = todayWk() === curWk() ? "next" : "last"; redraw(); return; }
@@ -1731,34 +1740,39 @@
     });
     for (const ev of ["pointerup", "pointercancel"]) document.addEventListener(ev, () => { live = false; }, true);
   })();
-  // Long press on a Signals tile (Michael 2026-11-22): pick it with ALL its toggles on (list = players matching any of them); long press again to unpick.
-  // A tile with no toggles just gets picked. The click that follows the press is swallowed so it doesn't undo the pick.
+  // Long press (Michael 2026-11-22, widened 2026-12-14). On a tile: add it with ALL its toggles on (list = players matching any of them), keeping the
+  // other picks; long press again to take it off. On a toggle: add or take off just that one. The click that follows is swallowed so it doesn't undo it.
   (function longPress() {
     let timer = 0, sx = 0, sy = 0, swallowUntil = 0, fired = false;
     const stop = () => { clearTimeout(timer); timer = 0; };
+    const HOLD = ".sg-tile[data-sig], .sg-tg button[data-sgopt]";
     document.addEventListener("pointerdown", (e) => {
       // A new press clears what the last long press left behind. On some phones the release never reaches the page after the redraw,
       // which would otherwise make the next tile tap get swallowed.
       fired = false; swallowUntil = 0;
-      const c = e.target.closest && e.target.closest(".sg-tile[data-sig]");
+      const c = e.target.closest && e.target.closest(HOLD);
       if (!c || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest(".rinfo")) return;
       stop(); sx = e.clientX; sy = e.clientY;
       timer = setTimeout(() => {
         timer = 0;
-        const id = c.dataset.sig, t = TABS.find((x) => x.id === id); if (!t) return;
+        const [id, v] = c.dataset.sgopt ? c.dataset.sgopt.split(":") : [c.dataset.sig], t = TABS.find((x) => x.id === id); if (!t) return;
         fired = true; // the click that ends this press is swallowed (see pointerup below)
-        if (anyTog(id) && RL.any[id].length === t.opts.length) { RL.sigs = RL.sigs.filter((x) => x !== id); delete RL.any[id]; }
-        else { RL.sigs = multiSelect() ? [...new Set([...RL.sigs, id])] : [id]; if (t.opts) RL.any[id] = t.opts.slice(); else delete RL.any[id]; }
+        if (v != null) pressToggle(id, +v);
+        else {
+          const off = RL.sigs.includes(id) && (!t.opts || (anyTog(id) && RL.any[id].length === t.opts.length));
+          if (off) { RL.sigs = RL.sigs.filter((x) => x !== id); delete RL.any[id]; }
+          else { RL.sigs = multiSelect() ? [...new Set([...RL.sigs, id])] : [id]; if (t.opts) RL.any[id] = t.opts.slice(); }
+          RL.focus = off ? null : id;
+        }
         try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) { /* not supported */ }
-        RL.focus = RL.sigs.includes(id) ? id : null;
         redraw();
       }, 500);
     });
     document.addEventListener("pointermove", (e) => { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) stop(); });
     for (const ev of ["pointerup", "pointercancel", "scroll"]) document.addEventListener(ev, stop, true);
     for (const ev of ["pointerup", "pointercancel"]) document.addEventListener(ev, () => { if (fired) { fired = false; swallowUntil = Date.now() + 80; } }, true);
-    document.addEventListener("click", (e) => { if (Date.now() < swallowUntil && e.target.closest && e.target.closest(".sg-tile[data-sig]")) { e.stopImmediatePropagation(); e.preventDefault(); swallowUntil = 0; } }, true);
-    document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest(".sg-tile[data-sig]") && (fired || Date.now() < swallowUntil || timer || (window.matchMedia && matchMedia("(pointer: coarse)").matches))) e.preventDefault(); });
+    document.addEventListener("click", (e) => { if (Date.now() < swallowUntil && e.target.closest && e.target.closest(HOLD)) { e.stopImmediatePropagation(); e.preventDefault(); swallowUntil = 0; } }, true);
+    document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest(HOLD) && (fired || Date.now() < swallowUntil || timer || (window.matchMedia && matchMedia("(pointer: coarse)").matches))) e.preventDefault(); });
   })();
   document.addEventListener("toggle", (e) => { if (e.target && e.target.matches && e.target.matches("[data-fopen]")) RL.fopen = e.target.open; if (e.target && e.target.matches && e.target.matches("[data-wopen]")) RL.wopen = e.target.open; }, true);
   let qT = 0;
