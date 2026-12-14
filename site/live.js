@@ -224,12 +224,12 @@
     const codes = x.codes.length ? ` · <b>${x.codes.map(esc).join(", ")}</b>` : "";
     const g = D.games[x.gid];
     const vs = g ? `${g.away} @ ${g.home}` : x.gid;
-    const bar = r.cur == null ? `<div class="lv-bar"></div>` : `<div class="lv-bar"><div class="lv-fill lv-f-${r.status}" style="width:${r.pct.toFixed(1)}%"></div>${r.pace != null && r.status !== "hit" && r.status !== "dead" ? `<div class="lv-pace" style="left:${r.pace.toFixed(1)}%" title="Even pace"></div>` : ""}<div class="lv-line" title="Prop line"></div></div>`;
+    const bar = r.cur == null ? `<div class="lv-bar"></div>` : `<div class="lv-wrap" style="--p:${r.pct.toFixed(1)}%"><div class="lv-bar"><div class="lv-fill lv-f-${r.status}" style="width:${r.pct.toFixed(1)}%"></div>${r.pace != null && r.status !== "hit" && r.status !== "dead" ? `<div class="lv-pace" style="left:${r.pace.toFixed(1)}%" title="Even pace"></div>` : ""}<div class="lv-line" title="Prop line"></div></div><span class="lv-num lv-f-${r.status}">${fmt(r.cur)}</span><span class="lv-ln">${fmt(x.line)}</span></div>`;
     const tgt = r.tgt != null ? ` · Targets ${fmt(r.tgt)}${r.tgtShare != null ? ` (${r.tgtShare}%)` : ""}` : "";
-    const now = r.cur == null ? `<span class="muted">Waiting for live stats</span>` : `<b>${fmt(r.cur)}</b> now`;
+    const now = r.cur == null ? `<span class="muted">Waiting for live stats</span> · ` : ""; // the number itself is on the bar
     return `<div class="lv-row"><div class="lv-top"><div class="lv-who">${tag}${sg}<a class="pname" href="#/player/${esc(x.pid)}">${esc(x.name)}</a> <span class="muted small">${esc(x.pos || "")} · ${esc(x.team || "")}</span></div><span class="lv-chip lv-${r.status}">${esc(r.chip)}</span></div>
       <div class="lv-l2 small muted"><span>${x.side === "o" ? "Over" : "Under"} ${fmt(x.line)} ${esc(mkt[x.mid].label.toLowerCase())}${codes}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
-      <div class="lv-l2 small muted"><span>${now} · ${esc(vs)} ${esc(r.clock)}${tgt}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div>${window.STIX_PICKS && window.STIX_PICKS.ruleBtns ? window.STIX_PICKS.ruleBtns(x, x.gr) : ""}</div>`;
+      <div class="lv-l2 small muted"><span>${now}${esc(vs)} ${esc(r.clock)}${tgt}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div>${window.STIX_PICKS && window.STIX_PICKS.ruleBtns ? window.STIX_PICKS.ruleBtns(x, x.gr) : ""}</div>`;
   }
   function panel() {
     let rows;
