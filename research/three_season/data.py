@@ -17,7 +17,13 @@ PROPS = {y: ROOT / "data" / "history_graded" / f"props_{y}.csv" for y in (2024, 
 DATAJSON = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "site" / "data" / "data.json")
 SEED_DIR = Path(os.environ.get("SEED_DIR", "/tmp/nflverse_2223"))   # pbp_2022.csv.gz, pbp_2023.csv.gz
 MAX_WK26 = int(os.environ.get("MAX_WK26", "0")) or None             # stop 2026 at this week (to reproduce an earlier run)
-OUT = Path("/tmp/three_season.pkl")
+# TS_SEASONS=2023 (added 2026-12-14) builds that season alone for a backward test; unset = the 2024-2026 data exactly as before.
+SEASONS = tuple(int(x) for x in os.environ.get("TS_SEASONS", "2024,2025,2026").split(","))
+PRIOR = SEASONS[0] - 1
+TYPES = ("REG", "POST", "WC", "DIV", "CON", "SB") if os.environ.get("TS_POST") == "1" else ("REG",)
+if SEASONS == (2023,):
+    PROPS = {2023: Path(os.environ["TS_PROPS"])}
+OUT = Path(os.environ.get("TS_OUT", "/tmp/three_season.pkl"))
 MKTS = ("pass_yds", "rush_yds", "rec", "rec_yds")
 COL = {"pass_yds": "passing_yards", "rush_yds": "rushing_yards", "rec": "receptions", "rec_yds": "receiving_yards"}
 
@@ -36,7 +42,7 @@ def rd(p):
 def main():
     games = {}
     for r in rd(CACHE / "games.csv"):
-        if r["season"] in ("2024", "2025", "2026") and r["game_type"] == "REG" and r["home_score"] != "" and not (MAX_WK26 and r["season"] == "2026" and int(r["week"]) > MAX_WK26):
+        if int(r["season"]) in SEASONS and r["game_type"] in TYPES and r["home_score"] != "" and not (MAX_WK26 and r["season"] == "2026" and int(r["week"]) > MAX_WK26):
             games[r["game_id"]] = {
                 "season": int(r["season"]), "wk": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
                 "hs": int(r["home_score"]), "as": int(r["away_score"]), "spread": fl(r["spread_line"]),
@@ -89,13 +95,13 @@ def main():
         team_gid[(g["season"], g["away"], g["wk"])] = gid
     pfr2g = {}
     snaps = {}  # (season, wk, pfr) -> pct (0-100)
-    for s in (2023, 2024, 2025, 2026):
+    for s in (PRIOR, *SEASONS):
         for r in rd(CACHE / f"snaps_{s}.csv"):
-            if r["game_type"] == "REG":
+            if r["game_type"] in TYPES:
                 snaps[(s, int(r["week"]), r["pfr_player_id"])] = (100 * (fl(r["offense_pct"]) or 0), fl(r["offense_snaps"]) or 0, r["team"], r["position"])
-    for s in (2024, 2025, 2026):
+    for s in SEASONS:
         for r in rd(CACHE / f"roster_{s}.csv"):
-            if r.get("game_type", "REG") != "REG" or not r.get("gsis_id"):
+            if r.get("game_type", "REG") not in TYPES or not r.get("gsis_id"):
                 continue
             pos = "RB" if r["position"] == "FB" else r["position"]
             if pos not in ("QB", "RB", "WR", "TE"):
@@ -111,7 +117,7 @@ def main():
                                         "snap": sn[0] if sn else None, "offsnaps": sn[1] if sn else 0,
                                         "tshare": None, "tgt": None, "st": False, "act": {}}
         for r in rd(CACHE / f"stats_{s}.csv"):
-            if r["season_type"] != "REG":
+            if r["season_type"] not in TYPES:
                 continue
             w = int(r["week"])
             gid = team_gid.get((s, r["team"], w))
@@ -140,22 +146,22 @@ def main():
     # 2023 snaps for week-1 slot history (by gsis via pfr map)
     snap23 = defaultdict(list)  # gsis -> [(wk, team, pct)]
     for (s, w, pfr), v in snaps.items():
-        if s == 2023 and pfr in pfr2g and v[1] > 0:
+        if s == PRIOR and pfr in pfr2g and v[1] > 0:
             snap23[pfr2g[pfr]].append((w, v[2], v[0]))
     # ---- QB starts per season from the nflverse game file (added 2026-12-02 for NQB): (season, gsis) -> [weeks started], all REG games with a score ----
     qbstarts = defaultdict(list)
     for r in rd(CACHE / "games.csv"):
-        if r["game_type"] == "REG" and r["home_score"] != "" and r["season"] in ("2023", "2024", "2025", "2026"):
+        if r["game_type"] == "REG" and r["home_score"] != "" and int(r["season"]) in (PRIOR, *SEASONS):
             for k in ("home_qb_id", "away_qb_id"):
                 if r.get(k):
                     qbstarts[(int(r["season"]), r[k])].append(int(r["week"]))
     # ---- play-by-play ----
     s7, states, rdet, q1, tr13 = {}, {}, {}, {}, {}
-    for s in (2024, 2025, 2026):
+    for s in SEASONS:
         rows = csv.DictReader(io.StringIO(gzip.decompress((CACHE / f"pbp_{s}.csv.gz").read_bytes()).decode("utf-8")))
         q1c = defaultdict(dict)
         for p in rows:
-            if p.get("season_type") != "REG":
+            if p.get("season_type") not in TYPES:
                 continue
             gid, team = p["game_id"], p.get("posteam")
             isplay = (p.get("pass") == "1" or p.get("rush") == "1") and p.get("qb_kneel") != "1" and p.get("qb_spike") != "1"
@@ -204,7 +210,7 @@ def main():
             q1[k] = d
     # ---- 2022-2023 career seed (catches/yards before 2024), same catch rule as rdet ----
     seed = defaultdict(lambda: [0, 0.0])
-    for s_ in (2022, 2023):
+    for s_ in ([y for y in (2022, 2023) if y < SEASONS[0]]):
         sp = SEED_DIR / f"pbp_{s_}.csv.gz"
         for p in csv.DictReader(io.StringIO(gzip.decompress(sp.read_bytes()).decode("utf-8"))):
             if p.get("season_type") != "REG" or fl(p.get("two_point_attempt")) == 1:
@@ -213,7 +219,7 @@ def main():
             if pid and y is not None and p.get("play_type") == "pass" and fl(p.get("sack")) != 1:
                 seed[pid][0] += 1; seed[pid][1] += y
     pickle.dump({"seed": dict(seed), "games": games, "props": props, "tl": dict(tl), "snap23": dict(snap23), "s7": s7, "states": states,
-                 "rdet": rdet, "q1": q1, "qbstarts": dict(qbstarts)}, open(OUT, "wb"))
+                 "rdet": rdet, "q1": q1, "qbstarts": dict(qbstarts), "seasons": SEASONS, "prior": PRIOR}, open(OUT, "wb"))
     import collections
     print(len(games), "games;", len(props), "props", collections.Counter((p["season"], p["mid"]) for p in props))
     print("DIAG props by season/week-range:", sorted(collections.Counter((p["season"], p["res"]) for p in props).items()))

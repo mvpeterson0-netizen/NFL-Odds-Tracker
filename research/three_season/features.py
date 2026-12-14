@@ -58,7 +58,7 @@ def build(path="/tmp/three_season.pkl"):
     for (s, pid), ents in T.items():
         prevseason[(s + 1, pid)] = [e["snap"] for e in ents if e["played"] and e["snap"] is not None][-3:]
     for pid, lst in d["snap23"].items():
-        prevseason[(2024, pid)] = [x[2] for x in sorted(lst)][-3:]
+        prevseason[(d.get("prior", 2023) + 1, pid)] = [x[2] for x in sorted(lst)][-3:]
     propteam = defaultdict(set)
     for p in props:
         propteam[(p["season"], p["gid"], p["team"])].add(p["pid"])
@@ -89,7 +89,7 @@ def build(path="/tmp/three_season.pkl"):
             for mid in MKTS:
                 allowed[(s, dfn, e["wk"])][(e["pos"], mid)] += e["act"].get(mid, 0.0)
     oppq = {}
-    for s in (2024, 2025, 2026):
+    for s in d.get("seasons", (2024, 2025, 2026)):
         teams = sorted({t for (ss, t) in tgames if ss == s})
         for wk in range(1, 19):
             vals = defaultdict(dict)

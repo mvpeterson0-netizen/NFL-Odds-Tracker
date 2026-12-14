@@ -30,6 +30,8 @@ def files(season):
             f"snaps_{season}.csv": f"snap_counts/snap_counts_{season}.csv",
             f"roster_{season}.csv": f"weekly_rosters/roster_weekly_{season}.csv"}
 POS = ("QB", "RB", "WR", "TE", "FB")
+# book spelling -> nflverse spelling, 2023 only (added 2026-12-14; other seasons keep their published matching)
+ALIAS = {"2023": {"Gabriel Davis": "Gabe Davis", "Michael Thomas (NO)": "Michael Thomas"}}
 
 
 def fetch(cache: Path):
@@ -113,6 +115,7 @@ def build(cache: Path, out: Path):
                 continue
             book, pt, op, up = ml
             teams = (g["home_team"], g["away_team"])
+            name = ALIAS.get(S, {}).get(name, name)
             pid = match(name, week, teams)
             row = st.get((week, pid)) if pid else None
             team = row["team"] if row else None
@@ -145,6 +148,13 @@ def build(cache: Path, out: Path):
                              total_line=g.get("total_line"), roof=g.get("roof", ""), temp_f=fl(g.get("temp")),
                              wind_mph=fl(g.get("wind")), weather_src="nflverse schedule (post-game record)",
                              game_type=g.get("game_type", "REG")))
+    if S in ALIAS:   # 2023: the two books can spell one player differently (D.J. / DJ Moore), giving two rows; keep DraftKings (the main-line rule)
+        best = {}
+        for x in rows:
+            k = (x["pid"], x["gid"], x["market"])
+            if k not in best or BOOK_ORDER.index(x["book"]) < BOOK_ORDER.index(best[k]["book"]):
+                best[k] = x
+        rows = list(best.values())
     out.mkdir(parents=True, exist_ok=True)
     with open(out / f"props_{S}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, FIELDS + ["game_type"])
