@@ -1,0 +1,2168 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:00Z",
+ "event_id": "17d4277bfa01c37a1c599fb1fb3d3d13",
+ "game_id": "2023_07_DET_BAL",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-10-22T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Detroit Lions",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T13:55:02Z",
+       "outcomes": [
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T13:55:02Z",
+       "outcomes": [
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 114
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -146
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 2.5,
+         "price": 164
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 144
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -186
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -138
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -106
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": -154
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 4.5,
+         "price": -128
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T13:53:14Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T13:54:55Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 32.5,
+         "price": -120
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 20.5,
+         "price": 100
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 53.5,
+         "price": -105
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T13:54:55Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 2.5,
+         "price": 154
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 124
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -160
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T13:53:45Z",
+       "outcomes": [
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 22.5,
+         "price": -106
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 22.5,
+         "price": -129
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 42.5,
+         "price": -119
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 56.5,
+         "price": -119
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 53.5,
+         "price": -119
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 32.5,
+         "price": -121
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 32.5,
+         "price": -113
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": -119
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 23.5,
+         "price": -111
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 23.5,
+         "price": -123
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 74.5,
+         "price": -119
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 16.5,
+         "price": -121
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 20.5,
+         "price": -103
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 20.5,
+         "price": -133
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T13:53:45Z",
+       "outcomes": [
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 129
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -179
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 4.5,
+         "price": -117
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 4.5,
+         "price": -117
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -109
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -174
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 126
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 118
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -163
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -131
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -104
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -174
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 2.5,
+         "price": 152
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 2.5,
+         "price": -214
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": 104
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": -142
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T13:53:17Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T13:54:37Z",
+       "outcomes": [
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 22.5,
+         "price": -112
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 22.5,
+         "price": -117
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 39.5,
+         "price": -139
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 39.5,
+         "price": 108
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 69.5,
+         "price": -130
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 69.5,
+         "price": 100
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 21.5,
+         "price": -117
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 21.5,
+         "price": -112
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 57.5,
+         "price": -114
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 57.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 33.5,
+         "price": -113
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 42.5,
+         "price": -117
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 42.5,
+         "price": -112
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 72.5,
+         "price": -113
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 16.5,
+         "price": -114
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 16.5,
+         "price": -114
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 19.5,
+         "price": -124
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 109.5,
+         "price": 335
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 109.5,
+         "price": -560
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 29.5,
+         "price": 195
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 29.5,
+         "price": -278
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 99.5,
+         "price": 235
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 99.5,
+         "price": -360
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 89.5,
+         "price": 330
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 89.5,
+         "price": -560
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": 450
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": -835
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 39.5,
+         "price": -715
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 39.5,
+         "price": 400
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 59.5,
+         "price": 116
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 59.5,
+         "price": -152
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 79.5,
+         "price": 220
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 79.5,
+         "price": -335
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 79.5,
+         "price": 115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 79.5,
+         "price": -150
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 69.5,
+         "price": 148
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 69.5,
+         "price": -200
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 19.5,
+         "price": -295
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 19.5,
+         "price": 205
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 89.5,
+         "price": 400
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 89.5,
+         "price": -715
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 29.5,
+         "price": 200
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 29.5,
+         "price": -295
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 79.5,
+         "price": 265
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 79.5,
+         "price": -420
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 59.5,
+         "price": 205
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 59.5,
+         "price": -295
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": -104
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 69.5,
+         "price": 180
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 69.5,
+         "price": -250
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 69.5,
+         "price": 325
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 49.5,
+         "price": 195
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 49.5,
+         "price": -278
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 39.5,
+         "price": 360
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 39.5,
+         "price": -625
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 49.5,
+         "price": -167
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 49.5,
+         "price": 128
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": 112
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": -148
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 49.5,
+         "price": -360
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 49.5,
+         "price": 235
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 49.5,
+         "price": 128
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 49.5,
+         "price": -167
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 89.5,
+         "price": 163
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 89.5,
+         "price": -230
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 29.5,
+         "price": -530
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 29.5,
+         "price": 320
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 19.5,
+         "price": -137
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 19.5,
+         "price": 105
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 59.5,
+         "price": 310
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 59.5,
+         "price": -500
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 29.5,
+         "price": -625
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 29.5,
+         "price": 375
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 19.5,
+         "price": -715
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 19.5,
+         "price": 410
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 39.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 39.5,
+         "price": -159
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 59.5,
+         "price": -104
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 59.5,
+         "price": -125
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": 260
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": -400
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 39.5,
+         "price": 390
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 39.5,
+         "price": -715
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 39.5,
+         "price": 270
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 39.5,
+         "price": -420
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 49.5,
+         "price": -141
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 49.5,
+         "price": 108
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 29.5,
+         "price": 143
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 29.5,
+         "price": -195
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 29.5,
+         "price": 215
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 19.5,
+         "price": -141
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 19.5,
+         "price": 108
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 59.5,
+         "price": -210
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 59.5,
+         "price": 150
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 20.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 29.5,
+         "price": 148
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 29.5,
+         "price": -205
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 39.5,
+         "price": -305
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 39.5,
+         "price": 210
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": 460
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -835
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 18.5,
+         "price": -114
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 18.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T13:54:37Z",
+       "outcomes": [
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": -250
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": 185
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 132
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 133
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -177
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 2.5,
+         "price": -107
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 2.5,
+         "price": -122
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": 106
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": -137
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -159
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": 104
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -136
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -117
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -112
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 2.5,
+         "price": 163
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 2.5,
+         "price": -220
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 4.5,
+         "price": 265
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 275
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -420
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 6.5,
+         "price": 220
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -315
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 3.5,
+         "price": 240
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 3.5,
+         "price": -345
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 5.5,
+         "price": 225
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 5.5,
+         "price": -315
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 7.5,
+         "price": 185
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 7.5,
+         "price": -250
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 6.5,
+         "price": 460
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 6.5,
+         "price": -835
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 6.5,
+         "price": 310
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 6.5,
+         "price": -480
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 160
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 3.5,
+         "price": -305
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 3.5,
+         "price": 215
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 1.5,
+         "price": -360
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 1.5,
+         "price": 245
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 118
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -155
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 350
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -590
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 2.5,
+         "price": -715
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 2.5,
+         "price": 400
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -400
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 3.5,
+         "price": 270
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 3.5,
+         "price": 430
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 3.5,
+         "price": -770
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 5.5,
+         "price": 163
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 5.5,
+         "price": -215
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 270
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 8.5,
+         "price": 320
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 8.5,
+         "price": -500
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 7.5,
+         "price": 400
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 7.5,
+         "price": -715
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T13:50:29Z",
+       "outcomes": [
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 20.5,
+         "price": 100
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T13:50:29Z",
+       "outcomes": [
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 2.5,
+         "price": -200
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T13:52:20Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 74.5,
+         "price": -120
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 74.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 32.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 32.5,
+         "price": -120
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 20.5,
+         "price": -115
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 56.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T13:52:20Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -140
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 2.5,
+         "price": -205
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Mark Andrews",
+         "name": "Over",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -170
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-22T17:01:00Z",
+   "home_team": "Baltimore Ravens",
+   "id": "17d4277bfa01c37a1c599fb1fb3d3d13",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T14:00:41Z",
+  "previous_timestamp": "2023-10-22T13:50:41Z",
+  "timestamp": "2023-10-22T13:55:40Z"
+ }
+}

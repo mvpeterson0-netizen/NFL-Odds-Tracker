@@ -1,0 +1,63 @@
+{
+ "downloaded_utc": "2026-12-14T21:08:19Z",
+ "event_id": "b51ff34c488e8470c3d975a781cc638d",
+ "game_id": "2023_18_CLE_CIN",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2024-01-07T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Cleveland Browns",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-07T14:55:09Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:55:51Z",
+       "outcomes": [
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Boyd",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Boyd",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    }
+   ],
+   "commence_time": "2024-01-07T18:01:00Z",
+   "home_team": "Cincinnati Bengals",
+   "id": "b51ff34c488e8470c3d975a781cc638d",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-07T15:00:38Z",
+  "previous_timestamp": "2024-01-07T14:50:38Z",
+  "timestamp": "2024-01-07T14:55:38Z"
+ }
+}

@@ -1,0 +1,3471 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:55Z",
+ "event_id": "b8d545e119fa18b7183acc18f89d9b55",
+ "game_id": "2023_15_DEN_DET",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-12-16T22:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Denver Broncos",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-16T22:10:09Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-16T22:10:43Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 70.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 70.5,
+         "price": -115
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 15.5,
+         "price": 100
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 47.5,
+         "price": -140
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 47.5,
+         "price": 110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 17.5,
+         "price": -135
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 17.5,
+         "price": 105
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-16T22:10:43Z",
+       "outcomes": [
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 0.5,
+         "price": -166
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 0.5,
+         "price": 130
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -166
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 0.5,
+         "price": -175
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 0.5,
+         "price": 140
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-16T22:09:45Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-16T22:07:55Z",
+       "outcomes": [
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 75.5,
+         "price": -110
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 75.5,
+         "price": -110
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -105
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-16T22:07:55Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -104
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -122
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": -146
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 118
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": 136
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": -174
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-16T22:10:09Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-16T22:06:58Z",
+       "outcomes": [
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 45.5,
+         "price": -119
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 22.5,
+         "price": -119
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 17.5,
+         "price": -133
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 17.5,
+         "price": -103
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 47.5,
+         "price": -109
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 15.5,
+         "price": -121
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 70.5,
+         "price": -135
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 70.5,
+         "price": -101
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -119
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 18.5,
+         "price": -104
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 18.5,
+         "price": -131
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 54.5,
+         "price": -119
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-16T22:06:58Z",
+       "outcomes": [
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": 106
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -179
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": 129
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 129
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -179
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 104
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -142
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": -127
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": -108
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 1.5,
+         "price": 116
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -109
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 0.5,
+         "price": -174
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 0.5,
+         "price": 126
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -154
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 112
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -133
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 3.5,
+         "price": -103
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 0.5,
+         "price": -184
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 0.5,
+         "price": 133
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": 133
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": -184
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-16T22:09:44Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-16T22:08:25Z",
+       "outcomes": [
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 18.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 18.5,
+         "price": -114
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 26.5,
+         "price": -117
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 26.5,
+         "price": -112
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 17.5,
+         "price": -112
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 18.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 19.5,
+         "price": -124
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 48.5,
+         "price": -114
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 48.5,
+         "price": -114
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 14.5,
+         "price": -114
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 14.5,
+         "price": -114
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": -122
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": -106
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 54.5,
+         "price": -114
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 54.5,
+         "price": -114
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 59.5,
+         "price": -250
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 59.5,
+         "price": 180
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 29.5,
+         "price": 163
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 29.5,
+         "price": -230
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 69.5,
+         "price": 250
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 39.5,
+         "price": -195
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 39.5,
+         "price": 140
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 49.5,
+         "price": -148
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 49.5,
+         "price": 112
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 59.5,
+         "price": 163
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 59.5,
+         "price": -225
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": 430
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -770
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 29.5,
+         "price": -385
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 29.5,
+         "price": 255
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": -103
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": -129
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 59.5,
+         "price": 150
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 59.5,
+         "price": -205
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 69.5,
+         "price": 170
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 69.5,
+         "price": -240
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 29.5,
+         "price": 265
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 29.5,
+         "price": -400
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 79.5,
+         "price": 100
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 79.5,
+         "price": -129
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 49.5,
+         "price": -108
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 49.5,
+         "price": -121
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 39.5,
+         "price": 300
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 39.5,
+         "price": -480
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 79.5,
+         "price": 380
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 79.5,
+         "price": -670
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 59.5,
+         "price": 112
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 59.5,
+         "price": -148
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 69.5,
+         "price": -157
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 69.5,
+         "price": 118
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 19.5,
+         "price": 102
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 19.5,
+         "price": -132
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 89.5,
+         "price": 375
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 89.5,
+         "price": -670
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 29.5,
+         "price": 195
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 29.5,
+         "price": -286
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 19.5,
+         "price": 102
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 19.5,
+         "price": -134
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 19.5,
+         "price": -770
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 19.5,
+         "price": 425
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 79.5,
+         "price": 250
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 79.5,
+         "price": -385
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 109.5,
+         "price": 295
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 109.5,
+         "price": -480
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 69.5,
+         "price": 235
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 69.5,
+         "price": -360
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 39.5,
+         "price": 360
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 39.5,
+         "price": -625
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 29.5,
+         "price": 215
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -230
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": 163
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 19.5,
+         "price": 133
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 19.5,
+         "price": -180
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 29.5,
+         "price": 215
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 89.5,
+         "price": 145
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 89.5,
+         "price": -195
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": 220
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 29.5,
+         "price": 180
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 29.5,
+         "price": -265
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 49.5,
+         "price": 102
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 49.5,
+         "price": -134
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 39.5,
+         "price": 420
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 39.5,
+         "price": -770
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 49.5,
+         "price": -435
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 49.5,
+         "price": 280
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 39.5,
+         "price": -167
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 39.5,
+         "price": 125
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 99.5,
+         "price": 205
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 99.5,
+         "price": -305
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 29.5,
+         "price": 265
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 29.5,
+         "price": -400
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 39.5,
+         "price": 325
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 39.5,
+         "price": -530
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 29.5,
+         "price": 110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 29.5,
+         "price": -143
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 79.5,
+         "price": 370
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 79.5,
+         "price": -625
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 17.5,
+         "price": -112
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 6.5,
+         "price": -118
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 46.5,
+         "price": -114
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 46.5,
+         "price": -114
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 76.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 76.5,
+         "price": -113
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 119.5,
+         "price": 425
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 119.5,
+         "price": -770
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 20.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-16T22:08:25Z",
+       "outcomes": [
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -225
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": 165
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -148
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 3.5,
+         "price": 112
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 1.5,
+         "price": -113
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -129
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": 100
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -186
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -152
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 116
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 104
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -134
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 1.5,
+         "price": -136
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 1.5,
+         "price": 104
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 5.5,
+         "price": 145
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 5.5,
+         "price": -195
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 1.5,
+         "price": -143
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": -141
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": 138
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": -182
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 148
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 3.5,
+         "price": -230
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 3.5,
+         "price": 170
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Over",
+         "point": 2.5,
+         "price": 235
+        },
+        {
+         "description": "Josh Reynolds",
+         "name": "Under",
+         "point": 2.5,
+         "price": -345
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 7.5,
+         "price": 143
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 7.5,
+         "price": -190
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 6.5,
+         "price": 275
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 6.5,
+         "price": -420
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Over",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Kalif Raymond",
+         "name": "Under",
+         "point": 2.5,
+         "price": -315
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 2.5,
+         "price": 280
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 2.5,
+         "price": -435
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 8.5,
+         "price": 245
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 8.5,
+         "price": -360
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -670
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": 380
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 4.5,
+         "price": 155
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -210
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 5.5,
+         "price": -250
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 5.5,
+         "price": 185
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 5.5,
+         "price": 290
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 5.5,
+         "price": -455
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 145
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -195
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 5.5,
+         "price": 320
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 5.5,
+         "price": -530
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": 215
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": -305
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 9.5,
+         "price": 420
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 9.5,
+         "price": -770
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 3.5,
+         "price": -335
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 3.5,
+         "price": 230
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 2.5,
+         "price": -400
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 2.5,
+         "price": 265
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 6.5,
+         "price": 425
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 6.5,
+         "price": -770
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -670
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 390
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 4.5,
+         "price": -590
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 4.5,
+         "price": 350
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -400
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 265
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 4.5,
+         "price": 300
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 4.5,
+         "price": -480
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": 380
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": -670
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-16T22:09:45Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-16T22:10:05Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 70.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 70.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 69.5,
+         "price": -120
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 46.5,
+         "price": -120
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 44.5,
+         "price": -105
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 46.5,
+         "price": -120
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 48.5,
+         "price": -105
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 28.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 29.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 16.5,
+         "price": -125
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 14.5,
+         "price": -105
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 16.5,
+         "price": -125
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 6.5,
+         "price": 100
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 8.5,
+         "price": 100
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 5.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-16T22:10:05Z",
+       "outcomes": [
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 5.5,
+         "price": -210
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 5.5,
+         "price": 145
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 7.5,
+         "price": 165
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 7.5,
+         "price": -240
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 5.5,
+         "price": 140
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 5.5,
+         "price": -200
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 3.5,
+         "price": -325
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 3.5,
+         "price": 210
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 145
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -210
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -375
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 230
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 3.5,
+         "price": -210
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 3.5,
+         "price": 145
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": 210
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": -325
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 4.5,
+         "price": 160
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -225
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 2.5,
+         "price": -325
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 2.5,
+         "price": 210
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 4.5,
+         "price": 275
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 4.5,
+         "price": -475
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 122
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -225
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": 160
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": 300
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": -550
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 0.5,
+         "price": -450
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 0.5,
+         "price": 260
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 2.5,
+         "price": 300
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 2.5,
+         "price": -550
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 2.5,
+         "price": 230
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 2.5,
+         "price": -375
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 0.5,
+         "price": -170
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 0.5,
+         "price": 125
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 1.5,
+         "price": 240
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 1.5,
+         "price": -400
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 0.5,
+         "price": -150
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 0.5,
+         "price": 115
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 1.5,
+         "price": 275
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 1.5,
+         "price": -475
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 0.5,
+         "price": -325
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 0.5,
+         "price": 210
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-16T22:10:20Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-16T22:06:33Z",
+       "outcomes": [
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 70.5,
+         "price": -125
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 70.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 54.5,
+         "price": -130
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 7.5,
+         "price": -135
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -130
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 22.5,
+         "price": -130
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 17.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-16T22:06:33Z",
+       "outcomes": [
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -140
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 0.5,
+         "price": 115
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 0.5,
+         "price": -190
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Under",
+         "point": 0.5,
+         "price": 105
+        },
+        {
+         "description": "Lil'Jordan Humphrey",
+         "name": "Over",
+         "point": 0.5,
+         "price": -175
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-16T22:10:10Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-16T22:07:11Z",
+       "outcomes": [
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 45.5,
+         "price": -120
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "A. Trautman",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "A. Trautman",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 7.5,
+         "price": 100
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 7.5,
+         "price": -135
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 47.5,
+         "price": -135
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 47.5,
+         "price": 100
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Lil\u2019Jordan Humphrey",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Lil\u2019Jordan Humphrey",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-16T22:07:11Z",
+       "outcomes": [
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Marvin Mims",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Lil\u2019Jordan Humphrey",
+         "name": "Over",
+         "point": 0.5,
+         "price": -165
+        },
+        {
+         "description": "Lil\u2019Jordan Humphrey",
+         "name": "Under",
+         "point": 0.5,
+         "price": 125
+        },
+        {
+         "description": "A. Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "A. Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Amon-Ra St. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Over",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Sam LaPorta",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Over",
+         "point": 0.5,
+         "price": -175
+        },
+        {
+         "description": "Brock Wright",
+         "name": "Under",
+         "point": 0.5,
+         "price": 130
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Jameson Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-12-17T01:18:00Z",
+   "home_team": "Detroit Lions",
+   "id": "b8d545e119fa18b7183acc18f89d9b55",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-16T22:15:38Z",
+  "previous_timestamp": "2023-12-16T22:05:38Z",
+  "timestamp": "2023-12-16T22:10:39Z"
+ }
+}

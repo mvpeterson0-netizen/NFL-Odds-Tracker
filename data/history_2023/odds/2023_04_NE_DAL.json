@@ -1,0 +1,2413 @@
+{
+ "downloaded_utc": "2026-12-14T21:06:42Z",
+ "event_id": "19b8f1eaf555f3eef3ce87a61ad7ad16",
+ "game_id": "2023_04_NE_DAL",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-10-01T17:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "New England Patriots",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-01T17:19:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T17:19:15Z",
+       "outcomes": [
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Over",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Under",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T17:19:15Z",
+       "outcomes": [
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -162
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 124
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 2.5,
+         "price": -164
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": -156
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": 122
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -156
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 122
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 136
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -174
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-01T17:19:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T17:19:22Z",
+       "outcomes": [
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 100
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -130
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 28.5,
+         "price": 100
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 28.5,
+         "price": -130
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 31.5,
+         "price": -125
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 31.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T17:19:22Z",
+       "outcomes": [
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 5.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -166
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 124
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 124
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 3.5,
+         "price": 124
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 3.5,
+         "price": 124
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-01T17:19:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T17:20:56Z",
+       "outcomes": [
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 19.5,
+         "price": -111
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 19.5,
+         "price": -123
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 38.5,
+         "price": -119
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -121
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -113
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 27.5,
+         "price": -119
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 30.5,
+         "price": -119
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 42.5,
+         "price": -106
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 42.5,
+         "price": -129
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 28.5,
+         "price": 110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 28.5,
+         "price": -151
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 65.5,
+         "price": -123
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 65.5,
+         "price": -111
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 10.5,
+         "price": -117
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 10.5,
+         "price": -117
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 14.5,
+         "price": -119
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 31.5,
+         "price": -119
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T17:20:56Z",
+       "outcomes": [
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 3.5,
+         "price": 116
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 2.5,
+         "price": -166
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -101
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 3.5,
+         "price": -169
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 3.5,
+         "price": -133
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -103
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 5.5,
+         "price": -131
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 5.5,
+         "price": -104
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -157
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": 114
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -169
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -148
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -169
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 1.5,
+         "price": -154
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 1.5,
+         "price": 112
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-01T17:19:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T17:18:12Z",
+       "outcomes": [
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 19.5,
+         "price": -108
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 69.5,
+         "price": 112
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 69.5,
+         "price": -148
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 32.5,
+         "price": -114
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 32.5,
+         "price": -114
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 39.5,
+         "price": -114
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 39.5,
+         "price": -114
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 29.5,
+         "price": -118
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 36.5,
+         "price": -113
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 17.5,
+         "price": -114
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 17.5,
+         "price": -114
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 27.5,
+         "price": -112
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 27.5,
+         "price": -117
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 30.5,
+         "price": -113
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": -117
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": -112
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 19.5,
+         "price": -240
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 19.5,
+         "price": 170
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -275
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 188
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -121
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -108
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 49.5,
+         "price": 215
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 49.5,
+         "price": -315
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 19.5,
+         "price": 104
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 19.5,
+         "price": -136
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 29.5,
+         "price": 260
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 29.5,
+         "price": -400
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 79.5,
+         "price": 163
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 79.5,
+         "price": -230
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -200
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": 145
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 59.5,
+         "price": 235
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 59.5,
+         "price": -360
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 69.5,
+         "price": 410
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 69.5,
+         "price": -715
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 59.5,
+         "price": -141
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 59.5,
+         "price": 110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 39.5,
+         "price": 163
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 39.5,
+         "price": -230
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 155
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -215
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 59.5,
+         "price": 350
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 59.5,
+         "price": -590
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 19.5,
+         "price": -375
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 19.5,
+         "price": 245
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 69.5,
+         "price": 370
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 69.5,
+         "price": -625
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 39.5,
+         "price": 380
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 39.5,
+         "price": -670
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 39.5,
+         "price": 102
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 39.5,
+         "price": -134
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 19.5,
+         "price": -286
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 19.5,
+         "price": 200
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": 260
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": -400
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 19.5,
+         "price": -250
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 19.5,
+         "price": 180
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 420
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -770
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 145
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -200
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 29.5,
+         "price": 205
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 29.5,
+         "price": -305
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 49.5,
+         "price": 280
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 49.5,
+         "price": -435
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": 155
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": -215
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 19.5,
+         "price": -500
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 19.5,
+         "price": 300
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 29.5,
+         "price": -177
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 29.5,
+         "price": 130
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 49.5,
+         "price": -240
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 265
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -400
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 39.5,
+         "price": 130
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 39.5,
+         "price": -175
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 450
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -835
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 59.5,
+         "price": 260
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 59.5,
+         "price": -400
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 89.5,
+         "price": 240
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 89.5,
+         "price": -360
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 29.5,
+         "price": 104
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 29.5,
+         "price": -134
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 99.5,
+         "price": 350
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 99.5,
+         "price": -590
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 59.5,
+         "price": 430
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 59.5,
+         "price": -770
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 49.5,
+         "price": 165
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 49.5,
+         "price": -235
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 29.5,
+         "price": -215
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 29.5,
+         "price": 155
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 49.5,
+         "price": 310
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 49.5,
+         "price": -500
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 29.5,
+         "price": -137
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 29.5,
+         "price": 105
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 39.5,
+         "price": -435
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 39.5,
+         "price": 285
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 64.5,
+         "price": -113
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 19.5,
+         "price": 330
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 19.5,
+         "price": -560
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 9.5,
+         "price": -118
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 15.5,
+         "price": -112
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 15.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T17:18:12Z",
+       "outcomes": [
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 3.5,
+         "price": -112
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -117
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 116
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -152
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -220
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 2.5,
+         "price": -103
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 2.5,
+         "price": -129
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 118
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -235
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 175
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": -205
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": 155
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 2.5,
+         "price": -177
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 2.5,
+         "price": 133
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 5.5,
+         "price": -118
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 1.5,
+         "price": -177
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 1.5,
+         "price": 133
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -186
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -162
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": 123
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 3.5,
+         "price": -141
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 143
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -186
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 4.5,
+         "price": 255
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 4.5,
+         "price": -375
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 360
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -590
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -770
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 425
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": 200
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": -275
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -335
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": 230
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 4.5,
+         "price": 205
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 4.5,
+         "price": -295
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -835
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 460
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -500
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 320
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 1.5,
+         "price": -625
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 1.5,
+         "price": 375
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -220
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 4.5,
+         "price": 240
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 4.5,
+         "price": -345
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 4.5,
+         "price": 280
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 4.5,
+         "price": -435
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 7.5,
+         "price": 300
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 7.5,
+         "price": -480
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 6.5,
+         "price": 165
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 6.5,
+         "price": -225
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 5.5,
+         "price": 450
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 5.5,
+         "price": -835
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 270
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 3.5,
+         "price": 255
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 3.5,
+         "price": -385
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 4.5,
+         "price": -250
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 4.5,
+         "price": 185
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 3.5,
+         "price": 150
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 3.5,
+         "price": -200
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -305
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 215
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 3.5,
+         "price": -625
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 3.5,
+         "price": 375
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 4.5,
+         "price": 325
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 4.5,
+         "price": -530
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 1.5,
+         "price": -670
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 1.5,
+         "price": 390
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -835
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 440
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": 185
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": -250
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 4.5,
+         "price": 350
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 4.5,
+         "price": -560
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-01T17:19:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T17:20:10Z",
+       "outcomes": [
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 30.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 28.5,
+         "price": -120
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 28.5,
+         "price": -125
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 31.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T17:20:10Z",
+       "outcomes": [
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Kendrick Bourne",
+         "name": "Over",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-01T20:28:00Z",
+   "home_team": "Dallas Cowboys",
+   "id": "19b8f1eaf555f3eef3ce87a61ad7ad16",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-01T17:25:39Z",
+  "previous_timestamp": "2023-10-01T17:15:40Z",
+  "timestamp": "2023-10-01T17:20:40Z"
+ }
+}

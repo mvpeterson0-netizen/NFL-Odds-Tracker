@@ -1,0 +1,880 @@
+{
+ "downloaded_utc": "2026-12-14T21:08:20Z",
+ "event_id": "77acb65d6a0314b676df5b4832ef45a3",
+ "game_id": "2023_18_JAX_TEN",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2024-01-07T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Jacksonville Jaguars",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-07T14:55:09Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:52:31Z",
+       "outcomes": [
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:52:31Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 4.5,
+         "price": 118
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 4.5,
+         "price": -142
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 4.5,
+         "price": 112
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-07T14:55:31Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:54:09Z",
+       "outcomes": [
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-07T14:54:46Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:54:01Z",
+       "outcomes": [
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 51.5,
+         "price": -119
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 39.5,
+         "price": -117
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 39.5,
+         "price": -117
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 63.5,
+         "price": -129
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 63.5,
+         "price": -106
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-07T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:55:26Z",
+       "outcomes": [
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 49.5,
+         "price": -124
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 49.5,
+         "price": -105
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 39.5,
+         "price": -113
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 64.5,
+         "price": -114
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 64.5,
+         "price": -114
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 49.5,
+         "price": -113
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 51.5,
+         "price": -113
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 69.5,
+         "price": 108
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 69.5,
+         "price": -141
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 59.5,
+         "price": 240
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 59.5,
+         "price": -360
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 79.5,
+         "price": 155
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 79.5,
+         "price": -220
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 69.5,
+         "price": 215
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 69.5,
+         "price": -315
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 39.5,
+         "price": -195
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 39.5,
+         "price": 143
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 59.5,
+         "price": 130
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 59.5,
+         "price": -175
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 49.5,
+         "price": 150
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 49.5,
+         "price": -205
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 39.5,
+         "price": -420
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 39.5,
+         "price": 265
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 49.5,
+         "price": -235
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 49.5,
+         "price": 165
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 29.5,
+         "price": 155
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 59.5,
+         "price": -143
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 59.5,
+         "price": 110
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 59.5,
+         "price": 140
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 59.5,
+         "price": -190
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 39.5,
+         "price": -225
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 39.5,
+         "price": 160
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 69.5,
+         "price": 200
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 69.5,
+         "price": -286
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 89.5,
+         "price": 225
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 89.5,
+         "price": -335
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 29.5,
+         "price": -375
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 29.5,
+         "price": 250
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-07T14:54:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:53:25Z",
+       "outcomes": [
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 62.5,
+         "price": -105
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 40.5,
+         "price": -105
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 40.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-07T14:54:37Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:53:36Z",
+       "outcomes": [
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Over",
+         "point": 63.5,
+         "price": -120
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-07T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:51:28Z",
+       "outcomes": [
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-07T14:54:13Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:54:11Z",
+       "outcomes": [
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Under",
+         "point": 48.5,
+         "price": -130
+        },
+        {
+         "description": "Calvin Ridley",
+         "name": "Over",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 39.5,
+         "price": -125
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 39.5,
+         "price": -125
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 50.5,
+         "price": -130
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Under",
+         "point": 51.5,
+         "price": -125
+        },
+        {
+         "description": "Evan Engram",
+         "name": "Over",
+         "point": 51.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-07T18:01:00Z",
+   "home_team": "Tennessee Titans",
+   "id": "77acb65d6a0314b676df5b4832ef45a3",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-07T15:00:38Z",
+  "previous_timestamp": "2024-01-07T14:50:38Z",
+  "timestamp": "2024-01-07T14:55:38Z"
+ }
+}

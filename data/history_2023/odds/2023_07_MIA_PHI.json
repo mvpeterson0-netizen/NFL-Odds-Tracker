@@ -1,0 +1,2276 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:03Z",
+ "event_id": "029287f953eb89c62eb833591b639086",
+ "game_id": "2023_07_MIA_PHI",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-10-22T21:20:00Z",
+ "response": {
+  "data": {
+   "away_team": "Miami Dolphins",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T21:15:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T21:11:38Z",
+       "outcomes": [
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 84.5,
+         "price": -110
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 84.5,
+         "price": -110
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 14.5,
+         "price": -112
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 14.5,
+         "price": -108
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 97.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 97.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Julio Jones",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Julio Jones",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T21:11:38Z",
+       "outcomes": [
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 2.5,
+         "price": -138
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -128
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 6.5,
+         "price": -146
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 6.5,
+         "price": 114
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 3.5,
+         "price": -138
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 3.5,
+         "price": -156
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 3.5,
+         "price": 122
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 5.5,
+         "price": -138
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 5.5,
+         "price": 108
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 5.5,
+         "price": 114
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 5.5,
+         "price": -146
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 1.5,
+         "price": 130
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T21:15:12Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T21:14:05Z",
+       "outcomes": [
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 82.5,
+         "price": -130
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 82.5,
+         "price": 100
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 99.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 99.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T21:14:05Z",
+       "outcomes": [
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 5.5,
+         "price": 114
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 170
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -220
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 5.5,
+         "price": 114
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 1.5,
+         "price": 124
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T21:15:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T21:13:24Z",
+       "outcomes": [
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 99.5,
+         "price": -117
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 99.5,
+         "price": -117
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 15.5,
+         "price": -121
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 56.5,
+         "price": -119
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 82.5,
+         "price": -117
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 82.5,
+         "price": -117
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 40.5,
+         "price": -119
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 61.5,
+         "price": -129
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 61.5,
+         "price": -106
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 21.5,
+         "price": -121
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 22.5,
+         "price": -117
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 22.5,
+         "price": -117
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -111
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -123
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T21:13:24Z",
+       "outcomes": [
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": 165
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": -234
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -169
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": 123
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 2.5,
+         "price": -139
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 2.5,
+         "price": -151
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 5.5,
+         "price": -169
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 5.5,
+         "price": 123
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 3.5,
+         "price": -169
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": 106
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -145
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 5.5,
+         "price": -103
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 5.5,
+         "price": -133
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T21:15:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T21:15:00Z",
+       "outcomes": [
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 95.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 95.5,
+         "price": -113
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 14.5,
+         "price": -118
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 14.5,
+         "price": -109
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 59.5,
+         "price": -132
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 59.5,
+         "price": 102
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 79.5,
+         "price": -136
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 79.5,
+         "price": 105
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 39.5,
+         "price": -118
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 40.5,
+         "price": -112
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 40.5,
+         "price": -117
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 62.5,
+         "price": -113
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 19.5,
+         "price": -117
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 79.5,
+         "price": 175
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 79.5,
+         "price": -250
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 119.5,
+         "price": 310
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 119.5,
+         "price": -500
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 129.5,
+         "price": 270
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 129.5,
+         "price": -420
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 139.5,
+         "price": 370
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 139.5,
+         "price": -625
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 119.5,
+         "price": 195
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 119.5,
+         "price": -278
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 89.5,
+         "price": 260
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 89.5,
+         "price": -400
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 99.5,
+         "price": 155
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 99.5,
+         "price": -215
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 49.5,
+         "price": -625
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 49.5,
+         "price": 360
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 109.5,
+         "price": 220
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 109.5,
+         "price": -315
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 39.5,
+         "price": 185
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 59.5,
+         "price": 240
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 59.5,
+         "price": -360
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 69.5,
+         "price": -345
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 69.5,
+         "price": 235
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 89.5,
+         "price": 440
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 89.5,
+         "price": -835
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 69.5,
+         "price": 118
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 69.5,
+         "price": -157
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 19.5,
+         "price": -590
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 19.5,
+         "price": 350
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 109.5,
+         "price": 140
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 109.5,
+         "price": -195
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 29.5,
+         "price": 340
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 59.5,
+         "price": -625
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 59.5,
+         "price": 360
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 69.5,
+         "price": 185
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 69.5,
+         "price": -265
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 29.5,
+         "price": 240
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 29.5,
+         "price": -360
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 79.5,
+         "price": 285
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 79.5,
+         "price": -455
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 89.5,
+         "price": 110
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 89.5,
+         "price": -143
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 69.5,
+         "price": 390
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 69.5,
+         "price": -670
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 19.5,
+         "price": 155
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 19.5,
+         "price": -220
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 89.5,
+         "price": -143
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 89.5,
+         "price": 112
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 29.5,
+         "price": -235
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 29.5,
+         "price": 170
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 99.5,
+         "price": 102
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 99.5,
+         "price": -132
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 49.5,
+         "price": -220
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 49.5,
+         "price": 160
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 79.5,
+         "price": -220
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 79.5,
+         "price": 160
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 49.5,
+         "price": -143
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 49.5,
+         "price": 110
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 49.5,
+         "price": 145
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 59.5,
+         "price": 118
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 59.5,
+         "price": -157
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 69.5,
+         "price": -215
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 69.5,
+         "price": 155
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 39.5,
+         "price": -400
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 39.5,
+         "price": 260
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 59.5,
+         "price": -345
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 59.5,
+         "price": 230
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 99.5,
+         "price": 380
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 99.5,
+         "price": -670
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 129.5,
+         "price": 430
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 129.5,
+         "price": -770
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 29.5,
+         "price": 155
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 29.5,
+         "price": 255
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 29.5,
+         "price": -400
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 215
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 19.5,
+         "price": -136
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 19.5,
+         "price": 104
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": 123
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -165
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 39.5,
+         "price": 295
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 39.5,
+         "price": -480
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 21.5,
+         "price": -114
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 21.5,
+         "price": -114
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -114
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -114
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 440
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 83.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T21:15:00Z",
+       "outcomes": [
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": 160
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 5.5,
+         "price": 140
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 5.5,
+         "price": -186
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 5.5,
+         "price": -141
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 5.5,
+         "price": 108
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": 116
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -152
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 3.5,
+         "price": -157
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 2.5,
+         "price": -103
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 2.5,
+         "price": -129
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 6.5,
+         "price": -162
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 6.5,
+         "price": 123
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 3.5,
+         "price": -177
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 3.5,
+         "price": 133
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -190
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": 145
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 5.5,
+         "price": -143
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 4.5,
+         "price": 132
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 6.5,
+         "price": 270
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 6.5,
+         "price": -400
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 8.5,
+         "price": 205
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 8.5,
+         "price": -286
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 3.5,
+         "price": -360
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 3.5,
+         "price": 245
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 4.5,
+         "price": 260
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 4.5,
+         "price": -385
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 7.5,
+         "price": 390
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 7.5,
+         "price": -670
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 6.5,
+         "price": 210
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 6.5,
+         "price": -295
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 3.5,
+         "price": 300
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 7.5,
+         "price": 270
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 7.5,
+         "price": -420
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 4.5,
+         "price": -315
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 4.5,
+         "price": 220
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 6.5,
+         "price": 145
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 6.5,
+         "price": -195
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 3.5,
+         "price": 245
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 3.5,
+         "price": -360
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 4.5,
+         "price": -835
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 4.5,
+         "price": 450
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 2.5,
+         "price": -500
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 2.5,
+         "price": 310
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 9.5,
+         "price": 350
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -590
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 5.5,
+         "price": 270
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 5.5,
+         "price": -400
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 1.5,
+         "price": -335
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 1.5,
+         "price": 225
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -335
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": 230
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 1.5,
+         "price": -770
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 1.5,
+         "price": 430
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 2.5,
+         "price": -148
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 170
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -230
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 1.5,
+         "price": -159
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 1.5,
+         "price": -295
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 1.5,
+         "price": 210
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 205
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -286
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 3.5,
+         "price": 290
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 3.5,
+         "price": -455
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T21:14:36Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T21:15:38Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T21:15:38Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 170
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -225
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T21:14:46Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-22T21:15:38Z",
+       "outcomes": [
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 82.5,
+         "price": -120
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 82.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 61.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 61.5,
+         "price": -120
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 99.5,
+         "price": -120
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 99.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-22T21:15:38Z",
+       "outcomes": [
+        {
+         "description": "A.J. Brown",
+         "name": "Under",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "A.J. Brown",
+         "name": "Over",
+         "point": 5.5,
+         "price": -140
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": -240
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": 160
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Dallas Goedert",
+         "name": "Over",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Under",
+         "point": 5.5,
+         "price": -160
+        },
+        {
+         "description": "DeVonta Smith",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -140
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-23T00:21:00Z",
+   "home_team": "Philadelphia Eagles",
+   "id": "029287f953eb89c62eb833591b639086",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T21:20:40Z",
+  "previous_timestamp": "2023-10-22T21:10:40Z",
+  "timestamp": "2023-10-22T21:15:40Z"
+ }
+}

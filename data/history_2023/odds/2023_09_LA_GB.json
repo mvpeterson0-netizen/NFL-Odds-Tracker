@@ -1,0 +1,2168 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:14Z",
+ "event_id": "c0b98a80a1d531cc3f1bc4c99e1a1b76",
+ "game_id": "2023_09_LA_GB",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-11-05T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Rams",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-05T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-05T14:54:05Z",
+       "outcomes": [
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 68.5,
+         "price": -110
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 68.5,
+         "price": -110
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Darrell Henderson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Darrell Henderson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-05T14:54:05Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 4.5,
+         "price": -146
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 2.5,
+         "price": 164
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 6.5,
+         "price": 126
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 6.5,
+         "price": -162
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -102
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 3.5,
+         "price": 136
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 3.5,
+         "price": -174
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-05T14:55:13Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-05T14:56:16Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 21.5,
+         "price": 100
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 66.5,
+         "price": -120
+        },
+        {
+         "description": "Darrell Henderson Jr.",
+         "name": "Over",
+         "point": 10.5,
+         "price": 100
+        },
+        {
+         "description": "Darrell Henderson Jr.",
+         "name": "Under",
+         "point": 10.5,
+         "price": -140
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-05T14:56:16Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 6.5,
+         "price": 124
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 6.5,
+         "price": -160
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Over",
+         "point": 1.5,
+         "price": 185
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Under",
+         "point": 1.5,
+         "price": -245
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-05T14:55:13Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-05T14:55:16Z",
+       "outcomes": [
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -117
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -117
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 22.5,
+         "price": -119
+        },
+        {
+         "description": "Darrell Henderson Jr.",
+         "name": "Over",
+         "point": 10.5,
+         "price": -111
+        },
+        {
+         "description": "Darrell Henderson Jr.",
+         "name": "Under",
+         "point": 10.5,
+         "price": -123
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 66.5,
+         "price": -119
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 66.5,
+         "price": -115
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -119
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 20.5,
+         "price": -119
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 20.5,
+         "price": -115
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 29.5,
+         "price": -109
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 55.5,
+         "price": -119
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 21.5,
+         "price": -121
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 26.5,
+         "price": -117
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 26.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-05T14:55:16Z",
+       "outcomes": [
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -119
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 4.5,
+         "price": -154
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 4.5,
+         "price": 112
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -194
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 139
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Over",
+         "point": 1.5,
+         "price": 165
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Under",
+         "point": 1.5,
+         "price": -234
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": 116
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 6.5,
+         "price": 118
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 6.5,
+         "price": -163
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 3.5,
+         "price": 139
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 3.5,
+         "price": -194
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-05T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-05T14:53:02Z",
+       "outcomes": [
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -112
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -117
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 30.5,
+         "price": -113
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 26.5,
+         "price": -114
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 26.5,
+         "price": -114
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -109
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 38.5,
+         "price": -113
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 39.5,
+         "price": 310
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 39.5,
+         "price": -500
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 29.5,
+         "price": 160
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 29.5,
+         "price": -225
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 49.5,
+         "price": 150
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -210
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 49.5,
+         "price": 245
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 49.5,
+         "price": -375
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 19.5,
+         "price": -245
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 19.5,
+         "price": 175
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 200
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -286
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 29.5,
+         "price": 108
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 29.5,
+         "price": -141
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 39.5,
+         "price": 195
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 39.5,
+         "price": -278
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 240
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -360
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 310
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -500
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 128
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -175
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -240
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 170
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -530
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 320
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 59.5,
+         "price": 400
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 59.5,
+         "price": -715
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 29.5,
+         "price": -200
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 29.5,
+         "price": 148
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -435
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 19.5,
+         "price": 280
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -130
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 100
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 29.5,
+         "price": -109
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 19.5,
+         "price": -200
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 19.5,
+         "price": 148
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 49.5,
+         "price": 340
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 49.5,
+         "price": -560
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 69.5,
+         "price": 375
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -670
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 39.5,
+         "price": 148
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 39.5,
+         "price": -200
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 69.5,
+         "price": -104
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 69.5,
+         "price": -125
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 49.5,
+         "price": -139
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 49.5,
+         "price": 108
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 59.5,
+         "price": 117
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 59.5,
+         "price": -155
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 29.5,
+         "price": 148
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 29.5,
+         "price": -200
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 79.5,
+         "price": 143
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 79.5,
+         "price": -195
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 49.5,
+         "price": -275
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 49.5,
+         "price": 188
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 155
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 39.5,
+         "price": 280
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 39.5,
+         "price": -435
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 19.5,
+         "price": -143
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 19.5,
+         "price": 112
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 109.5,
+         "price": 425
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 109.5,
+         "price": -770
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 59.5,
+         "price": -162
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 59.5,
+         "price": 123
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 39.5,
+         "price": 175
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 19.5,
+         "price": -124
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 19.5,
+         "price": -106
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 39.5,
+         "price": 280
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 39.5,
+         "price": -435
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 39.5,
+         "price": -500
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 39.5,
+         "price": 310
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 99.5,
+         "price": 295
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 99.5,
+         "price": -480
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 79.5,
+         "price": 270
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 79.5,
+         "price": -420
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 89.5,
+         "price": 205
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 89.5,
+         "price": -295
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 69.5,
+         "price": 180
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 69.5,
+         "price": -250
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 20.5,
+         "price": -114
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 20.5,
+         "price": -114
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 89.5,
+         "price": 410
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 89.5,
+         "price": -715
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 22.5,
+         "price": -112
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 22.5,
+         "price": -117
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 67.5,
+         "price": -113
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 67.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-05T14:53:02Z",
+       "outcomes": [
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -104
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -103
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -127
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -118
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -162
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 2.5,
+         "price": -167
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 3.5,
+         "price": 155
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 3.5,
+         "price": -205
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 220
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -315
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -265
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 190
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 3.5,
+         "price": 220
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 3.5,
+         "price": -315
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 1.5,
+         "price": -530
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 1.5,
+         "price": 335
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 3.5,
+         "price": 155
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 3.5,
+         "price": -205
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -275
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 195
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 1.5,
+         "price": -400
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 1.5,
+         "price": 265
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 5.5,
+         "price": 460
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 5.5,
+         "price": -835
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 4.5,
+         "price": 335
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 4.5,
+         "price": -560
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 4.5,
+         "price": 335
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 4.5,
+         "price": -560
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 220
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -315
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 1.5,
+         "price": -560
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 1.5,
+         "price": 340
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 5.5,
+         "price": 135
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 5.5,
+         "price": -177
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 5.5,
+         "price": -157
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 7.5,
+         "price": 215
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 7.5,
+         "price": -315
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 6.5,
+         "price": 123
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 6.5,
+         "price": -159
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 2.5,
+         "price": 175
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -235
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 4.5,
+         "price": -157
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 8.5,
+         "price": 375
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 8.5,
+         "price": -625
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 3.5,
+         "price": -375
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 3.5,
+         "price": 255
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 6.5,
+         "price": 260
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 6.5,
+         "price": -385
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 4.5,
+         "price": -335
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 4.5,
+         "price": 230
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-05T14:55:15Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-05T14:51:44Z",
+       "outcomes": [
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 55.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-05T14:51:44Z",
+       "outcomes": [
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-05T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-05T14:51:27Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -125
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -125
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 66.5,
+         "price": -130
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 66.5,
+         "price": -120
+        },
+        {
+         "description": "Darrell Henderson Jr.",
+         "name": "Under",
+         "point": 10.5,
+         "price": -130
+        },
+        {
+         "description": "Darrell Henderson Jr.",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Over",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 26.5,
+         "price": -130
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -130
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 22.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 22.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-05T14:51:27Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Under",
+         "point": 6.5,
+         "price": -175
+        },
+        {
+         "description": "Cooper Kupp",
+         "name": "Over",
+         "point": 6.5,
+         "price": 110
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Under",
+         "point": 1.5,
+         "price": -245
+        },
+        {
+         "description": "Dontayvion Wicks",
+         "name": "Over",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Under",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Jayden Reed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Under",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "Luke Musgrave",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Romeo Doubs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -205
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-05T18:03:00Z",
+   "home_team": "Green Bay Packers",
+   "id": "c0b98a80a1d531cc3f1bc4c99e1a1b76",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-05T15:00:42Z",
+  "previous_timestamp": "2023-11-05T14:50:41Z",
+  "timestamp": "2023-11-05T14:55:40Z"
+ }
+}

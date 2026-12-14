@@ -1,0 +1,1729 @@
+{
+ "downloaded_utc": "2026-12-14T21:06:39Z",
+ "event_id": "c341da353c0b5f8267f046c60e7ad2ad",
+ "game_id": "2023_04_DEN_CHI",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-10-01T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Denver Broncos",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-01T13:55:33Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:53:47Z",
+       "outcomes": [
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 54.5,
+         "price": -112
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 54.5,
+         "price": -108
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:53:47Z",
+       "outcomes": [
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 144
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -186
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 2.5,
+         "price": -118
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 142
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -184
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -154
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-01T13:55:32Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:55:18Z",
+       "outcomes": [
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:55:18Z",
+       "outcomes": [
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -195
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-01T13:54:01Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:55:13Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 12.5,
+         "price": -113
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 12.5,
+         "price": -121
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 53.5,
+         "price": -135
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 53.5,
+         "price": -101
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 16.5,
+         "price": -119
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 31.5,
+         "price": -104
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 31.5,
+         "price": -131
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 15.5,
+         "price": -119
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 27.5,
+         "price": -119
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -121
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -113
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 55.5,
+         "price": -127
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 55.5,
+         "price": -108
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 46.5,
+         "price": -135
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 46.5,
+         "price": -101
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:55:13Z",
+       "outcomes": [
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -169
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 123
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 4.5,
+         "price": 106
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -148
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 2.5,
+         "price": -127
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 2.5,
+         "price": -139
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -174
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 126
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": -129
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -101
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 126
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -174
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -166
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-01T13:55:34Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:51:20Z",
+       "outcomes": [
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 29.5,
+         "price": -114
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 29.5,
+         "price": -114
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 29.5,
+         "price": 100
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 29.5,
+         "price": -130
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 55.5,
+         "price": -117
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 55.5,
+         "price": -112
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 55.5,
+         "price": -113
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 27.5,
+         "price": -114
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 27.5,
+         "price": -114
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 8.5,
+         "price": -109
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 13.5,
+         "price": -114
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 13.5,
+         "price": -114
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 19.5,
+         "price": 108
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 19.5,
+         "price": -139
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -109
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 17.5,
+         "price": -112
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 39.5,
+         "price": -275
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 39.5,
+         "price": 188
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 19.5,
+         "price": 450
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 19.5,
+         "price": -835
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 19.5,
+         "price": -215
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 19.5,
+         "price": 155
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 49.5,
+         "price": -152
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 49.5,
+         "price": 116
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 59.5,
+         "price": 420
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 59.5,
+         "price": -770
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 39.5,
+         "price": 430
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 39.5,
+         "price": -770
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 29.5,
+         "price": 330
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 29.5,
+         "price": 215
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 79.5,
+         "price": 360
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 79.5,
+         "price": -625
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 29.5,
+         "price": 350
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 29.5,
+         "price": -590
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 19.5,
+         "price": -715
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 19.5,
+         "price": 410
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 19.5,
+         "price": 135
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 19.5,
+         "price": -182
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 29.5,
+         "price": 225
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 29.5,
+         "price": -335
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 29.5,
+         "price": 335
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 79.5,
+         "price": 235
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 79.5,
+         "price": -360
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 49.5,
+         "price": -157
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 49.5,
+         "price": 120
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 39.5,
+         "price": 185
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 19.5,
+         "price": -235
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 19.5,
+         "price": 170
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 69.5,
+         "price": 160
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 69.5,
+         "price": -220
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 79.5,
+         "price": 245
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 79.5,
+         "price": -375
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 59.5,
+         "price": 155
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 59.5,
+         "price": -220
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 39.5,
+         "price": -167
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 39.5,
+         "price": 125
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 49.5,
+         "price": 255
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 49.5,
+         "price": -385
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 89.5,
+         "price": 360
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 89.5,
+         "price": -625
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 89.5,
+         "price": 350
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 89.5,
+         "price": -590
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 49.5,
+         "price": 102
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 49.5,
+         "price": -132
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 59.5,
+         "price": 105
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 59.5,
+         "price": -136
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 39.5,
+         "price": -275
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 39.5,
+         "price": 190
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 69.5,
+         "price": 240
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 69.5,
+         "price": -360
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 69.5,
+         "price": 163
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 69.5,
+         "price": -230
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 49.5,
+         "price": 310
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 49.5,
+         "price": -500
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": 180
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": -250
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 59.5,
+         "price": 108
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 59.5,
+         "price": -141
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 39.5,
+         "price": 155
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 39.5,
+         "price": -215
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 46.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:51:20Z",
+       "outcomes": [
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 4.5,
+         "price": 107
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -139
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -148
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 2.5,
+         "price": -122
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 2.5,
+         "price": -107
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": -117
+        },
+        {
+         "description": "D.J. Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -112
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 1.5,
+         "price": -117
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -112
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 148
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 118
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -162
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -195
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-01T13:55:34Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:51:26Z",
+       "outcomes": [
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 46.5,
+         "price": -120
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 46.5,
+         "price": -120
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 31.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:51:26Z",
+       "outcomes": [
+        {
+         "description": "Adam Trautman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Adam Trautman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Jerry Jeudy",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -205
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-01T17:01:00Z",
+   "home_team": "Chicago Bears",
+   "id": "c341da353c0b5f8267f046c60e7ad2ad",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-01T14:00:41Z",
+  "previous_timestamp": "2023-10-01T13:50:41Z",
+  "timestamp": "2023-10-01T13:55:41Z"
+ }
+}
