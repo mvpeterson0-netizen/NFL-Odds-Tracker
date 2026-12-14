@@ -1089,41 +1089,50 @@
     return { win: "2025 wk 1–18 + 2026 wk 1–9", rec: x.rec, roi: x.roi, lo: x.lo, hi: x.hi, yr: yr || null, note: x.note };
   }
   const col0 = (v) => (v >= 0 ? "var(--over)" : "var(--under)");
+  // Whole-market return on the same graph (Michael 2026-12-14): every line in the signal's market(s), positions and side, same seasons and weeks,
+  // no signal condition. 1 unit at the saved price. Written by research/popup_base/base.py. Display only.
+  const MKT = {"qbru":{"yr":[-0.4,-5.3,7.8],"t":-0.3,"m":"every QB rush yds Under"},"qbr1":{"yr":[-0.4,-5.3,7.8],"t":-0.3,"m":"every QB rush yds Under"},"qbr2":{"yr":[-0.4,-5.3,7.8],"t":-0.3,"m":"every QB rush yds Under"},"qbr4":{"yr":[-0.4,-5.3,7.8],"t":-0.3,"m":"every QB rush yds Under"},"sy25":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"synl":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"syc40":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"syl45":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"syypc":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"fhr30":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"fhnl":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"bl200":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"nlu20":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"sp6":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"sp1":{"yr":[-4.6,-2.6,1.2,0.2],"t":-1.6,"m":"every WR/TE/RB rec yds Under"},"l9":{"yr":[-2.8,-3.0,1.0,-2.6],"t":-1.8,"m":"every WR rec yds Under"},"s03":{"yr":[-2.8,-3.0,1.0,-2.6],"t":-1.8,"m":"every WR rec yds Under"},"sc1":{"yr":[-4.9,-2.9,1.6,-0.2],"t":-1.7,"m":"every WR/TE rec yds Under"},"qbch":{"yr":[-4.9,-2.9,1.6,-0.2],"t":-1.7,"m":"every WR/TE rec yds Under"},"sc2":{"yr":[-2.1,0.3,1.4],"t":-0.3,"m":"every RB rush yds Under"},"sp5":{"yr":[-1.5,-1.7,3.6],"t":-0.3,"m":"every QB/RB rush yds Under"},"gr1":{"yr":[-1.5,-1.7,3.6],"t":-0.3,"m":"every QB/RB rush yds Under"},"gr1d":{"yr":[-1.5,-1.7,3.6],"t":-0.3,"m":"every QB/RB rush yds Under"},"sp2":{"yr":[-4.6,-1.2,2.5,-1.2],"t":-1.1,"m":"every WR/TE/RB receptions Under"},"tr3":{"yr":[-4.6,-1.9,1.8,-0.5],"t":-1.4,"m":"every WR/TE/RB rec yds + receptions Under"},"tr3r":{"yr":[-4.6,-1.9,1.8,-0.5],"t":-1.4,"m":"every WR/TE/RB rec yds + receptions Under"},"rp1":{"yr":[-4.6,-2.0,3.2,-0.3],"t":-0.9,"m":"every WR/TE receptions Under"},"rrwt":{"yr":[-4.6,-2.0,3.2,-0.3],"t":-0.9,"m":"every WR/TE receptions Under"},"cuadot":{"yr":[-4.6,-2.0,3.2,-1.7],"t":-1.2,"m":"every WR/TE receptions Under"},"cuwopr":{"yr":[-4.6,-2.0,3.2,-1.7],"t":-1.2,"m":"every WR/TE receptions Under"},"nqb2":{"yr":[-4.8,-2.5,2.4,-0.2],"t":-1.3,"m":"every WR/TE rec yds + receptions Under"},"nqb1":{"yr":[-4.8,-2.5,2.4,-0.2],"t":-1.3,"m":"every WR/TE rec yds + receptions Under"},"wx18":{"yr":[-4.8,-2.9,2.4,0.4],"t":-1.1,"m":"every WR/TE rec yds + receptions Under"},"wxr3":{"yr":[0.4],"t":0.4,"m":"every WR/TE rec yds + receptions Under"},"wx1":{"yr":[-2.6,1.2],"t":-0.8,"m":"every WR/TE/RB rec yds Under"},"cm1te":{"yr":[3.1,4.1],"t":3.5,"m":"every TE rec yds Under"},"cm120":{"yr":[1.2,0.1],"t":0.8,"m":"every WR/TE/RB rec yds Under"},"sp3":{"yr":[-4.8,1.3],"t":-2.8,"m":"every QB pass yds Over"},"sp4":{"yr":[-5.9,-12.0],"t":-7.9,"m":"every QB pass yds Under"}};
   // Results chart: one shared, zero-centered axis (±40, widened in steps of 20 only if a value needs it).
   function sgpResults(t, why) {
     const d = sgpData(t);
     if (!d && t.id === "wx1") return `${why}<div class="sgp-res"><p class="small muted">${NO_REPLAY}</p></div>`;
     if (!d) return `${why}<div class="sgp-res"><p class="small muted">${esc(`The audit did not test this setting (${t.optFmt ? t.optFmt(RL.opt[t.id]) : ""}), so there is no interval for it.`)}</p></div>`;
-    if (d.lo == null || d.hi == null) return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col0(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div><p class="small muted">Too few games for an interval.</p></div>`;
-    const vals = [d.roi, d.lo, d.hi].concat(d.yr || []);
+    if (d.lo == null || d.hi == null) return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col0(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div><p class="small muted">Too few games for an interval.${MKT[t.id] ? ` Whole market, ${esc(MKT[t.id].m)}: ${pc(MKT[t.id].t)}.` : ""}</p></div>`;
+    const mk = MKT[t.id];
+    const vals = [d.roi, d.lo, d.hi].concat(d.yr || [], mk ? mk.yr.concat(mk.t) : []);
     const A = Math.max(40, Math.ceil(Math.max(...vals.map((v) => Math.abs(v))) / 20) * 20);
     const P = (v) => ((v + A) / (2 * A)) * 100;
     const cl = (p, a, b) => Math.min(b, Math.max(a, p));
     const col = (v) => (v >= 0 ? "var(--over)" : "var(--under)");
-    const centers = d.yr ? [...d.yr.map((_, i) => 28 + 40 * i), 28 + 40 * d.yr.length + 4] : [28]; // 2 seasons: 28, 68, 112 (unchanged); 3 seasons: 28, 68, 108, 152
+    const pitch = mk ? 54 : 40;
+    const centers = d.yr ? [...d.yr.map((_, i) => 28 + pitch * i), 28 + pitch * d.yr.length + 4] : [28];
     const tc = centers[centers.length - 1];
-    const plotH = tc + 36, boxH = plotH + 22;
+    const ci = mk ? 30 : 14; // the interval numbers sit below the market number on the Total row
+    const plotH = tc + ci + 22, boxH = plotH + 22;
     const boxW = Math.min(460, Math.max(280, window.innerWidth - 32)) - 28, W = boxW - 54;
     const wide = ((P(d.hi) - P(d.lo)) / 100) * W >= 116;
     let h = `<div class="sgp-plot" style="height:${boxH}px"><div class="sgp-area" style="height:${plotH}px">`;
     for (const k of [-A / 2, A / 2]) h += `<i class="sgp-grid" style="left:${P(k)}%"></i>`;
     h += `<i class="sgp-zero" style="left:50%"></i>`;
+    const mkAt = (v, c) => `<i class="sgp-mkt" style="left:${P(v)}%;top:${c}px"></i><span class="sgp-lab sgp-sm" style="left:${cl(P(v), 14, 86)}%;top:${c + 8}px">mkt ${pc(v)}</span>`;
     (d.yr || []).forEach((v, i) => {
       const c = centers[i];
+      if (mk && mk.yr[i] != null) h += mkAt(mk.yr[i], c);
       h += `<i class="sgp-dot" style="left:${P(v)}%;top:${c}px;background:${col(v)}"></i><span class="sgp-lab" style="left:${cl(P(v), 9, 91)}%;top:${c - 26}px">${pc(v)}</span>`;
     });
     h += `<i class="sgp-wh" style="left:${P(d.lo)}%;width:${P(d.hi) - P(d.lo)}%;top:${tc - 1}px"></i><i class="sgp-cap" style="left:${P(d.lo)}%;top:${tc - 6}px"></i><i class="sgp-cap" style="left:${P(d.hi)}%;top:${tc - 6}px"></i>`;
+    if (mk) h += mkAt(mk.t, tc);
     h += `<i class="sgp-dia" style="left:${P(d.roi)}%;top:${tc}px;background:${col(d.roi)}"></i><span class="sgp-lab" style="left:${cl(P(d.roi), 9, 91)}%;top:${tc - 28}px">${pc(d.roi)}</span>`;
     if (wide) {
-      h += `<span class="sgp-lab sgp-sm" style="left:${cl(P(d.lo), 7, 93)}%;top:${tc + 14}px">${pc(d.lo)}</span><span class="sgp-lab sgp-sm" style="left:${cl(P(d.hi), 7, 93)}%;top:${tc + 14}px">${pc(d.hi)}</span>`;
+      h += `<span class="sgp-lab sgp-sm" style="left:${cl(P(d.lo), 7, 93)}%;top:${tc + ci}px">${pc(d.lo)}</span><span class="sgp-lab sgp-sm" style="left:${cl(P(d.hi), 7, 93)}%;top:${tc + ci}px">${pc(d.hi)}</span>`;
     } else {
-      h += `<span class="sgp-lab sgp-sm" style="left:${cl(P(d.roi), 22, 78)}%;top:${tc + 14}px">${pc(d.lo)} to ${pc(d.hi)}</span>`;
+      h += `<span class="sgp-lab sgp-sm" style="left:${cl(P(d.roi), 22, 78)}%;top:${tc + ci}px">${pc(d.lo)} to ${pc(d.hi)}</span>`;
     }
     h += `</div>`;
     (d.yr ? d.yrl || ["2025", "2026"] : []).forEach((y, i) => { h += `<span class="sgp-row" style="top:${centers[i] - 8}px">${y}</span>`; });
-    h += `<span class="sgp-row sgp-tot" style="top:${tc - 8}px">Total</span><span class="sgp-row sgp-sm" style="top:${tc + 14}px">95% CI</span>`;
+    h += `<span class="sgp-row sgp-tot" style="top:${tc - 8}px">Total</span><span class="sgp-row sgp-sm" style="top:${tc + ci}px">95% CI</span>`;
     h += `<div class="sgp-axis">${[-A, -A / 2, 0, A / 2, A].map((k) => `<span style="left:${P(k)}%">${k > 0 ? "+" : k < 0 ? "−" : ""}${Math.abs(k)}${k === -A || k === A ? "%" : ""}</span>`).join("")}</div></div>`;
-    return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${h}</div>`;
+    return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${mk ? `<p class="small muted sgp-key"><i class="sgp-key-s"></i>This signal <i class="sgp-key-m"></i>mkt: ${esc(mk.m)}, no signal filter</p>` : ""}${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
   const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑", ["All receivers", "High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };

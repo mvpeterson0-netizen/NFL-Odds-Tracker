@@ -759,6 +759,8 @@ textarea.tp-in { resize: vertical; }
 .sgp-grid,.sgp-zero{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}.sgp-zero{background:var(--muted);opacity:.7}
 .sgp-dot{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}
 .sgp-dia{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%) rotate(45deg)}
+.sgp-mkt{position:absolute;width:15px;height:15px;box-sizing:border-box;border:2px solid var(--muted);border-radius:50%;transform:translate(-50%,-50%)}
+.sgp-key{margin:0 0 6px;line-height:1.6}.sgp-key i{display:inline-block;box-sizing:border-box;margin-right:5px;vertical-align:-1px;border-radius:50%}.sgp-key-s{width:10px;height:10px;background:var(--muted)}.sgp-key .sgp-key-m{width:12px;height:12px;border:2px solid var(--muted);margin-left:10px}
 .sgp-wh{position:absolute;height:2px;background:var(--muted)}.sgp-cap{position:absolute;width:2px;height:12px;background:var(--muted);transform:translateX(-1px)}
 .sgp-lab{position:absolute;background:var(--panel);padding:0 3px;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap}.sgp-sm{font-size:11px;font-weight:500;color:var(--muted)}
 .sgp-row{position:absolute;left:-54px;font-size:12px;color:var(--muted)}.sgp-tot{color:var(--ink);font-weight:600}
