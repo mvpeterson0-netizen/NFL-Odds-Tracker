@@ -133,6 +133,13 @@ jobs:
         continue-on-error: true
         run: python -m pipeline.split_site_data site/data
 
+      - name: Write widget stats (daily use counts and API credits; uploaded copy only, never committed)
+        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        continue-on-error: true
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python -m pipeline.stats site/data/stats.json
+
       - name: Upload site
         if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
         uses: actions/upload-pages-artifact@v3
