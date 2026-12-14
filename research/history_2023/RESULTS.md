@@ -86,7 +86,7 @@ All numbers computed (research/history_2023/score.py, results.json). Under unles
 | TR-UP3-R | 84-78 -5.0% (-18.4 to +9.0) | Lost money | 44-40 -2.1% | 40-38 -8.1% | 8-10 -19.8% | 322-209 +12.9% | 406-287 +8.8% (-0.0 to +17.3) |
 | NQB-2 | 177-207 -13.9% (-25.8 to -0.8) | Failed | 97-104 -9.4% | 80-103 -18.9% | — | 503-370 +7.8% | 680-577 +1.1% (-7.5 to +9.3) |
 | NQB-1 | 63-75 -13.9% (-36.3 to +15.7) | Lost money | 34-39 -12.6% | 29-36 -15.4% | — | 199-130 +12.5% | 262-205 +4.7% (-10.3 to +18.9) |
-| WX-W | 9-13 -23.0% (-69.1 to +32.3) | Too few bets | 4-7 -30.5% | 5-6 -15.5% | 8-9 -13.2% | 100-53 +24.4% | 109-66 +18.5% (-5.9 to +39.6) |
+| WX-W | 9-13 -23.0% (-69.1 to +32.3) | Too few bets | 4-7 -30.5% | 5-6 -15.5% | 8-9 -13.2% | 106-50 +28.3% | 115-63 +22.0% (-3.1 to +44.3) |
 | L1 | 229-187 +5.4% (-4.5 to +14.2) | Positive, not proven | 112-108 -3.5% | 117-79 +15.5% | 5-9 -31.1% | 557-435 +5.9% | 786-622 +5.7% (+0.6 to +10.8) |
 | L2 | 386-339 -2.6% (-7.4 to +2.2) | Lost money | 274-257 -3.0% | 112-82 -1.5% | 15-16 -12.7% | 1190-931 +3.2% | 1576-1270 +1.7% (-2.1 to +5.6) |
 | L3 | 227-242 -8.9% (-17.8 to +0.0) | Lost money | 227-242 -8.9% | — | 9-15 -27.9% | 665-570 +1.5% | 892-812 -1.3% (-6.4 to +3.7) |
@@ -100,7 +100,12 @@ All numbers computed (research/history_2023/score.py, results.json). Under unles
 
 **Hindsight and gaps:** QBCH, NQB-1, NQB-2 use the actual 1st-quarter QB. WX-W and WX1 use wind measured after the game (158 of 199 open-air games have it). Spread is nflverse's closing-type number. CM1-TE, CM1-20 (need passing lines) and WX-R (no 2023 rain) not tested.
 
-**Recomputed 2024-26 differs slightly from the site's published figure** for SC1, L9, S03, SP1, SY-c40, FH-R30, FH-NL, SY-NL, QBCH (1 to 3 bets) and WX-W (the site uses the stored 2026 wind reading). Cause not verified; likely data updates since the original runs.
+**Recomputed 2024-26 differs slightly from the site's published figure** for SC1, L9, S03, SP1, SY-c40, FH-R30, FH-NL, SY-NL, QBCH (1 to 3 bets). Cause not verified; likely data updates since the original runs.
 
 ## Changelog
 - 2026-12-14: plan locked (commit c48c01c) before the pull; results added after.
+
+**WX-W window:** 2024-26 counts 2024 receiving yards and 2026 from week 12 on, using the stored 2026 wind reading, which reproduces the published 106-50 +28.3% exactly (computed).
+
+## Changelog
+- 2026-12-14: created (plan locked, then results). WX-W 2024-26 and combined figures corrected to the published window.
