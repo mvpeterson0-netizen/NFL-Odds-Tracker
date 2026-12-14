@@ -1,0 +1,705 @@
+{
+ "downloaded_utc": "2026-12-14T00:29:37Z",
+ "event_id": "2ee776f967540a404694111f27822004",
+ "game_id": "2024_03_LAC_PIT",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-09-22T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Chargers",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-09-22T13:55:02Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:55:53Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-09-22T13:54:23Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:55:22Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -154
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -157
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -137
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 104
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -142
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 116
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-09-22T13:53:55Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:55:47Z",
+       "outcomes": [
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -138
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 106
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -102
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -128
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 116
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -152
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-09-22T13:55:02Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:55:51Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 1.5,
+         "price": -295
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 1.5,
+         "price": 205
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -129
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -124
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -141
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -141
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Over",
+         "point": 3.5,
+         "price": -162
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Under",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 270
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -400
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -275
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 2.5,
+         "price": 200
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 215
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -305
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 1.5,
+         "price": -480
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 1.5,
+         "price": 300
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Over",
+         "point": 2.5,
+         "price": -435
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Under",
+         "point": 2.5,
+         "price": 285
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 180
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -245
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Over",
+         "point": 5.5,
+         "price": 280
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Under",
+         "point": 5.5,
+         "price": -435
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Over",
+         "point": 4.5,
+         "price": 140
+        },
+        {
+         "description": "Ladd McConkey",
+         "name": "Under",
+         "point": 4.5,
+         "price": -182
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-09-22T13:55:02Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:56:03Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-09-22T13:55:02Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:55:14Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-09-22T13:55:03Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:55:09Z",
+       "outcomes": [
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-09-22T13:55:03Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-22T13:55:40Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    }
+   ],
+   "commence_time": "2024-09-22T17:00:00Z",
+   "home_team": "Pittsburgh Steelers",
+   "id": "2ee776f967540a404694111f27822004",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-09-22T14:00:38Z",
+  "previous_timestamp": "2024-09-22T13:50:38Z",
+  "timestamp": "2024-09-22T13:55:38Z"
+ }
+}

@@ -1,0 +1,922 @@
+{
+ "downloaded_utc": "2026-12-14T00:31:22Z",
+ "event_id": "d2e5d211cba187e5865c9783f3db5288",
+ "game_id": "2024_18_CHI_GB",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2025-01-05T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Chicago Bears",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2025-01-05T14:55:36Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:55:52Z",
+       "outcomes": [
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -130
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2025-01-05T14:54:28Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:55:24Z",
+       "outcomes": [
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 136
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -178
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -148
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 114
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -156
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 5.5,
+         "price": 112
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 5.5,
+         "price": -146
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2025-01-05T14:53:15Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:53:12Z",
+       "outcomes": [
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -174
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 126
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 116
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -137
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 116
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 133
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -184
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2025-01-05T14:54:29Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:55:32Z",
+       "outcomes": [
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -140
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 103
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 107
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2025-01-05T14:54:28Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:55:22Z",
+       "outcomes": [
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -160
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -190
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -210
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2025-01-05T14:54:28Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:55:55Z",
+       "outcomes": [
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -134
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 104
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -177
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -162
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 123
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 5.5,
+         "price": -157
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 116
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -152
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 6.5,
+         "price": 230
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 6.5,
+         "price": -335
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 4.5,
+         "price": -278
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 4.5,
+         "price": 200
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 132
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 1.5,
+         "price": -278
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 1.5,
+         "price": 200
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 6.5,
+         "price": 143
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 6.5,
+         "price": -190
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 2.5,
+         "price": 200
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 2.5,
+         "price": -278
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 7.5,
+         "price": 255
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 7.5,
+         "price": -375
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 3.5,
+         "price": -420
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 3.5,
+         "price": 275
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 3.5,
+         "price": 300
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 3.5,
+         "price": -480
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2025-01-05T14:54:28Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:55:48Z",
+       "outcomes": [
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -134
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 104
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -177
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -162
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 123
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 5.5,
+         "price": -157
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 116
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -152
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 6.5,
+         "price": 230
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 6.5,
+         "price": -335
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 4.5,
+         "price": -278
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 4.5,
+         "price": 200
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 132
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 1.5,
+         "price": -278
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 1.5,
+         "price": 200
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 6.5,
+         "price": 143
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 6.5,
+         "price": -190
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 2.5,
+         "price": 200
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 2.5,
+         "price": -278
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 7.5,
+         "price": 255
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 7.5,
+         "price": -375
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 3.5,
+         "price": -420
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 3.5,
+         "price": 275
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 3.5,
+         "price": 300
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 3.5,
+         "price": -480
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2025-01-05T14:54:28Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:54:06Z",
+       "outcomes": [
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -130
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2025-01-05T14:54:29Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T14:55:21Z",
+       "outcomes": [
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "DJ Moore",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Rome Odunze",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -195
+        },
+        {
+         "description": "Cole Kmet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2025-01-05T18:00:00Z",
+   "home_team": "Green Bay Packers",
+   "id": "d2e5d211cba187e5865c9783f3db5288",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2025-01-05T15:00:38Z",
+  "previous_timestamp": "2025-01-05T14:50:38Z",
+  "timestamp": "2025-01-05T14:55:37Z"
+ }
+}

@@ -1,0 +1,1618 @@
+{
+ "downloaded_utc": "2026-12-14T00:31:23Z",
+ "event_id": "68aa07e4336438b1f2f5a4dfb82fe9cc",
+ "game_id": "2024_18_CIN_PIT",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2025-01-04T22:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Cincinnati Bengals",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2025-01-04T21:55:20Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:55:39Z",
+       "outcomes": [
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -145
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 170
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -220
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Under",
+         "point": 0.5,
+         "price": 185
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Over",
+         "point": 0.5,
+         "price": -245
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2025-01-04T21:54:51Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:55:05Z",
+       "outcomes": [
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 108
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -140
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -108
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 100
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -138
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -108
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -128
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 136
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -178
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2025-01-04T21:54:51Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:55:59Z",
+       "outcomes": [
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -145
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 107
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -220
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -106
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2025-01-04T21:54:59Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:54:38Z",
+       "outcomes": [
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -142
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -137
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -204
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 146
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -154
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 112
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -142
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 104
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -121
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -113
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -121
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -121
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 116
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2025-01-04T21:54:52Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:55:53Z",
+       "outcomes": [
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -155
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -160
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -220
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2025-01-04T21:55:21Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:56:00Z",
+       "outcomes": [
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -118
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 5.5,
+         "price": 170
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 5.5,
+         "price": -235
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -132
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -121
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -108
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 128
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -167
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 6.5,
+         "price": -275
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 6.5,
+         "price": 195
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -180
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 135
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 1.5,
+         "price": -345
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 1.5,
+         "price": 240
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 4.5,
+         "price": 285
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 4.5,
+         "price": -435
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 110
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -143
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 3.5,
+         "price": -162
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -143
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -104
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 163
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 8.5,
+         "price": 123
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 8.5,
+         "price": -159
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -455
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 290
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 3.5,
+         "price": 255
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 3.5,
+         "price": -385
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 4.5,
+         "price": 205
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 4.5,
+         "price": -286
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 7.5,
+         "price": 205
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 7.5,
+         "price": -286
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 3.5,
+         "price": 195
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -275
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -278
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": 200
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 4.5,
+         "price": 285
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 4.5,
+         "price": -435
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 9.5,
+         "price": 205
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 9.5,
+         "price": -286
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 265
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -295
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 210
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2025-01-04T21:54:50Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:55:00Z",
+       "outcomes": [
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -118
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 5.5,
+         "price": 170
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 5.5,
+         "price": -235
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -132
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -121
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -108
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 128
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -167
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 6.5,
+         "price": -275
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 6.5,
+         "price": 195
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -180
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 135
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 1.5,
+         "price": -345
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 1.5,
+         "price": 240
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 4.5,
+         "price": 285
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 4.5,
+         "price": -435
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 110
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -143
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 3.5,
+         "price": -162
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -143
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -104
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 163
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 8.5,
+         "price": 123
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 8.5,
+         "price": -159
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -455
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 290
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 3.5,
+         "price": 255
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 3.5,
+         "price": -385
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 4.5,
+         "price": 205
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 4.5,
+         "price": -286
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 7.5,
+         "price": 205
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 7.5,
+         "price": -286
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 3.5,
+         "price": 195
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -275
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -278
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": 200
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 4.5,
+         "price": 285
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 4.5,
+         "price": -435
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 9.5,
+         "price": 205
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 9.5,
+         "price": -286
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 265
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -295
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 210
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2025-01-04T21:54:51Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:52:19Z",
+       "outcomes": [
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -145
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2025-01-04T21:55:22Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-04T21:55:01Z",
+       "outcomes": [
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Over",
+         "point": 7.5,
+         "price": -145
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Under",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 165
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -220
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2025-01-05T01:00:00Z",
+   "home_team": "Pittsburgh Steelers",
+   "id": "68aa07e4336438b1f2f5a4dfb82fe9cc",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2025-01-04T22:00:38Z",
+  "previous_timestamp": "2025-01-04T21:50:38Z",
+  "timestamp": "2025-01-04T21:55:38Z"
+ }
+}

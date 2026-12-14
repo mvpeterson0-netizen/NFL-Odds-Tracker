@@ -1,0 +1,1738 @@
+{
+ "downloaded_utc": "2026-12-14T00:30:50Z",
+ "event_id": "c14dd2e8bf469a6736f73be3c28706e8",
+ "game_id": "2024_14_ATL_MIN",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-12-08T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Atlanta Falcons",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:55:41Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -165
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 125
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -165
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 120
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -155
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-12-08T14:53:59Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:53:22Z",
+       "outcomes": [
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 116
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -160
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -184
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 133
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -184
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 133
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -174
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 108
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -148
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 116
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -121
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:56:06Z",
+       "outcomes": [
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -114
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -114
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -146
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 112
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 128
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -168
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 112
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -146
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 116
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -152
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -184
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": 136
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -178
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -168
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 6.5,
+         "price": 108
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 6.5,
+         "price": -140
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:55:55Z",
+       "outcomes": [
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -122
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -107
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -435
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 285
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -230
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 170
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -157
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": 165
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": -225
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -162
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 123
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 112
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -148
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -104
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -159
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -162
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": 118
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 5.5,
+         "price": -175
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 5.5,
+         "price": 133
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 145
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -195
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 133
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 6.5,
+         "price": 120
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 6.5,
+         "price": -157
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 7.5,
+         "price": 220
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 7.5,
+         "price": -315
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -182
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 138
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 300
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -455
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -375
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 255
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -345
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 240
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 4.5,
+         "price": 275
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 4.5,
+         "price": -420
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 5.5,
+         "price": 245
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 5.5,
+         "price": -360
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 4.5,
+         "price": 190
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 4.5,
+         "price": -265
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 2.5,
+         "price": -335
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 2.5,
+         "price": 230
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 7.5,
+         "price": 205
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 7.5,
+         "price": -286
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": 148
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 260
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -385
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:55:52Z",
+       "outcomes": [
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -122
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -107
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -435
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 285
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -230
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 170
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -157
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": 165
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": -225
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -162
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 123
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 112
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -148
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -104
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -159
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -162
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": 118
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 5.5,
+         "price": -175
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 5.5,
+         "price": 133
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 145
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -195
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 133
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 6.5,
+         "price": 120
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 6.5,
+         "price": -157
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 7.5,
+         "price": 220
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 7.5,
+         "price": -315
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -182
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 138
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 300
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -455
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -375
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 255
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -345
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 240
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 4.5,
+         "price": 275
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 4.5,
+         "price": -420
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 5.5,
+         "price": 245
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 5.5,
+         "price": -360
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 4.5,
+         "price": 190
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 4.5,
+         "price": -265
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 2.5,
+         "price": -335
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 2.5,
+         "price": 230
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 7.5,
+         "price": 205
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 7.5,
+         "price": -286
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": 148
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 260
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -385
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:55:28Z",
+       "outcomes": [
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 5.5,
+         "price": -165
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -160
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -175
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:55:37Z",
+       "outcomes": [
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 5.5,
+         "price": -155
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-12-08T14:55:15Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:55:57Z",
+       "outcomes": [
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 5.5,
+         "price": -155
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -155
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-12-08T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-08T14:55:54Z",
+       "outcomes": [
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "T.J. Hockenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 5.5,
+         "price": -155
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": -165
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2024-12-08T18:00:00Z",
+   "home_team": "Minnesota Vikings",
+   "id": "c14dd2e8bf469a6736f73be3c28706e8",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-12-08T15:00:38Z",
+  "previous_timestamp": "2024-12-08T14:50:38Z",
+  "timestamp": "2024-12-08T14:55:38Z"
+ }
+}

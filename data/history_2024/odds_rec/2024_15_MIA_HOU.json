@@ -1,0 +1,1606 @@
+{
+ "downloaded_utc": "2026-12-14T00:31:02Z",
+ "event_id": "79eb6a96467e443fcd884f1aab38fb40",
+ "game_id": "2024_15_MIA_HOU",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-12-15T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Miami Dolphins",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-12-15T14:55:29Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:55:17Z",
+       "outcomes": [
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 100
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Under",
+         "point": 1.5,
+         "price": -165
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Over",
+         "point": 1.5,
+         "price": 125
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-12-15T14:54:53Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:53:21Z",
+       "outcomes": [
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": -103
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -133
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Over",
+         "point": 1.5,
+         "price": 116
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -103
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -133
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 112
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -154
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": -103
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -133
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -133
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -103
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": -103
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -133
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -109
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -121
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -137
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-12-15T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:55:43Z",
+       "outcomes": [
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -114
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -114
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -122
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": -106
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": -114
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -114
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -114
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -114
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -128
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -102
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -108
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 112
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -146
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -132
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Over",
+         "point": 1.5,
+         "price": 112
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Under",
+         "point": 1.5,
+         "price": -146
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-12-15T14:55:17Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:55:51Z",
+       "outcomes": [
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -114
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -114
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -182
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 140
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -104
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -122
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": -107
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 2.5,
+         "price": -240
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 2.5,
+         "price": 180
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -113
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 4.5,
+         "price": 170
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -230
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": -103
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -127
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -132
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 106
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -137
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -137
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -143
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 3.5,
+         "price": 175
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 6.5,
+         "price": 170
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 6.5,
+         "price": -235
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 4.5,
+         "price": 220
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 4.5,
+         "price": -315
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 5.5,
+         "price": 175
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 5.5,
+         "price": -235
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 7.5,
+         "price": 195
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 7.5,
+         "price": -265
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 4.5,
+         "price": 245
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 4.5,
+         "price": -360
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 3.5,
+         "price": 180
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -385
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 255
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 3.5,
+         "price": -286
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 3.5,
+         "price": 205
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 4.5,
+         "price": -240
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 4.5,
+         "price": 180
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 2.5,
+         "price": -250
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 2.5,
+         "price": 185
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 270
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 5.5,
+         "price": 205
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 5.5,
+         "price": -286
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 5.5,
+         "price": 200
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 5.5,
+         "price": -278
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-12-15T14:54:54Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:55:26Z",
+       "outcomes": [
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -114
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -114
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 5.5,
+         "price": -182
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 5.5,
+         "price": 140
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -104
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -122
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": -107
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 2.5,
+         "price": -240
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 2.5,
+         "price": 180
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -113
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 4.5,
+         "price": 170
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -230
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": -103
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -127
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -132
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 106
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -137
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -137
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -143
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 3.5,
+         "price": 175
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 6.5,
+         "price": 170
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 6.5,
+         "price": -235
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 4.5,
+         "price": 220
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 4.5,
+         "price": -315
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 5.5,
+         "price": 175
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 5.5,
+         "price": -235
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 7.5,
+         "price": 195
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 7.5,
+         "price": -265
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 4.5,
+         "price": 245
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 4.5,
+         "price": -360
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 3.5,
+         "price": 180
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -385
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 255
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 3.5,
+         "price": -286
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 3.5,
+         "price": 205
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 4.5,
+         "price": -240
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 4.5,
+         "price": 180
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 2.5,
+         "price": -250
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 2.5,
+         "price": 185
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 270
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 5.5,
+         "price": 205
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 5.5,
+         "price": -286
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 5.5,
+         "price": 200
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 5.5,
+         "price": -278
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-12-15T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:55:03Z",
+       "outcomes": [
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 100
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Under",
+         "point": 1.5,
+         "price": -185
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-12-15T14:55:29Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:55:27Z",
+       "outcomes": [
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 100
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -135
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Under",
+         "point": 1.5,
+         "price": -190
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-12-15T14:55:29Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:54:41Z",
+       "outcomes": [
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -145
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -140
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Over",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Under",
+         "point": 1.5,
+         "price": -195
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-12-15T14:55:15Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T14:55:09Z",
+       "outcomes": [
+        {
+         "description": "Nico Collins",
+         "name": "Over",
+         "point": 6.5,
+         "price": 105
+        },
+        {
+         "description": "Nico Collins",
+         "name": "Under",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Dalton Schultz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Over",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Malik Washington",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    }
+   ],
+   "commence_time": "2024-12-15T18:00:00Z",
+   "home_team": "Houston Texans",
+   "id": "79eb6a96467e443fcd884f1aab38fb40",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-12-15T15:00:37Z",
+  "previous_timestamp": "2024-12-15T14:50:37Z",
+  "timestamp": "2024-12-15T14:55:37Z"
+ }
+}

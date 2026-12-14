@@ -1,0 +1,1328 @@
+{
+ "downloaded_utc": "2026-12-14T00:29:22Z",
+ "event_id": "c483f5c8e0ee5f1f5abdd75870eeeffc",
+ "game_id": "2024_01_MIN_NYG",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-09-08T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Minnesota Vikings",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-09-08T13:54:19Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:41Z",
+       "outcomes": [
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 108
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -140
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -122
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Over",
+         "point": 2.5,
+         "price": -114
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -114
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -128
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -102
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Over",
+         "point": 1.5,
+         "price": -108
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -184
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -178
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 136
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 2.5,
+         "price": 126
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -128
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -102
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 112
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -146
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -128
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-09-08T13:55:30Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:06Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": -205
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 105
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-09-08T13:54:24Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:52Z",
+       "outcomes": [
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 2.5,
+         "price": -169
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Over",
+         "point": 1.5,
+         "price": -109
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -103
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -133
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -119
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": 152
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": -214
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Over",
+         "point": 2.5,
+         "price": -129
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 1.5,
+         "price": 136
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 1.5,
+         "price": -189
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": -101
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -174
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 126
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -163
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 118
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 2.5,
+         "price": 139
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -194
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -189
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 136
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -131
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -104
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-09-08T13:55:22Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:28Z",
+       "outcomes": [
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -275
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 195
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 7.5,
+         "price": 175
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 7.5,
+         "price": -240
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 107
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -139
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 1.5,
+         "price": -245
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 1.5,
+         "price": 180
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -141
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -132
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Over",
+         "point": 2.5,
+         "price": -121
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": 200
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -278
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 3.5,
+         "price": 270
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 3.5,
+         "price": -400
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 2.5,
+         "price": -375
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 2.5,
+         "price": 250
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 3.5,
+         "price": 300
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 5.5,
+         "price": -200
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 5.5,
+         "price": 150
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -225
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Over",
+         "point": 3.5,
+         "price": 215
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Under",
+         "point": 3.5,
+         "price": -305
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 1.5,
+         "price": -286
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 1.5,
+         "price": 205
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -435
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 290
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -195
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 145
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 2.5,
+         "price": 132
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 8.5,
+         "price": 300
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -480
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 215
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -305
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 4.5,
+         "price": 180
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 4.5,
+         "price": -245
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -220
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 163
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-09-08T13:54:26Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:54Z",
+       "outcomes": [
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 115
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -150
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": -200
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-09-08T13:55:00Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:09Z",
+       "outcomes": [
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 105
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -140
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Nailor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Daniel Bellinger",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-09-08T13:55:12Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:47Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Johnny Mundt",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Addison",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Over",
+         "point": 1.5,
+         "price": 170
+        },
+        {
+         "description": "Josh Oliver",
+         "name": "Under",
+         "point": 1.5,
+         "price": -255
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Jefferson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -145
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-09-08T17:00:00Z",
+   "home_team": "New York Giants",
+   "id": "c483f5c8e0ee5f1f5abdd75870eeeffc",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-09-08T14:00:38Z",
+  "previous_timestamp": "2024-09-08T13:50:38Z",
+  "timestamp": "2024-09-08T13:55:38Z"
+ }
+}
