@@ -1,0 +1,36 @@
+name: history2024rec
+# One-off 2024 receptions archive (Michael's OK 2026-12-13). Lives only on the history-2024-rec branch.
+on:
+  push:
+    branches: [history-2024-rec]
+    paths: ["research/history_2024/fetch_rec.py", ".github/workflows/history2024rec.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: history2024rec
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python research/history_2024/fetch_rec.py
+        env:
+          ODDS_API_KEY_20K: ${{ secrets.ODDS_API_KEY_20K }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: history2024-rec
+          path: |
+            data/history_2024/odds_rec
+            data/history_2024/state_rec.json
+      - if: always()
+        run: |
+          git config user.name "stix-bot"; git config user.email "stix-bot@users.noreply.github.com"
+          git add data/history_2024/odds_rec data/history_2024/state_rec.json || true
+          git commit -m "history 2024: receptions archive" || true
+          git push || true
