@@ -1,0 +1,1885 @@
+{
+ "downloaded_utc": "2026-12-14T21:06:25Z",
+ "event_id": "6166ce062983d3566b0ef03d8fd2ab87",
+ "game_id": "2023_02_NYG_ARI",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-09-17T17:05:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Giants",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-17T17:00:27Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T17:00:08Z",
+       "outcomes": [
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 44.5,
+         "price": -130
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 44.5,
+         "price": 100
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 30.5,
+         "price": -105
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 30.5,
+         "price": -125
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": 105
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 27.5,
+         "price": -105
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 22.5,
+         "price": 105
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 22.5,
+         "price": -135
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 29.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T17:00:08Z",
+       "outcomes": [
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": 124
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Over",
+         "point": 1.5,
+         "price": 124
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-17T17:00:27Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T16:59:38Z",
+       "outcomes": [
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -129
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -106
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 38.5,
+         "price": -119
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 44.5,
+         "price": -127
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 44.5,
+         "price": -108
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 27.5,
+         "price": -119
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 27.5,
+         "price": -106
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 27.5,
+         "price": -129
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 30.5,
+         "price": -103
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 30.5,
+         "price": -133
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 22.5,
+         "price": -119
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 29.5,
+         "price": -119
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 30.5,
+         "price": -119
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T16:59:38Z",
+       "outcomes": [
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -154
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 3.5,
+         "price": -108
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 3.5,
+         "price": -127
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": 116
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -131
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -104
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 2.5,
+         "price": -169
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 3.5,
+         "price": -133
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -103
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Under",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -154
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": 133
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -184
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -131
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -104
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-17T17:00:28Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T16:58:26Z",
+       "outcomes": [
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 17.5,
+         "price": -118
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 42.5,
+         "price": -112
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 42.5,
+         "price": -117
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 29.5,
+         "price": -104
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 30.5,
+         "price": -117
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -112
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -117
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 25.5,
+         "price": -113
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 29.5,
+         "price": 185
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 29.5,
+         "price": -265
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -162
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 123
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 39.5,
+         "price": 390
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 39.5,
+         "price": -715
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 19.5,
+         "price": -186
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 19.5,
+         "price": 138
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 79.5,
+         "price": 390
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 79.5,
+         "price": -670
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 350
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -590
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 29.5,
+         "price": 230
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 29.5,
+         "price": -345
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 59.5,
+         "price": 350
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 59.5,
+         "price": -590
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 39.5,
+         "price": 200
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 39.5,
+         "price": -295
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 115
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -150
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 39.5,
+         "price": 205
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 39.5,
+         "price": -305
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 210
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -315
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 39.5,
+         "price": -165
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 39.5,
+         "price": 123
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 19.5,
+         "price": 104
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 19.5,
+         "price": -136
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 29.5,
+         "price": 110
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 29.5,
+         "price": -141
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 29.5,
+         "price": 215
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 49.5,
+         "price": 360
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 49.5,
+         "price": -590
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 69.5,
+         "price": 310
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 69.5,
+         "price": -500
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 123
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -162
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 19.5,
+         "price": -215
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 19.5,
+         "price": 155
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 49.5,
+         "price": 105
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 49.5,
+         "price": -136
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 49.5,
+         "price": 360
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 49.5,
+         "price": -625
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 19.5,
+         "price": -560
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 19.5,
+         "price": 340
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 29.5,
+         "price": -245
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 29.5,
+         "price": 175
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 19.5,
+         "price": -278
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 19.5,
+         "price": 195
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 59.5,
+         "price": 200
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 59.5,
+         "price": -286
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 59.5,
+         "price": 390
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 59.5,
+         "price": -670
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 19.5,
+         "price": -210
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 19.5,
+         "price": 150
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 19.5,
+         "price": -770
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 19.5,
+         "price": 425
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 19.5,
+         "price": -265
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 19.5,
+         "price": 185
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 29.5,
+         "price": -134
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 29.5,
+         "price": 104
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 49.5,
+         "price": 215
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 49.5,
+         "price": -315
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 39.5,
+         "price": -132
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 39.5,
+         "price": 102
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 39.5,
+         "price": 143
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 39.5,
+         "price": -195
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 29.5,
+         "price": 100
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 29.5,
+         "price": -129
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 49.5,
+         "price": 128
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 49.5,
+         "price": -167
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 49.5,
+         "price": 235
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 49.5,
+         "price": -360
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 49.5,
+         "price": 300
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 49.5,
+         "price": -480
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 69.5,
+         "price": 255
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 39.5,
+         "price": 132
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 39.5,
+         "price": -177
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 59.5,
+         "price": 165
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 59.5,
+         "price": -230
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 27.5,
+         "price": -117
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 27.5,
+         "price": -112
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 20.5,
+         "price": -118
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 32.5,
+         "price": -112
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 32.5,
+         "price": -117
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 46.5,
+         "price": -112
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 46.5,
+         "price": -117
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Over",
+         "point": 9.5,
+         "price": -114
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Under",
+         "point": 9.5,
+         "price": -114
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Over",
+         "point": 19.5,
+         "price": 230
+        },
+        {
+         "description": "Trey McBride",
+         "name": "Under",
+         "point": 19.5,
+         "price": -345
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T16:58:26Z",
+       "outcomes": [
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 2.5,
+         "price": -162
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 3.5,
+         "price": -124
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -136
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": 112
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -143
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -139
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 107
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 112
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-17T17:00:27Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T17:00:26Z",
+       "outcomes": [
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T17:00:26Z",
+       "outcomes": [
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -146
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -128
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 4.5,
+         "price": 136
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 4.5,
+         "price": -174
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -136
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 106
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 3.5,
+         "price": -138
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -136
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 106
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-17T17:00:28Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T16:57:22Z",
+       "outcomes": [
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -120
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Trey McBride (Ari)",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Trey McBride (Ari)",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T16:57:22Z",
+       "outcomes": [
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Isiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Isiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Zach Ertz",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Rondale Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Michael Wilson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Trey McBride (Ari)",
+         "name": "Over",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Trey McBride (Ari)",
+         "name": "Under",
+         "point": 1.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-17T20:06:00Z",
+   "home_team": "Arizona Cardinals",
+   "id": "6166ce062983d3566b0ef03d8fd2ab87",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-17T17:05:41Z",
+  "previous_timestamp": "2023-09-17T16:55:41Z",
+  "timestamp": "2023-09-17T17:00:41Z"
+ }
+}

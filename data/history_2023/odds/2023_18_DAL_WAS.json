@@ -1,0 +1,2698 @@
+{
+ "downloaded_utc": "2026-12-14T21:08:21Z",
+ "event_id": "d7e8bbb2997c341248c04ec59abb94fb",
+ "game_id": "2023_18_DAL_WAS",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2024-01-07T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "Dallas Cowboys",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-07T18:20:34Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:19:44Z",
+       "outcomes": [
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 93.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 93.5,
+         "price": -115
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:19:44Z",
+       "outcomes": [
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 7.5,
+         "price": 120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 7.5,
+         "price": -150
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -166
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 124
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-07T18:19:57Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:20:13Z",
+       "outcomes": [
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -117
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -117
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 57.5,
+         "price": -142
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 57.5,
+         "price": 104
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 12.5,
+         "price": -117
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 12.5,
+         "price": -117
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 93.5,
+         "price": -131
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 93.5,
+         "price": -104
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -113
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 38.5,
+         "price": -117
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 38.5,
+         "price": -117
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 26.5,
+         "price": 104
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 26.5,
+         "price": -142
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -117
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -117
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 38.5,
+         "price": -117
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 38.5,
+         "price": -117
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -117
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:20:13Z",
+       "outcomes": [
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": 106
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 7.5,
+         "price": -151
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -139
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -104
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -131
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -151
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 123
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -169
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -189
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 136
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 116
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-07T18:20:09Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:18:51Z",
+       "outcomes": [
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 95.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 95.5,
+         "price": -110
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:18:51Z",
+       "outcomes": [
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -102
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 118
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -186
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 144
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 6.5,
+         "price": -146
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 6.5,
+         "price": 114
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -154
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-07T18:19:57Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:16:26Z",
+       "outcomes": [
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 37.5,
+         "price": -113
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 25.5,
+         "price": -112
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 25.5,
+         "price": -117
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 39.5,
+         "price": -103
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 39.5,
+         "price": -127
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 59.5,
+         "price": -118
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 58.5,
+         "price": -114
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 58.5,
+         "price": -114
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 37.5,
+         "price": -114
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 37.5,
+         "price": -114
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 19.5,
+         "price": -180
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 19.5,
+         "price": 135
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 39.5,
+         "price": -295
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 39.5,
+         "price": 205
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 109.5,
+         "price": 163
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 109.5,
+         "price": -225
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 49.5,
+         "price": 160
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 49.5,
+         "price": -220
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 69.5,
+         "price": -295
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 69.5,
+         "price": 205
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 99.5,
+         "price": 117
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 99.5,
+         "price": -155
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 29.5,
+         "price": 225
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 29.5,
+         "price": -335
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 100
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -130
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 69.5,
+         "price": 138
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 69.5,
+         "price": -186
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 39.5,
+         "price": 215
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 39.5,
+         "price": -315
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 19.5,
+         "price": -104
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 29.5,
+         "price": -186
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 29.5,
+         "price": 138
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -195
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 140
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 79.5,
+         "price": -190
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 79.5,
+         "price": 140
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 79.5,
+         "price": 200
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 79.5,
+         "price": -286
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 119.5,
+         "price": 225
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 119.5,
+         "price": -335
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 59.5,
+         "price": 255
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 59.5,
+         "price": -385
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -240
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 89.5,
+         "price": -125
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 89.5,
+         "price": -105
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 49.5,
+         "price": -175
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 49.5,
+         "price": 130
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 29.5,
+         "price": 120
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 29.5,
+         "price": -157
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 91.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 91.5,
+         "price": -113
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 29.5,
+         "price": -143
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 29.5,
+         "price": 112
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 18.5,
+         "price": -117
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 18.5,
+         "price": -112
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -107
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -122
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -113
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -114
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -114
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -157
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 12.5,
+         "price": -118
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 39.5,
+         "price": 130
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 39.5,
+         "price": -175
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 49.5,
+         "price": 220
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 49.5,
+         "price": -335
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -118
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:16:26Z",
+       "outcomes": [
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -167
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -107
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -121
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 132
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 6.5,
+         "price": -152
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 6.5,
+         "price": 116
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -148
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -143
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -137
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-07T18:20:35Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:16:33Z",
+       "outcomes": [
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 93.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 93.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 92.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 92.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 94.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 94.5,
+         "price": -120
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 58.5,
+         "price": -120
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 37.5,
+         "price": -125
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 37.5,
+         "price": -105
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 34.5,
+         "price": -120
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 32.5,
+         "price": -125
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 32.5,
+         "price": -105
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 25.5,
+         "price": -125
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 25.5,
+         "price": -105
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 27.5,
+         "price": -105
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 15.5,
+         "price": -105
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 17.5,
+         "price": 100
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 17.5,
+         "price": -130
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 13.5,
+         "price": -105
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 13.5,
+         "price": -125
+        },
+        {
+         "description": "John Bates",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "John Bates",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "John Bates",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "John Bates",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "John Bates",
+         "name": "Over",
+         "point": 8.5,
+         "price": 105
+        },
+        {
+         "description": "John Bates",
+         "name": "Under",
+         "point": 8.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:16:33Z",
+       "outcomes": [
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 7.5,
+         "price": 120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 7.5,
+         "price": -160
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 6.5,
+         "price": -160
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 6.5,
+         "price": 120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 8.5,
+         "price": 190
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 8.5,
+         "price": -285
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 3.5,
+         "price": 165
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 5.5,
+         "price": 180
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 5.5,
+         "price": -260
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 122
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 240
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -400
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 3.5,
+         "price": -190
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 4.5,
+         "price": 280
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 4.5,
+         "price": -500
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -200
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 4.5,
+         "price": 280
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 4.5,
+         "price": -500
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 3.5,
+         "price": 165
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 1.5,
+         "price": -475
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 1.5,
+         "price": 275
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 180
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -260
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -425
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 250
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 2.5,
+         "price": 210
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 2.5,
+         "price": -325
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-07T18:19:44Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:20:20Z",
+       "outcomes": [
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 93.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 93.5,
+         "price": -120
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 57.5,
+         "price": -105
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "John Bates",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "John Bates",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:20:20Z",
+       "outcomes": [
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 7.5,
+         "price": 120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 7.5,
+         "price": -160
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-07T18:20:18Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:17:50Z",
+       "outcomes": [
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 93.5,
+         "price": -115
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 93.5,
+         "price": -115
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "John Bates",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "John Bates",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:17:50Z",
+       "outcomes": [
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 7.5,
+         "price": 120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 7.5,
+         "price": -160
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-07T18:20:08Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T18:18:49Z",
+       "outcomes": [
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -130
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 93.5,
+         "price": -125
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 93.5,
+         "price": -125
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Under",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Curtis Samuel",
+         "name": "Over",
+         "point": 33.5,
+         "price": -130
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 38.5,
+         "price": -130
+        },
+        {
+         "description": "John Bates",
+         "name": "Under",
+         "point": 7.5,
+         "price": -135
+        },
+        {
+         "description": "John Bates",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 26.5,
+         "price": -130
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 18.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T18:18:49Z",
+       "outcomes": [
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Brandin Cooks",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 7.5,
+         "price": -175
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 7.5,
+         "price": 105
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -185
+        },
+        {
+         "description": "Jake Ferguson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Logan Thomas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Gallup",
+         "name": "Over",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Terry McLaurin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-07T21:26:00Z",
+   "home_team": "Washington Commanders",
+   "id": "d7e8bbb2997c341248c04ec59abb94fb",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-07T18:25:38Z",
+  "previous_timestamp": "2024-01-07T18:15:38Z",
+  "timestamp": "2024-01-07T18:20:38Z"
+ }
+}

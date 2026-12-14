@@ -1,0 +1,1903 @@
+{
+ "downloaded_utc": "2026-12-14T21:06:17Z",
+ "event_id": "bbe791f371726d950a509d928f4c65cd",
+ "game_id": "2023_01_TEN_NO",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-09-10T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tennessee Titans",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-10T13:55:09Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-10T13:54:05Z",
+       "outcomes": [
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 28.5,
+         "price": -105
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 34.5,
+         "price": -105
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 34.5,
+         "price": -115
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 34.5,
+         "price": -105
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 34.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-10T13:54:05Z",
+       "outcomes": [
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -162
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -128
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 4.5,
+         "price": -136
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 4.5,
+         "price": 106
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Over",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 124
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -166
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -102
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-10T13:55:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-10T13:55:47Z",
+       "outcomes": [
+        {
+         "description": "Michael Thomas",
+         "name": "Over",
+         "point": 40.5,
+         "price": -119
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 57.5,
+         "price": -104
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 57.5,
+         "price": -131
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 15.5,
+         "price": -106
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 15.5,
+         "price": -129
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 27.5,
+         "price": -123
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 27.5,
+         "price": -111
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 33.5,
+         "price": -117
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 33.5,
+         "price": -117
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 20.5,
+         "price": 102
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 20.5,
+         "price": -139
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 65.5,
+         "price": -119
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 36.5,
+         "price": -117
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 36.5,
+         "price": -117
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 10.5,
+         "price": -121
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 10.5,
+         "price": -113
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 36.5,
+         "price": 100
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 36.5,
+         "price": -137
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-10T13:55:47Z",
+       "outcomes": [
+        {
+         "description": "Michael Thomas",
+         "name": "Over",
+         "point": 3.5,
+         "price": -131
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Under",
+         "point": 3.5,
+         "price": -104
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -174
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 126
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 1.5,
+         "price": -142
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 1.5,
+         "price": 104
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 4.5,
+         "price": -101
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -154
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 106
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 1.5,
+         "price": -131
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 1.5,
+         "price": -104
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 1.5,
+         "price": 152
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 1.5,
+         "price": -214
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -101
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -139
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -157
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Over",
+         "point": 0.5,
+         "price": -214
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Under",
+         "point": 0.5,
+         "price": 152
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-10T13:54:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-10T13:51:10Z",
+       "outcomes": [
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 27.5,
+         "price": -112
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 59.5,
+         "price": 100
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 59.5,
+         "price": -130
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 39.5,
+         "price": 107
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 39.5,
+         "price": -139
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 36.5,
+         "price": -113
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 36.5,
+         "price": -112
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 36.5,
+         "price": -117
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 56.5,
+         "price": -114
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 56.5,
+         "price": -114
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 66.5,
+         "price": -113
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 66.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 10.5,
+         "price": -113
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Over",
+         "point": 40.5,
+         "price": -117
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Under",
+         "point": 40.5,
+         "price": -112
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 9.5,
+         "price": -108
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 9.5,
+         "price": -121
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 79.5,
+         "price": 225
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 79.5,
+         "price": -335
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Over",
+         "point": 69.5,
+         "price": 350
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Under",
+         "point": 69.5,
+         "price": -590
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 89.5,
+         "price": 330
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 89.5,
+         "price": -560
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 69.5,
+         "price": 150
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 69.5,
+         "price": -210
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 49.5,
+         "price": 180
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 49.5,
+         "price": -250
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -215
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 155
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 59.5,
+         "price": 290
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 59.5,
+         "price": -455
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 69.5,
+         "price": 100
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 69.5,
+         "price": -130
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 19.5,
+         "price": 310
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 19.5,
+         "price": -500
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -129
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 49.5,
+         "price": -250
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 49.5,
+         "price": 180
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 59.5,
+         "price": -155
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 59.5,
+         "price": 118
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Over",
+         "point": 29.5,
+         "price": -235
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Under",
+         "point": 29.5,
+         "price": 170
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Over",
+         "point": 39.5,
+         "price": -124
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Under",
+         "point": 39.5,
+         "price": -106
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 59.5,
+         "price": 285
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 59.5,
+         "price": -455
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Over",
+         "point": 19.5,
+         "price": -560
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Under",
+         "point": 19.5,
+         "price": 335
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 109.5,
+         "price": 440
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 109.5,
+         "price": -835
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 175
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": 360
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": -625
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 300
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -480
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 69.5,
+         "price": 450
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 69.5,
+         "price": -835
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Over",
+         "point": 59.5,
+         "price": 220
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Under",
+         "point": 59.5,
+         "price": -335
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 29.5,
+         "price": -177
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 29.5,
+         "price": 130
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 99.5,
+         "price": 300
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 99.5,
+         "price": -500
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 79.5,
+         "price": 148
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 79.5,
+         "price": -200
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Over",
+         "point": 49.5,
+         "price": 138
+        },
+        {
+         "description": "Michael (Saints) Thomas",
+         "name": "Under",
+         "point": 49.5,
+         "price": -186
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 49.5,
+         "price": -162
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 49.5,
+         "price": 123
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 29.5,
+         "price": -175
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 29.5,
+         "price": 130
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 39.5,
+         "price": -286
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 39.5,
+         "price": 195
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 29.5,
+         "price": -590
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 29.5,
+         "price": 350
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 89.5,
+         "price": 210
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 89.5,
+         "price": -315
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 49.5,
+         "price": 175
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 49.5,
+         "price": -250
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 39.5,
+         "price": -455
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 39.5,
+         "price": 290
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 39.5,
+         "price": 107
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 39.5,
+         "price": -139
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 29.5,
+         "price": 255
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 29.5,
+         "price": -385
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 19.5,
+         "price": 210
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 39.5,
+         "price": 133
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 39.5,
+         "price": -180
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 19.5,
+         "price": -114
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 19.5,
+         "price": -114
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 29.5,
+         "price": -139
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 29.5,
+         "price": 107
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 49.5,
+         "price": 220
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 49.5,
+         "price": -335
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 19.5,
+         "price": 128
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 19.5,
+         "price": -167
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 39.5,
+         "price": 295
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 39.5,
+         "price": -480
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Over",
+         "point": 19.5,
+         "price": 310
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Under",
+         "point": 19.5,
+         "price": -500
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 29.5,
+         "price": 165
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 29.5,
+         "price": -235
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 32.5,
+         "price": -113
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 32.5,
+         "price": -115
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Over",
+         "point": 6.5,
+         "price": -117
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Under",
+         "point": 6.5,
+         "price": -112
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 15.5,
+         "price": -118
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 59.5,
+         "price": 370
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 59.5,
+         "price": -625
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-10T13:55:03Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-10T13:54:03Z",
+       "outcomes": [
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Over",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-10T13:54:03Z",
+       "outcomes": [
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Michael Thomas",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -165
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Chig Okonkwo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Over",
+         "point": 0.5,
+         "price": -200
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Under",
+         "point": 0.5,
+         "price": 150
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-10T13:55:04Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-10T13:54:32Z",
+       "outcomes": [
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 15.5,
+         "price": -105
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 57.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 8.5,
+         "price": -135
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 8.5,
+         "price": 105
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Thomas (NO)",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Thomas (NO)",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 20.5,
+         "price": 105
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 20.5,
+         "price": -135
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 36.5,
+         "price": -105
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 36.5,
+         "price": -125
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 36.5,
+         "price": -125
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 36.5,
+         "price": -105
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 5.5,
+         "price": -120
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-10T13:54:32Z",
+       "outcomes": [
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Chigoziem Okonkwo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Chris Moore",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Chris Olave",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -166
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Over",
+         "point": 0.5,
+         "price": -215
+        },
+        {
+         "description": "Foster Moreau",
+         "name": "Under",
+         "point": 0.5,
+         "price": 165
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Juwan Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Michael Thomas (NO)",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Thomas (NO)",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Rashid Shaheed",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 1.5,
+         "price": -195
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    }
+   ],
+   "commence_time": "2023-09-10T17:00:00Z",
+   "home_team": "New Orleans Saints",
+   "id": "bbe791f371726d950a509d928f4c65cd",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-10T14:00:42Z",
+  "previous_timestamp": "2023-09-10T13:50:41Z",
+  "timestamp": "2023-09-10T13:55:42Z"
+ }
+}

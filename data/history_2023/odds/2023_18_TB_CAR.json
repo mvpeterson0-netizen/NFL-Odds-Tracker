@@ -1,0 +1,1366 @@
+{
+ "downloaded_utc": "2026-12-14T21:08:20Z",
+ "event_id": "50c6ec417a0a3cb00945bee203ecccad",
+ "game_id": "2023_18_TB_CAR",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2024-01-07T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tampa Bay Buccaneers",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-07T14:55:31Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:53:54Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 62.5,
+         "price": -105
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:53:54Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-07T14:55:09Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:54:36Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "DJ Chark Jr.",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "DJ Chark Jr.",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Adam Thielen",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Adam Thielen",
+         "name": "Under",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 62.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:54:36Z",
+       "outcomes": [
+        {
+         "description": "Adam Thielen",
+         "name": "Over",
+         "point": 4.5,
+         "price": -136
+        },
+        {
+         "description": "Adam Thielen",
+         "name": "Under",
+         "point": 4.5,
+         "price": 106
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -128
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "DJ Chark Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "DJ Chark Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -162
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 118
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-07T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:51:05Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:51:05Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-07T14:54:46Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:54:08Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 23.5,
+         "price": 102
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 23.5,
+         "price": -139
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 22.5,
+         "price": -113
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 22.5,
+         "price": -121
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 62.5,
+         "price": -117
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 62.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:54:08Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -123
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -111
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -123
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -111
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-07T14:54:24Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:55:51Z",
+       "outcomes": [
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 61.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 63.5,
+         "price": -105
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 53.5,
+         "price": -105
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 24.5,
+         "price": -105
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 24.5,
+         "price": -125
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 23.5,
+         "price": -105
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 23.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:55:51Z",
+       "outcomes": [
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 5.5,
+         "price": 175
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 5.5,
+         "price": -250
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 3.5,
+         "price": -250
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 3.5,
+         "price": 175
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 5.5,
+         "price": 175
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 5.5,
+         "price": -250
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 3.5,
+         "price": -260
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 3.5,
+         "price": 180
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 2.5,
+         "price": -210
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 4.5,
+         "price": 250
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 4.5,
+         "price": -425
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 3.5,
+         "price": 190
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 3.5,
+         "price": -285
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -375
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 230
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-07T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:54:33Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 19.5,
+         "price": -157
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 61.5,
+         "price": -113
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 52.5,
+         "price": -113
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 23.5,
+         "price": -113
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 39.5,
+         "price": 235
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 39.5,
+         "price": -345
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 79.5,
+         "price": 170
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 79.5,
+         "price": -240
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 29.5,
+         "price": 210
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 29.5,
+         "price": -305
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 89.5,
+         "price": 245
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 89.5,
+         "price": -375
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 69.5,
+         "price": 185
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 69.5,
+         "price": -265
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 39.5,
+         "price": -230
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 39.5,
+         "price": 163
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 49.5,
+         "price": -205
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 59.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 59.5,
+         "price": -104
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 69.5,
+         "price": 120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 69.5,
+         "price": -159
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 49.5,
+         "price": -130
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 49.5,
+         "price": 100
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 29.5,
+         "price": 130
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 29.5,
+         "price": -175
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 19.5,
+         "price": -112
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 19.5,
+         "price": -117
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 39.5,
+         "price": -360
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 39.5,
+         "price": 235
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 59.5,
+         "price": 123
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 59.5,
+         "price": -162
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:54:33Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -121
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -159
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -129
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -103
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -122
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -106
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-07T14:54:37Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:55:09Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 62.5,
+         "price": -120
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:55:09Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-07T14:54:13Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-07T14:52:40Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 23.5,
+         "price": -130
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 23.5,
+         "price": -125
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 51.5,
+         "price": -125
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 51.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 62.5,
+         "price": -130
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 22.5,
+         "price": -130
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 22.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-07T14:52:40Z",
+       "outcomes": [
+        {
+         "description": "Cade Otton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Cade Otton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Chris Godwin",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Evans",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-07T18:01:00Z",
+   "home_team": "Carolina Panthers",
+   "id": "50c6ec417a0a3cb00945bee203ecccad",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-07T15:00:38Z",
+  "previous_timestamp": "2024-01-07T14:50:38Z",
+  "timestamp": "2024-01-07T14:55:38Z"
+ }
+}

@@ -1,0 +1,2168 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:19Z",
+ "event_id": "b5b610ddb0ca0f0bc3d51e07ecc4c520",
+ "game_id": "2023_10_IND_NE",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-11-12T11:30:00Z",
+ "response": {
+  "data": {
+   "away_team": "Indianapolis Colts",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-12T11:24:05Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-12T11:24:28Z",
+       "outcomes": [
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-12T11:24:28Z",
+       "outcomes": [
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 6.5,
+         "price": 114
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 6.5,
+         "price": -146
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -146
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -192
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": 148
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": -166
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-12T11:25:02Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-12T11:25:45Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 46.5,
+         "price": -120
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": -140
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": 110
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 21.5,
+         "price": 100
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-12T11:25:45Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": 124
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": 154
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-12T11:24:16Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-12T11:26:18Z",
+       "outcomes": [
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 19.5,
+         "price": -109
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": -117
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": -117
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 25.5,
+         "price": 104
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 25.5,
+         "price": -142
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 21.5,
+         "price": 110
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 21.5,
+         "price": -151
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": -121
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": -113
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -119
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 46.5,
+         "price": -119
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 21.5,
+         "price": -121
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -119
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-12T11:26:18Z",
+       "outcomes": [
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": -174
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": 126
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -129
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -119
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -129
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -179
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": 129
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": -214
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": 152
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": 106
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": 146
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": -204
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 4.5,
+         "price": 118
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 4.5,
+         "price": -163
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-12T11:25:35Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-12T11:23:48Z",
+       "outcomes": [
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 20.5,
+         "price": -109
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -113
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 19.5,
+         "price": -108
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 7.5,
+         "price": -118
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 45.5,
+         "price": -112
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 45.5,
+         "price": -117
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 20.5,
+         "price": -114
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 20.5,
+         "price": -114
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 30.5,
+         "price": -113
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 21.5,
+         "price": -112
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 21.5,
+         "price": -117
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 24.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 19.5,
+         "price": 102
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 29.5,
+         "price": 205
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 29.5,
+         "price": -305
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 49.5,
+         "price": 380
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 49.5,
+         "price": -670
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 39.5,
+         "price": 220
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 19.5,
+         "price": -250
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 19.5,
+         "price": 175
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 29.5,
+         "price": 195
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 29.5,
+         "price": -278
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 175
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -245
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 29.5,
+         "price": 123
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 29.5,
+         "price": -162
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": 148
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": -200
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -455
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 285
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 49.5,
+         "price": 112
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 49.5,
+         "price": -143
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -240
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 39.5,
+         "price": -157
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 39.5,
+         "price": 118
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 29.5,
+         "price": 160
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 29.5,
+         "price": -225
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 69.5,
+         "price": 270
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 69.5,
+         "price": -420
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 99.5,
+         "price": 360
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 99.5,
+         "price": -625
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": -109
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 165
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -235
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 19.5,
+         "price": -124
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 19.5,
+         "price": -106
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 245
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -375
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 19.5,
+         "price": -175
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 19.5,
+         "price": 128
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 39.5,
+         "price": 290
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 39.5,
+         "price": -455
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 370
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -625
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 59.5,
+         "price": 400
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 59.5,
+         "price": -715
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 59.5,
+         "price": 175
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 59.5,
+         "price": -245
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -137
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 106
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 19.5,
+         "price": -715
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 19.5,
+         "price": 400
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": 245
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": -375
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 79.5,
+         "price": 410
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 79.5,
+         "price": -770
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -143
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": 110
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 29.5,
+         "price": -295
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 29.5,
+         "price": 205
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 112
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -143
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 39.5,
+         "price": 410
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 39.5,
+         "price": -770
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 17.5,
+         "price": -118
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-12T11:23:48Z",
+       "outcomes": [
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -137
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": 106
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -108
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": 143
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 3.5,
+         "price": -190
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 3.5,
+         "price": 145
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 4.5,
+         "price": -157
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -245
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 180
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -134
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 3.5,
+         "price": 143
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 3.5,
+         "price": -186
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 5.5,
+         "price": 245
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 5.5,
+         "price": -360
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 4.5,
+         "price": -295
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 4.5,
+         "price": 205
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 3.5,
+         "price": 375
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 3.5,
+         "price": -625
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -560
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 350
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 1.5,
+         "price": -230
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 1.5,
+         "price": 170
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 2.5,
+         "price": -530
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 2.5,
+         "price": 330
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": 295
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": -455
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 6.5,
+         "price": 143
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 6.5,
+         "price": -186
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 8.5,
+         "price": 460
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 8.5,
+         "price": -835
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 7.5,
+         "price": 255
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 7.5,
+         "price": -375
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 225
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -335
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 4.5,
+         "price": 310
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 4.5,
+         "price": -500
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -770
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 425
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -625
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 360
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 4.5,
+         "price": 350
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 4.5,
+         "price": -560
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 155
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -205
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-12T11:25:34Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-12T11:21:21Z",
+       "outcomes": [
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": -140
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": 105
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 46.5,
+         "price": -120
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 25.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 21.5,
+         "price": 100
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 21.5,
+         "price": -135
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-12T11:21:21Z",
+       "outcomes": [
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-12T11:24:26Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-12T11:24:13Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 46.5,
+         "price": -125
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 46.5,
+         "price": -125
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": -130
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Under",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Over",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 25.5,
+         "price": -130
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 25.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-12T11:24:13Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Under",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Demario Douglas",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Under",
+         "point": 2.5,
+         "price": -210
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-12T14:33:00Z",
+   "home_team": "New England Patriots",
+   "id": "b5b610ddb0ca0f0bc3d51e07ecc4c520",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-12T11:30:40Z",
+  "previous_timestamp": "2023-11-12T11:20:40Z",
+  "timestamp": "2023-11-12T11:25:39Z"
+ }
+}

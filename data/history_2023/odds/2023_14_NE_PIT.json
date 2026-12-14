@@ -1,0 +1,3262 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:46Z",
+ "event_id": "4275f59e3fbef9a01b3007538c0b61fc",
+ "game_id": "2023_14_NE_PIT",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-12-07T22:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "New England Patriots",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-07T22:09:48Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:08:38Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Under",
+         "point": 37.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:08:38Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 144
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -186
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 118
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -166
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Devante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -146
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-07T22:09:26Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:10:32Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -140
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 42.5,
+         "price": 110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 38.5,
+         "price": -105
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 15.5,
+         "price": -105
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:10:32Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 0.5,
+         "price": -210
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 0.5,
+         "price": 160
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 124
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-07T22:10:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:10:23Z",
+       "outcomes": [
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 23.5,
+         "price": -117
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 23.5,
+         "price": -117
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 16.5,
+         "price": -127
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 16.5,
+         "price": -108
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 18.5,
+         "price": -117
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 18.5,
+         "price": -117
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 39.5,
+         "price": -119
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -131
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -104
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 28.5,
+         "price": -119
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 15.5,
+         "price": -127
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 15.5,
+         "price": -108
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 17.5,
+         "price": -121
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 17.5,
+         "price": -113
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 38.5,
+         "price": -109
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 11.5,
+         "price": -119
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:10:23Z",
+       "outcomes": [
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -163
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 118
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 1.5,
+         "price": -139
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 1.5,
+         "price": 102
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": -204
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": 146
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 112
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -154
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 0.5,
+         "price": -214
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 0.5,
+         "price": 152
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -104
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 1.5,
+         "price": -131
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -137
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -179
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 129
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -174
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -127
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-07T22:09:29Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:05:54Z",
+       "outcomes": [
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -139
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 107
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 16.5,
+         "price": -118
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -109
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -112
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -117
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 27.5,
+         "price": -113
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 39.5,
+         "price": -113
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 49.5,
+         "price": 140
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 49.5,
+         "price": -190
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 19.5,
+         "price": -215
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 19.5,
+         "price": 155
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 29.5,
+         "price": 100
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 29.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 335
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 123
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -162
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -625
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 360
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 19.5,
+         "price": -420
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 19.5,
+         "price": 270
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 190
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -278
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 165
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -235
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 29.5,
+         "price": -205
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 29.5,
+         "price": 150
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 59.5,
+         "price": 215
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 59.5,
+         "price": -315
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 49.5,
+         "price": 300
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 49.5,
+         "price": -500
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -265
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 185
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 300
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -480
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 69.5,
+         "price": 330
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 69.5,
+         "price": -560
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 19.5,
+         "price": 125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 19.5,
+         "price": -167
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": 235
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": -345
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 39.5,
+         "price": -109
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 39.5,
+         "price": -118
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 19.5,
+         "price": 128
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 19.5,
+         "price": -167
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 19.5,
+         "price": -152
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 19.5,
+         "price": 116
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": 132
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": -177
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 19.5,
+         "price": 260
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 29.5,
+         "price": -195
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 29.5,
+         "price": 143
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 15.5,
+         "price": -121
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 15.5,
+         "price": -108
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": 410
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": -715
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 69.5,
+         "price": 340
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 69.5,
+         "price": -590
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 59.5,
+         "price": 225
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 59.5,
+         "price": -335
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 29.5,
+         "price": 300
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 38.5,
+         "price": -113
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 29.5,
+         "price": 190
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 29.5,
+         "price": -278
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 29.5,
+         "price": 255
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 29.5,
+         "price": -385
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 19.5,
+         "price": 130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 19.5,
+         "price": -177
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 17.5,
+         "price": -118
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 23.5,
+         "price": -112
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 23.5,
+         "price": -117
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 14.5,
+         "price": -114
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 14.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:05:54Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -590
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 360
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 310
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -480
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 4.5,
+         "price": 320
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 4.5,
+         "price": -530
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -114
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -114
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 107
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -139
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -186
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -210
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 160
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 138
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 215
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -305
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 280
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -435
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 1.5,
+         "price": -715
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 1.5,
+         "price": 410
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 1.5,
+         "price": -715
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 1.5,
+         "price": 400
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 410
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -715
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -112
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -240
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 175
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 240
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -345
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -500
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": 320
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -375
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 255
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": -157
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 4.5,
+         "price": 235
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 4.5,
+         "price": -345
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -141
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 4.5,
+         "price": 340
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 4.5,
+         "price": -560
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 3.5,
+         "price": 160
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 3.5,
+         "price": -215
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -129
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 2.5,
+         "price": 250
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -360
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": 195
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": -275
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -167
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 128
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-07T22:09:32Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:09:39Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:09:39Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 0.5,
+         "price": -210
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 0.5,
+         "price": 160
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-07T22:10:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:10:36Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 39.5,
+         "price": -125
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 39.5,
+         "price": -125
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -125
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -130
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 16.5,
+         "price": -130
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 38.5,
+         "price": -130
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 23.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 23.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 17.5,
+         "price": -130
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 28.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 28.5,
+         "price": -130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:10:36Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 0.5,
+         "price": 140
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 0.5,
+         "price": -235
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -150
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-07T22:09:15Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:10:53Z",
+       "outcomes": [
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -105
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 41.5,
+         "price": -125
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 41.5,
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 37.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 37.5,
+         "price": -105
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 38.5,
+         "price": -105
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 27.5,
+         "price": -105
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 24.5,
+         "price": -105
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 24.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 14.5,
+         "price": -105
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 16.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 16.5,
+         "price": 100
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 15.5,
+         "price": -105
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -105
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 6.5,
+         "price": 105
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 7.5,
+         "price": 100
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 7.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:10:53Z",
+       "outcomes": [
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 118
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 220
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -350
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 3.5,
+         "price": 145
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 3.5,
+         "price": -210
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 1.5,
+         "price": -500
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 1.5,
+         "price": 280
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 4.5,
+         "price": 240
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 4.5,
+         "price": 280
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 4.5,
+         "price": -500
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 122
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 250
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -425
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 1.5,
+         "price": -325
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 1.5,
+         "price": 210
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 3.5,
+         "price": 230
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 3.5,
+         "price": -375
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 2.5,
+         "price": 150
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 2.5,
+         "price": -215
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 0.5,
+         "price": -475
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 0.5,
+         "price": 275
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 280
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -500
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 2.5,
+         "price": 210
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 2.5,
+         "price": -325
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 0.5,
+         "price": -215
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 0.5,
+         "price": 150
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 1.5,
+         "price": 210
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 1.5,
+         "price": -325
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-07T22:10:35Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-07T22:06:03Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 28.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-07T22:06:03Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Hunter Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "DeVante Parker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Tyquan Thornton",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "JuJu Smith-Schuster",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Over",
+         "point": 0.5,
+         "price": -210
+        },
+        {
+         "description": "Connor Heyward",
+         "name": "Under",
+         "point": 0.5,
+         "price": 155
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-12-08T01:15:00Z",
+   "home_team": "Pittsburgh Steelers",
+   "id": "4275f59e3fbef9a01b3007538c0b61fc",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-07T22:15:39Z",
+  "previous_timestamp": "2023-12-07T22:05:39Z",
+  "timestamp": "2023-12-07T22:10:39Z"
+ }
+}

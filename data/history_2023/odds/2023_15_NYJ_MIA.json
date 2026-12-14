@@ -1,0 +1,1966 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:58Z",
+ "event_id": "de64df56de3a6998f152879e68fee61c",
+ "game_id": "2023_15_NYJ_MIA",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-12-17T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Jets",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-17T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:53:33Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 56.5,
+         "price": -125
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 56.5,
+         "price": -105
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:53:33Z",
+       "outcomes": [
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 1.5,
+         "price": 165
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 1.5,
+         "price": -215
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -166
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-17T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:53:00Z",
+       "outcomes": [
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Waddle",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:53:00Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 3.5,
+         "price": -146
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -166
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -166
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-17T14:54:27Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:55:10Z",
+       "outcomes": [
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -121
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -113
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 27.5,
+         "price": -119
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 56.5,
+         "price": -119
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -123
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -111
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 26.5,
+         "price": -127
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 26.5,
+         "price": -108
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:55:10Z",
+       "outcomes": [
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -157
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -179
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 129
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 123
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -169
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 4.5,
+         "price": 123
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 4.5,
+         "price": -169
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 1.5,
+         "price": 106
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 1.5,
+         "price": 152
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 1.5,
+         "price": -214
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:53:53Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 27.5,
+         "price": -118
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -113
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -113
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 58.5,
+         "price": -113
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 39.5,
+         "price": 205
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 39.5,
+         "price": -305
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 99.5,
+         "price": 425
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 99.5,
+         "price": -770
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 89.5,
+         "price": 290
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 89.5,
+         "price": -455
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 188
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -265
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 29.5,
+         "price": 114
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 29.5,
+         "price": -148
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 49.5,
+         "price": 380
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 49.5,
+         "price": -670
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -108
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -121
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -295
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 205
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 19.5,
+         "price": -190
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 19.5,
+         "price": 140
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 29.5,
+         "price": 106
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 29.5,
+         "price": -137
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 380
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 49.5,
+         "price": 350
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 49.5,
+         "price": -590
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 140
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -190
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 29.5,
+         "price": 390
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 29.5,
+         "price": -715
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -590
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 360
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 19.5,
+         "price": -230
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 19.5,
+         "price": 165
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 39.5,
+         "price": 205
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 39.5,
+         "price": -295
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 79.5,
+         "price": 200
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -295
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 19.5,
+         "price": 190
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 19.5,
+         "price": -275
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -175
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 49.5,
+         "price": 130
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 25.5,
+         "price": -117
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 25.5,
+         "price": -112
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:53:53Z",
+       "outcomes": [
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 138
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -182
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 3.5,
+         "price": 155
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 3.5,
+         "price": -205
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 4.5,
+         "price": -162
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 116
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 132
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 108
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -141
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -129
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 3.5,
+         "price": -177
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 2.5,
+         "price": -480
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 2.5,
+         "price": 300
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 2.5,
+         "price": 325
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 2.5,
+         "price": -530
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 350
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -590
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 265
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -385
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 4.5,
+         "price": 360
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -590
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 5.5,
+         "price": 245
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 5.5,
+         "price": -360
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -360
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 245
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 1.5,
+         "price": -625
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 1.5,
+         "price": 380
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:54:53Z",
+       "outcomes": [
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 57.5,
+         "price": -105
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 28.5,
+         "price": -105
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 28.5,
+         "price": -125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 25.5,
+         "price": -125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 25.5,
+         "price": -105
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 9.5,
+         "price": 100
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 8.5,
+         "price": 100
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 5.5,
+         "price": 105
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 5.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:54:53Z",
+       "outcomes": [
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 140
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -200
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -300
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 200
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 4.5,
+         "price": 122
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 3.5,
+         "price": 128
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 5.5,
+         "price": 230
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 5.5,
+         "price": -375
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 3.5,
+         "price": -190
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 4.5,
+         "price": 275
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 4.5,
+         "price": -475
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 0.5,
+         "price": -475
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 0.5,
+         "price": 275
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 2.5,
+         "price": 280
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 2.5,
+         "price": -500
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 0.5,
+         "price": -375
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 0.5,
+         "price": 230
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 1.5,
+         "price": -215
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 0.5,
+         "price": -285
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 0.5,
+         "price": 190
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-17T14:54:51Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 1.5,
+         "price": 160
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-17T14:54:03Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:55:07Z",
+       "outcomes": [
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:55:07Z",
+       "outcomes": [
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 1.5,
+         "price": 160
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-17T14:52:57Z",
+       "outcomes": [
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 56.5,
+         "price": -130
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 56.5,
+         "price": -125
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 10.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -130
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-17T14:52:57Z",
+       "outcomes": [
+        {
+         "description": "Allen Lazard",
+         "name": "Under",
+         "point": 1.5,
+         "price": -240
+        },
+        {
+         "description": "Allen Lazard",
+         "name": "Over",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 4.5,
+         "price": -185
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Garrett Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Jeremy Ruckert",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Tyler Conklin",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-17T18:03:00Z",
+   "home_team": "Miami Dolphins",
+   "id": "de64df56de3a6998f152879e68fee61c",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-17T15:00:39Z",
+  "previous_timestamp": "2023-12-17T14:50:38Z",
+  "timestamp": "2023-12-17T14:55:38Z"
+ }
+}

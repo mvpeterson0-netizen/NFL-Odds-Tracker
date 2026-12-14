@@ -1,0 +1,1069 @@
+{
+ "downloaded_utc": "2026-12-14T21:06:23Z",
+ "event_id": "eab3d772c3c8e4a6d3813ece55055529",
+ "game_id": "2023_02_LAC_TEN",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-09-17T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Chargers",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-17T13:53:38Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T13:53:06Z",
+       "outcomes": [
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Palmer",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Palmer",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T13:53:06Z",
+       "outcomes": [
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-17T13:53:38Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T13:55:19Z",
+       "outcomes": [
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 29.5,
+         "price": -133
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 16.5,
+         "price": -106
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 16.5,
+         "price": -129
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 65.5,
+         "price": 106
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 65.5,
+         "price": -145
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 71.5,
+         "price": -117
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 71.5,
+         "price": -117
+        },
+        {
+         "description": "Joshua Palmer",
+         "name": "Over",
+         "point": 25.5,
+         "price": -121
+        },
+        {
+         "description": "Joshua Palmer",
+         "name": "Under",
+         "point": 25.5,
+         "price": -113
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 15.5,
+         "price": -123
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 15.5,
+         "price": -111
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 60.5,
+         "price": -139
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 60.5,
+         "price": 102
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T13:55:19Z",
+       "outcomes": [
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 4.5,
+         "price": -104
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 4.5,
+         "price": -131
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 6.5,
+         "price": -109
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 3.5,
+         "price": 129
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 3.5,
+         "price": -179
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -151
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-17T13:53:40Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T13:52:30Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 15.5,
+         "price": -112
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 69.5,
+         "price": -121
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 69.5,
+         "price": -108
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 70.5,
+         "price": -115
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 70.5,
+         "price": -113
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -124
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -106
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 61.5,
+         "price": -113
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 29.5,
+         "price": -117
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 15.5,
+         "price": -109
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 79.5,
+         "price": 125
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 79.5,
+         "price": -167
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": 125
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -165
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 49.5,
+         "price": 290
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 49.5,
+         "price": -455
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 49.5,
+         "price": -335
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 49.5,
+         "price": 225
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 59.5,
+         "price": -195
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 59.5,
+         "price": 143
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 29.5,
+         "price": -770
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 29.5,
+         "price": 410
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 79.5,
+         "price": 185
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 79.5,
+         "price": -265
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 99.5,
+         "price": 270
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 99.5,
+         "price": -420
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 19.5,
+         "price": 140
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 19.5,
+         "price": -190
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 99.5,
+         "price": 390
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 99.5,
+         "price": -670
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 29.5,
+         "price": 335
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 39.5,
+         "price": -670
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 39.5,
+         "price": 380
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 39.5,
+         "price": -360
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 39.5,
+         "price": 235
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 19.5,
+         "price": -245
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 19.5,
+         "price": 175
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 89.5,
+         "price": 265
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 89.5,
+         "price": -420
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 19.5,
+         "price": 132
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 19.5,
+         "price": -177
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 29.5,
+         "price": 350
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 29.5,
+         "price": -590
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 89.5,
+         "price": 185
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 89.5,
+         "price": -265
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 109.5,
+         "price": 390
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 109.5,
+         "price": -670
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 39.5,
+         "price": 165
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 39.5,
+         "price": -230
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T13:52:30Z",
+       "outcomes": [
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 6.5,
+         "price": -118
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 4.5,
+         "price": -108
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 3.5,
+         "price": 133
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 3.5,
+         "price": -177
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -134
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-17T13:53:38Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T13:54:48Z",
+       "outcomes": [
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Palmer",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Palmer",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T13:54:48Z",
+       "outcomes": [
+        {
+         "description": "Treylon Burks",
+         "name": "Over",
+         "point": 3.5,
+         "price": -102
+        },
+        {
+         "description": "Treylon Burks",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 6.5,
+         "price": -113
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 6.5,
+         "price": -113
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 3.5,
+         "price": -162
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Over",
+         "point": 2.5,
+         "price": -138
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Under",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 4.5,
+         "price": 102
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 4.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-17T13:54:54Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-17T13:48:50Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Palmer",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Palmer",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Over",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "Deandre Hopkins",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-17T13:48:50Z",
+       "outcomes": [
+        {
+         "description": "Keenan Allen",
+         "name": "Over",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Keenan Allen",
+         "name": "Under",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Gerald Everett",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-17T17:01:00Z",
+   "home_team": "Tennessee Titans",
+   "id": "eab3d772c3c8e4a6d3813ece55055529",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-17T14:00:41Z",
+  "previous_timestamp": "2023-09-17T13:50:42Z",
+  "timestamp": "2023-09-17T13:55:42Z"
+ }
+}

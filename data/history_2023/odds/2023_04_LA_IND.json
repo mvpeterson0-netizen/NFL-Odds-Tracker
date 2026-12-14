@@ -1,0 +1,1897 @@
+{
+ "downloaded_utc": "2026-12-14T21:06:39Z",
+ "event_id": "c5d8f1bdd3a599a9643b955f27aa1afb",
+ "game_id": "2023_04_LA_IND",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-10-01T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Rams",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-01T13:55:33Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:55:00Z",
+       "outcomes": [
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 32.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:55:00Z",
+       "outcomes": [
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 4.5,
+         "price": 102
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 3.5,
+         "price": -118
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 3.5,
+         "price": -108
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -138
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 118
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 6.5,
+         "price": -106
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": 104
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -132
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": -146
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -146
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": 114
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-01T13:55:32Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:55:34Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 35.5,
+         "price": 110
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 35.5,
+         "price": -140
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 62.5,
+         "price": 110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 62.5,
+         "price": -140
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 73.5,
+         "price": -125
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 73.5,
+         "price": -105
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 33.5,
+         "price": 100
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 33.5,
+         "price": -130
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:55:34Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 4.5,
+         "price": -166
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-01T13:54:01Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:51:42Z",
+       "outcomes": [
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -119
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 51.5,
+         "price": -119
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 17.5,
+         "price": -113
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 17.5,
+         "price": -121
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 73.5,
+         "price": -119
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -111
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -123
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 33.5,
+         "price": -109
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 33.5,
+         "price": -125
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 23.5,
+         "price": -113
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 23.5,
+         "price": -121
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 62.5,
+         "price": -101
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 62.5,
+         "price": -135
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 28.5,
+         "price": -119
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 35.5,
+         "price": 110
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 35.5,
+         "price": -151
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:51:42Z",
+       "outcomes": [
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -160
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": 116
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -101
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -104
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -131
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -139
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 6.5,
+         "price": -101
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 6.5,
+         "price": -135
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 4.5,
+         "price": 133
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 4.5,
+         "price": -184
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": -101
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 2.5,
+         "price": -101
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-01T13:55:34Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:51:31Z",
+       "outcomes": [
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -113
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 49.5,
+         "price": -141
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 49.5,
+         "price": 108
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -118
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 59.5,
+         "price": -117
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 59.5,
+         "price": -112
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": 104
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": -136
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 29.5,
+         "price": -127
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 30.5,
+         "price": -118
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 23.5,
+         "price": -114
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 23.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 33.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 16.5,
+         "price": -109
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 72.5,
+         "price": -113
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 39.5,
+         "price": 125
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -167
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 155
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -215
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 29.5,
+         "price": -148
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 29.5,
+         "price": 112
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 49.5,
+         "price": 210
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -315
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 109.5,
+         "price": 360
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 109.5,
+         "price": -625
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 420
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -770
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 59.5,
+         "price": 450
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 59.5,
+         "price": -835
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 99.5,
+         "price": 450
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 99.5,
+         "price": -835
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 39.5,
+         "price": -715
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 39.5,
+         "price": 410
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 49.5,
+         "price": 295
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 49.5,
+         "price": -480
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 39.5,
+         "price": -360
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 39.5,
+         "price": 240
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 79.5,
+         "price": 200
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 79.5,
+         "price": -295
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 310
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -500
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 19.5,
+         "price": -295
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 19.5,
+         "price": 205
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 99.5,
+         "price": 245
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 99.5,
+         "price": -375
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 39.5,
+         "price": -245
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 39.5,
+         "price": 175
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 29.5,
+         "price": 440
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 260
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -400
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 39.5,
+         "price": 150
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 39.5,
+         "price": -205
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 69.5,
+         "price": 175
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 69.5,
+         "price": -250
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 89.5,
+         "price": 300
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 89.5,
+         "price": -480
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 89.5,
+         "price": 170
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 89.5,
+         "price": -240
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 69.5,
+         "price": 135
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 69.5,
+         "price": -182
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 19.5,
+         "price": 123
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 19.5,
+         "price": -162
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 19.5,
+         "price": -190
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 19.5,
+         "price": 140
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 69.5,
+         "price": -132
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 69.5,
+         "price": 102
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 79.5,
+         "price": 116
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 79.5,
+         "price": -152
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 49.5,
+         "price": 145
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 79.5,
+         "price": 270
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 79.5,
+         "price": -420
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 49.5,
+         "price": -375
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 49.5,
+         "price": 245
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 19.5,
+         "price": -175
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 19.5,
+         "price": 130
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 350
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -590
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 170
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -240
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -230
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 163
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 29.5,
+         "price": 275
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 29.5,
+         "price": -435
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 49.5,
+         "price": 260
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 49.5,
+         "price": -400
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 29.5,
+         "price": 150
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 29.5,
+         "price": -205
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 59.5,
+         "price": -210
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 59.5,
+         "price": 155
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -108
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 59.5,
+         "price": 117
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 59.5,
+         "price": -155
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 39.5,
+         "price": 325
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 39.5,
+         "price": -530
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -117
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -112
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 89.5,
+         "price": 400
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 89.5,
+         "price": -715
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 53.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:51:31Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": 117
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -152
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -129
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -129
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -103
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -114
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 6.5,
+         "price": -108
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 6.5,
+         "price": -121
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": -148
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": 112
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 3.5,
+         "price": -124
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Over",
+         "point": 6.5,
+         "price": 110
+        },
+        {
+         "description": "Michael Pittman Jr",
+         "name": "Under",
+         "point": 6.5,
+         "price": -141
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 104
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -136
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 2.5,
+         "price": -122
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 2.5,
+         "price": -107
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-01T13:55:34Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-10-01T13:52:53Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 28.5,
+         "price": -120
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 28.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 35.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 62.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 62.5,
+         "price": -120
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 73.5,
+         "price": -125
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 73.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 33.5,
+         "price": -125
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-10-01T13:52:53Z",
+       "outcomes": [
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Kylen Granson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 5.5,
+         "price": -165
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Under",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Puka Nacua",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Under",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-01T17:01:00Z",
+   "home_team": "Indianapolis Colts",
+   "id": "c5d8f1bdd3a599a9643b955f27aa1afb",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-01T14:00:41Z",
+  "previous_timestamp": "2023-10-01T13:50:41Z",
+  "timestamp": "2023-10-01T13:55:41Z"
+ }
+}
