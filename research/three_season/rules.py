@@ -402,7 +402,16 @@ OOS_LY = (S == 2024) | ((S == 2026) & (WK >= 11))
 OOS_AUD = (S == 2024) | ((S == 2026) & (WK >= 10))
 
 
+# 2024 receptions were pulled 2026-12-13, after every FRZ signal was chosen: they are a held-out window for the receptions bets.
+BLIND_PURE = {"Catch Up", "RP1", "CU-aDOT", "CU-WOPR"}            # receptions-only signals
+BLIND_PART = {"TR-UP3", "TR-UP3-R", "NQB-1", "NQB-2"}             # the receptions half of a mixed signal
+
+
 def oos_mask(i, fam):
+    if i in BLIND_PURE:
+        return (S == 2024) & (MID == "rec"), "2024 receptions (pulled 2026-12-13, after the signal was chosen)"
+    if i in BLIND_PART:
+        return (S == 2024) & (MID == "rec"), "2024 receptions only (pulled 2026-12-13; the signal had been studied on 2024 receiving yards)"
     if i in LEADS:
         return OOS_LEAD, "2024 + 2025 + 2026 wk8+ (lead found on 2026 wk1-7)"
     if fam == "LY":

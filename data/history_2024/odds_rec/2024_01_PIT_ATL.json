@@ -1,0 +1,776 @@
+{
+ "downloaded_utc": "2026-12-14T00:29:23Z",
+ "event_id": "92665529cce6b8089e793d1e7d5e4b66",
+ "game_id": "2024_01_PIT_ATL",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-09-08T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Pittsburgh Steelers",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-09-08T13:55:30Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:48Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-09-08T13:54:19Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:01Z",
+       "outcomes": [
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 2.5,
+         "price": -192
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 2.5,
+         "price": 146
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": -184
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 142
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -188
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 136
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -178
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": -144
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -146
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 112
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-09-08T13:55:22Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:33Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 128
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -167
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 5.5,
+         "price": -106
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 5.5,
+         "price": -122
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": -167
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": 128
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -122
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -107
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -141
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -360
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 245
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 2.5,
+         "price": 215
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 2.5,
+         "price": -305
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 4.5,
+         "price": 275
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 4.5,
+         "price": -420
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -220
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 165
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 6.5,
+         "price": 180
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 6.5,
+         "price": -245
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -480
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 2.5,
+         "price": 300
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -177
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": 133
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 5.5,
+         "price": 285
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 5.5,
+         "price": -435
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 165
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -225
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": 150
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": -200
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 5.5,
+         "price": 260
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 5.5,
+         "price": -385
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 265
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -400
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-09-08T13:54:24Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:40Z",
+       "outcomes": [
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -151
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": -184
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": 133
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -117
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -117
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -127
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -108
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": 118
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": -163
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-09-08T13:54:26Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:20Z",
+       "outcomes": [
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": 135
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-09-08T13:55:00Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:24Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-09-08T13:55:12Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-09-08T13:55:46Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Drake London",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Drake London",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Over",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Kyle Pitts",
+         "name": "Under",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -165
+        },
+        {
+         "description": "Ray-Ray McCloud III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-09-08T17:00:00Z",
+   "home_team": "Atlanta Falcons",
+   "id": "92665529cce6b8089e793d1e7d5e4b66",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-09-08T14:00:38Z",
+  "previous_timestamp": "2024-09-08T13:50:38Z",
+  "timestamp": "2024-09-08T13:55:38Z"
+ }
+}
