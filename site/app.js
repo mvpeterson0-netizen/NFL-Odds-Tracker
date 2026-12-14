@@ -972,7 +972,7 @@ function guideBody() {
     <p class="muted small">Rules of thumb for spotting a player whose recent production differs from his season, not predictions.</p>
   </div></div>
   <div class="panel"><h3>Other symbols</h3><div class="body"><table class="wrap"><tbody>
-    <tr><td><span class="chip snapchip">Mon</span> <span class="chip snapchip">Thu</span> <span class="chip snapchip">Sun AM</span> <span class="chip snapchip">Check</span></td><td class="wrapcell">Line-movement snapshots (Monday 8 AM, Thursday 2 PM, Sunday 8 AM Central) and the latest line check (8 AM / 2 PM / 8 PM Central). Shown until the pre-game line arrives; never graded.</td></tr>
+    <tr><td><span class="chip snapchip">Mon</span> <span class="chip snapchip">Thu</span> <span class="chip snapchip">Sun AM</span> <span class="chip snapchip">Check</span></td><td class="wrapcell">Line-movement snapshots (Monday 8 AM, Thursday 2 PM, Sunday 8 AM Central) and the latest line check (2 PM Central before game day; more often on game day). Shown until the pre-game line arrives; never graded.</td></tr>
     <tr><td><b>Line</b> (no chip)</td><td class="wrapcell">Pre-game line captured about 3 hours before kickoff. This is the line that is graded over / under / push / void.</td></tr>
     <tr><td><span class="drk tough">5th</span> / <span class="drk easy">28th</span></td><td class="wrapcell">Opp D rank: how the opponent ranks in that stat against that position, using only games before that game. 1 = fewest allowed (toughest), 32 = most allowed. Colored only after 3+ games: red = top quarter (toughest), green = bottom quarter.</td></tr>
     <tr><td><span class="chip chg">WR2 ↺</span></td><td class="wrapcell">The player's slot changed from the prior week (hover for the reason).</td></tr>
