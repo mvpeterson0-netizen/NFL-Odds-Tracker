@@ -1104,8 +1104,7 @@
     const P = (v) => ((v + A) / (2 * A)) * 100;
     const cl = (p, a, b) => Math.min(b, Math.max(a, p));
     const col = (v) => (v >= 0 ? "var(--over)" : "var(--under)");
-    const pitch = mk ? 54 : 40;
-    const centers = d.yr ? [...d.yr.map((_, i) => 28 + pitch * i), 28 + pitch * d.yr.length + 4] : [28];
+    const centers = d.yr ? [...d.yr.map((_, i) => 28 + 40 * i), 28 + 40 * d.yr.length + 4] : [28];
     const tc = centers[centers.length - 1];
     const ci = mk ? 30 : 14; // the interval numbers sit below the market number on the Total row
     const plotH = tc + ci + 22, boxH = plotH + 22;
@@ -1114,14 +1113,14 @@
     let h = `<div class="sgp-plot" style="height:${boxH}px"><div class="sgp-area" style="height:${plotH}px">`;
     for (const k of [-A / 2, A / 2]) h += `<i class="sgp-grid" style="left:${P(k)}%"></i>`;
     h += `<i class="sgp-zero" style="left:50%"></i>`;
-    const mkAt = (v, c) => `<i class="sgp-mkt" style="left:${P(v)}%;top:${c}px"></i><span class="sgp-lab sgp-sm" style="left:${cl(P(v), 14, 86)}%;top:${c + 8}px">mkt ${pc(v)}</span>`;
+    const mkAt = (v, c) => `<i class="sgp-mkt" style="left:${P(v)}%;top:${c}px"></i>`;
     (d.yr || []).forEach((v, i) => {
       const c = centers[i];
       if (mk && mk.yr[i] != null) h += mkAt(mk.yr[i], c);
       h += `<i class="sgp-dot" style="left:${P(v)}%;top:${c}px;background:${col(v)}"></i><span class="sgp-lab" style="left:${cl(P(v), 9, 91)}%;top:${c - 26}px">${pc(v)}</span>`;
     });
     h += `<i class="sgp-wh" style="left:${P(d.lo)}%;width:${P(d.hi) - P(d.lo)}%;top:${tc - 1}px"></i><i class="sgp-cap" style="left:${P(d.lo)}%;top:${tc - 6}px"></i><i class="sgp-cap" style="left:${P(d.hi)}%;top:${tc - 6}px"></i>`;
-    if (mk) h += mkAt(mk.t, tc);
+    if (mk) h += `${mkAt(mk.t, tc)}<span class="sgp-lab sgp-sm" style="left:${cl(P(mk.t), 14, 86)}%;top:${tc + 8}px">mkt ${pc(mk.t)}</span>`;
     h += `<i class="sgp-dia" style="left:${P(d.roi)}%;top:${tc}px;background:${col(d.roi)}"></i><span class="sgp-lab" style="left:${cl(P(d.roi), 9, 91)}%;top:${tc - 28}px">${pc(d.roi)}</span>`;
     if (wide) {
       h += `<span class="sgp-lab sgp-sm" style="left:${cl(P(d.lo), 7, 93)}%;top:${tc + ci}px">${pc(d.lo)}</span><span class="sgp-lab sgp-sm" style="left:${cl(P(d.hi), 7, 93)}%;top:${tc + ci}px">${pc(d.hi)}</span>`;
@@ -1132,7 +1131,7 @@
     (d.yr ? d.yrl || ["2025", "2026"] : []).forEach((y, i) => { h += `<span class="sgp-row" style="top:${centers[i] - 8}px">${y}</span>`; });
     h += `<span class="sgp-row sgp-tot" style="top:${tc - 8}px">Total</span><span class="sgp-row sgp-sm" style="top:${tc + ci}px">95% CI</span>`;
     h += `<div class="sgp-axis">${[-A, -A / 2, 0, A / 2, A].map((k) => `<span style="left:${P(k)}%">${k > 0 ? "+" : k < 0 ? "−" : ""}${Math.abs(k)}${k === -A || k === A ? "%" : ""}</span>`).join("")}</div></div>`;
-    return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${mk ? `<p class="small muted sgp-key"><i class="sgp-key-s"></i>This signal <i class="sgp-key-m"></i>mkt: ${esc(mk.m)}, no signal filter</p>` : ""}${h}</div>`;
+    return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${mk ? `<p class="small muted sgp-key"><i class="sgp-key-s"></i>This signal <i class="sgp-key-m"></i>Market: ${esc(mk.m)}, no signal filter</p>` : ""}${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
   const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑", ["All receivers", "High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
