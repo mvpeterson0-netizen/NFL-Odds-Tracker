@@ -32,6 +32,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .small{font-size:11px;color:var(--mute)}
 .ln{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
 .ln span:first-child{color:var(--mute)}.ln span:last-child{text-align:right}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--c),auto);font-size:12px}
+.sg>*{padding:6px 0 6px 20px;border-top:1px dashed var(--line);text-align:right}.sg>.k{text-align:left;color:var(--mute);padding-left:0}.sg>.h{font-size:11px;color:var(--mute)}
+.dia{color:var(--warn);font-size:10px;margin-left:3px}
 .note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px;font-size:12px;line-height:1.5}
 .tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .t{display:flex;gap:7px;align-items:center;min-height:48px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:11.5px;text-align:left}
@@ -102,15 +105,27 @@ function draw(){var h='<div class="wrap"><div class="cap">Forward since freeze �
     if(i===3&&list.length>3)h+='<button type="button" class="more" data-more="1">'+(cut?"Show "+(list.length-3)+" more":"Show fewer")+"</button>";
     h+="</section>"});
   $("main").innerHTML=h+"</div>"}
-var BL=null;
+var BL=null,SG=null;
 function line(a,b){return '<div class="ln"><span>'+a+"</span><span>"+b+"</span></div>"}
+/* Season grid (data/season_grid.json, research/history_2024/season_grid.py): Under ROI by season and market. The Forward row is
+   computed here from the ledger bets. A diamond marks a cell the rule had not seen when it was set. */
+var MKT={rec_yds:"Rec yds",rec:"Receptions"};
+function pct(v){return (v>=0?"+":"−")+Math.abs(v).toFixed(1)+"%"}
+function seasonGrid(r,s){var fb=[];Object.keys(r.bets).forEach(function(w){(r.bets[w]||[]).forEach(function(b){fb.push(b)})});
+  var mk=["rec_yds","rec"].filter(function(m){return fb.some(function(b){return b[1]===m})||Object.keys(s.y).some(function(y){return s.y[y][m]})});
+  if(!mk.length)return "";
+  var h='<div class="cap" style="padding-top:8px">By season · Under ROI</div><div class="sg" style="--c:'+mk.length+'"><span class="h"></span>'+mk.map(function(m){return '<span class="h">'+MKT[m]+"</span>"}).join("");
+  [["2024","2024"],["2025","2025"],["2026","2026 wk 1–"+s.cut]].forEach(function(y){var c=mk.map(function(m){return s.y[y[0]]&&s.y[y[0]][m]});if(!c.some(function(x){return x}))return;
+    h+='<span class="k">'+y[1]+"</span>"+c.map(function(x){return x?'<span class="'+cls(x.roi)+'">'+pct(x.roi)+(x.seen===false?'<span class="dia" aria-label="not seen when the rule was set">◆</span>':"")+"</span>":'<span class="zero">—</span>'}).join("")});
+  h+='<span class="k">Forward</span>'+mk.map(function(m){var bs=fb.filter(function(b){return b[1]===m});if(!bs.length)return '<span class="zero">—</span>';var U=0;bs.forEach(function(b){U+=b[10]});var v=U/bs.length*100;return '<span class="'+cls(v)+'">'+pct(v)+'<span class="dia" aria-label="not seen when the rule was set">◆</span></span>'}).join("");
+  return h+'</div><div class="small"><span class="dia" style="margin:0">◆</span> Not seen when the rule was set. Everything else was studied first. Seasons come from the research data, so they can differ slightly from Before forward.</div>'}
 function sheet(){var x=cur,r=x.r,a=x.a,h='<div class="top"><div><b id="dname">'+esc(r.name)+'</b><div class="small">'+esc(r.id)+" · frozen "+esc(r.frozen)+'</div></div><button type="button" class="btn" data-close="1">Close</button></div>';
   if(ABOUT[r.id])h+='<div style="font-size:13px;line-height:1.45">'+esc(ABOUT[r.id])+"</div>";
   h+='<div class="top" style="align-items:baseline"><b class="'+cls(a.U)+'" style="font-size:22px">'+a.roi+'</b><span class="small">'+a.W+"-"+a.L+" · "+f2(a.U)+'u forward</span></div><div style="font-size:12px;font-weight:600">'+esc(x.v.verdict)+" · "+esc(x.label)+"</div>";
   if(x.caveat)h+='<div class="note">Signal fires on the spread of the game. Spreads can move, so upcoming picks can change. Each pick locks on the spread at the last update before kickoff, typically within 30 minutes of game start. Games before Nov 12 use nflverse\'s final spread.</div>';
   h+="<div>";
   L.weeks.forEach(function(w){var bs=r.bets[String(w)],v;if(bs&&bs.length){var g=agg(bs);v=g.W+"-"+g.L+" · "+f2(g.U)+"u"}else v=(w>=r.fwdFrom||r.partial.indexOf(w)>=0)?"0 bets":"not in forward window";h+=line("Week "+w+(r.partial.indexOf(w)>=0?" (part)":""),v)});
-  var bt=BL&&BL.rules[r.id];if(bt)h+=line("2024 receptions (blind"+(bt.clean==="part"?", partial":"")+")",bt.w+"-"+bt.l+" · "+(bt.roi>=0?"+":"")+bt.roi+"% · "+esc(bt.verdict));
+  var sgr=SG&&SG.rules[r.id],bt=BL&&BL.rules[r.id];if(sgr)h+=seasonGrid(r,sgr);else if(bt)h+=line("2024 receptions (blind"+(bt.clean==="part"?", partial":"")+")",bt.w+"-"+bt.l+" · "+(bt.roi>=0?"+":"")+bt.roi+"% · "+esc(bt.verdict));
   var p=r.pre,n=p[0]+p[1];h+=line("Before forward",p[0]+"-"+p[1]+" · "+f2(p[2])+"u"+(n?" · "+(p[2]>=0?"+":"")+(p[2]/n*100).toFixed(1)+"%":""));
   h+=line("p-value (adjusted)",esc(x.v.p)+" ("+esc(x.v.adj)+")")+line("Closeness",esc(x.v.close)+(x.v.need?"<br>"+esc(x.v.need):""))+"</div>";
   h+='<div class="tests">'+TESTS.map(function(t){var s=x.t[t[0]];return '<button type="button" class="t" data-test="'+t[0]+'"><span class="m '+s+'" aria-hidden="true">'+STATE[s][0]+"</span><span>"+t[1]+(t[2]?" ★":"")+'<br><span class="small">'+STATE[s][1]+'</span></span><span class="go" aria-hidden="true">›</span></button>'}).join("")+'</div><div class="small">Tap a test for the number and the reason behind its grade. ★ key test.</div>';
@@ -163,7 +178,7 @@ document.addEventListener("click",function(e){var t=e.target.closest?e.target.cl
   else if(t.hasAttribute("data-props")){var y=dlg.scrollTop;showProps=!showProps;sheet();dlg.scrollTop=y}});
 var busy=false;
 function load(){if(busy||dlg.open)return;busy=true;var a,b;
-  fetch("data/blind_2024_rec.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){BL=j},function(){}).then(function(){return fetch("data/ledger.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){if(!r.ok)throw new Error("ledger data "+r.status);return r.json()}).then(function(j){L=j;a=frame("ledger.html");b=frame("signaltests.html");return Promise.all([waitFor(a,readLedger),waitFor(b,readTests)])})
+  fetch("data/blind_2024_rec.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){BL=j},function(){}).then(function(){return fetch("data/season_grid.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){return r.ok?r.json():null}).then(function(j){SG=j},function(){}).then(function(){return fetch("data/ledger.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){if(!r.ok)throw new Error("ledger data "+r.status);return r.json()}).then(function(j){L=j;a=frame("ledger.html");b=frame("signaltests.html");return Promise.all([waitFor(a,readLedger),waitFor(b,readTests)])})
   .then(function(res){build(res[0],res[1]);draw();
     var when="";try{when=new Date(L.generated_utc).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT"}catch(e){}
     $("sub").textContent="Where each frozen signal stands. Tap a signal for its details. Updated "+when+", through week "+L.reportWeek+"."})
