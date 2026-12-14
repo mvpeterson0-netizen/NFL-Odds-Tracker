@@ -26,3 +26,8 @@
 .lv-units { font-weight: 600; flex: none; }
 .lv-pos { color: var(--over); } .lv-neg { color: var(--under); }
 .lv-how { margin-top: 12px; } .lv-how summary { cursor: pointer; }
+/* Current number in a pill at the end of the fill, line value above its mark (Michael, 2026-12-13). The mark is taller than the pill so it still shows when the pill sits on it. */
+.lv-wrap { position: relative; padding: 20px 0 8px; }
+.lv-wrap .lv-line { top: -8px; height: 24px; }
+.lv-num { position: absolute; top: 14.5px; left: max(var(--p), 34px); transform: translateX(-100%); box-sizing: border-box; min-width: 34px; height: 19px; line-height: 19px; padding: 0 7px; border-radius: 7px; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; color: var(--panel); }
+.lv-ln { position: absolute; top: 0; left: 80%; transform: translateX(-50%); font-size: 11px; line-height: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
