@@ -1,0 +1,36 @@
+name: history2023rec
+# One-off 2023 receptions + receiving-yards archive (Michael's approval 2026-12-14). Lives only on the history-2023-rec branch.
+on:
+  push:
+    branches: [history-2023-rec]
+    paths: ["research/history_2023/fetch.py", ".github/workflows/history2023rec.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: history2023rec
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: history-2023-rec   # branch tip, so a manual re-run sees what was already bought
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python research/history_2023/fetch.py
+        env:
+          ODDS_API_KEY_20K: ${{ secrets.ODDS_API_KEY_20K }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: history2023-rec
+          path: data/history_2023
+      - if: always()
+        run: |
+          git config user.name "stix-bot"; git config user.email "stix-bot@users.noreply.github.com"
+          git add data/history_2023 || true
+          git commit -m "history 2023: receptions + rec yds archive" || true
+          git push || true
