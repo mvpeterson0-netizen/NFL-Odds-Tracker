@@ -1,0 +1,3303 @@
+{
+ "downloaded_utc": "2026-12-14T21:07:38Z",
+ "event_id": "c491f05b066449d95732c4f52ac57e66",
+ "game_id": "2023_12_KC_LV",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-11-26T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "Kansas City Chiefs",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-26T18:19:54Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-26T18:17:03Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Over",
+         "point": 9.5,
+         "price": -113
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Under",
+         "point": 9.5,
+         "price": -113
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 39.5,
+         "price": -113
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 39.5,
+         "price": -113
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 41.5,
+         "price": -113
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 41.5,
+         "price": -113
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 17.5,
+         "price": -113
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 17.5,
+         "price": -113
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 62.5,
+         "price": -113
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 62.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -113
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 72.5,
+         "price": -113
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 72.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-26T18:17:03Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -128
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -102
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 4.5,
+         "price": 122
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 4.5,
+         "price": -156
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 7.5,
+         "price": 120
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 7.5,
+         "price": -154
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 5.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-26T18:19:52Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-26T18:20:44Z",
+       "outcomes": [
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 32.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 32.5,
+         "price": -115
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-26T18:20:44Z",
+       "outcomes": [
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": 124
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 4.5,
+         "price": 124
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-26T18:19:52Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-26T18:20:06Z",
+       "outcomes": [
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 10.5,
+         "price": -119
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 71.5,
+         "price": -119
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 20.5,
+         "price": -121
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 21.5,
+         "price": -119
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 32.5,
+         "price": -123
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 32.5,
+         "price": -111
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 18.5,
+         "price": -119
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 38.5,
+         "price": -117
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 38.5,
+         "price": -117
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 42.5,
+         "price": -119
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 20.5,
+         "price": 112
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 20.5,
+         "price": -154
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 17.5,
+         "price": -121
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 17.5,
+         "price": -113
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 63.5,
+         "price": -119
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-26T18:20:06Z",
+       "outcomes": [
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": 114
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": -157
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 5.5,
+         "price": -119
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": -127
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": -108
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -129
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 106
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 2.5,
+         "price": 118
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 2.5,
+         "price": -163
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 1.5,
+         "price": -108
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 1.5,
+         "price": -127
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -129
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 4.5,
+         "price": -157
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-26T18:19:53Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-26T18:18:25Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 17.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 17.5,
+         "price": -114
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 62.5,
+         "price": -113
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 69.5,
+         "price": -117
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 39.5,
+         "price": -117
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 39.5,
+         "price": -112
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 39.5,
+         "price": -134
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 39.5,
+         "price": 102
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 70.5,
+         "price": -112
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 70.5,
+         "price": -117
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 19.5,
+         "price": -109
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 42.5,
+         "price": -112
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 42.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 31.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 31.5,
+         "price": -112
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 29.5,
+         "price": 440
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -132
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 102
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 215
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -315
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 39.5,
+         "price": -670
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 39.5,
+         "price": 375
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 109.5,
+         "price": 400
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 109.5,
+         "price": -715
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 99.5,
+         "price": 280
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 99.5,
+         "price": -435
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 19.5,
+         "price": -500
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 19.5,
+         "price": 310
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 19.5,
+         "price": -137
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 19.5,
+         "price": 106
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 133
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -180
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 29.5,
+         "price": -250
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 29.5,
+         "price": 180
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 29.5,
+         "price": 160
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 49.5,
+         "price": 143
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 49.5,
+         "price": -195
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 99.5,
+         "price": 360
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 99.5,
+         "price": -590
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 89.5,
+         "price": 245
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 89.5,
+         "price": -375
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 39.5,
+         "price": -385
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 39.5,
+         "price": 255
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 89.5,
+         "price": 190
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 89.5,
+         "price": -275
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 69.5,
+         "price": 320
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 69.5,
+         "price": 117
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -155
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 79.5,
+         "price": 170
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 79.5,
+         "price": -240
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 29.5,
+         "price": 265
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 29.5,
+         "price": -400
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 29.5,
+         "price": 155
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 29.5,
+         "price": -215
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -265
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 185
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 350
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -590
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 19.5,
+         "price": -625
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 19.5,
+         "price": 360
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 59.5,
+         "price": 225
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 59.5,
+         "price": -335
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 49.5,
+         "price": -220
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 49.5,
+         "price": 155
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 79.5,
+         "price": 130
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 79.5,
+         "price": -175
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 29.5,
+         "price": 230
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 29.5,
+         "price": -335
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 49.5,
+         "price": -335
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 49.5,
+         "price": 220
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 59.5,
+         "price": 205
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 59.5,
+         "price": -295
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 49.5,
+         "price": 128
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 49.5,
+         "price": -175
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 39.5,
+         "price": 290
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 39.5,
+         "price": -455
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 19.5,
+         "price": 110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 19.5,
+         "price": -141
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 69.5,
+         "price": 350
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 69.5,
+         "price": -590
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -132
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 59.5,
+         "price": 102
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 59.5,
+         "price": -190
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 59.5,
+         "price": 140
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-26T18:18:25Z",
+       "outcomes": [
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 5.5,
+         "price": -122
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 5.5,
+         "price": -106
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -141
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 7.5,
+         "price": 138
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 7.5,
+         "price": -182
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 2.5,
+         "price": 148
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": -132
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": 102
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -114
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -114
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 2.5,
+         "price": -127
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 2.5,
+         "price": -103
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 3.5,
+         "price": -177
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -315
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 225
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 104
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -134
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 3.5,
+         "price": 132
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 4.5,
+         "price": 133
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 4.5,
+         "price": 205
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 4.5,
+         "price": -286
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 5.5,
+         "price": -265
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 5.5,
+         "price": 188
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 8.5,
+         "price": 240
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 8.5,
+         "price": -345
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 1.5,
+         "price": -670
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 1.5,
+         "price": 400
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 6.5,
+         "price": 155
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 6.5,
+         "price": -205
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -590
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 360
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 4.5,
+         "price": -250
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 4.5,
+         "price": 185
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 410
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -715
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 7.5,
+         "price": 270
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 7.5,
+         "price": -400
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 3.5,
+         "price": -590
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 3.5,
+         "price": 360
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 2.5,
+         "price": -500
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 2.5,
+         "price": 310
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 4.5,
+         "price": 290
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 4.5,
+         "price": -435
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 5.5,
+         "price": 275
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 5.5,
+         "price": -420
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 2.5,
+         "price": -315
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 3.5,
+         "price": 180
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -245
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 1.5,
+         "price": -480
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 1.5,
+         "price": 310
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 1.5,
+         "price": -435
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 1.5,
+         "price": 285
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 265
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -400
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 3.5,
+         "price": 205
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 3.5,
+         "price": -286
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 9.5,
+         "price": 400
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 9.5,
+         "price": -715
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 440
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -770
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-26T18:19:53Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-26T18:18:13Z",
+       "outcomes": [
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 63.5,
+         "price": -120
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 32.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-26T18:18:13Z",
+       "outcomes": [
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-11-26T18:19:54Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-26T18:20:03Z",
+       "outcomes": [
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 72.5,
+         "price": -120
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 62.5,
+         "price": -105
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 41.5,
+         "price": -120
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 43.5,
+         "price": -105
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 37.5,
+         "price": -125
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 37.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 32.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 32.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 33.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 33.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 20.5,
+         "price": 100
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 16.5,
+         "price": -125
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 16.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 11.5,
+         "price": 100
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Under",
+         "point": 7.5,
+         "price": 100
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-26T18:20:03Z",
+       "outcomes": [
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 7.5,
+         "price": 135
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 7.5,
+         "price": -190
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 5.5,
+         "price": -260
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 5.5,
+         "price": 180
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 6.5,
+         "price": 160
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 6.5,
+         "price": -225
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 4.5,
+         "price": -240
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 4.5,
+         "price": 165
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 4.5,
+         "price": 122
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 5.5,
+         "price": 230
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 5.5,
+         "price": -375
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 2.5,
+         "price": -275
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 2.5,
+         "price": 185
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 4.5,
+         "price": 190
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 4.5,
+         "price": -285
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 2.5,
+         "price": -210
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 4.5,
+         "price": 250
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 4.5,
+         "price": -425
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 3.5,
+         "price": -190
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 275
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -475
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 1.5,
+         "price": -300
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 1.5,
+         "price": 200
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 3.5,
+         "price": 230
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 3.5,
+         "price": -375
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -275
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 185
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 250
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -425
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 3.5,
+         "price": 190
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 3.5,
+         "price": -285
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 1.5,
+         "price": -375
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 1.5,
+         "price": 230
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 2.5,
+         "price": 275
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 2.5,
+         "price": -475
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 0.5,
+         "price": -475
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 0.5,
+         "price": 275
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 0.5,
+         "price": -400
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 0.5,
+         "price": 240
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-26T18:19:53Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-11-26T18:15:55Z",
+       "outcomes": [
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 32.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 32.5,
+         "price": -125
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 10.5,
+         "price": -130
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 42.5,
+         "price": -125
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 42.5,
+         "price": -125
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Under",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Over",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 71.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 71.5,
+         "price": -125
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Tre Tucker",
+         "name": "Over",
+         "point": 8.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-11-26T18:15:55Z",
+       "outcomes": [
+        {
+         "description": "Davante Adams",
+         "name": "Under",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Davante Adams",
+         "name": "Over",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Hunter Renfrow",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Jakobi Meyers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 2.5,
+         "price": -190
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Justin Watson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Marquez Valdes-Scantling",
+         "name": "Over",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Michael Mayer",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Under",
+         "point": 4.5,
+         "price": -180
+        },
+        {
+         "description": "Rashee Rice",
+         "name": "Over",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-26T21:28:00Z",
+   "home_team": "Las Vegas Raiders",
+   "id": "c491f05b066449d95732c4f52ac57e66",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-26T18:25:38Z",
+  "previous_timestamp": "2023-11-26T18:15:38Z",
+  "timestamp": "2023-11-26T18:20:38Z"
+ }
+}

@@ -1,0 +1,1777 @@
+{
+ "downloaded_utc": "2026-12-14T21:06:29Z",
+ "event_id": "47b49faf45f8a39f9910f004a79ff360",
+ "game_id": "2023_03_NYG_SF",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-09-21T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Giants",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-21T21:09:00Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-21T21:08:48Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 34.5,
+         "price": -135
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 34.5,
+         "price": 105
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 45.5,
+         "price": -130
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 45.5,
+         "price": 100
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Gary Brightwell",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Gary Brightwell",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 27.5,
+         "price": -105
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-21T21:08:48Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 4.5,
+         "price": -166
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Gary Brightwell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Gary Brightwell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-21T21:07:42Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-21T21:09:06Z",
+       "outcomes": [
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 45.5,
+         "price": -133
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 45.5,
+         "price": -103
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 27.5,
+         "price": -101
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 27.5,
+         "price": -135
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 60.5,
+         "price": -139
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 60.5,
+         "price": 102
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 31.5,
+         "price": -117
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 31.5,
+         "price": -117
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 34.5,
+         "price": -117
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 34.5,
+         "price": -117
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 11.5,
+         "price": -111
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 11.5,
+         "price": -123
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 29.5,
+         "price": -119
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 49.5,
+         "price": -145
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 49.5,
+         "price": 106
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 31.5,
+         "price": -127
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 31.5,
+         "price": -108
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-21T21:09:06Z",
+       "outcomes": [
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -154
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -129
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -157
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 4.5,
+         "price": -154
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 4.5,
+         "price": 112
+        },
+        {
+         "description": "Gary Brightwell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Gary Brightwell",
+         "name": "Under",
+         "point": 1.5,
+         "price": -101
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -139
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 3.5,
+         "price": -157
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": -101
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 1.5,
+         "price": -169
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 1.5,
+         "price": 123
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 2.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-21T21:10:34Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-21T21:08:40Z",
+       "outcomes": [
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 31.5,
+         "price": -105
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-21T21:08:40Z",
+       "outcomes": [
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 2.5,
+         "price": -106
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-21T21:10:35Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-21T21:06:22Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 30.5,
+         "price": -117
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 30.5,
+         "price": -112
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 31.5,
+         "price": -113
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 59.5,
+         "price": 265
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 59.5,
+         "price": -420
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 19.5,
+         "price": -200
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 19.5,
+         "price": 148
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 79.5,
+         "price": 370
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 79.5,
+         "price": -625
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 29.5,
+         "price": -127
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 59.5,
+         "price": 160
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 59.5,
+         "price": -220
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 49.5,
+         "price": 230
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 49.5,
+         "price": -345
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 39.5,
+         "price": -210
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 39.5,
+         "price": 150
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 89.5,
+         "price": 330
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 89.5,
+         "price": -530
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 29.5,
+         "price": 390
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 39.5,
+         "price": 163
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 39.5,
+         "price": -230
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 110
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -141
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 29.5,
+         "price": -335
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 29.5,
+         "price": 220
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 19.5,
+         "price": -345
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 19.5,
+         "price": 235
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 29.5,
+         "price": -420
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 29.5,
+         "price": 265
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 49.5,
+         "price": -177
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 49.5,
+         "price": 132
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 69.5,
+         "price": 210
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 69.5,
+         "price": -305
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 19.5,
+         "price": -835
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 19.5,
+         "price": 430
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 69.5,
+         "price": 145
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 69.5,
+         "price": -200
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 49.5,
+         "price": 350
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 49.5,
+         "price": -590
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 39.5,
+         "price": 200
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 39.5,
+         "price": -286
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 39.5,
+         "price": 106
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 39.5,
+         "price": -137
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 49.5,
+         "price": 100
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 49.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 29.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 29.5,
+         "price": 100
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 19.5,
+         "price": 225
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 59.5,
+         "price": 138
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 59.5,
+         "price": -186
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 49.5,
+         "price": 310
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 49.5,
+         "price": -500
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 79.5,
+         "price": 220
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 79.5,
+         "price": -315
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 49.5,
+         "price": -240
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 59.5,
+         "price": 375
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 59.5,
+         "price": -670
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 69.5,
+         "price": 240
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 69.5,
+         "price": -360
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 19.5,
+         "price": -278
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 19.5,
+         "price": 190
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 59.5,
+         "price": -106
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 59.5,
+         "price": -122
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 49.5,
+         "price": -118
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 39.5,
+         "price": -315
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 39.5,
+         "price": 215
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 39.5,
+         "price": 138
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 39.5,
+         "price": -186
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 29.5,
+         "price": -175
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 29.5,
+         "price": 128
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 39.5,
+         "price": -175
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 39.5,
+         "price": 128
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 26.5,
+         "price": -114
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 26.5,
+         "price": -114
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 46.5,
+         "price": -117
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 46.5,
+         "price": -112
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 19.5,
+         "price": 215
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 79.5,
+         "price": 320
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 79.5,
+         "price": -530
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 36.5,
+         "price": -112
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 36.5,
+         "price": -117
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 69.5,
+         "price": 420
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 69.5,
+         "price": -770
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 50.5,
+         "price": -112
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 50.5,
+         "price": -117
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 57.5,
+         "price": -117
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 57.5,
+         "price": -112
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 11.5,
+         "price": -113
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-21T21:06:22Z",
+       "outcomes": [
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 4.5,
+         "price": -143
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 3.5,
+         "price": -167
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 3.5,
+         "price": 128
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 4.5,
+         "price": 133
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 4.5,
+         "price": -177
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": -103
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -129
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 3.5,
+         "price": 148
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 118
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 2.5,
+         "price": 175
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 2.5,
+         "price": -240
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -167
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 128
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -670
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 390
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 3.5,
+         "price": -225
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 3.5,
+         "price": 170
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 6.5,
+         "price": 375
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 6.5,
+         "price": -625
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 5.5,
+         "price": 145
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 5.5,
+         "price": -195
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 6.5,
+         "price": 275
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 6.5,
+         "price": -420
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 4.5,
+         "price": 290
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -455
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 5.5,
+         "price": 270
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 5.5,
+         "price": -400
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 2.5,
+         "price": -560
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 2.5,
+         "price": 350
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 1.5,
+         "price": -590
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 1.5,
+         "price": 360
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 1.5,
+         "price": -182
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 1.5,
+         "price": 138
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 1.5,
+         "price": -590
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 1.5,
+         "price": 360
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 5.5,
+         "price": 195
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 5.5,
+         "price": -275
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 4.5,
+         "price": 350
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 4.5,
+         "price": -590
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 3.5,
+         "price": 460
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 3.5,
+         "price": -835
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 2.5,
+         "price": -625
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 2.5,
+         "price": 370
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 5.5,
+         "price": 245
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 5.5,
+         "price": -360
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 3.5,
+         "price": 132
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 4.5,
+         "price": 375
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 4.5,
+         "price": -625
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 2.5,
+         "price": -455
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 2.5,
+         "price": 290
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 3.5,
+         "price": 155
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 3.5,
+         "price": -210
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 3.5,
+         "price": -335
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 3.5,
+         "price": 230
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 163
+        },
+        {
+         "description": "Isaiah Hodgins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -220
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-21T21:09:01Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-09-21T21:09:15Z",
+       "outcomes": [
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 34.5,
+         "price": -115
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 34.5,
+         "price": -115
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-09-21T21:09:15Z",
+       "outcomes": [
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Darren Waller",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Isiah Hodgins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Isiah Hodgins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Parris Campbell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Darius Slayton",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "George Kittle",
+         "name": "Over",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "George Kittle",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Jauan Jennings",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Matt Breida",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-22T00:15:00Z",
+   "home_team": "San Francisco 49ers",
+   "id": "47b49faf45f8a39f9910f004a79ff360",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-21T21:15:44Z",
+  "previous_timestamp": "2023-09-21T21:05:42Z",
+  "timestamp": "2023-09-21T21:10:43Z"
+ }
+}

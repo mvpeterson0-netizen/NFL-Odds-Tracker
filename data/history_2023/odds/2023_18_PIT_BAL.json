@@ -1,0 +1,1654 @@
+{
+ "downloaded_utc": "2026-12-14T21:08:18Z",
+ "event_id": "f1db1ea65e63375c8f6f9766dac5d4f7",
+ "game_id": "2023_18_PIT_BAL",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2024-01-06T18:30:00Z",
+ "response": {
+  "data": {
+   "away_team": "Pittsburgh Steelers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-06T18:25:15Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:24:07Z",
+       "outcomes": [
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:24:07Z",
+       "outcomes": [
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 1.5,
+         "price": -156
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 1.5,
+         "price": 122
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 118
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-06T18:23:11Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:20:58Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 46.5,
+         "price": -130
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 46.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:20:58Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-06T18:25:13Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:24:47Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -121
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 13.5,
+         "price": -121
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 13.5,
+         "price": -113
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -119
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 23.5,
+         "price": -113
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 23.5,
+         "price": -121
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 46.5,
+         "price": -117
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 46.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:24:47Z",
+       "outcomes": [
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -139
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 1.5,
+         "price": -151
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -119
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -137
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-06T18:24:20Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:21:42Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 47.5,
+         "price": -112
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 47.5,
+         "price": -117
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 102
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -132
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 49.5,
+         "price": 100
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 49.5,
+         "price": -129
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 19.5,
+         "price": -134
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 19.5,
+         "price": 104
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -117
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -109
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -180
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 135
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 29.5,
+         "price": 170
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 29.5,
+         "price": -240
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 39.5,
+         "price": -167
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 39.5,
+         "price": 128
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 69.5,
+         "price": 230
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 69.5,
+         "price": -345
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 155
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -215
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 29.5,
+         "price": 132
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 29.5,
+         "price": -177
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 165
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -235
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 39.5,
+         "price": 240
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 39.5,
+         "price": -360
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 265
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -420
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 19.5,
+         "price": -157
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 59.5,
+         "price": 150
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 59.5,
+         "price": -210
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 29.5,
+         "price": 210
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 23.5,
+         "price": -114
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 23.5,
+         "price": -114
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -117
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -112
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:21:42Z",
+       "outcomes": [
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -136
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 104
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -109
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -157
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 116
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -152
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -139
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 108
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-06T18:24:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:23:42Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 45.5,
+         "price": -120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 47.5,
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 37.5,
+         "price": -105
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 37.5,
+         "price": -125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 24.5,
+         "price": -105
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 24.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 14.5,
+         "price": -105
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 12.5,
+         "price": 100
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:23:42Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 185
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -275
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -285
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 2.5,
+         "price": 190
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -225
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 160
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 4.5,
+         "price": 210
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 4.5,
+         "price": -325
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 165
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 1.5,
+         "price": -450
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 1.5,
+         "price": 260
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -250
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 175
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 200
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -300
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 180
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -260
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-06T18:20:31Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:23:06Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 46.5,
+         "price": -135
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 46.5,
+         "price": 100
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:23:06Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Allen Robinson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-06T18:24:51Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:26:01Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:26:01Z",
+       "outcomes": [
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 1.5,
+         "price": 120
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-06T18:24:23Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2024-01-06T18:23:00Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 13.5,
+         "price": -125
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -130
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 46.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 46.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 23.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 23.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2024-01-06T18:23:00Z",
+       "outcomes": [
+        {
+         "description": "Allen Robinson II",
+         "name": "Under",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Allen Robinson II",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Diontae Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-06T21:31:00Z",
+   "home_team": "Baltimore Ravens",
+   "id": "f1db1ea65e63375c8f6f9766dac5d4f7",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-06T18:30:39Z",
+  "previous_timestamp": "2024-01-06T18:20:39Z",
+  "timestamp": "2024-01-06T18:25:39Z"
+ }
+}

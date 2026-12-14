@@ -1,0 +1,3334 @@
+{
+ "downloaded_utc": "2026-12-14T21:08:13Z",
+ "event_id": "10c45d3ea3c7306b41f67688c09df290",
+ "game_id": "2023_17_MIA_BAL",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions",
+  "player_reception_yds"
+ ],
+ "requested_snapshot": "2023-12-31T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Miami Dolphins",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-31T14:54:47Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:55:50Z",
+       "outcomes": [
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 14.5,
+         "price": -145
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 14.5,
+         "price": 114
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 94.5,
+         "price": -125
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 94.5,
+         "price": -105
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:55:50Z",
+       "outcomes": [
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 114
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "DeVon Achane",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "DeVon Achane",
+         "name": "Under",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 1.5,
+         "price": 165
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 1.5,
+         "price": -215
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 124
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 114
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-31T14:54:35Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:54:56Z",
+       "outcomes": [
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 97.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 97.5,
+         "price": -110
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:54:56Z",
+       "outcomes": [
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 118
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -128
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 114
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -166
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -113
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-31T14:54:14Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:55:32Z",
+       "outcomes": [
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 54.5,
+         "price": -109
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 25.5,
+         "price": -119
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 13.5,
+         "price": -119
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": -119
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": -119
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 14.5,
+         "price": -121
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 14.5,
+         "price": -113
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 33.5,
+         "price": -119
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 22.5,
+         "price": -145
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 22.5,
+         "price": 106
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 40.5,
+         "price": -119
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 94.5,
+         "price": -117
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 94.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:55:32Z",
+       "outcomes": [
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 1.5,
+         "price": -119
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 118
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -163
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 1.5,
+         "price": 152
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 1.5,
+         "price": -214
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -131
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": -104
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -109
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -151
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -154
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 112
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -148
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -169
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -119
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 3.5,
+         "price": -166
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-31T14:54:36Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:51:44Z",
+       "outcomes": [
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 29.5,
+         "price": -250
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 29.5,
+         "price": 175
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 15.5,
+         "price": -112
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -113
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 57.5,
+         "price": -112
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 57.5,
+         "price": -117
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 12.5,
+         "price": -113
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 41.5,
+         "price": -113
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 96.5,
+         "price": -113
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 96.5,
+         "price": -115
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -175
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 130
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 107
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -139
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 29.5,
+         "price": 104
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 29.5,
+         "price": -136
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 19.5,
+         "price": 160
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 19.5,
+         "price": -220
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 29.5,
+         "price": 180
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 29.5,
+         "price": -265
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 69.5,
+         "price": -360
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 69.5,
+         "price": 235
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 39.5,
+         "price": -305
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 39.5,
+         "price": 210
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 89.5,
+         "price": -148
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 89.5,
+         "price": 114
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 79.5,
+         "price": -225
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 79.5,
+         "price": 160
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 175
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -250
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 39.5,
+         "price": 185
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 49.5,
+         "price": -167
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 49.5,
+         "price": 125
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": 138
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": -186
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 59.5,
+         "price": 210
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 59.5,
+         "price": -305
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 109.5,
+         "price": 138
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 109.5,
+         "price": -186
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 39.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 39.5,
+         "price": 100
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 29.5,
+         "price": -132
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 29.5,
+         "price": 102
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 29.5,
+         "price": 240
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 29.5,
+         "price": -375
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 49.5,
+         "price": 132
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 49.5,
+         "price": -177
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 19.5,
+         "price": -278
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 19.5,
+         "price": 195
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 99.5,
+         "price": 100
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 99.5,
+         "price": -129
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": 235
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": -345
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 19.5,
+         "price": -159
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 59.5,
+         "price": -103
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 59.5,
+         "price": -129
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 79.5,
+         "price": 225
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 79.5,
+         "price": -335
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 129.5,
+         "price": 265
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 129.5,
+         "price": -400
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 69.5,
+         "price": 150
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 69.5,
+         "price": -210
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 119.5,
+         "price": 188
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 119.5,
+         "price": -275
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 19.5,
+         "price": -200
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 19.5,
+         "price": 148
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 19.5,
+         "price": -157
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 29.5,
+         "price": 140
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 29.5,
+         "price": -190
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 39.5,
+         "price": 270
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 39.5,
+         "price": -420
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 23.5,
+         "price": -118
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 31.5,
+         "price": -113
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 26.5,
+         "price": -118
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 7.5,
+         "price": -112
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:51:44Z",
+       "outcomes": [
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -148
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 112
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -109
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -124
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 4.5,
+         "price": 145
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 4.5,
+         "price": -190
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 163
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -220
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -157
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 123
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -159
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -162
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -220
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 2.5,
+         "price": -420
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 2.5,
+         "price": 275
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 1.5,
+         "price": -265
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 1.5,
+         "price": 190
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 6.5,
+         "price": -205
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 6.5,
+         "price": 155
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 120
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -157
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -400
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 3.5,
+         "price": 270
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 6.5,
+         "price": 230
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -335
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 2.5,
+         "price": -315
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -360
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 240
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 8.5,
+         "price": 163
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 8.5,
+         "price": -220
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 9.5,
+         "price": 270
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -400
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 3.5,
+         "price": 250
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 3.5,
+         "price": -375
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 4.5,
+         "price": 275
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 4.5,
+         "price": -420
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 5.5,
+         "price": -420
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 5.5,
+         "price": 275
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 1.5,
+         "price": -137
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 1.5,
+         "price": 106
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 2.5,
+         "price": 230
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 2.5,
+         "price": -335
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-31T14:55:19Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:51:04Z",
+       "outcomes": [
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 94.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 94.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "J. Hill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "J. Hill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:51:04Z",
+       "outcomes": [
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "J. Hill",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "J. Hill",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-31T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:51:10Z",
+       "outcomes": [
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 94.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 94.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 93.5,
+         "price": -120
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 93.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 95.5,
+         "price": -110
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 95.5,
+         "price": -120
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 41.5,
+         "price": -120
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 40.5,
+         "price": -105
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 40.5,
+         "price": -125
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 34.5,
+         "price": -120
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 32.5,
+         "price": -125
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 32.5,
+         "price": -105
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 24.5,
+         "price": -125
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 24.5,
+         "price": -105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 21.5,
+         "price": -105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 23.5,
+         "price": -105
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 23.5,
+         "price": -125
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 18.5,
+         "price": 100
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 15.5,
+         "price": -105
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 13.5,
+         "price": -125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 13.5,
+         "price": -105
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 15.5,
+         "price": 100
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 10.5,
+         "price": 105
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 10.5,
+         "price": -135
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 8.5,
+         "price": 105
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 8.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:51:10Z",
+       "outcomes": [
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 6.5,
+         "price": -200
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 6.5,
+         "price": 140
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 8.5,
+         "price": 160
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 8.5,
+         "price": -225
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 5.5,
+         "price": 130
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 5.5,
+         "price": -180
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -350
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 3.5,
+         "price": 220
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 4.5,
+         "price": 160
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 4.5,
+         "price": -225
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 2.5,
+         "price": -325
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 2.5,
+         "price": 210
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 3.5,
+         "price": 122
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 2.5,
+         "price": -200
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 4.5,
+         "price": 250
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 4.5,
+         "price": -425
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -240
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 4.5,
+         "price": 230
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 4.5,
+         "price": -375
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 122
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -200
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": -500
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": 280
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -260
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 180
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 3.5,
+         "price": 250
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 3.5,
+         "price": -425
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 1.5,
+         "price": -250
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 1.5,
+         "price": 175
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 3.5,
+         "price": 275
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 3.5,
+         "price": -475
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 2.5,
+         "price": 240
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 2.5,
+         "price": -400
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 0.5,
+         "price": -550
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 0.5,
+         "price": 300
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 2.5,
+         "price": 240
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 2.5,
+         "price": -400
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 0.5,
+         "price": -300
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 0.5,
+         "price": 200
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:51:47Z",
+       "outcomes": [
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": -130
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -125
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 22.5,
+         "price": -130
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 7.5,
+         "price": -135
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 40.5,
+         "price": -125
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 40.5,
+         "price": -130
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 14.5,
+         "price": -130
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 33.5,
+         "price": -125
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 33.5,
+         "price": -130
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 25.5,
+         "price": -130
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 25.5,
+         "price": -125
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 95.5,
+         "price": -125
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 95.5,
+         "price": -125
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 53.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:51:47Z",
+       "outcomes": [
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 1.5,
+         "price": -245
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_reception_yds",
+       "last_update": "2023-12-31T14:55:51Z",
+       "outcomes": [
+        {
+         "description": "Braxton Berrios",
+         "name": "Over",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Braxton Berrios",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 94.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 94.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_receptions",
+       "last_update": "2023-12-31T14:55:51Z",
+       "outcomes": [
+        {
+         "description": "Nelson Agholor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Nelson Agholor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Tyreek Hill",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Rashod Bateman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Cedrick Wilson Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Odell Beckham Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Zay Flowers",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Over",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Durham Smythe",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 1.5,
+         "price": -210
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2023-12-31T18:01:00Z",
+   "home_team": "Baltimore Ravens",
+   "id": "10c45d3ea3c7306b41f67688c09df290",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-31T15:00:38Z",
+  "previous_timestamp": "2023-12-31T14:50:38Z",
+  "timestamp": "2023-12-31T14:55:38Z"
+ }
+}
