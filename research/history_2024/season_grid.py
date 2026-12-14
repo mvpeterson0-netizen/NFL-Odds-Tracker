@@ -9,12 +9,14 @@ regular season, pushes pay 0. No intervals: this is a display grid, the tests li
 each signal's forward window starts, or before its first partly-forward week (fwdFrom and partial in site/data/ledger.json). The forward column is not here: the page computes it
 live from the ledger bets.
 
-Seen flag: false only for 2024 receptions (the rules were picked after seeing 2024 receiving yards and 2025-26, never 2024
-receptions; see PART/FULL in blind_rec.py)."""
+Seen flag: false where the signal was not found on that season (research/three_season/found.py), and always for 2024
+receptions, which were pulled after every signal was chosen."""
 import json
 from pathlib import Path
 
 import numpy as np
+
+from research.three_season import found
 
 ROOT = Path(__file__).resolve().parents[2]
 src = (ROOT / "research/three_season/rules.py").read_text().split("# ================================================================= statistics")[0]
@@ -53,7 +55,8 @@ for rid, m in MASK.items():
         for mk in ("rec_yds", "rec"):
             c = cell(ym & (MID == mk))
             if c:
-                if yr == 2024 and mk == "rec":
+                f = found.FOUND.get(rid, found.ALL3)          # WX-W: thresholds set on all three seasons
+                if yr not in f or (yr == 2024 and mk == "rec"):
                     c["seen"] = False
                 r["y"].setdefault(str(yr), {})[mk] = c
     out["rules"][rid] = r

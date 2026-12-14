@@ -105,7 +105,8 @@ function draw(){var h='<div class="wrap"><div class="cap">Forward since freeze �
     if(i===3&&list.length>3)h+='<button type="button" class="more" data-more="1">'+(cut?"Show "+(list.length-3)+" more":"Show fewer")+"</button>";
     h+="</section>"});
   $("main").innerHTML=h+"</div>"}
-var BL=null,SG=null,BT=null;
+var BL=null,SG=null,BT=null,ST=null;
+function foundLine(id){var h=ST&&ST.rules[id]&&ST.rules[id].hist;return h&&h.found?line("Found on",esc(h.found)):""}
 function bt23(id){var b=BT&&BT.rules[id];return b&&b.all?line("2023 back test",b.all.w+"-"+b.all.l+" · "+pct(b.all.roi)+" · "+esc(b.verdict)):""}
 function line(a,b){return '<div class="ln"><span>'+a+"</span><span>"+b+"</span></div>"}
 /* Season grid (data/season_grid.json, research/history_2024/season_grid.py): Under ROI by season and market. The Forward row is
@@ -129,6 +130,7 @@ function sheet(){var x=cur,r=x.r,a=x.a,h='<div class="top"><div><b id="dname">'+
   L.weeks.forEach(function(w){var bs=r.bets[String(w)],v;if(bs&&bs.length){var g=agg(bs);v=g.W+"-"+g.L+" · "+f2(g.U)+"u"}else v=(w>=r.fwdFrom||r.partial.indexOf(w)>=0)?"0 bets":"not in forward window";h+=line("Week "+w+(r.partial.indexOf(w)>=0?" (part)":""),v)});
   var sgr=SG&&SG.rules[r.id],bt=BL&&BL.rules[r.id];if(sgr)h+=seasonGrid(r,sgr)+bt23(r.id);else if(bt)h+=line("2024 receptions (blind"+(bt.clean==="part"?", partial":"")+")",bt.w+"-"+bt.l+" · "+(bt.roi>=0?"+":"")+bt.roi+"% · "+esc(bt.verdict));
   if(!sgr)h+=bt23(r.id);
+  h+=foundLine(r.id);
   var p=r.pre,n=p[0]+p[1];h+=line("Before forward",p[0]+"-"+p[1]+" · "+f2(p[2])+"u"+(n?" · "+(p[2]>=0?"+":"")+(p[2]/n*100).toFixed(1)+"%":""));
   h+=line("p-value (adjusted)",esc(x.v.p)+" ("+esc(x.v.adj)+")")+line("Closeness",esc(x.v.close)+(x.v.need?"<br>"+esc(x.v.need):""))+"</div>";
   h+='<div class="tests">'+TESTS.map(function(t){var s=x.t[t[0]];return '<button type="button" class="t" data-test="'+t[0]+'"><span class="m '+s+'" aria-hidden="true">'+STATE[s][0]+"</span><span>"+t[1]+(t[2]?" ★":"")+'<br><span class="small">'+STATE[s][1]+'</span></span><span class="go" aria-hidden="true">›</span></button>'}).join("")+'</div><div class="small">Tap a test for the number and the reason behind its grade. ★ key test.</div>';
@@ -181,7 +183,7 @@ document.addEventListener("click",function(e){var t=e.target.closest?e.target.cl
   else if(t.hasAttribute("data-props")){var y=dlg.scrollTop;showProps=!showProps;sheet();dlg.scrollTop=y}});
 var busy=false;
 function load(){if(busy||dlg.open)return;busy=true;var a,b;
-  fetch("data/backtest_2023.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){BT=j},function(){}).then(function(){return fetch("data/blind_2024_rec.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){return r.ok?r.json():null}).then(function(j){BL=j},function(){}).then(function(){return fetch("data/season_grid.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){return r.ok?r.json():null}).then(function(j){SG=j},function(){}).then(function(){return fetch("data/ledger.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){if(!r.ok)throw new Error("ledger data "+r.status);return r.json()}).then(function(j){L=j;a=frame("ledger.html");b=frame("signaltests.html");return Promise.all([waitFor(a,readLedger),waitFor(b,readTests)])})
+  fetch("data/backtest_2023.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){BT=j},function(){}).then(function(){return fetch("data/blind_2024_rec.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){return r.ok?r.json():null}).then(function(j){BL=j},function(){}).then(function(){return fetch("data/signal_tests.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){return r.ok?r.json():null}).then(function(j){ST=j},function(){}).then(function(){return fetch("data/season_grid.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){return r.ok?r.json():null}).then(function(j){SG=j},function(){}).then(function(){return fetch("data/ledger.json?t="+Date.now(),{cache:"no-store"})}).then(function(r){if(!r.ok)throw new Error("ledger data "+r.status);return r.json()}).then(function(j){L=j;a=frame("ledger.html");b=frame("signaltests.html");return Promise.all([waitFor(a,readLedger),waitFor(b,readTests)])})
   .then(function(res){build(res[0],res[1]);draw();
     var when="";try{when=new Date(L.generated_utc).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT"}catch(e){}
     $("sub").textContent="Where each frozen signal stands. Tap a signal for its details. Updated "+when+", through week "+L.reportWeek+"."})
