@@ -1,0 +1,1654 @@
+{
+ "downloaded_utc": "2026-12-14T00:30:10Z",
+ "event_id": "9a263061dd1c784a20f393971744d176",
+ "game_id": "2024_08_BUF_SEA",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-10-27T17:05:00Z",
+ "response": {
+  "data": {
+   "away_team": "Buffalo Bills",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-10-27T16:58:52Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:53Z",
+       "outcomes": [
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 135
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-10-27T16:47:08Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T16:54:10Z",
+       "outcomes": [
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -101
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 126
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -174
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 120
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -166
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 1.5,
+         "price": -199
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 1.5,
+         "price": 143
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -129
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 1.5,
+         "price": -106
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -109
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -117
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": -117
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 102
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -139
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -148
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 108
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-10-27T16:59:47Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:48Z",
+       "outcomes": [
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 1.5,
+         "price": -168
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 1.5,
+         "price": 128
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -108
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 4.5,
+         "price": 108
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -128
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 102
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -132
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 122
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -128
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 1.5,
+         "price": -102
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": -104
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-10-27T16:59:46Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:28Z",
+       "outcomes": [
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 138
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -180
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -141
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 5.5,
+         "price": 155
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 5.5,
+         "price": -210
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 118
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -143
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -132
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 102
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 3.5,
+         "price": 285
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 3.5,
+         "price": -435
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 2.5,
+         "price": -360
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 2.5,
+         "price": 250
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 2.5,
+         "price": 138
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 2.5,
+         "price": -182
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 4.5,
+         "price": 270
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 4.5,
+         "price": 160
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 4.5,
+         "price": -215
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 4.5,
+         "price": 170
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 4.5,
+         "price": -235
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 5.5,
+         "price": 280
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 5.5,
+         "price": -420
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 3.5,
+         "price": -315
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 3.5,
+         "price": 220
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 6.5,
+         "price": 205
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 6.5,
+         "price": -295
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -305
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 215
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 2.5,
+         "price": -225
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -385
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 260
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 3.5,
+         "price": 295
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 4.5,
+         "price": -190
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 4.5,
+         "price": 143
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 5.5,
+         "price": 255
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 5.5,
+         "price": -375
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 6.5,
+         "price": 300
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 6.5,
+         "price": -480
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 2.5,
+         "price": -455
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 2.5,
+         "price": 290
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-10-27T16:59:47Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:44Z",
+       "outcomes": [
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 138
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -180
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -141
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 5.5,
+         "price": 155
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 5.5,
+         "price": -210
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 118
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -143
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -132
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 102
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 3.5,
+         "price": 285
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 3.5,
+         "price": -435
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 2.5,
+         "price": -360
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 2.5,
+         "price": 250
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 2.5,
+         "price": 138
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 2.5,
+         "price": -182
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 4.5,
+         "price": 270
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 4.5,
+         "price": -400
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 4.5,
+         "price": 160
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 4.5,
+         "price": -215
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 4.5,
+         "price": 170
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 4.5,
+         "price": -235
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 5.5,
+         "price": 280
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 5.5,
+         "price": -420
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 3.5,
+         "price": -315
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 3.5,
+         "price": 220
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 6.5,
+         "price": 205
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 6.5,
+         "price": -295
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 1.5,
+         "price": -305
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 1.5,
+         "price": 215
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 2.5,
+         "price": -225
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -385
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 2.5,
+         "price": 260
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 3.5,
+         "price": 295
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 4.5,
+         "price": -190
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 4.5,
+         "price": 143
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 5.5,
+         "price": 255
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 5.5,
+         "price": -375
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 6.5,
+         "price": 300
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 6.5,
+         "price": -480
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 2.5,
+         "price": -455
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 2.5,
+         "price": 290
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-10-27T16:59:46Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:56Z",
+       "outcomes": [
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -180
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 1.5,
+         "price": -205
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 105
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-10-27T16:59:46Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:32Z",
+       "outcomes": [
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -155
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-10-27T16:59:47Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:25Z",
+       "outcomes": [
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -140
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -140
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-10-27T16:59:47Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-10-27T17:00:47Z",
+       "outcomes": [
+        {
+         "description": "Khalil Shakir",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Khalil Shakir",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Keon Coleman",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Over",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Dalton Kincaid",
+         "name": "Under",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": -140
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Over",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Amari Cooper",
+         "name": "Under",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 1.5,
+         "price": -195
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2024-10-27T20:05:00Z",
+   "home_team": "Seattle Seahawks",
+   "id": "9a263061dd1c784a20f393971744d176",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-10-27T17:05:38Z",
+  "previous_timestamp": "2024-10-27T16:55:38Z",
+  "timestamp": "2024-10-27T17:00:38Z"
+ }
+}

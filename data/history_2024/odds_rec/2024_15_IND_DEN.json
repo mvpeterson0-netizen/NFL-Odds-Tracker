@@ -1,0 +1,1342 @@
+{
+ "downloaded_utc": "2026-12-14T00:31:00Z",
+ "event_id": "f3f5d87420f5bc34d3affc8f44a1c934",
+ "game_id": "2024_15_IND_DEN",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-12-15T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "Indianapolis Colts",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-12-15T18:20:07Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:48Z",
+       "outcomes": [
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -130
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": 105
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Under",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Over",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 1.5,
+         "price": -165
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 1.5,
+         "price": 155
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 1.5,
+         "price": -195
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-12-15T18:19:15Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:17:53Z",
+       "outcomes": [
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -148
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 1.5,
+         "price": 143
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 1.5,
+         "price": -199
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 1.5,
+         "price": -148
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 1.5,
+         "price": 108
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Over",
+         "point": 1.5,
+         "price": -199
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Under",
+         "point": 1.5,
+         "price": 143
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -129
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -121
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 126
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -174
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -109
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -133
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": -103
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 126
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -174
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-12-15T18:20:07Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:52Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -102
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -128
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -128
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": -102
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 126
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 1.5,
+         "price": -152
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 1.5,
+         "price": 116
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 114
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -148
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -132
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-12-15T18:20:07Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:41Z",
+       "outcomes": [
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -134
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -106
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -122
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 132
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 4.5,
+         "price": 230
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 4.5,
+         "price": -335
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 4.5,
+         "price": 170
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 4.5,
+         "price": -230
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 5.5,
+         "price": 260
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 5.5,
+         "price": -385
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 2.5,
+         "price": -250
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 2.5,
+         "price": 185
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -360
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 245
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 6.5,
+         "price": 160
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 6.5,
+         "price": -215
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": -250
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": 185
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 7.5,
+         "price": 280
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 7.5,
+         "price": -435
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -121
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": -108
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": 300
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": -480
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-12-15T18:20:08Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:00Z",
+       "outcomes": [
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -136
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -134
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 104
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -106
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -122
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 132
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 4.5,
+         "price": 230
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 4.5,
+         "price": -335
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 4.5,
+         "price": 170
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 4.5,
+         "price": -230
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 5.5,
+         "price": 260
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 5.5,
+         "price": -385
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 2.5,
+         "price": -250
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 2.5,
+         "price": 185
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": -360
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": 245
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 6.5,
+         "price": 160
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 6.5,
+         "price": -215
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 4.5,
+         "price": -250
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 4.5,
+         "price": 185
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 7.5,
+         "price": 280
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 7.5,
+         "price": -435
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -121
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": -108
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 2.5,
+         "price": 300
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 2.5,
+         "price": -480
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-12-15T18:20:08Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:13Z",
+       "outcomes": [
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -155
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": 105
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 115
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Over",
+         "point": 1.5,
+         "price": -215
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 1.5,
+         "price": -185
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 1.5,
+         "price": -195
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-12-15T18:20:19Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:53Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Over",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Under",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 1.5,
+         "price": -185
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-12-15T18:19:49Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:02Z",
+       "outcomes": [
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -135
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": 105
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Over",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Under",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 1.5,
+         "price": -200
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-12-15T18:19:17Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-15T18:20:24Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Devaughn Vele",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Michael Pittman Jr.",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Over",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Downs",
+         "name": "Under",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Over",
+         "point": 5.5,
+         "price": -130
+        },
+        {
+         "description": "Courtland Sutton",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Alec Pierce",
+         "name": "Under",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Over",
+         "point": 1.5,
+         "price": -200
+        },
+        {
+         "description": "Troy Franklin",
+         "name": "Under",
+         "point": 1.5,
+         "price": 150
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Marvin Mims Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -160
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2024-12-15T21:25:00Z",
+   "home_team": "Denver Broncos",
+   "id": "f3f5d87420f5bc34d3affc8f44a1c934",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-12-15T18:25:37Z",
+  "previous_timestamp": "2024-12-15T18:15:37Z",
+  "timestamp": "2024-12-15T18:20:37Z"
+ }
+}

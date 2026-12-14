@@ -1,0 +1,2039 @@
+{
+ "downloaded_utc": "2026-12-14T00:31:18Z",
+ "event_id": "ce94e5673c8b7a0834f1948f1c5f52c7",
+ "game_id": "2024_17_KC_PIT",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-12-25T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Kansas City Chiefs",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-12-25T14:55:03Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 112
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -146
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 112
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -146
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 108
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -168
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 128
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -102
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -128
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -132
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 5.5,
+         "price": 112
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 5.5,
+         "price": -146
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 108
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 126
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-12-25T14:54:56Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:52Z",
+       "outcomes": [
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -170
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -155
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -165
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-12-25T14:52:20Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:53:27Z",
+       "outcomes": [
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 116
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 1.5,
+         "price": -106
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 1.5,
+         "price": -129
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 116
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -184
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 133
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 112
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -154
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 116
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 104
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -142
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 133
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -184
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 116
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -148
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": 108
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -148
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -137
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -121
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-12-25T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:43Z",
+       "outcomes": [
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-12-25T14:55:13Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:43Z",
+       "outcomes": [
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 1.5,
+         "price": -130
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 120
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 135
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-12-25T14:55:24Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:21Z",
+       "outcomes": [
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -150
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -175
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 130
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -150
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -185
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-12-25T14:55:17Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:36Z",
+       "outcomes": [
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -286
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 3.5,
+         "price": 205
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 2.5,
+         "price": -315
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": 210
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": -295
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -143
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -167
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 128
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -124
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -190
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 143
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -109
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 5.5,
+         "price": -143
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -122
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -107
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 138
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -141
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 112
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -148
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -137
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -245
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 180
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -278
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": 200
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 5.5,
+         "price": 165
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 5.5,
+         "price": -225
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 3.5,
+         "price": 280
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -420
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 145
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 5.5,
+         "price": 170
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 5.5,
+         "price": -230
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 4.5,
+         "price": 255
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 4.5,
+         "price": -375
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -295
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 210
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 3.5,
+         "price": 300
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 4.5,
+         "price": 188
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 4.5,
+         "price": -250
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 1.5,
+         "price": -480
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 1.5,
+         "price": 300
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-12-25T14:55:27Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:21Z",
+       "outcomes": [
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 3.5,
+         "price": -286
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 3.5,
+         "price": 205
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 2.5,
+         "price": -315
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 6.5,
+         "price": 210
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 6.5,
+         "price": -295
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -143
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -167
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 128
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -124
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -190
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 143
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -109
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 5.5,
+         "price": -143
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -122
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -107
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 2.5,
+         "price": 138
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -141
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 108
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 112
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -148
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -137
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -245
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 2.5,
+         "price": 180
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 3.5,
+         "price": -278
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 3.5,
+         "price": 200
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 5.5,
+         "price": 165
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 5.5,
+         "price": -225
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 3.5,
+         "price": 280
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 3.5,
+         "price": -420
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 145
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 5.5,
+         "price": 170
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 5.5,
+         "price": -230
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 4.5,
+         "price": 255
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 4.5,
+         "price": -375
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 1.5,
+         "price": -295
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 1.5,
+         "price": 210
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 3.5,
+         "price": 300
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 4.5,
+         "price": 188
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 4.5,
+         "price": -250
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 1.5,
+         "price": -480
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 1.5,
+         "price": 300
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fanatics",
+     "last_update": "2024-12-25T14:54:53Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:09Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 3.5,
+         "price": 175
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 3.5,
+         "price": -240
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 5.5,
+         "price": 110
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 5.5,
+         "price": -145
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 110
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -145
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 110
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": 115
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 130
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -170
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 2.5,
+         "price": -300
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fanatics"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-12-25T14:54:53Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-12-25T14:55:35Z",
+       "outcomes": [
+        {
+         "description": "Travis Kelce",
+         "name": "Over",
+         "point": 4.5,
+         "price": -165
+        },
+        {
+         "description": "Travis Kelce",
+         "name": "Under",
+         "point": 4.5,
+         "price": 110
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Over",
+         "point": 4.5,
+         "price": -145
+        },
+        {
+         "description": "Xavier Worthy",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "George Pickens",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "George Pickens",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Marquise Brown",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Over",
+         "point": 3.5,
+         "price": 105
+        },
+        {
+         "description": "DeAndre Hopkins",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Pat Freiermuth",
+         "name": "Under",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Calvin Austin III",
+         "name": "Under",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Over",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Noah Gray",
+         "name": "Under",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -155
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 1.5,
+         "price": -140
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Van Jefferson",
+         "name": "Under",
+         "point": 1.5,
+         "price": -160
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Mike Williams",
+         "name": "Under",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 1.5,
+         "price": -170
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-12-25T18:00:00Z",
+   "home_team": "Pittsburgh Steelers",
+   "id": "ce94e5673c8b7a0834f1948f1c5f52c7",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-12-25T15:00:38Z",
+  "previous_timestamp": "2024-12-25T14:50:38Z",
+  "timestamp": "2024-12-25T14:55:38Z"
+ }
+}

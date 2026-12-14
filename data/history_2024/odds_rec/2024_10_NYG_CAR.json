@@ -1,0 +1,1558 @@
+{
+ "downloaded_utc": "2026-12-14T00:30:27Z",
+ "event_id": "9016850451d9e4190ec1bd178dac4849",
+ "game_id": "2024_10_NYG_CAR",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2024-11-10T11:30:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Giants",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-11-10T11:24:38Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:25:38Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -190
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -145
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": 110
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 125
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -165
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-11-10T11:25:13Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:25:18Z",
+       "outcomes": [
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -104
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": -168
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": 128
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -122
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -138
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 106
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -106
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -122
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -132
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": 102
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -114
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -114
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -156
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 120
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-11-10T11:22:56Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:23:18Z",
+       "outcomes": [
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -108
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -127
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -131
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -104
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -169
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 123
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 126
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -174
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 116
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 126
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -174
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -119
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": 106
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-11-10T11:25:13Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:25:36Z",
+       "outcomes": [
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -160
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 125
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -170
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-11-10T11:24:29Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:25:39Z",
+       "outcomes": [
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 125
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -165
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -165
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 135
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -180
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -175
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-11-10T11:25:15Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:25:34Z",
+       "outcomes": [
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -122
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -106
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -162
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 123
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": -195
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 2.5,
+         "price": -315
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": -107
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 128
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -167
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 7.5,
+         "price": 150
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 7.5,
+         "price": -200
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -104
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -118
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 132
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -132
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 245
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -360
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -385
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 260
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 150
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -200
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -305
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 215
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": 225
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -315
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 1.5,
+         "price": -420
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 1.5,
+         "price": 275
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 5.5,
+         "price": -240
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 5.5,
+         "price": 180
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 4.5,
+         "price": 180
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 4.5,
+         "price": -245
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 290
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 8.5,
+         "price": 260
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 8.5,
+         "price": -385
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 3.5,
+         "price": 210
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 3.5,
+         "price": -295
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 1.5,
+         "price": -400
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 1.5,
+         "price": 265
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -182
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-11-10T11:25:12Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:25:04Z",
+       "outcomes": [
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -122
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -106
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 4.5,
+         "price": -162
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 4.5,
+         "price": 123
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 1.5,
+         "price": -195
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 1.5,
+         "price": 145
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 2.5,
+         "price": -315
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 2.5,
+         "price": 220
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": -107
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 128
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -167
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -143
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 7.5,
+         "price": 150
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 7.5,
+         "price": -200
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -104
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -118
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 132
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": 102
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -132
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 6.5,
+         "price": 245
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 6.5,
+         "price": -360
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 3.5,
+         "price": -385
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 3.5,
+         "price": 260
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 3.5,
+         "price": 150
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 3.5,
+         "price": -200
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 1.5,
+         "price": -305
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 1.5,
+         "price": 215
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 3.5,
+         "price": 225
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 3.5,
+         "price": -315
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 1.5,
+         "price": -420
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 1.5,
+         "price": 275
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 5.5,
+         "price": -240
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 5.5,
+         "price": 180
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 4.5,
+         "price": 180
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 4.5,
+         "price": -245
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 3.5,
+         "price": 290
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 3.5,
+         "price": -455
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 8.5,
+         "price": 260
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 8.5,
+         "price": -385
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 3.5,
+         "price": 210
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 3.5,
+         "price": -295
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 1.5,
+         "price": -400
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 1.5,
+         "price": 265
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -182
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-11-10T11:25:12Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:26:00Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -150
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 160
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -240
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -175
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-11-10T11:25:12Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2024-11-10T11:25:39Z",
+       "outcomes": [
+        {
+         "description": "Malik Nabers",
+         "name": "Over",
+         "point": 6.5,
+         "price": -140
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Under",
+         "point": 6.5,
+         "price": 105
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Xavier Legette",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Over",
+         "point": 5.5,
+         "price": 125
+        },
+        {
+         "description": "Wan'Dale Robinson",
+         "name": "Under",
+         "point": 5.5,
+         "price": -165
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Tyrone Tracy Jr.",
+         "name": "Under",
+         "point": 2.5,
+         "price": -175
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "David Moore",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "David Moore",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Over",
+         "point": 2.5,
+         "price": -145
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Under",
+         "point": 2.5,
+         "price": 110
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Over",
+         "point": 1.5,
+         "price": 140
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Under",
+         "point": 1.5,
+         "price": -190
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2024-11-10T14:30:00Z",
+   "home_team": "Carolina Panthers",
+   "id": "9016850451d9e4190ec1bd178dac4849",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-11-10T11:30:37Z",
+  "previous_timestamp": "2024-11-10T11:20:37Z",
+  "timestamp": "2024-11-10T11:25:37Z"
+ }
+}

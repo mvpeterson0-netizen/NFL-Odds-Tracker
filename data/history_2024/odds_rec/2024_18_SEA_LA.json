@@ -1,0 +1,874 @@
+{
+ "downloaded_utc": "2026-12-14T00:31:27Z",
+ "event_id": "2cf5abcfe39f3ac0d82ffb5a90b49e93",
+ "game_id": "2024_18_SEA_LA",
+ "game_type": "REG",
+ "markets": [
+  "player_receptions"
+ ],
+ "requested_snapshot": "2025-01-05T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "Seattle Seahawks",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2025-01-05T18:20:26Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:19:57Z",
+       "outcomes": [
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -170
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 130
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 140
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2025-01-05T18:20:26Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:20:53Z",
+       "outcomes": [
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -102
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -128
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 165
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -220
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 122
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -160
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -146
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 112
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -176
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 134
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2025-01-05T18:18:00Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:17:56Z",
+       "outcomes": [
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 139
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -194
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -109
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 126
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -174
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -174
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 126
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -184
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 133
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2025-01-05T18:20:27Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:20:31Z",
+       "outcomes": [
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 6.5,
+         "price": 110
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 6.5,
+         "price": -150
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -114
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -122
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 125
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -175
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 3.5,
+         "price": 135
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 3.5,
+         "price": -190
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2025-01-05T18:20:26Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:20:00Z",
+       "outcomes": [
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -165
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 115
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -180
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 125
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 130
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -210
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2025-01-05T18:19:19Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:19:22Z",
+       "outcomes": [
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -155
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -185
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2025-01-05T18:20:27Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:20:19Z",
+       "outcomes": [
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 130
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -170
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 135
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -190
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2025-01-05T18:20:26Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:20:23Z",
+       "outcomes": [
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 3.5,
+         "price": 145
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 188
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -265
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -182
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -141
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 108
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -114
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 3.5,
+         "price": -265
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 3.5,
+         "price": 190
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 1.5,
+         "price": 132
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 6.5,
+         "price": 140
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 6.5,
+         "price": -182
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 138
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 4.5,
+         "price": -305
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 4.5,
+         "price": 215
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 5.5,
+         "price": 185
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 5.5,
+         "price": -250
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 7.5,
+         "price": 250
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 7.5,
+         "price": -375
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2025-01-05T18:20:26Z",
+     "markets": [
+      {
+       "key": "player_receptions",
+       "last_update": "2025-01-05T18:20:47Z",
+       "outcomes": [
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 3.5,
+         "price": 145
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 3.5,
+         "price": -195
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 2.5,
+         "price": 188
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 2.5,
+         "price": -265
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 3.5,
+         "price": 140
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 3.5,
+         "price": -182
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 5.5,
+         "price": -141
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 5.5,
+         "price": 108
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 4.5,
+         "price": -114
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 3.5,
+         "price": -265
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 3.5,
+         "price": 190
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Over",
+         "point": 2.5,
+         "price": -195
+        },
+        {
+         "description": "Noah Fant",
+         "name": "Under",
+         "point": 2.5,
+         "price": 145
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Over",
+         "point": 1.5,
+         "price": -175
+        },
+        {
+         "description": "Tyler Lockett",
+         "name": "Under",
+         "point": 1.5,
+         "price": 132
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 6.5,
+         "price": 140
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 6.5,
+         "price": -182
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 2.5,
+         "price": -180
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 2.5,
+         "price": 138
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 4.5,
+         "price": -305
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 4.5,
+         "price": 215
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Over",
+         "point": 5.5,
+         "price": 185
+        },
+        {
+         "description": "DK Metcalf",
+         "name": "Under",
+         "point": 5.5,
+         "price": -250
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Over",
+         "point": 7.5,
+         "price": 250
+        },
+        {
+         "description": "Jaxon Smith-Njigba",
+         "name": "Under",
+         "point": 7.5,
+         "price": -375
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    }
+   ],
+   "commence_time": "2025-01-05T21:25:00Z",
+   "home_team": "Los Angeles Rams",
+   "id": "2cf5abcfe39f3ac0d82ffb5a90b49e93",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2025-01-05T18:25:37Z",
+  "previous_timestamp": "2025-01-05T18:15:38Z",
+  "timestamp": "2025-01-05T18:20:37Z"
+ }
+}

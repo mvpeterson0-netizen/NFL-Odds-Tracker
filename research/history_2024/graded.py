@@ -1,4 +1,4 @@
-"""2024 graded props table from the raw archive in data/history_2024/odds (rush yds + rec yds).
+"""2024 graded props table from the raw archive in data/history_2024/odds (rush yds + rec yds; receptions added 2026-12-13 from odds_rec/).
 
 Reproduce:  python -m research.history_2024.graded [--cache DIR] [--out DIR]
 Same rules and columns as research/signal_stacks/dataset.py (2025 block), so 2024 rows can be scored with the
@@ -94,7 +94,11 @@ def build(cache: Path, out: Path):
         week = int(g["week"])
         snap_ts = a["response"].get("timestamp", "")
         per = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
-        for b in (a["response"].get("data") or {}).get("bookmakers", []):
+        books_all = list((a["response"].get("data") or {}).get("bookmakers", []))
+        extra = Path(f).parent.parent / "odds_rec" / Path(f).name      # 2024 receptions, pulled 2026-12-13 at the same snapshot
+        if extra.exists():
+            books_all += (json.load(open(extra))["response"].get("data") or {}).get("bookmakers", [])
+        for b in books_all:
             if b["key"] not in BOOK_ORDER:
                 continue
             for m in b["markets"]:
