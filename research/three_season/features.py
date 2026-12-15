@@ -314,6 +314,21 @@ def build(path="/tmp/three_season.pkl"):
             sadot = ay / tg if tg >= 10 else np.nan
             swopr = sum(e["wopr"] for e in sr) / len(sr)
         c["s_adot"].append(sadot); c["s_wopr"].append(swopr)
+        # ---- added 2026-12-14 (YAC-LD, copied from yacSpike in site/research.js): season aDOT before this game, last game's YAC vs his earlier average since 2023 ----
+        yg = [e for e in played if (e.get("tgt") or 0) + (e.get("car") or 0) > 0 and e.get("yac") is not None]
+        yhit = False
+        if len(yg) >= 3:
+            hs, hn = d.get("yac0", {}).get(pid, (0.0, 0))
+            for y_ in d.get("seasons", ()):
+                if y_ < s:
+                    for e in T.get((y_, pid), []):
+                        if e["played"] and (e.get("tgt") or 0) + (e.get("car") or 0) > 0 and e.get("yac") is not None:
+                            hs += e["yac"]; hn += 1
+            tg, n_ = sum(e.get("tgt") or 0 for e in yg), hn + len(yg) - 1
+            if tg >= 10 and n_ >= 4:
+                last, norm = yg[-1]["yac"], (hs + sum(e["yac"] for e in yg[:-1])) / n_
+                yhit = sum(e.get("ay") or 0.0 for e in yg) / tg <= 4 and last - norm >= 20 and last >= 1.5 * norm
+        c["yac_spike"].append(yhit)
         cq = None                                                                                  # NQB: this game's QB, his earlier starts this season, starts last season
         lined = qbline.get((p["gid"], team, "pass_yds"))
         if lined:
