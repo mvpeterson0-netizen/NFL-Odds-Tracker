@@ -223,6 +223,11 @@ function headshot(pid, size) {
 }
 // Target share shown in parentheses after any target count, e.g. "7 tgt (24%)". Blank when nflverse has no share.
 function tshareTxt(v) { return v == null ? "" : ` (${Math.round(v * 100)}%)`; }
+// Average depth of target (air yards ÷ targets) and yards after catch for one game. Blank with no targets or no nflverse figure.
+function depthTxt(r) {
+  if (!r.tgt) return "";
+  return [r.ay == null ? null : `aDOT ${num(r.ay / r.tgt)}`, r.yac == null ? null : `YAC ${num(r.yac, 0)}`].filter(Boolean).join(" · ");
+}
 function usageCell(r, pos) {
   if (pos === "QB") return "";
   const parts = [];
@@ -609,7 +614,8 @@ function snapUse(r, pos, mid) {
     if (r.car != null) parts.push(`${num(r.car, 0)} car`);
     if (tg) parts.push(`${num(r.tgt, 0)} tgt${tshareTxt(r.tshare)}`);
   } else if (pos !== "QB" && tg) parts.push(`${num(r.tgt, 0)} tgt${tshareTxt(r.tshare)}`);
-  return parts.join(" · ");
+  const depth = pos !== "QB" && TGT_MARKETS.includes(mid) ? depthTxt(r) : "";
+  return parts.join(" · ") + (depth ? `<br><span class="muted" style="white-space:nowrap">${depth}</span>` : "");
 }
 function actualCompact(r, m) {
   if (r.played === false) return `<span class="na" title="${esc(r.dnp || "Did not play")}">DNP</span>`;
