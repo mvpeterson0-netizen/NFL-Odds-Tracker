@@ -109,7 +109,7 @@ How inputs are defined: see README.md in this folder.
 | ID | Condition | Family | Markets | Props | Games | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|---|
 | zero5 | A 0-catch game in his last 5 games played | zero | rec+rec_yds | 7,971 | 995 | 1,863 | 2,072 | 1,884 | 2,152 |
-| zero1 | 0 catches last game | zero | rec+rec_yds | 2,183 | 682 | 513 | 562 | 475 | 633 |
+| zero1 | 0 catches last game | zero_last | rec+rec_yds | 2,183 | 682 | 513 | 562 | 475 | 633 |
 | last_2x | Last game was 2x today's line or more | last_vs_line | all | 3,863 | 955 | 815 | 1,065 | 952 | 1,031 |
 | last_half | Last game was half today's line or less | last_vs_line | all | 6,078 | 995 | 1,228 | 1,683 | 1,586 | 1,581 |
 | huge5 | Huge game in last 5 (8+ catches / 100+ yds / 300+ pass) | huge | all | 5,590 | 1003 | 1,124 | 1,520 | 1,683 | 1,263 |
@@ -156,7 +156,7 @@ How inputs are defined: see README.md in this folder.
 | ID | Condition | Family | Markets | Props | Games | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|---|
 | mate_top_gone | Team's top receiver line from last game is missing today | mate_gone | rec+rec_yds+pass_yds | 1,248 | 113 | 228 | 252 | 370 | 398 |
-| mate_any_gone | A teammate with a 39.5+ rec yds line last game has none today | mate_gone | rec+rec_yds+pass_yds | 2,083 | 186 | 427 | 561 | 554 | 541 |
+| mate_any_gone | A teammate with a 39.5+ rec yds line last game has none today | mate_gone_any | rec+rec_yds+pass_yds | 2,083 | 186 | 427 | 561 | 554 | 541 |
 | mate_rb_gone | Team's top rushing line from last game is missing today | rb_gone | all | 1,185 | 88 | 0 | 428 | 326 | 431 |
 | mates_up | Other receivers' rec yds lines up 10+ combined vs last game | mate_lines | rec+rec_yds | 5,800 | 588 | 1,260 | 1,608 | 1,408 | 1,524 |
 | mates_dn | Other receivers' rec yds lines down 10+ combined vs last game | mate_lines | rec+rec_yds | 4,873 | 511 | 1,027 | 1,154 | 1,299 | 1,393 |

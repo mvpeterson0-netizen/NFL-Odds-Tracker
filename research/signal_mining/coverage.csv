@@ -66,7 +66,7 @@ ypc_lo,Player,ypc,"Yards per catch 9 or less (since 2022, 20+ catches)",rec+rec_
 cr_hi,Player,catch_rate,Catch rate 75%+ (last 8 games),rec+rec_yds,,6607,981,3224,3383,0,0,1523,1863,1793,1428
 cr_lo,Player,catch_rate,Catch rate 58% or less (last 8 games),rec+rec_yds,,3799,902,1851,1948,0,0,1035,923,905,936
 zero5,Recent form,zero,A 0-catch game in his last 5 games played,rec+rec_yds,,7971,995,3815,4156,0,0,1863,2072,1884,2152
-zero1,Recent form,zero,0 catches last game,rec+rec_yds,,2183,682,1029,1154,0,0,513,562,475,633
+zero1,Recent form,zero_last,0 catches last game,rec+rec_yds,,2183,682,1029,1154,0,0,513,562,475,633
 last_2x,Recent form,last_vs_line,Last game was 2x today's line or more,all,,3863,955,1345,1948,568,2,815,1065,952,1031
 last_half,Recent form,last_vs_line,Last game was half today's line or less,all,,6078,995,2088,2912,1000,78,1228,1683,1586,1581
 huge5,Recent form,huge,Huge game in last 5 (8+ catches / 100+ yds / 300+ pass),all,,5590,1003,2118,2147,875,450,1124,1520,1683,1263
@@ -98,7 +98,7 @@ newteam,Player,newteam,Different team than last season,all,,4687,925,1809,1933,7
 back1,Player,missed,Returning after missing 1+ team games,all,,853,336,328,349,135,41,152,202,252,247
 back3,Player,missed,Returning after missing 3+ team games,all,,256,122,89,96,54,17,36,58,79,83
 mate_top_gone,Teammates,mate_gone,Team's top receiver line from last game is missing today,rec+rec_yds+pass_yds,,1248,113,579,605,0,64,228,252,370,398
-mate_any_gone,Teammates,mate_gone,A teammate with a 39.5+ rec yds line last game has none today,rec+rec_yds+pass_yds,,2083,186,968,1023,0,92,427,561,554,541
+mate_any_gone,Teammates,mate_gone_any,A teammate with a 39.5+ rec yds line last game has none today,rec+rec_yds+pass_yds,,2083,186,968,1023,0,92,427,561,554,541
 mate_rb_gone,Teammates,rb_gone,Team's top rushing line from last game is missing today,all,,1185,88,441,466,223,55,0,428,326,431
 mates_up,Teammates,mate_lines,Other receivers' rec yds lines up 10+ combined vs last game,rec+rec_yds,,5800,588,2824,2976,0,0,1260,1608,1408,1524
 mates_dn,Teammates,mate_lines,Other receivers' rec yds lines down 10+ combined vs last game,rec+rec_yds,,4873,511,2382,2491,0,0,1027,1154,1299,1393

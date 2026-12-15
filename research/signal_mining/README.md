@@ -1,6 +1,6 @@
 # Multi-factor signal mining (chat 1: table, factors, checks, timing)
 
-Study design: project doc `claude/signal-mining-plan-2026-12-14.md`. No win rate or ROI has been computed.
+Study design: project doc `claude/signal-mining-plan-2026-12-14.md`. Chat 2 (search) is done; results are in `results/` and in the project doc.
 
 ```
 python -m research.signal_mining.build      # needs the nflverse files in /tmp/nfl_cache (see research/three_season/refresh.py)
@@ -23,3 +23,12 @@ The nflverse files also needed: stats/snaps/roster for 2022 and 2023, which refr
   the app's weather.csv where nflverse is blank in 2026). All flagged hindsight.
 - International stadiums have no surface value, so they are neither grass nor turf.
 - Not included: injury report, rain, line movement within the week.
+
+## Chat 2: search
+```
+python -m research.signal_mining.run all     # about 6 min on 2 cores (AVX-512); finished units in /tmp/signal_mining/run are skipped
+python -m research.signal_mining.test_mine   # engine vs brute force
+python -m research.signal_mining.report      # writes results/summary.json, candidates.csv, rotation.csv
+```
+Delete /tmp/signal_mining/run after changing factors or data: finished units are not re-checked against them.
+Candidate ids: S<size><M main | T thin><rank by z>.

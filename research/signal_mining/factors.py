@@ -135,7 +135,7 @@ F("cr_lo", "Player", "catch_rate", "Catch rate 58% or less (last 8 games)", le("
 
 # ---------------- recent results ----------------
 F("zero5", "Recent form", "zero", "A 0-catch game in his last 5 games played", flag("zero5"), REC)
-F("zero1", "Recent form", "zero", "0 catches last game", flag("zero1"), REC)
+F("zero1", "Recent form", "zero_last", "0 catches last game", flag("zero1"), REC)
 F("last_2x", "Recent form", "last_vs_line", "Last game was 2x today's line or more", ge("r1", 2.0))
 F("last_half", "Recent form", "last_vs_line", "Last game was half today's line or less", le("r1", 0.5))
 F("huge5", "Recent form", "huge", "Huge game in last 5 (8+ catches / 100+ yds / 300+ pass)", flag("huge5"))
@@ -171,7 +171,7 @@ F("back3", "Player", "missed", "Returning after missing 3+ team games", ge("miss
 
 # ---------------- teammates ----------------
 F("mate_top_gone", "Teammates", "mate_gone", "Team's top receiver line from last game is missing today", flag("topgone"), REC + PASS)
-F("mate_any_gone", "Teammates", "mate_gone", "A teammate with a 39.5+ rec yds line last game has none today", flag("anygone"), REC + PASS)
+F("mate_any_gone", "Teammates", "mate_gone_any", "A teammate with a 39.5+ rec yds line last game has none today", flag("anygone"), REC + PASS)
 F("mate_rb_gone", "Teammates", "rb_gone", "Team's top rushing line from last game is missing today", flag("rbgone"))
 F("mates_up", "Teammates", "mate_lines", "Other receivers' rec yds lines up 10+ combined vs last game", ge("mchg", 10), REC)
 F("mates_dn", "Teammates", "mate_lines", "Other receivers' rec yds lines down 10+ combined vs last game", le("mchg", -10), REC)
