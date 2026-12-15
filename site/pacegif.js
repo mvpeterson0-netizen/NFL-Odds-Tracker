@@ -71,8 +71,7 @@
     ctx.textBaseline = "alphabetic";
     // header
     if (icon) ctx.drawImage(icon, 56, 44, 84, 84);
-    ctx.fillStyle = rgb(COL.ink); ctx.font = font(46, 800); ctx.textAlign = "left"; ctx.fillText("STIX", 160, 88);
-    ctx.fillStyle = rgb(COL.muted); ctx.font = font(28, 600); ctx.fillText(`${K.title} · play by play · 2026 season`, 160, 124);
+    ctx.fillStyle = rgb(COL.ink); ctx.font = font(46, 800); ctx.textAlign = "left"; ctx.fillText("STIX", 160, 102);
     ctx.fillStyle = rgb(COL.ink); ctx.font = font(66, 800); ctx.fillText(c.name, 56, 230);
     ctx.fillStyle = rgb(COL.muted); ctx.font = font(34, 600); ctx.fillText(c.sub, 56, 284);
     // running totals up to time t
@@ -114,7 +113,7 @@
       if (!crowded && (every === 1 || (i + 1) % every === 0 || i === ser.length - 1)) { ctx.fillStyle = rgb(COL.ink); ctx.font = font(26, 800); ctx.textAlign = "center"; ctx.fillText(String(i + 1), xs(e[0]), ys(e[1]) - 18); }
     });
     // footer
-    ctx.textAlign = "left"; ctx.fillStyle = rgb(COL.ink); ctx.font = font(36, 800); ctx.fillText("Research tonight's props at sharpstix.com", 56, 1266);
+    ctx.textAlign = "left"; ctx.fillStyle = rgb(COL.ink); ctx.font = font(36, 800); ctx.fillText("Research this week's props at sharpstix.com", 56, 1266);
     ctx.fillStyle = rgb(COL.muted); ctx.font = font(26, 600);
     ctx.fillText(`${yline != null ? `Line: ${c.book || "sportsbook"} pre-game · ` : ""}Play-by-play: nflverse`, 56, 1312);
   }

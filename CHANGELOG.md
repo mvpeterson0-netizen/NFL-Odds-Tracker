@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-15 · PR: replay GIF header and footer · NFL side, UI only (site/pacegif.js): the Replay last game GIF drops its "play by play · 2026 season" header line and the footer reads "Research this week's props at sharpstix.com". No data, pick or pipeline change.
 - 2026-12-14 · PR: YAC Spike on Signal check · NFL side (research code, signal_tests.json, site text): YAC Spike gets a description and graded historical tests on Signal check. No definition, freeze date or forward record changed.
 - 2026-12-14 · PR: YAC Spike signal · NFL side, functional (pipeline/build.py, new data/yac_history.json, site/research.js, tools/ledger_export.js): new Indicators tile, WR/TE/RB receiving yards Under for a low-aDOT player after a big yards-after-catch game. Forward from Week 15.
 - 2026-12-14 · PR: aDOT and YAC on player pages · NFL side, functional (pipeline/build.py adds a yac field from nflverse weekly stats; site/app.js, mobile.js, mobile.css): the Receptions and Rec yds game log shows aDOT and yards after catch for each game.
