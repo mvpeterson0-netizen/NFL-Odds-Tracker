@@ -636,11 +636,12 @@ def build(log):
                  "tshare": round(stat_value(st, "target_share"), 3) if stat_value(st, "target_share") is not None else None,
                  "car": stat_value(st, "carries"), "inj": inj_txt,
                  "ay": stat_value(st, "receiving_air_yards"),  # air yards on his targets (nflverse weekly stats; None for ESPN-box-only games)
+                 "yac": stat_value(st, "receiving_yards_after_catch"),  # yards after catch (nflverse weekly stats; None for ESPN-box-only games)
                  "ypt": ypt_value(st),  # receiving yards / targets (None when no targets or no stat line)
                  "wopr": round(stat_value(st, "wopr") or 0.0, 3) if st else None,  # nflverse WOPR (1.5 x target share + 0.7 x air-yards share); None when no stat line
                  "played": played, "dnp": dnp_reason, "m": {}}
             if played is True and not st:
-                r["tgt"], r["car"], r["ay"] = 0.0, 0.0, 0.0
+                r["tgt"], r["car"], r["ay"], r["yac"] = 0.0, 0.0, 0.0, 0.0
                 r["note"] = f"Played {int(off_snaps or 0)} offensive snaps; no stat line recorded (counted as 0)"
             if played is True and info.get("pos") in ("WR", "TE", "RB"):
                 rd = recd.fields(pid, gid, wk)  # None until nflverse publishes that game's play-by-play

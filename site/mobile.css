@@ -153,3 +153,6 @@ body:not(.duo-on):not(.cfb-on) .mgame.one .mcard { content-visibility: visible; 
 
 /* The current game's header (teams, kickoff, weather) pins right under the top bar until the next game starts. Phone Board only (not duo mode). */
 body:not(.duo-on) .mgame-h { top: var(--top-h, 89px); }
+
+/* aDOT and YAC line under a game-log row */
+.mlog-r .mlog-depth { grid-column: 2 / -1; }
