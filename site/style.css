@@ -890,3 +890,6 @@ details.psig > summary h3 { display: flex; align-items: center; justify-content:
 details.psig > summary h3::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 details.psig[open] > summary h3::after { transform: rotate(-135deg); }
 details.psig:not([open]) > summary h3 { border-bottom: 0; margin-bottom: 0; }
+
+/* Defense tab: phone-only extras (opponent under team, short headers) stay hidden on desktop */
+.dtable .dopp, .dtable .hshort { display: none; }

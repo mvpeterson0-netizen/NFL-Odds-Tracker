@@ -156,3 +156,15 @@ body:not(.duo-on) .mgame-h { top: var(--top-h, 89px); }
 
 /* aDOT and YAC line under a game-log row */
 .mlog-r .mlog-depth { grid-column: 2 / -1; }
+
+/* Defense tab, slim phone table (2026-12-15): Rank | team + opponent | yds/g | Facing. Games and This week columns are
+   hidden (opponent now sits under the team; every team has played the same number of games). */
+.dtable th:nth-child(4), .dtable td:nth-child(4), .dtable th:nth-child(5), .dtable td:nth-child(5) { display: none; }
+.dtable .dopp { display: block; font-size: 11px; color: var(--muted); line-height: 1.2; }
+.dtable .hlong { display: none; }
+.dtable .hshort { display: inline; }
+.dtable th, .dtable td { padding: 6px 4px; }
+.dtable td:nth-child(3), .dtable th:nth-child(3) { white-space: nowrap; }
+.dtable .facing { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.dtable .sortb { white-space: nowrap; }
+.dtable .facing .muted { display: none; } /* WR1/WR2/WR3 label: rows are already in slot order, frees room for long names + line chips */

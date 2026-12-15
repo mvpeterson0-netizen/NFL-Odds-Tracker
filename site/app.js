@@ -1018,12 +1018,12 @@ function viewDefense() {
   if (!rows.length) return h + `<p class="muted">No games with stats yet.</p>`;
   h += `<div class="panel scroll"><table class="dtable"><thead><tr>
     <th class="num"><button class="sortb" id="d-sort" title="Reverse order">Rank ${S.defAsc ? "▲" : "▼"}</button></th><th>Defense</th>
-    <th class="num">${esc(sel.m.label)} allowed / game</th><th class="num">Games</th><th>This week</th>
-    <th title="The opponent's slotted ${sel.pos}s this week and their ${esc(sel.m.label.toLowerCase())} line. Pre-game line (~3 h before kickoff) once captured; before that, the latest snapshot with a yellow Mon / Thu / Sun AM / Check chip.">Facing · ${esc(sel.m.label)} line</th></tr></thead><tbody>`;
+    <th class="num">${esc(sel.m.label)} <span class="hlong">allowed / game</span><span class="hshort">/g</span></th><th class="num">Games</th><th>This week</th>
+    <th title="The opponent's slotted ${sel.pos}s this week and their ${esc(sel.m.label.toLowerCase())} line. Pre-game line (~3 h before kickoff) once captured; before that, the latest snapshot with a yellow Mon / Thu / Sun AM / Check chip.">Facing · <span class="hlong">${esc(sel.m.label)} </span>line</th></tr></thead><tbody>`;
   for (const r of rows) {
     const cls = r.n < 3 ? "" : r.rk <= q ? "tough" : r.rk > of - q ? "easy" : "";
     const f = facing[r.team];
-    h += `<tr><td class="num"><span class="drk ${cls}">${ordinal(r.rk)}</span></td><td><b>${esc(r.team)}</b></td>
+    h += `<tr><td class="num"><span class="drk ${cls}">${ordinal(r.rk)}</span></td><td><b>${esc(r.team)}</b>${f ? `<span class="dopp">${f.ha === "@" ? "@" : "vs"} ${esc(f.opp)}</span>` : `<span class="dopp">bye</span>`}</td>
       <td class="num">${num(r.avg)}</td><td class="num">${r.n}</td>
       <td>${f ? `${f.ha} ${esc(f.opp)} <span class="muted small">${fmtTime(f.ko)}</span>` : `<span class="muted small">bye</span>`}</td>
       <td class="small">${!f ? "" : (facingPlayers[f.opp] || []).map(({ s, m }) =>

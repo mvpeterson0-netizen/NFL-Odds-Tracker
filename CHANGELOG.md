@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-15 · PR: slimmer Defense tab on phones · NFL side, UI only (site/app.js, style.css, mobile.css): on phones the Defense table drops the Games and This week columns, shows the opponent under each team, shortens the headers and hides the WR1/WR2/WR3 labels so full player names and lines fit. Desktop unchanged. No data, pick or pipeline change.
 - 2026-12-15 · PR: replay GIF header and footer · NFL side, UI only (site/pacegif.js): the Replay last game GIF drops its "play by play · 2026 season" header line and the footer reads "Research this week's props at sharpstix.com". No data, pick or pipeline change.
 - 2026-12-14 · PR: YAC Spike on Signal check · NFL side (research code, signal_tests.json, site text): YAC Spike gets a description and graded historical tests on Signal check. No definition, freeze date or forward record changed.
 - 2026-12-14 · PR: YAC Spike signal · NFL side, functional (pipeline/build.py, new data/yac_history.json, site/research.js, tools/ledger_export.js): new Indicators tile, WR/TE/RB receiving yards Under for a low-aDOT player after a big yards-after-catch game. Forward from Week 15.
