@@ -838,6 +838,11 @@ def build(log):
             p["img"] = img
         if prior is not None and p.get("pos") == "QB":
             p["st_prev"] = int(prior.get(p["id"], 0))
+    # YAC Spike signal (2026-12-14): [yards after catch, games] for 2023-2025 per WR/TE/RB, from data/yac_history.json (static).
+    yh = (read_json(DATA / "yac_history.json", {}) or {}).get("players") or {}
+    for p in players.values():
+        if p["pos"] in ("WR", "TE", "RB") and p["id"] in yh:
+            p["yh"] = yh[p["id"]]
 
     weeks_with_games = sorted({int(g["week"]) for g in games})
     cur = None
