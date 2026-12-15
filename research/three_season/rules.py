@@ -306,6 +306,7 @@ cuA = np.array([(x == x) and (x >= {"WR": 12.27, "TE": 6.97}.get(po, 1e9)) for x
 cuW = np.array([(x == x) and (x >= {"WR": 0.516, "TE": 0.348}.get(po, 1e9)) for x, po in zip(f["s_wopr"], POS)])
 add("CU-aDOT", "FRZ", "U", cu & cuA, "Catch Up AND season aDOT 12.27+ (WR) / 6.97+ (TE); cut-offs fit on 2025 + 2026 wk 1-8", FRZ_O)
 add("CU-WOPR", "FRZ", "U", cu & cuW, "Catch Up AND season WOPR 0.516+ (WR) / 0.348+ (TE); cut-offs fit on 2025 + 2026 wk 1-8", FRZ_O)
+add("YAC-LD", "FRZ", "U", WRTERB & eq(MID, "rec_yds") & f["yac_spike"], "WR/TE/RB rec yds Under when season aDOT is 4.0 or less (3+ games, 10+ targets) and last game's yards after catch were 20+ above his average since 2023 and at least 1.5x it", FRZ_O)
 # WX-W / WX-R are not added: their live rule reads the pre-kickoff forecast, which was never stored for 2024-2026 history; only observed (post-game) weather exists.
 
 # ================================================================= statistics
@@ -442,7 +443,7 @@ def held_out(i, mk):
         if y == 2024:
             seen &= MID != "rec"      # 2024 receptions were pulled 2026-12-13, after every signal was chosen
         unseen &= ~seen
-    b23 = list(Y23.get(i, {}).values())                                   # [units, bets, wins, pushes] per week of 2023
+    b23 = [] if 2023 in found.FOUND[i] else list(Y23.get(i, {}).values())  # [units, bets, wins, pushes] per week of 2023; none if 2023 was seen
     cu = np.concatenate([np.bincount(CI_[unseen], weights=UNITS[side][unseen], minlength=K), [x[0] for x in b23]])
     cn = np.concatenate([np.bincount(CI_[unseen], minlength=K), [x[1] for x in b23]]).astype(float)
     n = int(cn.sum())

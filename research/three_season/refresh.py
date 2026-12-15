@@ -26,6 +26,7 @@ def files(cache: Path, seed: Path):
         f[cache / f"pbp_{s}.csv.gz"] = f"pbp/play_by_play_{s}.csv.gz"
     for s in (2022, 2023):
         f[seed / f"pbp_{s}.csv.gz"] = f"pbp/play_by_play_{s}.csv.gz"
+    f[cache / "stats_2023.csv"] = "stats_player/stats_player_week_2023.csv"   # YAC-LD: yards-after-catch average since 2023
     return f
 
 

@@ -11,8 +11,11 @@ from research.history_2023.score import ROOT, RULES, bets, load, masks
 
 g = load(sys.argv[1], "1")   # Low YPC career catches = 2022 (seed) + 2023 games before the bet, as in the 2023 back test
 M = masks(g)
+# YAC-LD (2026-12-14) is not in score.py's back test (it was chosen after 2023 was seen); it needs 2023 weeks only for the Seasons test.
+R = {r[0]: r for r in g["R"]}
+M["YAC-LD"] = (R["YAC-LD"][3], R["YAC-LD"][2])
 out = {}
-for name, rid in RULES.items():
+for name, rid in [*RULES.items(), ("YAC-LD", "YAC-LD")]:
     if rid is None:
         continue
     mask, side = M[name]

@@ -131,6 +131,8 @@ def main():
             e["st"] = True
             e["tshare"] = 100 * (fl(r["target_share"]) or 0) if r["target_share"] != "" else 0.0
             e["tgt"] = fl(r["targets"]) or 0
+            e["car"] = fl(r.get("carries")) or 0                          # added 2026-12-14 (YAC-LD)
+            e["yac"] = fl(r.get("receiving_yards_after_catch"))           # added 2026-12-14 (YAC-LD)
             e["ay"] = fl(r.get("receiving_air_yards")) or 0.0           # added 2026-12-02 (CU-aDOT)
             e["wopr"] = fl(r.get("wopr"))                                 # added 2026-12-02 (CU-WOPR); None when nflverse has none
             for mid, c in COL.items():
@@ -218,7 +220,14 @@ def main():
             pid, y = p.get("receiver_player_id"), fl(p.get("receiving_yards"))
             if pid and y is not None and p.get("play_type") == "pass" and fl(p.get("sack")) != 1:
                 seed[pid][0] += 1; seed[pid][1] += y
-    pickle.dump({"seed": dict(seed), "games": games, "props": props, "tl": dict(tl), "snap23": dict(snap23), "s7": s7, "states": states,
+    # ---- YAC-LD (added 2026-12-14): [yards after catch, games] from 2023 up to the first season built, regular season, games with a target or carry ----
+    yac0 = defaultdict(lambda: [0.0, 0])
+    for y in range(2023, SEASONS[0]):
+        for r in rd(CACHE / f"stats_{y}.csv"):
+            v = fl(r.get("receiving_yards_after_catch"))
+            if r["season_type"] == "REG" and v is not None and (fl(r["targets"]) or 0) + (fl(r.get("carries")) or 0) > 0:
+                yac0[r["player_id"]][0] += v; yac0[r["player_id"]][1] += 1
+    pickle.dump({"yac0": dict(yac0), "seed": dict(seed), "games": games, "props": props, "tl": dict(tl), "snap23": dict(snap23), "s7": s7, "states": states,
                  "rdet": rdet, "q1": q1, "qbstarts": dict(qbstarts), "seasons": SEASONS, "prior": PRIOR}, open(OUT, "wb"))
     import collections
     print(len(games), "games;", len(props), "props", collections.Counter((p["season"], p["mid"]) for p in props))
