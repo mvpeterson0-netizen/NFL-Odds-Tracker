@@ -41,6 +41,7 @@
   const LY_NOLONG = `<li>He would <b>still have been Over</b> that line without his single longest catch.</li>`;
   const LY_FH = `<li>His <b>first-half yards alone</b> were already above that game's line.</li>`;
   const CUP_ADOT = { WR: 12.27, TE: 6.97 }, CUP_WOPR = { WR: 0.516, TE: 0.348 }; // Catch ↑+ cut-offs (frozen 2026-12-01)
+  const YACS = { adot: 4, over: 20, times: 1.5 }; // YAC Spike cut-offs (frozen 2026-12-14)
   const LY_IDS = new Set(["sy25", "synl", "syc40", "syl45", "syypc", "fhr30", "fhnl", "bl200", "nlu20"]);
   // QBRu (Michael 2026-11-20): QB-R1, QB-R2 and QB-R4 combined into one tile with a 3-way toggle (same pattern as the old QB-R4 25+/40+).
   // Modes are numbered so the toggle (data-sgopt) stays numeric: 1 = 25+ (old QB-R4 at 25), 2 = avg 25 (old QB-R1), 3 = +5 (old QB-R2 at +5).
@@ -196,6 +197,10 @@
     { id: "sp6", n: 40, page: "ind", side: "under", label: "SP6", short: () => "Team a 6.5+ point underdog → rec yds Under",
       title: "Team a 6.5+ point underdog → rec yds Under", why: "Same idea as SP1 with a lower bar: it includes every SP1 game plus the 6.5 to under 10 point underdogs.",
       desc: () => `Bet a WR's, TE's or RB's <b>receiving yards Under</b> when his team is a <b>6.5+ point underdog</b> (the opponent is favored by 6.5 or more). ${SPREAD_NOTE}<div class="sg-sub"><b>Overlap with SP1:</b> SP1 is the 10+ point subset of these games, so the two tiles share many of the same players. The 6.5 to under 10 band alone is the weaker part of this signal in the replay, and by position it holds for TE and RB but not WR.</div>` },
+    // ---- YAC Spike (Michael 2026-12-14, frozen today, forward from Week 15): a low-aDOT player coming off an unusually big yards-after-catch game. ----
+    { id: "yacs", n: 49, page: "ind", side: "under", label: "YAC Spike", short: () => "Low-aDOT player after a big YAC game → rec yds Under",
+      title: "Low aDOT and a YAC spike last game → rec yds Under", why: "A big after-catch day may not repeat, while the line goes up for it.",
+      desc: () => `Bet a WR's, TE's or RB's <b>receiving yards Under</b> when both are true:<ul class="sg-ul"><li>His <b>aDOT this season</b> (air yards ÷ targets, games before this one, 3+ games and 10+ targets) is <b>${YACS.adot} or less</b>.</li><li>In his <b>last game</b> his yards after catch were at least <b>${YACS.over} above</b> his earlier average since 2023 and at least <b>${YACS.times}×</b> that average (4+ earlier games).</li></ul><div class="sg-sub">Games count when he had a target or a carry. The replay lean is small and could be luck.</div>` },
     // ---- GR1-D (Michael 2026-11-27, frozen today): the underdog subset of GR1. A NEW entry with its own freeze date; GR1 is unchanged. Chosen AFTER seeing that grass favorites were flat
     // (grass dogs 485-348, grass favorites about 0%), so it is a post hoc split of a rule that was itself found on the same data. Tracked forward only. ----
     { id: "gr1d", n: 41, page: "ind", side: "under", label: "GR1-D", short: () => "Rushing Under on natural grass, team an underdog",
@@ -535,6 +540,10 @@
         const mv = sr ? (tab === "cuadot" ? `aDOT ${num(sr.adot, 1)}` : `WOPR ${sr.wopr.toFixed(2)}`) : "—";
         cells = [`${num(lpl)} → <b>${num(line)}</b> <b>${signed(line - lpl)}</b>`, mv];
         note = sr ? `Season (${sr.n} games before this one): aDOT ${num(sr.adot, 1)} · WOPR ${sr.wopr.toFixed(2)} · ${num(sr.tgt, 0)} targets` : "";
+      } else if (ind && tab === "yacs") {
+        const ys = yacSpike(c.p, c.played);
+        cells = [`<b>${num(line)}</b>`, ys ? `${num(ys.yac, 0)} vs ${num(ys.norm, 0)}` : "—"];
+        note = ys ? `aDOT ${num(ys.adot, 1)} · last game ${num(ys.yac, 0)} YAC vs his ${num(ys.norm, 0)} average` : "";
       } else if (ind && tab === "rp1") {
         cells = [`<b>${num(line)}</b>`, `Under ${odds(c.cur.up)}`];
         note = `Under priced ${odds(c.cur.up)} (${c.cur.label})`;
@@ -569,7 +578,7 @@
     sp1: ["Line", "Spread"], sp2: ["Line", "Spread"], sp3: ["Line", "Spread"], sp4: ["Line", "Spread"], sp5: ["Line", "Spread"],
     sy25: ["Line (last game → now)", "Last game"], synl: ["Line (last game → now)", "Last game"], syc40: ["Line (last game → now)", "Last game"], syl45: ["Line (last game → now)", "Last game"], syypc: ["Line (last game → now)", "Last game"],
     fhr30: ["Line (last game → now)", "Last game"], fhnl: ["Line (last game → now)", "Last game"], bl200: ["Line (last game → now)", "Last game"], nlu20: ["Line (last game → now)", "Last game"],
-    wx1: ["Line", "Wind"], wx18: ["Line", "Wind"], wxr3: ["Line", "Rain"], gr1: ["Line", "Stadium"], gr1d: ["Line", "Stadium"], sp6: ["Line", "Spread"], rrwt: ["Line (last game → now)", "Last game"], cuadot: ["Line (last game → now)", "Season aDOT"], cuwopr: ["Line (last game → now)", "Season WOPR"], rp1: ["Line", "Under price"],
+    wx1: ["Line", "Wind"], wx18: ["Line", "Wind"], wxr3: ["Line", "Rain"], gr1: ["Line", "Stadium"], gr1d: ["Line", "Stadium"], sp6: ["Line", "Spread"], rrwt: ["Line (last game → now)", "Last game"], cuadot: ["Line (last game → now)", "Season aDOT"], cuwopr: ["Line (last game → now)", "Season WOPR"], rp1: ["Line", "Under price"], yacs: ["Line", "YAC vs avg"],
   };
   const sideChip = (t) => `<span class="chip rl-side ${t.side}">${t.side === "model" ? "Over / Under" : `Bet ${t.side === "over" ? "Over" : "Under"}`}</span>`;
   // Season record for original leads 1–8: every graded week so far (weeks 1 through the latest week with a final game),
@@ -878,6 +887,8 @@
   STUDY.cuadot = { rec: "177–114", roi: 5.6, lo: -4.2, hi: 15.8, yr: [1.3, -20.4, 23.8, 45.7], yrl: Y4, win: "2023 + 2024 + 2025 + 2026 wk 1–8 · WR + TE receptions", found: CUP_FOUND.replace("{f}", "20–9 (+19.4%)").replace("{r}", "+9.1%") + F23 };
   STUDY.cuwopr = { rec: "236–161", roi: 5.2, lo: -4.1, hi: 14.7, yr: [10.7, -20.2, 21.6, 20.9], yrl: Y4, win: "2023 + 2024 + 2025 + 2026 wk 1–8 · WR + TE receptions", found: CUP_FOUND.replace("{f}", "25–9 (+27.2%)").replace("{r}", "+6.7%") + F23 };
   STUDY.rrwt = { rec: "761–544", roi: 1.5, lo: -4.2, hi: 7.2, yr: [-0.6, -12.7, 9.4, 12.1], yrl: Y4, win: "2023 + 2024 + 2025 + 2026 wk 1–11 · WR + TE receptions", found: "Found on 2025 and 2026, and the WR + TE cut was chosen after seeing them. 2024 receptions were added 2026-12-13, so 2024 is a blind test." + F23 };
+  // YAC Spike replay (2026-12-14, chat study): WR+TE+RB receiving yards, 2023-2025 graded files + 2026 wk 1-14, saved price, week-cluster interval.
+  STUDY.yacs = { rec: "178–139", roi: 6.0, lo: -5.6, hi: 17.9, yr: [2.0, 1.3, -1.1, 27.2], yrl: Y4, win: "2023 + 2024 + 2025 + 2026 wk 1–14 · WR + TE + RB receiving yards", found: "Picked after seeing all four seasons, so no season is unseen." };
   // GR1-D replay (2026-11-27): the GR1 universe (QB + RB rushing yards, grass, neutral sites left out) with his team an underdog (nflverse spread_line, pick'em left out), same source,
   // price rule and week-cluster interval (20,000 resamples) as GR1, 2024 + 2025 + 2026 wk 1-11 (the window before the 2026-11-27 freeze). Underdog filter chosen after seeing the results.
   STUDY.gr1d = { rec: "485–348", roi: 9.5, lo: 3.3, hi: 15.7, yr: [7.4, 13.0, 7.5], yrl: ["2024", "2025", "2026"], win: "2024 + 2025 + 2026 wk 1–11 · QB + RB rushing yards · grass · team an underdog · neutral sites left out", found: "The underdog filter was chosen after seeing that grass favorites were flat, on the same three seasons, so the replay overstates it. All underdog rushing Unders: about +2.3%.", approx: " The point spread is a closing-type number from nflverse." };
@@ -1025,6 +1036,7 @@
     cuwopr: { bet: "Under · receptions · WR TE", g: () => [{ i: "up", c: "pu", l: "Catches line raised", s: "Higher than his receptions line at his previous game played" }, { i: "rise", c: "bl", l: "High-share receiver", s: `Season WOPR ${CUP_WOPR.WR}+ (WR) or ${CUP_WOPR.TE}+ (TE)` }] },
     sp6: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "sdog65", c: "gr", l: "Team underdog by 6.5+", s: "Opponent favored by 6.5 or more" }] },
     wx18: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadiums only" }, { i: "wind", c: "am", t: "18+", tp: "br", l: "Wind 18+ mph", s: "Checked 20 min before kickoff" }] },
+    yacs: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "rise", c: "bl", l: "Low aDOT", s: `Season aDOT ${YACS.adot} or less` }, { i: "up", c: "pu", l: "YAC spike last game", s: `${YACS.over}+ above and ${YACS.times}× his average` }] },
     wxr3: { bet: "Under · receptions + rec yds · WR TE", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadiums only" }, { i: "rain", c: "bl", t: "0.3+", tp: "br", l: "Rain 0.3+ in", s: "First 4 hours of the game, checked 20 min before kickoff" }] },
     wx1: { bet: "Under · pass yds QB · receptions, rec yds WR TE RB", g: () => [{ i: "open", c: "gr", l: "Outdoor game", s: "Open-air stadium (domes and retractable roofs left out)" }, { i: "wind", c: "am", t: "15+", tp: "br", l: "Wind 15+ mph", s: "Forecast lists players as Projected; the reading about 20 minutes before kickoff locks them in (scored)" }] },
   };
@@ -1071,7 +1083,7 @@
   const POS_ORDER = {
     sy25: ["TE", "RB", "WR"], synl: ["WR", "TE", "RB"], syc40: ["TE", "RB", "WR"], syl45: ["TE", "WR", "RB"], syypc: ["WR", "TE", "RB"], fhr30: ["RB", "TE", "WR"], fhnl: ["WR", "TE", "RB"],
     bl200: ["TE", "WR", "RB"], nlu20: ["RB", "TE", "WR"],
-    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], tr3r: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], cuadot: ["TE", "WR"], cuwopr: ["WR", "TE"], rp1: ["WR", "TE"], wx18: ["TE", "WR"], wxr3: ["WR", "TE"],
+    sc1: ["TE", "WR"], qbch: ["TE", "WR"], nqb2: ["WR", "TE"], nqb1: ["WR", "TE"], cm120: ["TE", "RB", "WR"], sp1: ["TE", "RB", "WR"], sp2: ["TE", "WR", "RB"], sp5: ["RB", "QB"], gr1: ["RB", "QB"], gr1d: ["RB", "QB"], sp6: ["TE", "RB", "WR"], tr3: ["TE", "WR", "RB"], tr3r: ["TE", "WR", "RB"], rrwt: ["TE", "WR"], cuadot: ["TE", "WR"], cuwopr: ["WR", "TE"], yacs: ["RB", "TE", "WR"], rp1: ["WR", "TE"], wx18: ["TE", "WR"], wxr3: ["WR", "TE"],
   };
   function betText(id, sg) {
     const rest = sg.bet.slice(sg.bet.indexOf(" ") + 1), po = POS_ORDER[id];
@@ -1119,7 +1131,7 @@
   const col0 = (v) => (v >= 0 ? "var(--over)" : "var(--under)");
   // Whole-market return on the same graph (Michael 2026-12-14): every line in the signal's market(s), positions and side, same seasons and weeks,
   // no signal condition. 1 unit at the saved price. Written by research/popup_base/base.py. Display only.
-  const MKT = {"qbru":{"yr":[-0.4,-5.3,7.8],"t":-0.5,"m":"same mix as this signal of QB rush yds Unders"},"qbr1":{"yr":[-0.4,-5.3,7.8],"t":-0.9,"m":"same mix as this signal of QB rush yds Unders"},"qbr2":{"yr":[-0.4,-5.3,7.8],"t":-1.1,"m":"same mix as this signal of QB rush yds Unders"},"qbr4":{"yr":[-0.4,-5.3,7.8],"t":-0.5,"m":"same mix as this signal of QB rush yds Unders"},"sy25":{"yr":[-5.6,-2.3,1.6,1.8],"t":-1.3,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"synl":{"yr":[-6.0,-2.5,1.5,2.0],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"syc40":{"yr":[-6.2,-2.7,1.6,2.0],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"syl45":{"yr":[-6.1,-2.9,1.8,1.3],"t":-2.6,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"syypc":{"yr":[-5.2,-2.6,1.2,2.3],"t":-1.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"fhr30":{"yr":[-4.9,-2.7,1.3,-0.2],"t":-1.4,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"fhnl":{"yr":[-4.6,-2.7,1.3,-0.0],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"bl200":{"yr":[-4.5,-2.5,0.9,0.4],"t":-1.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"nlu20":{"yr":[-5.5,-2.7,1.6,1.1],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"sp6":{"yr":[-4.6,-2.6,1.2,0.1],"t":-1.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"sp1":{"yr":[-4.5,-2.6,1.2,0.0],"t":-1.4,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"l9":{"yr":[-2.8,-3.0,1.0,-2.6],"t":-1.9,"m":"same mix as this signal of WR rec yds Unders"},"s03":{"yr":[-2.8,-3.0,1.0,-2.6],"t":-1.8,"m":"same mix as this signal of WR rec yds Unders"},"sc1":{"yr":[-5.1,-2.9,1.7,0.2],"t":-1.8,"m":"same mix as this signal of WR/TE rec yds Unders"},"qbch":{"yr":[-5.2,-2.9,1.7,-0.1],"t":-1.7,"m":"same mix as this signal of WR/TE rec yds Unders"},"sc2":{"yr":[-2.1,0.3,1.4],"t":-0.4,"m":"same mix as this signal of RB rush yds Unders"},"sp5":{"yr":[-1.5,-1.8,3.6],"t":-0.2,"m":"same mix as this signal of QB/RB rush yds Unders"},"gr1":{"yr":[-1.5,-1.8,3.6],"t":-0.4,"m":"same mix as this signal of QB/RB rush yds Unders"},"gr1d":{"yr":[-1.5,-1.8,3.6],"t":-0.3,"m":"same mix as this signal of QB/RB rush yds Unders"},"sp2":{"yr":[-4.5,-1.3,2.4,-1.4],"t":-1.0,"m":"same mix as this signal of WR/TE/RB receptions Unders"},"tr3":{"yr":[-5.3,-2.1,1.8,0.0],"t":-1.6,"m":"same mix as this signal of WR/TE/RB rec yds + receptions Unders"},"tr3r":{"yr":[-4.8,-2.2,1.9,0.1],"t":-1.4,"m":"same mix as this signal of WR/TE/RB rec yds + receptions Unders"},"rp1":{"yr":[-4.3,-2.0,3.1,-0.5],"t":-0.7,"m":"same mix as this signal of WR/TE receptions Unders"},"rrwt":{"yr":[-4.3,-2.0,3.2,-0.3],"t":-0.8,"m":"same mix as this signal of WR/TE receptions Unders"},"cuadot":{"yr":[-4.4,-1.9,3.2,-1.9],"t":-1.2,"m":"same mix as this signal of WR/TE receptions Unders"},"cuwopr":{"yr":[-4.2,-2.0,3.0,-1.7],"t":-1.3,"m":"same mix as this signal of WR/TE receptions Unders"},"nqb2":{"yr":[-4.8,-2.5,2.4,-0.3],"t":-1.6,"m":"same mix as this signal of WR/TE rec yds + receptions Unders"},"nqb1":{"yr":[-4.6,-2.5,2.4,-0.0],"t":-1.3,"m":"same mix as this signal of WR/TE rec yds + receptions Unders"},"wx18":{"yr":[-4.8,-2.9,2.4,0.4],"t":-1.1,"m":"every WR/TE rec yds + receptions Unders"},"wxr3":{"yr":[0.4],"t":0.4,"m":"every WR/TE rec yds + receptions Unders"},"wx1":{"yr":[-2.6,1.2],"t":-0.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"cm1te":{"yr":[3.1,4.1],"t":3.4,"m":"same mix as this signal of TE rec yds Unders"},"cm120":{"yr":[1.1,0.1],"t":0.8,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"sp3":{"yr":[-4.8,1.3],"t":-3.7,"m":"same mix as this signal of QB pass yds Overs"},"sp4":{"yr":[-5.9,-12.0],"t":-7.1,"m":"same mix as this signal of QB pass yds Unders"}};
+  const MKT = {"yacs":{"yr":[-4.6,-2.5,1.2,-2.1],"t":-2.0,"m":"every WR/TE/RB receiving yards Under"},"qbru":{"yr":[-0.4,-5.3,7.8],"t":-0.5,"m":"same mix as this signal of QB rush yds Unders"},"qbr1":{"yr":[-0.4,-5.3,7.8],"t":-0.9,"m":"same mix as this signal of QB rush yds Unders"},"qbr2":{"yr":[-0.4,-5.3,7.8],"t":-1.1,"m":"same mix as this signal of QB rush yds Unders"},"qbr4":{"yr":[-0.4,-5.3,7.8],"t":-0.5,"m":"same mix as this signal of QB rush yds Unders"},"sy25":{"yr":[-5.6,-2.3,1.6,1.8],"t":-1.3,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"synl":{"yr":[-6.0,-2.5,1.5,2.0],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"syc40":{"yr":[-6.2,-2.7,1.6,2.0],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"syl45":{"yr":[-6.1,-2.9,1.8,1.3],"t":-2.6,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"syypc":{"yr":[-5.2,-2.6,1.2,2.3],"t":-1.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"fhr30":{"yr":[-4.9,-2.7,1.3,-0.2],"t":-1.4,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"fhnl":{"yr":[-4.6,-2.7,1.3,-0.0],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"bl200":{"yr":[-4.5,-2.5,0.9,0.4],"t":-1.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"nlu20":{"yr":[-5.5,-2.7,1.6,1.1],"t":-1.7,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"sp6":{"yr":[-4.6,-2.6,1.2,0.1],"t":-1.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"sp1":{"yr":[-4.5,-2.6,1.2,0.0],"t":-1.4,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"l9":{"yr":[-2.8,-3.0,1.0,-2.6],"t":-1.9,"m":"same mix as this signal of WR rec yds Unders"},"s03":{"yr":[-2.8,-3.0,1.0,-2.6],"t":-1.8,"m":"same mix as this signal of WR rec yds Unders"},"sc1":{"yr":[-5.1,-2.9,1.7,0.2],"t":-1.8,"m":"same mix as this signal of WR/TE rec yds Unders"},"qbch":{"yr":[-5.2,-2.9,1.7,-0.1],"t":-1.7,"m":"same mix as this signal of WR/TE rec yds Unders"},"sc2":{"yr":[-2.1,0.3,1.4],"t":-0.4,"m":"same mix as this signal of RB rush yds Unders"},"sp5":{"yr":[-1.5,-1.8,3.6],"t":-0.2,"m":"same mix as this signal of QB/RB rush yds Unders"},"gr1":{"yr":[-1.5,-1.8,3.6],"t":-0.4,"m":"same mix as this signal of QB/RB rush yds Unders"},"gr1d":{"yr":[-1.5,-1.8,3.6],"t":-0.3,"m":"same mix as this signal of QB/RB rush yds Unders"},"sp2":{"yr":[-4.5,-1.3,2.4,-1.4],"t":-1.0,"m":"same mix as this signal of WR/TE/RB receptions Unders"},"tr3":{"yr":[-5.3,-2.1,1.8,0.0],"t":-1.6,"m":"same mix as this signal of WR/TE/RB rec yds + receptions Unders"},"tr3r":{"yr":[-4.8,-2.2,1.9,0.1],"t":-1.4,"m":"same mix as this signal of WR/TE/RB rec yds + receptions Unders"},"rp1":{"yr":[-4.3,-2.0,3.1,-0.5],"t":-0.7,"m":"same mix as this signal of WR/TE receptions Unders"},"rrwt":{"yr":[-4.3,-2.0,3.2,-0.3],"t":-0.8,"m":"same mix as this signal of WR/TE receptions Unders"},"cuadot":{"yr":[-4.4,-1.9,3.2,-1.9],"t":-1.2,"m":"same mix as this signal of WR/TE receptions Unders"},"cuwopr":{"yr":[-4.2,-2.0,3.0,-1.7],"t":-1.3,"m":"same mix as this signal of WR/TE receptions Unders"},"nqb2":{"yr":[-4.8,-2.5,2.4,-0.3],"t":-1.6,"m":"same mix as this signal of WR/TE rec yds + receptions Unders"},"nqb1":{"yr":[-4.6,-2.5,2.4,-0.0],"t":-1.3,"m":"same mix as this signal of WR/TE rec yds + receptions Unders"},"wx18":{"yr":[-4.8,-2.9,2.4,0.4],"t":-1.1,"m":"every WR/TE rec yds + receptions Unders"},"wxr3":{"yr":[0.4],"t":0.4,"m":"every WR/TE rec yds + receptions Unders"},"wx1":{"yr":[-2.6,1.2],"t":-0.5,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"cm1te":{"yr":[3.1,4.1],"t":3.4,"m":"same mix as this signal of TE rec yds Unders"},"cm120":{"yr":[1.1,0.1],"t":0.8,"m":"same mix as this signal of WR/TE/RB rec yds Unders"},"sp3":{"yr":[-4.8,1.3],"t":-3.7,"m":"same mix as this signal of QB pass yds Overs"},"sp4":{"yr":[-5.9,-12.0],"t":-7.1,"m":"same mix as this signal of QB pass yds Unders"}};
   // Results chart: one shared, zero-centered axis (±40, widened in steps of 20 only if a value needs it).
   function sgpResults(t, why) {
     const d = sgpData(t);
@@ -1250,7 +1262,7 @@
   // "Since freeze" view (Michael 2026-11-27): swipe right on the Signals heading to switch every tile to the record counted from the week each signal was frozen.
   // Display only: no rule, list, score or stored data changes, and the tile order does not move. A freeze week is the first week whose bets are forward;
   // FWD_WK is from claude/frozen-signal-register.md and the CHANGELOG (Wk 10 is a transition week, left out). tr3 (merged Thu 2026-11-26) starts Wk 13 to be safe.
-  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, tr3r: 13, rrwt: 13, cuadot: 13, cuwopr: 13, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
+  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, tr3r: 13, rrwt: 13, cuadot: 13, cuwopr: 13, yacs: 15, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
   const fwdId = (t) => (t.members ? t.members[RL.opt[t.id]] : t.id);
   const fwdWk = (t) => FWD_WK[fwdId(t)] ?? FWD_WK0;
   // Michael 2026-11-28: Week 12 Sunday/Monday games count as forward for the signals frozen during Week 12 (GR1-D, NQB). Week 12 Thursday/Friday games stay out.
@@ -1370,6 +1382,7 @@
     ["Spread-based · timing unverified", "The spread is nflverse's closing-type number, which may differ from the one posted 3 hours before kickoff.", ["sp3", "sp6", "gr1d", "sp5"]],
     ["Found on 2024 to 2026", "Picked after seeing results. 2024 receptions and 2023 were added later and are the unseen slices, shown in each pop-up. On 2023, Price 130-149 and New QB lost money.", ["gr1", "wx", "rp1", "nqb"]],
     ["Receiving-metric scan · picked after seeing weeks 9–12", "Catch ↑ narrowed by a season receiving metric. Cut-offs set on 2025 and 2026 weeks 1 to 8; the two versions were picked after seeing weeks 9 to 12. Forward from Week 13.", ["cup"]],
+    ["Low aDOT after a YAC spike · forward from Week 15", "Picked after seeing 2023 to 2026. The range of likely returns includes zero.", ["yacs"]],
     ["Fading", "Much smaller on the 2024 hold-out than when found (L9 +4.5%, S03 −1%). On 2023: L9 +8.0%, S03 −5.6%.", ["l9", "s03"]],
     ["Did not hold up on 2024", "Negative on 2024, the season held out when these were found. None made more than +1% on 2023 receiving bets either. Definitions stay frozen and forward logging continues.", ["gs", "qbch", "fh", "bl200", "nlu20", "sy25", "synl"], "fold"], // "fold": starts closed, opened with its header button (Michael 2026-11-27)
   ];
@@ -1865,6 +1878,16 @@
     const tgt = g.reduce((a, x) => a + (x.tgt || 0), 0), ay = g.reduce((a, x) => a + (x.ay || 0), 0);
     return { n: g.length, tgt, adot: tgt >= 10 ? ay / tgt : null, wopr: g.reduce((a, x) => a + x.wopr, 0) / g.length };
   }
+  // YAC Spike: season aDOT before this game, and last game's YAC against his earlier average since 2023 (p.yh = 2023-2025 [YAC, games]). null if either test lacks games.
+  function yacSpike(p, played) {
+    const g = played.filter((x) => (x.tgt || 0) + (x.car || 0) > 0 && x.yac != null);
+    if (g.length < 3) return null;
+    const tgt = g.reduce((a, x) => a + (x.tgt || 0), 0), h = p.yh || [0, 0], n = h[1] + g.length - 1;
+    if (tgt < 10 || n < 4) return null;
+    const last = g[g.length - 1], norm = (h[0] + g.slice(0, -1).reduce((a, x) => a + x.yac, 0)) / n;
+    const adot = g.reduce((a, x) => a + (x.ay || 0), 0) / tgt;
+    return { adot, yac: last.yac, norm, hit: adot <= YACS.adot && last.yac - norm >= YACS.over && last.yac >= YACS.times * norm };
+  }
   const lastPlayedLine = (played, mid) => { const g = played.length ? played[played.length - 1] : null, x = g && g.m ? g.m[mid] : null; return x && x.lstat === "ok" && x.line != null ? x.line : null; };
   function ruleHits(r, mid, m, p, past, played, prev) {
     const pm = prev && prev.m ? prev.m[mid] : null;
@@ -1897,6 +1920,7 @@
       const tr = targetRate(played);
       if (tr && tr.z >= 2) { hits.push("tr3"); const bl = trBaseLine(tr, mid); if (bl != null && bl > 0 && line / bl - 1 >= 0.1) hits.push("tr3r"); } // TR-UP3-R (2026-11-29): same, and the line is 10%+ above his earlier lines
     }
+    if (["WR", "TE", "RB"].includes(p.pos) && mid === "rec_yds") { const ys = yacSpike(p, played); if (ys && ys.hit) hits.push("yacs"); }
     // RR (Catches Raised): WR/TE receptions Under when this week's line is higher than his line at his previous game PLAYED.
     const lpl = lastPlayedLine(played, mid);
     if ((p.pos === "WR" || p.pos === "TE") && mid === "rec" && lpl != null && line > lpl) {
@@ -2195,6 +2219,7 @@
       case "wx1": { const wd = obsWind(x.r.gid); if (wd != null) return `Wind ${num(wd, 0)} mph`; const pw = projWind(x.r.gid, x.r.ko); return pw == null ? "" : `Projected wind ${num(pw, 0)} mph`; }
       case "wx18": case "wxr3": { const w = wxVal(x.rule.id, x.r); return !w ? "" : `${w.proj ? "Projected " : ""}${x.rule.id === "wx18" ? "wind" : "rain"} ${wxTxt(x.rule.id, w.v)}`; }
       case "qbch": case "nqb1": case "nqb2": return esc(x.note);
+      case "yacs": return esc(x.note || "");
       case "gr1d": { const st = D.games[x.r.gid] && D.games[x.r.gid].stadium, fb = favBy(x.r); return `Grass${st ? " · " + esc(st) : ""}${fb != null ? " · team " + spreadTxt(fb) : ""}`; }
       case "gr1": { const st = D.games[x.r.gid] && D.games[x.r.gid].stadium; return st ? `Grass · ${esc(st)}` : "Grass"; }
       case "sp1": case "sp2": case "sp3": case "sp4": case "sp5": case "sp6": { const fb = favBy(x.r); return fb == null ? "" : `Team ${spreadTxt(fb)}`; }
