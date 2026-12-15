@@ -208,7 +208,7 @@
       desc: () => `Bet a WR's or TE's <b>receptions Under</b> when the <b>Under price is between −130 and −149</b> (both ends included).<ul class="sg-ul"><li>The price is the Under price on the line being scored (the graded pre-game line, about 3 hours before kickoff). Until that line is captured, the list uses the latest price showing, so a player can join or leave the list when the price moves across the band.</li><li>No line-move, game or player-type condition. The odds are the only trigger.</li></ul><div class="sg-sub"><b>Where it comes from:</b> a price-bucket split of every receptions prop on 2025 and 2026 weeks 1 to 11 (2024 receptions did not exist yet; they were added 2026-12-13 as a blind test). The band was chosen <b>after</b> seeing that split, so those weeks are discovery, not a clean test. The neighbors in the same replay: Unders priced −115 to −129 returned about +4.2% and −150 to −164 about −1.6%, so the edge is not smooth across prices and part of it is probably noise. <b>Break-even:</b> 56.5% at −130 up to 59.8% at −149. <b>By position:</b> WR +13.6%, TE +1.6%. <b>Overlap:</b> a bet can also be a Rec Up, SP2 or WX1 bet.</div>` },
   ];
   const WX_HOW = `<div class="sg-sub">Checked about 20 minutes before kickoff. Before that, players show as Projected and don\'t count.</div>`;
-  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 1, fh: 2, su: 1, nqb: 1, wx: 1, tr: 1, cup: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY 40+ catches; 1H NL // default toggle values
+  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 3, fh: 2, su: 1, nqb: 1, wx: 1, tr: 1, cup: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY Spike (Michael 2026-12-14); 1H NL // default toggle values
   // Rules 1–3 for everyone; 4–8 only for people signed in to a Stix account (Google), Michael 2026-10-29.
   // Front-end gate only: the data behind every rule is in data.json, which anyone can download.
   const FREE_RULES = 3;
@@ -1079,6 +1079,34 @@
     const base = rest.replace(/(\s·\s)?(\s?\b(WR|TE|RB|QB)\b)+$/, "");
     return `${esc(base)} · ${po.map((x, i) => (i < po.length - 1 ? `<b class="sgp-pb">${x}</b>` : x)).join(" ")}`;
   }
+  // Pop-up test table (Michael 2026-12-14): "Unseen backtest" (bets not used to find the signal, from data/signal_tests.json) and
+  // "Forward test" (bets since the freeze, from data/ledger.json). Same two files Signal check reads. Display only.
+  let TESTS = null, TESTS_P = null;
+  function testsLoad() {
+    const get = (f) => fetch(`data/${f}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
+    if (!TESTS_P) TESTS_P = Promise.all([get("signal_tests.json"), get("ledger.json")]).then(([S, L]) => {
+      if (!S || !L) throw new Error("missing");
+      const by = {};
+      for (const r of L.rules) {
+        const xs = Object.values(r.bets || {}).flat().map((b) => b[10]).filter((u) => typeof u === "number");
+        const w = xs.filter((u) => u > 0).length, l = xs.filter((u) => u < 0).length;
+        const h = ((S.rules || {})[r.id] || {}).hist || {}, o = h.oos || {};
+        const has23 = (h.seasons || []).some((x) => x.y === "2023" && x.n);
+        const m = /never looked at: ([^)]*)/.exec(o.def || "");
+        by[r.app] = {
+          un: o.roi == null ? null : { rec: String(o.rec).replace("-", "–"), roi: o.roi, what: m ? m[1].split(", ").filter((y) => has23 || y !== "2023").join(", ") : "" },
+          fw: w + l ? { rec: `${w}–${l}`, roi: (100 * xs.reduce((a, b) => a + b, 0)) / (w + l) } : null,
+        };
+      }
+      TESTS = by;
+    }).catch(() => { TESTS_P = null; });
+    return TESTS_P;
+  }
+  function testsTable(app) {
+    const d = TESTS && TESTS[app];
+    const row = (name, note, x, none) => `<tr><th scope="row">${name}<span>${esc(note)}</span></th>${x ? `<td>${x.rec}</td><td class="${x.roi >= 0 ? "la-pos" : "la-neg"}">${pc(x.roi)}</td>` : `<td colspan="2" class="muted">${d ? none : "—"}</td>`}</tr>`;
+    return `<table class="sgp-tt"><thead><tr><th></th><th scope="col">W–L</th><th scope="col">ROI</th></tr></thead><tbody>${row("Unseen backtest", d && d.un && d.un.what ? d.un.what : d && !d.un ? "no untouched seasons" : "data not used to pick it", d && d.un, "None")}${row("Forward test", "live since it was set", d && d.fw, "No bets yet")}</tbody></table>`;
+  }
   // Results numbers for a signal (null when the audit did not test this setting).
   function sgpData(t) {
     const st = STUDY[t.id] || r3(t);
@@ -1159,16 +1187,16 @@
     ov.innerHTML = `<div class="share-box nw-box sgp" role="dialog" aria-label="${esc(disp || t.label)} - ${esc(t.short ? t.short() : t.title)}">
       <div class="sgp-h"><div><div class="sgp-code">${esc(disp || t.label)}</div><div class="small muted"><span class="chip rl-side ${sg.bet.startsWith("Over") ? "over" : "under"}" style="margin-left:0">${sg.bet.split(" ")[0]}</span> ${betText(id, sg)}</div></div><button class="nw-x" aria-label="Close">✕</button></div>
       <div class="sgp-gs${gates.length > 1 ? " chain" : ""}">${rows}</div>
-      ${BT23[id] ? `<div class="small sgp-why"><span>${bt23Line(id)}</span></div>` : ""}
-      ${BLIND[id] ? `<div class="small sgp-why"><span>${blindLine(id)}</span></div>` : ""}
+      <div class="sgp-tests" data-tests="${id === "qbru" ? FLAG_MEMBERS.qbru[RL.opt.qbru - 1] : id}">${testsTable(id === "qbru" ? FLAG_MEMBERS.qbru[RL.opt.qbru - 1] : id)}</div>
+      ${sgpResults(t, why)}
       ${id === "syc40" || id === "syl45" || id === "syypc" ? `<div class="small muted">These three signals overlap: in the replay, about 70% of Spike and 45+ bets were also 40+ catches bets.</div>` : ""}
       ${id === "cuwopr" ? `<div class="small muted sgp-why">${bulb}<span><b>What is WOPR?</b> Weighted Opportunity Rating, from nflverse: 1.5 × his share of the team's targets + 0.7 × his share of the team's air yards. The higher it is, the more of the passing game runs through him. The gate uses his average over this season's games before this one.</span></div>` : ""}
       ${id === "wx18" || id === "wxr3" ? wxWeekHtml(id) : ""}
-      ${sgpResults(t, why)}
       <details class="sgp-how"><summary>How we measured this</summary><p class="small">${auditLine(t)}</p>
       <p class="small"><b>What the interval means:</b> the range of ROI you would plausibly get if the same signal were run on other weeks (made by resampling whole weeks 4,000 times). If it reaches below 0%, the result could be luck.${STUDY[t.id] || r3(t) ? "" : " It does not account for picking the best hypotheses out of many tried, so it is likely optimistic."}</p></details></div>`;
     document.body.appendChild(ov);
     ov.addEventListener("click", (e) => { if (e.target === ov || e.target.closest(".nw-x") || e.target.closest("a")) closePop(); });
+    testsLoad().then(() => { const el = ov.querySelector("[data-tests]"); if (el) el.innerHTML = testsTable(el.dataset.tests); });
   }
   const infoHandler = (e) => {
     const b = e.target.closest && e.target.closest("[data-rinfo]"); if (!b) return;

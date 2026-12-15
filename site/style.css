@@ -765,6 +765,7 @@ textarea.tp-in { resize: vertical; }
 .sgp-lab{position:absolute;background:var(--panel);padding:0 3px;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap}.sgp-sm{font-size:11px;font-weight:500;color:var(--muted)}
 .sgp-row{position:absolute;left:-54px;font-size:12px;color:var(--muted)}.sgp-tot{color:var(--ink);font-weight:600}
 .sgp-axis{position:absolute;left:0;right:0;bottom:0;height:16px;font-size:10px;color:var(--muted)}.sgp-axis span{position:absolute;transform:translateX(-50%)}
+.sgp-tt{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;font-variant-numeric:tabular-nums}.sgp-tt th,.sgp-tt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.sgp-tt thead th{font-size:12px;font-weight:500;color:var(--muted);padding-top:0}.sgp-tt tbody th{text-align:left;font-weight:600}.sgp-tt tbody th span{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}.sgp-tt td{font-weight:600}.sgp-tt td.muted{font-weight:400}
 .sgp-how{margin-top:12px}.sgp-how summary{cursor:pointer;font-size:13px;color:var(--muted)}
 @media (prefers-color-scheme: dark){.sgp-t.gr{background:#173324;color:#6fcf97}.sgp-t.bl{background:#162840;color:#7fb0f5}.sgp-t.pu{background:#2a2040;color:#b79af0}.sgp-t.am{background:#3a2c10;color:#f0b955}.sgp-bulb{color:#f0b955}}
 .sgp-row.sgp-sm{font-size:11px;font-weight:500;background:none;padding:0}
