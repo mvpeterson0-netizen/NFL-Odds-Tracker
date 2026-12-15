@@ -1,0 +1,144 @@
+id,group,family,condition,markets,hindsight,props,games,rec,rec_yds,rush_yds,pass_yds,y2023,y2024,y2025,y2026
+tot_gt50,Game line,tot_hi,Game total over 50,all,yes,2711,91,1046,1089,459,117,268,581,847,1015
+tot_gt47,Game line,tot_hi,Game total over 47,all,yes,7579,267,2982,3112,1189,296,1163,1834,2460,2122
+tot_lt41,Game line,tot_hi,Game total under 41,all,yes,5271,209,2162,2258,681,170,1526,1200,1049,1496
+tot_lt38,Game line,tot_hi,Game total under 38,all,yes,1798,76,735,772,233,58,550,439,460,349
+fav3,Game line,spread,Team favored by 3+,all,yes,10580,770,4197,4427,1592,364,2092,2910,2838,2740
+fav7,Game line,spread,Team favored by 7+,all,yes,3518,258,1386,1469,530,133,702,838,1149,829
+dog3,Game line,spread,Team underdog by 3+,all,yes,10244,767,4102,4273,1512,357,2087,2745,2757,2655
+dog7,Game line,spread,Team underdog by 7+,all,yes,3353,255,1342,1403,479,129,687,749,1090,827
+close,Game line,spread,Spread 2.5 or smaller,all,yes,6541,243,2626,2740,951,224,1466,1673,1999,1403
+imp_ge26,Game line,implied,Team implied points 26+,all,yes,4574,309,1793,1890,718,173,731,1158,1410,1275
+imp_ge24,Game line,implied,Team implied points 24+,all,yes,9625,626,3778,3976,1515,356,1596,2570,3011,2448
+imp_le20,Game line,implied,Team implied points 20 or less,all,yes,7872,565,3187,3332,1096,257,1967,2097,1958,1850
+imp_le17,Game line,implied,Team implied points 17.5 or less,all,yes,3142,245,1282,1338,420,102,837,798,772,735
+line_small,Line and price,line_size,"Small line (rec <=2.5, rec yds <=19.5, rush <=24.5, pass <=199.5)",all,,12215,1012,5892,4315,1828,180,2391,3334,3153,3337
+line_mid,Line and price,line_size,"Line at least mid (rec 3.5+, rec yds 29.5+, rush 39.5+, pass 219.5+)",all,,12198,1015,5033,5101,1527,537,2705,3261,3553,2679
+line_high,Line and price,line_size,"High line (rec 4.5+, rec yds 45.5+, rush 54.5+, pass 239.5+)",all,,6545,1011,2728,2583,985,249,1395,1844,1908,1398
+line_vhigh,Line and price,line_size,"Very high line (rec 5.5+, rec yds 60.5+, rush 69.5+, pass 259.5+)",all,,2827,902,1173,1160,414,80,582,815,814,616
+over_juiced,Line and price,price_over,Over price -130 or worse,all,,3988,998,3693,275,20,0,1235,1108,872,773
+over_plus,Line and price,price_over,Over price +100 or better,all,,4843,1001,4550,191,102,0,1230,1256,1178,1179
+under_juiced,Line and price,price_under,Under price -130 or worse,all,,4699,1001,4416,187,96,0,1227,1252,1108,1112
+under_plus,Line and price,price_under,Under price +100 or better,all,,4099,1001,3797,279,23,0,1238,1112,929,820
+lm_up10,Line movement,line_chg,Line up 10%+ from his last game,all,,6099,929,1833,3110,1092,64,1200,1689,1646,1564
+lm_up20,Line movement,line_chg,Line up 20%+ from his last game,all,,4274,906,1701,1850,712,11,834,1151,1158,1131
+lm_dn10,Line movement,line_chg,Line down 10%+ from his last game,all,,5830,929,1748,2972,1062,48,1102,1580,1625,1523
+lm_dn20,Line movement,line_chg,Line down 20%+ from his last game,all,,3504,857,1438,1490,575,1,657,921,946,980
+lm_same,Line movement,line_chg,Line same as his last game,all,,7367,947,6113,857,375,22,1800,2010,1897,1660
+lm3_up15,Line movement,line_chg3,Line 15%+ above his average of last 3 lines,all,,4135,789,1695,1800,631,9,827,1274,1041,993
+lm3_dn15,Line movement,line_chg3,Line 15%+ below his average of last 3 lines,all,,4116,779,1630,1817,661,8,797,1068,1189,1062
+vs_avg_hi,Line movement,vs_avg,Line 20%+ above his last-5-game average,all,,5789,989,2599,2156,860,174,1136,1514,1583,1556
+vs_avg_lo,Line movement,vs_avg,Line 20%+ below his last-5-game average,all,,7861,1000,2335,4213,1289,24,1607,2180,2065,2009
+vs_l3_above,Line movement,vs_l3,Line above each of his last 3 games,all,,3262,910,1341,1243,551,127,599,881,911,871
+vs_l3_below,Line movement,vs_l3,Line below each of his last 3 games,all,,2674,886,1068,1149,352,105,534,714,769,657
+qb_hi,QB,own_qb,Own QB pass line 249.5+,all,,2399,135,893,918,434,154,0,0,1116,1283
+qb_lo,QB,own_qb,Own QB pass line 199.5 or lower,all,,2608,158,964,991,473,180,0,0,1389,1219
+oqb_hi,QB,opp_qb,Opposing QB pass line 249.5+,all,,2413,135,903,926,431,153,0,0,1089,1324
+oqb_lo,QB,opp_qb,Opposing QB pass line 199.5 or lower,all,,2653,156,977,1006,492,178,0,0,1417,1236
+qbgap30,QB,qb_gap,QB pass lines 30+ apart (either way),all,,5654,187,2108,2156,1016,374,0,0,2658,2996
+qbgap_own30,QB,qb_gap,Own QB line 30+ higher than opposing QB,all,,2847,187,1060,1087,513,187,0,0,1351,1496
+qbgap_opp30,QB,qb_gap,Own QB line 30+ lower than opposing QB,all,,2807,187,1048,1069,503,187,0,0,1307,1500
+qbgap_small,QB,qb_gap,QB pass lines within 10,all,,3268,108,1207,1233,612,216,0,0,1841,1427
+qb_up15,QB,qb_chg,Own QB line up 15+ yards from his last one,all,,2141,119,801,819,385,136,0,0,967,1174
+qb_dn15,QB,qb_chg,Own QB line down 15+ yards from his last one,all,,1955,116,727,744,357,127,0,0,1045,910
+qb_new,QB,qb_new,QB differs from team's previous game,all,,2497,185,993,1046,367,91,550,561,651,735
+qb_green,QB,qb_exp,QB has fewer than 8 career regular-season starts,all,,3022,234,1236,1303,390,93,1011,770,846,395
+qb_vet,QB,qb_exp,QB has 48+ career regular-season starts,all,,16070,818,6352,6656,2492,570,2649,4705,4518,4198
+snap_hi,Usage,snap,"Averaged 75%+ of snaps, last 3 games",all,,9902,1012,3777,3800,1512,813,2089,2542,3019,2252
+snap_lo,Usage,snap,"Averaged under 50% of snaps, last 3 games",all,,6535,968,2429,2734,1333,39,1215,1726,1636,1958
+snap_up,Usage,snap_tr,"Snap share trend up 10+ points (last 2 vs earlier, this season)",all,,4615,722,1946,2028,567,74,976,1297,1239,1103
+snap_dn,Usage,snap_tr,"Snap share trend down 10+ points (last 2 vs earlier, this season)",all,,2859,644,1178,1256,379,46,619,747,906,587
+snap_drop,Usage,snap_last,Last game snaps 20+ points under the 3 before,all,,2135,637,864,920,292,59,381,568,606,580
+tsh_hi,Usage,tshare,"Target share 25%+, last 3 games",rec+rec_yds,,2637,824,1318,1319,0,0,731,748,700,458
+tsh_lo,Usage,tshare,"Target share 12% or less, last 3 games",rec+rec_yds,,9268,1006,4423,4845,0,0,2292,2459,2126,2391
+tsh_up,Usage,tshare_tr,Last-game target share 8+ points above the 3 before,rec+rec_yds,,3568,904,1762,1806,0,0,864,970,913,821
+tsh_dn,Usage,tshare_tr,Last-game target share 8+ points below the 3 before,rec+rec_yds,,3201,848,1573,1628,0,0,784,849,861,707
+tgt_10,Usage,tgt_last,10+ targets last game,rec+rec_yds,,1923,647,960,963,0,0,546,516,503,358
+tgt_2,Usage,tgt_last,2 or fewer targets last game,rec+rec_yds,,6136,957,2910,3226,0,0,1382,1658,1414,1682
+car_hi,Usage,carries,"15+ carries a game, last 3",rush_yds,,704,524,0,0,704,0,0,263,243,198
+car_lo,Usage,carries,"7 or fewer carries a game, last 3",rush_yds,,2057,730,0,0,2057,0,0,715,689,653
+adot_hi,Usage,adot,aDOT 12+ (last 8 games),rec+rec_yds,,4267,953,2093,2174,0,0,1098,1103,1003,1063
+adot_lo,Usage,adot,aDOT 7 or less (last 8 games),rec+rec_yds,,9142,1011,4462,4680,0,0,2191,2417,2324,2210
+wopr_hi,Usage,wopr,WOPR 0.60+ (last 3 games),rec+rec_yds,,2689,849,1343,1346,0,0,755,737,683,514
+wopr_lo,Usage,wopr,WOPR 0.25 or less (last 3 games),rec+rec_yds,,9135,1006,4367,4768,0,0,2300,2426,2093,2316
+ypc_hi,Player,ypc,"Yards per catch 13+ (since 2022, 20+ catches)",rec+rec_yds,,4913,987,2424,2489,0,0,1207,1399,1196,1111
+ypc_lo,Player,ypc,"Yards per catch 9 or less (since 2022, 20+ catches)",rec+rec_yds,,4993,983,2433,2560,0,0,1239,1346,1255,1153
+cr_hi,Player,catch_rate,Catch rate 75%+ (last 8 games),rec+rec_yds,,6607,981,3224,3383,0,0,1523,1863,1793,1428
+cr_lo,Player,catch_rate,Catch rate 58% or less (last 8 games),rec+rec_yds,,3799,902,1851,1948,0,0,1035,923,905,936
+zero5,Recent form,zero,A 0-catch game in his last 5 games played,rec+rec_yds,,7971,995,3815,4156,0,0,1863,2072,1884,2152
+zero1,Recent form,zero,0 catches last game,rec+rec_yds,,2183,682,1029,1154,0,0,513,562,475,633
+last_2x,Recent form,last_vs_line,Last game was 2x today's line or more,all,,3863,955,1345,1948,568,2,815,1065,952,1031
+last_half,Recent form,last_vs_line,Last game was half today's line or less,all,,6078,995,2088,2912,1000,78,1228,1683,1586,1581
+huge5,Recent form,huge,Huge game in last 5 (8+ catches / 100+ yds / 300+ pass),all,,5590,1003,2118,2147,875,450,1124,1520,1683,1263
+long1,Recent form,long,Caught a 20+ yard pass last game,rec+rec_yds,,7641,1009,3775,3866,0,0,1944,2100,1961,1636
+nolong3,Recent form,long,No 20+ yard catch in last 3 games,rec+rec_yds,,7660,995,3683,3977,0,0,1922,1883,1843,2012
+td1,Recent form,td,Scored a rushing or receiving TD last game,rec+rec_yds+rush_yds,,7207,998,2978,3057,1172,0,1438,2088,2030,1651
+notd5,Recent form,td,No rushing or receiving TD in last 5 games,rec+rec_yds+rush_yds,,7068,987,2857,3091,1120,0,1576,1909,1747,1836
+clear4,Recent form,clear5,Beat today's line in 4+ of last 5 games,all,,4089,961,1649,1711,581,148,802,1060,1184,1043
+clear1,Recent form,clear5,Beat today's line in 1 or fewer of last 5 games,all,,5261,991,2264,1972,846,179,992,1364,1503,1402
+over2,Recent form,streak,Over his posted line 2 straight,all,,5041,878,1950,2151,720,220,1097,1416,1387,1141
+over3,Recent form,streak,Over his posted line 3 straight,all,,2149,739,836,897,311,105,486,633,589,441
+under2,Recent form,streak,Under his posted line 2 straight,all,,5589,875,2297,2300,835,157,1119,1512,1615,1343
+under3,Recent form,streak,Under his posted line 3 straight,all,,2402,739,1007,969,367,59,476,651,708,567
+lp_over,Recent form,last_prop,Went over his last posted line,all,,11724,948,4614,4957,1707,446,2500,3162,3225,2837
+lp_under,Recent form,last_prop,Went under his last posted line,all,,12431,949,5031,5177,1843,380,2515,3344,3538,3034
+lp_beat50,Recent form,last_margin,Beat his last line by 50%+,all,,6392,944,2255,3101,981,55,1379,1799,1646,1568
+lp_miss50,Recent form,last_margin,Missed his last line by 50%+,all,,5815,934,2053,2813,918,31,1196,1608,1567,1444
+slot1,Role,slot,1st at his position by recent snaps (among lined teammates),all,,15326,1016,5689,5823,2869,945,2984,4071,4613,3658
+slot2,Role,slot,2nd at his position by recent snaps,all,,7778,1011,3261,3442,1075,0,1622,2159,1979,2018
+slot3,Role,slot,3rd or lower at his position by recent snaps,all,,4261,965,1975,2175,111,0,1039,1098,1002,1122
+rank1,Role,rank,Team's highest line in this market,rec+rec_yds+rush_yds,,7665,1014,2663,2053,2949,0,1278,2286,2299,1802
+rank2,Role,rank,Team's 2nd-highest line in this market,rec+rec_yds+rush_yds,,5475,1014,2398,2017,1060,0,1123,1541,1521,1290
+rank3,Role,rank,Team's 3rd-highest line or lower,rec+rec_yds+rush_yds,,13280,1008,5864,7370,46,0,3244,3501,3242,3293
+rookie,Player,exp,Rookie,all,,3301,822,1340,1413,480,68,804,797,1036,664
+vet7,Player,exp,7+ years of experience,all,,5537,937,2057,2167,913,400,859,1407,1652,1619
+age_le23,Player,age,Age 23 or younger,all,,6648,964,2790,2907,830,121,1679,1792,1771,1406
+age_ge30,Player,age,Age 30 or older,all,,3639,855,1359,1434,541,305,617,749,1106,1167
+newteam,Player,newteam,Different team than last season,all,,4687,925,1809,1933,769,176,931,1463,1217,1076
+back1,Player,missed,Returning after missing 1+ team games,all,,853,336,328,349,135,41,152,202,252,247
+back3,Player,missed,Returning after missing 3+ team games,all,,256,122,89,96,54,17,36,58,79,83
+mate_top_gone,Teammates,mate_gone,Team's top receiver line from last game is missing today,rec+rec_yds+pass_yds,,1248,113,579,605,0,64,228,252,370,398
+mate_any_gone,Teammates,mate_gone,A teammate with a 39.5+ rec yds line last game has none today,rec+rec_yds+pass_yds,,2083,186,968,1023,0,92,427,561,554,541
+mate_rb_gone,Teammates,rb_gone,Team's top rushing line from last game is missing today,all,,1185,88,441,466,223,55,0,428,326,431
+mates_up,Teammates,mate_lines,Other receivers' rec yds lines up 10+ combined vs last game,rec+rec_yds,,5800,588,2824,2976,0,0,1260,1608,1408,1524
+mates_dn,Teammates,mate_lines,Other receivers' rec yds lines down 10+ combined vs last game,rec+rec_yds,,4873,511,2382,2491,0,0,1027,1154,1299,1393
+def_soft,Opponent,def_pos,Opponent top quarter in this stat allowed to his position,all,,5556,781,2244,2319,806,187,1176,1492,1572,1316
+def_tough,Opponent,def_pos,Opponent bottom quarter in this stat allowed to his position,all,,5495,781,2183,2303,818,191,1148,1467,1570,1310
+pd_soft,Opponent,def_pass,Opponent top quarter in pass yards allowed,all,,5566,369,2230,2335,814,187,1186,1508,1593,1279
+pd_tough,Opponent,def_pass,Opponent bottom quarter in pass yards allowed,all,,5574,379,2229,2335,819,191,1135,1504,1583,1352
+rd_soft,Opponent,def_rush,Opponent top quarter in rush yards allowed,all,,5341,360,2124,2233,800,184,1117,1433,1484,1307
+rd_tough,Opponent,def_rush,Opponent bottom quarter in rush yards allowed,all,,5612,363,2258,2343,823,188,1203,1511,1595,1303
+opp_pa_hi,Opponent,opp_pts,Opponent allows 26+ points a game,all,,4843,309,1885,1989,774,195,729,1150,1501,1463
+opp_pa_lo,Opponent,opp_pts,Opponent allows 19 or fewer points a game,all,,4265,283,1725,1802,614,124,978,1359,1052,876
+tm_ps_hi,Team,tm_pts,Team scores 26+ a game,all,,5584,349,2213,2313,856,202,969,1502,1665,1448
+tm_ps_lo,Team,tm_pts,Team scores 19 or fewer a game,all,,5180,356,2119,2203,714,144,1363,1641,1103,1073
+tm_pass_hi,Team,tm_pass,Team throws 36+ passes a game,all,,4773,315,1956,2028,623,166,1325,870,1111,1467
+tm_pass_lo,Team,tm_pass,Team throws 29 or fewer passes a game,all,,3727,237,1443,1517,633,134,339,1363,1031,994
+won14,Team,prev_res,Team won its last game by 14+,all,,4616,297,1839,1936,685,156,993,1178,1304,1141
+lost14,Team,prev_res,Team lost its last game by 14+,all,,4374,302,1779,1835,607,153,995,1073,1211,1095
+cov_no,Team,ats,Team failed to cover last game,all,,12362,701,4949,5159,1823,431,2503,3296,3532,3031
+cov_yes,Team,ats,Team covered last game,all,,12565,708,4987,5239,1904,435,2493,3453,3572,3047
+ocov_no,Opponent,opp_ats,Opponent failed to cover last game,all,,12378,703,4931,5171,1843,433,2484,3331,3547,3016
+ocov_yes,Opponent,opp_ats,Opponent covered last game,all,,12550,706,5001,5231,1885,433,2516,3420,3569,3045
+home,Schedule,home,Home,all,,13282,986,5291,5547,1986,458,2730,3589,3738,3225
+away,Schedule,home,Away,all,,13327,985,5337,5583,1952,455,2798,3594,3655,3280
+neutral,Schedule,home,Neutral site,all,,756,26,297,310,117,32,117,145,201,293
+rest_short,Schedule,rest,Short rest (6 days or fewer),all,,4328,224,1737,1821,630,140,894,1200,1286,948
+rest_long,Schedule,rest,Long rest (10+ days),all,,3730,249,1480,1555,560,135,702,944,1030,1054
+prime,Schedule,slot_time,Kickoff 7 PM ET or later,all,,6346,220,2540,2659,941,206,1326,1677,1824,1519
+thursday,Schedule,day,Thursday game,all,,2242,75,899,946,324,73,440,569,637,596
+monday,Schedule,day,Monday game,all,,2171,76,873,908,322,68,496,603,610,462
+division,Schedule,div,Division game,all,,8871,344,3537,3714,1310,310,1857,2439,2499,2076
+wk1_4,Schedule,week,Weeks 1-4,all,,7003,256,2783,2918,1049,253,1355,1857,1783,2008
+wk5_9,Schedule,week,Weeks 5-9,all,,8027,289,3187,3344,1212,284,1546,2042,2066,2373
+wk10_14,Schedule,week,Weeks 10-14,all,,8060,286,3211,3359,1203,287,1557,1934,2152,2417
+wk15_18,Schedule,week,Weeks 15-18,all,,4275,185,1744,1819,591,121,1187,1495,1593,0
+indoors,Venue and weather,roof,Dome or closed roof,all,,8646,328,3440,3598,1304,304,1696,2475,2450,2025
+outdoors,Venue and weather,roof,Outdoors or open roof,all,,18719,688,7485,7842,2751,641,3949,4853,5144,4773
+grass,Venue and weather,surface,Grass field,all,,14796,547,5910,6181,2192,513,3060,3874,4176,3686
+turf,Venue and weather,surface,Artificial turf,all,,12379,463,4943,5185,1827,424,2585,3399,3418,2977
+wind10,Venue and weather,wind,Wind 10+ mph (outdoors),all,yes,5084,189,2024,2127,762,171,986,1446,1405,1247
+wind15,Venue and weather,wind,Wind 15+ mph (outdoors),all,yes,1217,47,482,504,191,40,236,400,544,37
+cold40,Venue and weather,temp,Temperature 40F or lower (outdoors),all,yes,2047,81,804,863,312,68,392,680,868,107
+cold32,Venue and weather,temp,Temperature 32F or lower (outdoors),all,yes,831,32,322,343,136,30,97,297,408,29
+warm75,Venue and weather,temp,Temperature 75F or higher (outdoors),all,yes,3502,127,1376,1432,568,126,465,1133,1085,819
