@@ -170,7 +170,6 @@ body:not(.duo-on) .mgame-h { top: var(--top-h, 89px); }
 .dtable .facing .muted { display: none; } /* WR1/WR2/WR3 label: rows are already in slot order, frees room for long names + line chips */
 
 /* Player card (NFL phone): actual shown as a bar in the chart; Over / Under buttons tinted; smaller save switch (2026-12-15) */
-.legend i.lg-bar { width: 12px; height: 12px; border: 1px solid var(--over); background: rgba(92,201,138,.45); border-radius: 2px; margin-right: 5px; }
 body:not(.cfb-on) .mplayer .betbtn[data-bet="o"] { border-color: var(--over) !important; background: rgba(92,201,138,.14) !important; }
 body:not(.cfb-on) .mplayer .betbtn[data-bet="u"] { border-color: var(--under) !important; background: rgba(255,138,128,.12) !important; }
 body:not(.cfb-on) .mplayer .betsave { font-size: 12px !important; gap: 6px; margin-left: auto; }
