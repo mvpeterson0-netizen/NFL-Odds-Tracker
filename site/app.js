@@ -412,17 +412,13 @@ function actBelow(p, ys, H, B, fs) {
 }
 // Chooses above / below for each line or snapshot label so it does not overlap the actual-stat number,
 // the actual dot, a marker, or another label. Boxes are estimated from the font size.
-function placeLabels(labels, pts, { xs, ys, W, H, B, fs, bars = false }) {
+function placeLabels(labels, pts, { xs, ys, W, H, B, fs }) {
   const cw = fs * 0.62, gap = 4; // approximate width of one character; space between marker and text
   const hit = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
   const obstacles = [];
   pts.forEach((p, i) => {
     const x = xs(i);
-    if (p.act != null && bars) {
-      // bar view: the actual number sits inside the bar when the game finished under the line, on top of the bar otherwise
-      const ya = ys(p.act), w = String(num(p.act)).length * cw;
-      obstacles.push(barLabelInside(p, ys, H, B, fs) ? { l: x - w / 2, r: x + w / 2, t: ya + 3, b: ya + fs + 5 } : { l: x - w / 2, r: x + w / 2, t: ya - fs - 4, b: ya - 1 });
-    } else if (p.act != null) {
+    if (p.act != null) {
       const ya = ys(p.act), w = String(num(p.act)).length * cw;
       obstacles.push(actBelow(p, ys, H, B, fs) ? { l: x - w / 2, r: x + w / 2, t: ya + 9, b: ya + 9 + fs + 3 }
         : { l: x - w / 2, r: x + w / 2, t: ya - 9 - fs, b: ya - 9 + 3 }); // actual number
@@ -432,7 +428,7 @@ function placeLabels(labels, pts, { xs, ys, W, H, B, fs, bars = false }) {
   });
   // the blue actual line, sampled into small boxes (weighted lower than text: crossing it is less bad)
   const path = [];
-  const ap = bars ? [] : pts.map((p, i) => (p.act == null ? null : [xs(i), ys(p.act)]));
+  const ap = pts.map((p, i) => (p.act == null ? null : [xs(i), ys(p.act)]));
   for (let i = 1; i < ap.length; i++) {
     if (!ap[i - 1] || !ap[i]) continue;
     const [x1, y1] = ap[i - 1], [x2, y2] = ap[i], n = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 3);
@@ -458,11 +454,6 @@ function placeLabels(labels, pts, { xs, ys, W, H, B, fs, bars = false }) {
     out += `<text x="${cx}" y="${best.base}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${lb.fill}">${lb.text}</text>`;
   }
   return out;
-}
-// Bar view (o.bars, NFL player pages): the actual is a bar. Its number goes inside the bar when the game finished under the
-// line and the bar is tall enough, otherwise on top of the bar.
-function barLabelInside(p, ys, H, B, fs) {
-  return p.act != null && p.line != null && p.act < p.line && ys(0) - ys(p.act) >= fs + 6;
 }
 function chartSVG(rows, mid, o = {}) {
   // act = actual stat; line = graded pre-game line; proj = latest snapshot shown until the pre-game line exists
@@ -498,19 +489,18 @@ function chartSVG(rows, mid, o = {}) {
     if (p.act == null) { pen = false; return; }
     path += `${pen ? "L" : "M"}${xs(i)},${ys(p.act)} `; pen = true;
   });
-  if (!o.bars) g += `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
-  const bw = Math.min(26, ((W - L - R) / Math.max(pts.length - 1, 1)) * 0.7); // bar width (bar view)
+  g += `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
   const labels = []; // line / snapshot labels, placed after the markers (see placeLabels)
   pts.forEach((p, i) => {
     const x = xs(i);
     if (p.line != null) {
       const res = p.m.res;
       const col = res === "over" ? "var(--over)" : res === "under" ? "var(--under)" : "var(--ink)";
-      g += `<line x1="${x - (o.bars ? bw / 2 + 3 : 14)}" x2="${x + (o.bars ? bw / 2 + 3 : 14)}" y1="${ys(p.line)}" y2="${ys(p.line)}" stroke="${o.bars ? "var(--ink)" : col}" stroke-width="3"><title>W${p.wk} pre-game line ${num(p.line)} (${esc(p.m.book || "")})</title></line>
+      g += `<line x1="${x - 14}" x2="${x + 14}" y1="${ys(p.line)}" y2="${ys(p.line)}" stroke="${col}" stroke-width="3"><title>W${p.wk} pre-game line ${num(p.line)} (${esc(p.m.book || "")})</title></line>
 `;
       // pre-game line label on the side away from the actual dot: above the bar when the actual finished under, below when over
       const side = p.act == null || p.act === p.line ? 0 : p.act < p.line ? -1 : 1;
-      labels.push({ i, x, y: ys(p.line), text: num(p.line), fill: o.bars ? "var(--ink)" : col, side });
+      labels.push({ i, x, y: ys(p.line), text: num(p.line), fill: col, side });
     }
     if (p.proj) {
       const y = ys(p.proj.line);
@@ -522,20 +512,15 @@ function chartSVG(rows, mid, o = {}) {
       const side = !prev || p.proj.line === prev.line ? 0 : p.proj.line < prev.line ? 1 : -1;
       labels.push({ i, x, y, text: num(p.proj.line), fill: "var(--warn-ink)", side }); // number only; which pull it came from is in the hover text and the Line movement panel
     }
-    if (p.act != null && o.bars) {
-      const res = p.m.res, col = res === "over" ? "var(--over)" : res === "under" ? "var(--under)" : "var(--accent)";
-      const ya = ys(p.act), inside = barLabelInside(p, ys, H, B, fs);
-      g += `<rect x="${x - bw / 2}" y="${ya}" width="${bw}" height="${Math.max(ys(min) - ya, 1)}" rx="2" fill="${col}" fill-opacity="0.25" stroke="${col}"><title>W${p.wk} actual ${num(p.act)}</title></rect>
-        <text x="${x}" y="${inside ? ya + fs + 1 : ya - 4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}">${num(p.act)}</text>`;
-    } else if (p.act != null) {
+    if (p.act != null) {
       g += `<circle cx="${x}" cy="${ys(p.act)}" r="4.5" fill="var(--accent)"><title>W${p.wk} actual ${num(p.act)}</title></circle>
         <text x="${x}" y="${actBelow(p, ys, H, B, fs) ? ys(p.act) + 9 + fs - 2 : ys(p.act) - 9}" text-anchor="middle" font-size="${fs}" fill="var(--accent)">${num(p.act)}</text>`;
     }
     if (p.r.played === false) g += `<text x="${x}" y="${ys(min) - 6}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">DNP</text>`;
   });
-  g += placeLabels(labels, pts, { xs, ys, W, H, B, fs, bars: !!o.bars });
+  g += placeLabels(labels, pts, { xs, ys, W, H, B, fs });
   // Player pages pass o.pace = { pid, gid }: the latest finished game's point gets the "replay this game" marker (site/pace.js)
-  if (o.pace && window.STIX_PACE) pts.forEach((p, i) => { if (p.act != null && p.r.gid === o.pace.gid) g += window.STIX_PACE.chartMark(xs(i), ys(p.act) + (o.bars ? (barLabelInside(p, ys, H, B, fs) ? fs - 3 : -8) : 0), o.pace.pid, mid, o.pace.gid); });
+  if (o.pace && window.STIX_PACE) pts.forEach((p, i) => { if (p.act != null && p.r.gid === o.pace.gid) g += window.STIX_PACE.chartMark(xs(i), ys(p.act), o.pace.pid, mid, o.pace.gid); });
   return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
 }
 
@@ -654,8 +639,8 @@ function viewPlayer(pid) {
     <span style="flex:1"></span><button id="an-toggle" class="${S.showAn ? "on" : ""}">${S.showAn ? "Hide analysis" : "Show analysis"}</button></div>
     ${betBox(pid, mid)}
     ${pickBoxSafe(pid, mid)}
-    <div class="panel">${pg ? `<div class="pace-bar">${window.STIX_PACE.btn(pid, mid, pg)}</div>` : ""}<div class="chart">${chartSVG(rows, mid, { bars: true, edgeAbove: true, pace: pg ? { pid, gid: pg } : null })}</div>
-    <div class="legend"><span><i class="lg-bar"></i>Actual (green = over hit, red = under)</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Latest snapshot (Mon / Thu / Sun AM, or a later line check), until the pre-game line arrives</span></div></div>
+    <div class="panel">${pg ? `<div class="pace-bar">${window.STIX_PACE.btn(pid, mid, pg)}</div>` : ""}<div class="chart">${chartSVG(rows, mid, { edgeAbove: true, pace: pg ? { pid, gid: pg } : null })}</div>
+    <div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line (green = over hit, red = under)</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Latest snapshot (Mon / Thu / Sun AM, or a later line check), until the pre-game line arrives</span></div></div>
     <div class="panel scroll"><table class="ptable"><thead><tr><th>Wk</th><th>Opponent</th><th title="Opponent defense rank in this stat vs. this position, using only games before this one. 1 = fewest allowed (toughest).">Opp D rank</th><th title="Label · temperature (°F) · wind · precipitation. Hover for details.">Weather</th><th>Slot</th><th class="num" title="Pre-game line captured ~3 h before kickoff (graded). Before that, the latest snapshot is shown with a yellow Mon / Thu / Sun AM / Check chip (not graded).">Line</th>
     <th class="num" title="Over / Under odds">Odds</th><th title="Book · which pull (hover for the exact time and line movement)">Book</th><th class="num">Actual</th><th>Result</th>
     <th class="num" title="Offensive snap share · usage (targets; carries for RBs)">Snap · use</th><th></th></tr></thead><tbody>`;
