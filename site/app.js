@@ -510,7 +510,7 @@ function chartSVG(rows, mid, o = {}) {
 `;
       // pre-game line label on the side away from the actual dot: above the bar when the actual finished under, below when over
       const side = p.act == null || p.act === p.line ? 0 : p.act < p.line ? -1 : 1;
-      labels.push({ i, x, y: ys(p.line), text: num(p.line), fill: o.bars && side > 0 ? "var(--ink)" : col, side });
+      labels.push({ i, x, y: ys(p.line), text: num(p.line), fill: o.bars ? "var(--ink)" : col, side });
     }
     if (p.proj) {
       const y = ys(p.proj.line);
@@ -525,8 +525,8 @@ function chartSVG(rows, mid, o = {}) {
     if (p.act != null && o.bars) {
       const res = p.m.res, col = res === "over" ? "var(--over)" : res === "under" ? "var(--under)" : "var(--accent)";
       const ya = ys(p.act), inside = barLabelInside(p, ys, H, B, fs);
-      g += `<rect x="${x - bw / 2}" y="${ya}" width="${bw}" height="${Math.max(ys(min) - ya, 1)}" rx="2" fill="${col}" fill-opacity="0.45" stroke="${col}"><title>W${p.wk} actual ${num(p.act)}</title></rect>
-        <text x="${x}" y="${inside ? ya + fs + 1 : ya - 4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${num(p.act)}</text>`;
+      g += `<rect x="${x - bw / 2}" y="${ya}" width="${bw}" height="${Math.max(ys(min) - ya, 1)}" rx="2" fill="${col}" fill-opacity="0.25" stroke="${col}"><title>W${p.wk} actual ${num(p.act)}</title></rect>
+        <text x="${x}" y="${inside ? ya + fs + 1 : ya - 4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}">${num(p.act)}</text>`;
     } else if (p.act != null) {
       g += `<circle cx="${x}" cy="${ys(p.act)}" r="4.5" fill="var(--accent)"><title>W${p.wk} actual ${num(p.act)}</title></circle>
         <text x="${x}" y="${actBelow(p, ys, H, B, fs) ? ys(p.act) + 9 + fs - 2 : ys(p.act) - 9}" text-anchor="middle" font-size="${fs}" fill="var(--accent)">${num(p.act)}</text>`;
@@ -535,7 +535,7 @@ function chartSVG(rows, mid, o = {}) {
   });
   g += placeLabels(labels, pts, { xs, ys, W, H, B, fs, bars: !!o.bars });
   // Player pages pass o.pace = { pid, gid }: the latest finished game's point gets the "replay this game" marker (site/pace.js)
-  if (o.pace && window.STIX_PACE) pts.forEach((p, i) => { if (p.act != null && p.r.gid === o.pace.gid) g += window.STIX_PACE.chartMark(xs(i), ys(p.act) - (o.bars ? fs + 9 : 0), o.pace.pid, mid, o.pace.gid); });
+  if (o.pace && window.STIX_PACE) pts.forEach((p, i) => { if (p.act != null && p.r.gid === o.pace.gid) g += window.STIX_PACE.chartMark(xs(i), ys(p.act) + (o.bars ? (barLabelInside(p, ys, H, B, fs) ? fs - 3 : -8) : 0), o.pace.pid, mid, o.pace.gid); });
   return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
 }
 
