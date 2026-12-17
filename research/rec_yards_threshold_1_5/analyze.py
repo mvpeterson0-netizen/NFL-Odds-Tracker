@@ -103,6 +103,7 @@ def parse_2026_captures(root):
             by[r["market"]]=r
         if not {"player_receptions","player_reception_yds"}.issubset(by): continue
         rr,yy=by["player_receptions"],by["player_reception_yds"]
+        if rr["captured_utc"] != yy["captured_utc"]: continue
         if float(rr["line"]) != 1.5: continue
         grp[(gid,pid,bk)]={"season":2026,"game_id":gid,"player_id":pid,"book":bk,
              "player_name":rr["player_book_name"],"yards_line":float(yy["line"]),"rec_line":1.5,
@@ -142,7 +143,7 @@ def threshold_table(df):
 def fit_models(df):
     x=df["yards_line"].astype(float); y=df["over2"].astype(int)
     X=sm.add_constant(x)
-    linear=sm.Logit(y,X).fit(disp=False)
+    linear=sm.Logit(y,X).fit(disp=False,cov_type="cluster",cov_kwds={"groups":df["player_id"]})
     # Natural cubic regression spline; compare AIC to linear logistic.
     spline_basis=dmatrix("bs(x, df=4, degree=3, include_intercept=False)",{"x":x},return_type="dataframe")
     spline=sm.Logit(y,sm.add_constant(spline_basis,has_constant="add")).fit(disp=False)
@@ -151,14 +152,15 @@ def fit_models(df):
         left=int((x<=knot).sum()); right=int((x>knot).sum())
         if left<40 or right<40: continue
         Xk=pd.DataFrame({"const":1.0,"x":x,"hinge":np.maximum(0,x-knot)})
-        fit=sm.Logit(y,Xk).fit(disp=False)
+        fit=sm.Logit(y,Xk).fit(disp=False,cov_type="cluster",cov_kwds={"groups":df["player_id"]})
         lr=max(0,2*(fit.llf-base_ll)); p=float(chi2.sf(lr,1))
+        p_cluster=float(fit.pvalues["hinge"])
         tests.append({"breakpoint":float(knot),"n_below_or_equal":left,"n_above":right,
-                      "lr_stat":lr,"p_value_uncorrected":p,"aic":fit.aic})
+                      "lr_stat":lr,"p_value_uncorrected":p,"p_value_cluster_robust":p_cluster,"aic":fit.aic})
         if best is None or fit.aic<best["aic"]: best=tests[-1]
     # Calibration and market-only association, for descriptive diagnostics.
-    market=sm.Logit(y,sm.add_constant(df["market_p"])).fit(disp=False)
-    joint=sm.Logit(y,sm.add_constant(df[["market_p","yards_line"]])).fit(disp=False)
+    market=sm.Logit(y,sm.add_constant(df["market_p"])).fit(disp=False,cov_type="cluster",cov_kwds={"groups":df["player_id"]})
+    joint=sm.Logit(y,sm.add_constant(df[["market_p","yards_line"]])).fit(disp=False,cov_type="cluster",cov_kwds={"groups":df["player_id"]})
     metrics={"n":len(df),"linear_logit_slope":float(linear.params.iloc[1]),
       "linear_logit_p":float(linear.pvalues.iloc[1]),"linear_aic":float(linear.aic),
       "spline_aic":float(spline.aic),"best_breakpoint":best,
