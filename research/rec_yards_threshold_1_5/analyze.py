@@ -248,6 +248,9 @@ def main():
     ax.errorbar(good.receiving_yards_line,good.two_plus_pct/100,
        yerr=[(good.two_plus_pct/100-good.wilson_95_low),(good.wilson_95_high-good.two_plus_pct/100)],
        fmt="o",capsize=3,label="Observed 2+ receptions (95% Wilson CI)")
+    grid=np.linspace(float(df.yards_line.min()),float(df.yards_line.max()),200)
+    sb=dmatrix("bs(x, df=4, degree=3, include_intercept=False)",{"x":grid},return_type="dataframe")
+    ax.plot(grid,spline.predict(sm.add_constant(sb,has_constant="add")),label="Continuous spline fit")
     ax.set(xlabel="Receiving-yards prop line",ylabel="Actual probability of 2+ receptions",ylim=(0,1))
     ax.grid(alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT/"receiving_yards_vs_actual_probability.png",dpi=180);plt.close(fig)
     # Chart 2: empirical outcome rate vs. mean no-vig probability at each line.
