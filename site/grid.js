@@ -8,8 +8,9 @@
   const MINUS = "\u2212";
   const GV = { tab: "yds" };
   // Tabs pair the passing and receiving versions of a stat: QBs show the passing market, everyone else the receiving one.
+  const dayTime = (iso) => { const d = new Date(iso); if (!iso || isNaN(d)) return ""; return new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); };
   const TABS = [
-    { id: "yds", label: "Rec / Pass yds", qb: "pass_yds", other: "rec_yds" },
+    { id: "yds", label: "Rec yds", qb: "pass_yds", other: "rec_yds" },
     { id: "cnt", label: "Rec / Comp", qb: "pass_cmp", other: "rec" },
     { id: "rush_yds", label: "Rush yds", qb: "rush_yds", other: "rush_yds" },
     { id: "rush_att", label: "Rush att", qb: "rush_att", other: "rush_att" },
@@ -112,7 +113,7 @@
     const key = `<span class="gd-key muted">Opp D <span class="gd-sw"><i class="tough"></i><i></i><i class="easy"></i></span></span>`;
     let h = "", first = true;
     for (const [gid, g] of gs) {
-      h += `<section class="gd-game"><div class="gd-gh"><span><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(fmtTime(g.ko))}</span></span><span class="gd-wx">${wxSnap(g)}</span></div>` +
+      h += `<section class="gd-game"><div class="gd-gh"><span><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></span><span class="gd-wx">${wxSnap(g)}</span></div>` +
         teamBlock(g.away, first ? key : "") + teamBlock(g.home, "") + `</section>`;
       first = false;
     }
