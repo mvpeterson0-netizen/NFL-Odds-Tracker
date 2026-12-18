@@ -6,8 +6,17 @@
 // bottom-quarter rule as the Board's Opp D rank), with the rank in the cell's top corner.
 (function () {
   const MINUS = "\u2212";
-  const GV = { mk: "rec_yds" };
-  const ORDER = ["rec_yds", "rec", "rush_yds", "rush_att", "pass_yds", "pass_att", "pass_cmp"];
+  const GV = { tab: "yds" };
+  // Tabs pair the passing and receiving versions of a stat: QBs show the passing market, everyone else the receiving one.
+  const dayTime = (iso) => { const d = new Date(iso); if (!iso || isNaN(d)) return ""; return new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); };
+  const TABS = [
+    { id: "yds", label: "Rec yds", qb: "pass_yds", other: "rec_yds" },
+    { id: "cnt", label: "Rec / Comp", qb: "pass_cmp", other: "rec" },
+    { id: "rush_yds", label: "Rush yds", qb: "rush_yds", other: "rush_yds" },
+    { id: "rush_att", label: "Rush att", qb: "rush_att", other: "rush_att" },
+    { id: "pass_att", label: "Pass att", qb: "pass_att", other: null },
+  ];
+  const tabDef = () => TABS.find((t) => t.id === GV.tab) || TABS[0];
   const COLS = ["QB1", "RB1", "RB2", "WR1", "WR2", "WR3", "TE1"];
   const SUFFIX = /^(jr\.?|sr\.?|ii|iii|iv|v)$/i;
   const mdef = (id) => D.markets.find((m) => m.id === id);
@@ -35,30 +44,63 @@
     return rows.length ? rows[rows.length - 1].m[id].line : null;
   }
 
-  function cell(slot, s, id, pos) {
+  function cell(slot, s, pos) {
+    const id = pos === "QB" ? tabDef().qb : tabDef().other;
     if (!s) return `<div class="gd-c none"><span class="gd-s">${slot}</span><span class="gd-l">${MINUS}</span></div>`;
-    const md = mdef(id), applies = md && md.pos.includes(pos);
+    const md = id ? mdef(id) : null, applies = md && md.pos.includes(pos);
     const href = `#/player/${esc(s.pid)}`;
-    if (!applies) return `<a class="gd-c dim" href="${href}" title="${esc(s.name)}: no ${esc(md ? md.label : "")} line for this position"><span class="gd-s">${slot}</span><span class="gd-n">${esc(lastName(s.name))}</span><span class="gd-l">${MINUS}</span></a>`;
+    if (!applies) return `<a class="gd-c dim" href="${href}" data-gdp="${esc(s.pid)}" title="${esc(s.name)}: no ${esc(md ? md.label : "")} line for this position"><span class="gd-s">${slot}</span><span class="gd-n">${esc(lastName(s.name))}</span><span class="gd-l">${MINUS}</span></a>`;
     const r = rowFor(s.pid, S.wk), m = r && r.m ? r.m[id] : null, L = lineOf(m);
-    if (!L) return `<a class="gd-c" href="${href}" title="${esc(s.name)}: no line posted yet"><span class="gd-s">${slot}</span><span class="gd-n">${esc(lastName(s.name))}</span><span class="gd-l gd-na">${MINUS}</span></a>`;
+    if (!L) return `<a class="gd-c" href="${href}" data-gdp="${esc(s.pid)}" data-gdm="${id}" title="${esc(s.name)}: no line posted yet"><span class="gd-s">${slot}</span><span class="gd-n">${esc(lastName(s.name))}</span><span class="gd-l gd-na">${MINUS}</span></a>`;
     const pv = prevLine(s.pid, S.wk, id), chg = pv == null ? null : L.v - pv;
     const tint = rankCls(m) ? ` ${rankCls(m)}` : "";
     const rk = m && m.drk != null && m.dn >= 1 ? ordinal(m.drk) : "";
     const tip = `${s.name}: ${L.pend ? "latest snapshot " : ""}line ${num(L.v)}${pv != null ? `, last game's line ${num(pv)}` : ""}${m && m.drk != null ? `, opponent defense rank ${m.drk} of ${m.dof}` : ""}`;
-    return `<a class="gd-c${tint}${L.pend ? " pend" : ""}" href="${href}" title="${esc(tip)}"><span class="gd-s">${slot}${rk ? `<b class="gd-r">${rk}</b>` : ""}</span>` +
+    return `<a class="gd-c${tint}${L.pend ? " pend" : ""}" href="${href}" data-gdp="${esc(s.pid)}" data-gdm="${id}" title="${esc(tip)}"><span class="gd-s">${slot}${rk ? `<b class="gd-r">${rk}</b>` : ""}</span>` +
       `<span class="gd-n">${esc(lastName(s.name))}</span><span class="gd-l${String(num(L.v)).length > 4 ? " w" : ""}">${esc(num(L.v))}</span><span class="gd-d">${chg == null ? "" : chg === 0 ? "0" : sg(chg)}</span></a>`;
   }
 
-  function teamBlock(gid, team, opp, home) {
+  function teamBlock(team, key) {
     const slots = slotsFor(S.wk).filter((s) => s.team === team);
     const by = (n) => slots.find((s) => s.slot === n);
-    const cells = COLS.map((c) => cell(c, by(c), GV.mk, c.slice(0, 2))).join("");
-    return `<div class="gd-team"><div class="gd-th"><b>${esc(team)}</b><span class="muted">${home ? "vs" : "@"} ${esc(opp)}</span></div><div class="gd-row">${cells}</div></div>`;
+    return `<div class="gd-team"><div class="gd-th"><b>${esc(team)}</b>${key || ""}</div><div class="gd-row">${COLS.map((c) => cell(c, by(c), c.slice(0, 2))).join("")}</div></div>`;
+  }
+
+  // Short weather for the game header: roof, or the app's label plus temperature and wind at kickoff.
+  function wxSnap(g) {
+    const w = g.wx || {};
+    if (w.roof === "dome") return `<span class="wxb dome">Dome</span>`;
+    const s = wxSummary(w), v = wxValues(w); if (!s || !v) return "";
+    return `<span class="wxb ${s.nice ? "nice" : "bad"}">${esc(s.label)}</span> <span class="muted">${v.t}°F · ${v.wind} mph</span>`;
   }
 
   function tabs() {
-    return `<div class="tv-tabs" role="group" aria-label="Market">` + ORDER.map((id) => `<button type="button" class="tv-tab${id === GV.mk ? " on" : ""}" data-gdmk="${id}" aria-pressed="${id === GV.mk}">${esc(mdef(id).label)}</button>`).join("") + `</div>`;
+    return `<div class="tv-tabs" role="group" aria-label="Market">` + TABS.map((t) => `<button type="button" class="tv-tab${t.id === GV.tab ? " on" : ""}" data-gdmk="${t.id}" aria-pressed="${t.id === GV.tab}">${esc(t.label)}</button>`).join("") + `</div>`;
+  }
+
+  // Matchup preview (shown when one game is picked). First version: only facts the app already holds. More to come.
+  const rcls = (c) => (!c || c[2] < 3 ? "" : c[0] <= Math.round(c[3] / 4) ? "tough" : c[0] > c[3] - Math.round(c[3] / 4) ? "easy" : "");
+  function defLine(team) {
+    const parts = [["Run", "RB", "rush_yds"], ["Pass", "QB", "pass_yds"], ["Rec", "WR", "rec_yds"]].map(([l, pos, mk]) => {
+      const c = (((D.defrank || {})[pos] || {})[mk] || {})[team];
+      return `<span class="${rcls(c)}">${l} <b>${c ? ordinal(c[0]) : MINUS}</b></span>`;
+    });
+    return `<div class="gd-pr"><b>${esc(team)} D</b>${parts.join("")}</div>`;
+  }
+  function preview(g) {
+    const sp = g.spread, spTxt = sp == null ? null : sp === 0 ? "Pick'em" : `${esc(sp > 0 ? g.home : g.away)} ${MINUS}${Math.abs(sp)}`;
+    const w = g.wx || {}, v = wxValues(w), roof = w.roof === "dome" ? "Dome" : w.roof === "retractable" ? "Retractable roof" : "";
+    let wx = "";
+    if (w.roof === "dome") wx = "Dome, weather does not apply";
+    else if (v) wx = `${v.t}°F · wind ${v.wind} mph${v.gust != null ? `, gusts ${v.gust}` : ""}${v.pp != null ? ` · ${v.pp}% chance of precip` : v.pr != null ? ` · ${v.pr} in precip` : ""}`;
+    const inj = slotsFor(S.wk).filter((s) => s.team === g.away || s.team === g.home).map((s) => ({ s, r: rowFor(s.pid, S.wk) }))
+      .filter((x) => x.r && x.r.inj && !x.r.final).sort((a, b) => a.s.team.localeCompare(b.s.team) || slotRank(a.s.slot) - slotRank(b.s.slot));
+    const facts = [spTxt ? ["Spread", spTxt] : null, g.stadium ? ["Stadium", `${esc(g.stadium)}${roof ? ` · ${roof}` : ""}`] : null, wx ? ["Kickoff weather", esc(wx)] : null].filter(Boolean);
+    return `<section class="gd-pv"><h3>Matchup preview</h3>` +
+      `<div class="gd-pf">${facts.map(([k, x]) => `<div><span class="muted">${k}</span><span>${x}</span></div>`).join("")}</div>` +
+      `<div class="gd-ph">Defense, current season (1 = fewest allowed)</div>${defLine(g.away)}${defLine(g.home)}` +
+      (inj.length ? `<div class="gd-ph">Injury report, slotted players</div>${inj.map((x) => `<div class="gd-pi"><b>${esc(x.s.team)} ${x.s.slot}</b> ${esc(lastName(x.s.name))} <span class="muted">${esc(x.r.inj.replace(/ on week \d+ injury report/, ""))}</span></div>`).join("")}` : "") +
+      `</section>`;
   }
 
   function view() {
@@ -68,18 +110,21 @@
     let gs = gamesFor(wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0));
     if (S.game) gs = gs.filter(([id]) => id === S.game);
     if (!gs.length) return `<div class="tv gd" id="gd">${head}<p class="muted pad">No games found for week ${wk}.</p></div>`;
-    let h = "";
+    const key = `<span class="gd-key muted">Opp D <span class="gd-sw"><i class="tough"></i><i></i><i class="easy"></i></span></span>`;
+    let h = "", first = true;
     for (const [gid, g] of gs) {
-      h += `<section class="gd-game"><div class="gd-gh"><b>${esc(g.away)} @ ${esc(g.home)}</b><span class="muted">${g.final ? "Final" : esc(fmtTime(g.ko))}</span></div>` +
-        teamBlock(gid, g.away, g.home, false) + teamBlock(gid, g.home, g.away, true) + `</section>`;
+      h += `<section class="gd-game"><div class="gd-gh"><span><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></span><span class="gd-wx">${wxSnap(g)}</span></div>` +
+        teamBlock(g.away, first ? key : "") + teamBlock(g.home, "") + `</section>`;
+      first = false;
     }
-    const key = `<div class="gd-key muted">Opp D <span class="gd-sw"><i class="tough"></i><i></i><i class="easy"></i></span></div>`;
-    return `<div class="tv gd" id="gd">${head}${key}${h}</div>`;
+    return `<div class="tv gd" id="gd">${head}${h}${S.game && gs.length === 1 ? preview(gs[0][1]) : ""}</div>`;
   }
 
   function bind() {
     const root = document.getElementById("gd"); if (!root) return;
-    root.querySelectorAll("[data-gdmk]").forEach((b) => b.addEventListener("click", () => { if (GV.mk !== b.dataset.gdmk) { GV.mk = b.dataset.gdmk; render(); } }));
+    root.querySelectorAll("[data-gdmk]").forEach((b) => b.addEventListener("click", () => { if (GV.tab !== b.dataset.gdmk) { GV.tab = b.dataset.gdmk; render(); } }));
+    // Tapping a player opens his page on the market this cell shows.
+    root.querySelectorAll("[data-gdm]").forEach((a) => a.addEventListener("click", () => { S.market[a.dataset.gdp] = a.dataset.gdm; }));
     const strip = root.querySelector(".tv-tabs"), on = strip && strip.querySelector(".tv-tab.on");
     if (on) strip.scrollLeft = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
   }
