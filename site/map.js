@@ -185,7 +185,7 @@
     else if (d.carLast != null) use = `<div class="mp-tg">Carries <b>${num(d.carLast, 0)}</b> last · <b>${num(d.carL3)}</b> last 3 · <b>${num(d.carA)}</b> avg</div>`;
     if (tab().y === "avg") use = `<div class="mp-tg">Last 3 avg <b>${num(d.yv)}</b> vs line <b>${num(d.line)}</b></div>` + (d.carLast != null ? use : "");
     const ko = koTxt(d.ko);
-    return `<div class="mp-card"><a class="mp-who" href="#/player/${esc(d.pid)}">${headshot(d.pid, 44)}<span><b>${esc(d.name)}</b><span class="muted">${esc(d.team)} · ${d.slot} · Week ${S.wk} ${d.ha === "home" ? "vs" : "@"} ${esc(d.opp)}${ko ? ` · ${esc(ko)}` : ""}</span></span></a>
+    return `<div class="mp-card"><a class="mp-who" href="#/player/${esc(d.pid)}" data-mpp="${esc(d.pid)}">${headshot(d.pid, 44)}<span><b>${esc(d.name)}</b><span class="muted">${esc(d.team)} · ${d.slot} · Week ${S.wk} ${d.ha === "home" ? "vs" : "@"} ${esc(d.opp)}${ko ? ` · ${esc(ko)}` : ""}</span></span></a>
       <div class="mp-stats">${st("LINE", num(d.line))}${st("LAST WK", num(d.last))}${st("CHANGE", sg(d.chg))}${st("OPP D", rk, rankCls(d.m))}</div>${use}${barsHtml(d)}</div>`;
   }
 
@@ -244,6 +244,8 @@
 
   function bind() {
     const root = document.getElementById("mp");
+    // The player card opens on the market this Map is showing.
+    if (root) root.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("[data-mpp]"); if (a) S.market[a.dataset.mpp] = MP.mk; });
     if (root) root.querySelectorAll("[data-mpmk]").forEach((b) => b.addEventListener("click", () => {
       if (MP.mk === b.dataset.mpmk) return;
       MP.mk = b.dataset.mpmk; render();

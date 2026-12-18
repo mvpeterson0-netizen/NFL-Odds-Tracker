@@ -1,16 +1,16 @@
 /* Grid page (#/grid). Uses the app's own colors; no new palette. Everything is scoped to .gd. */
 .gd { max-width: 520px; padding-bottom: 24px; }
-.gd-key { display: flex; align-items: center; gap: 6px; margin: 10px 2px 0; font-size: 11px; }
+.gd-key { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 11px; font-weight: 400; }
 .gd-sw { display: inline-flex; gap: 4px; } .gd-sw i { width: 16px; height: 8px; display: block; background: color-mix(in srgb, var(--muted) 40%, var(--panel)); }
 .gd-sw i.tough { background: var(--under); } .gd-sw i.easy { background: var(--over); }
-.gd-game { margin-top: 14px; padding: 10px 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.gd-game { margin-top: 10px; padding: 8px 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .gd-gh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 4px 6px; font-size: 14px; }
+.gd-wx { font-size: 12px; text-align: right; }
 .gd-gh .muted { font-size: 12px; }
-.gd-team + .gd-team { margin-top: 12px; }
-.gd-th { display: flex; align-items: baseline; gap: 6px; padding: 0 4px 5px; font-size: 14px; }
-.gd-th .muted { font-size: 12px; }
+.gd-team + .gd-team { margin-top: 8px; }
+.gd-th { display: flex; align-items: center; gap: 6px; padding: 0 4px 4px; font-size: 14px; }
 .gd-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-.gd-c { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; height: 108px; padding: 4px 1px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; text-align: center; }
+.gd-c { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; height: 86px; padding: 3px 1px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; text-align: center; }
 .gd-c:hover { text-decoration: none; border-color: var(--accent); }
 .gd-c.none, .gd-c.dim { opacity: .45; }
 .gd-s { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 9px; font-weight: 700; letter-spacing: .04em; color: var(--muted); line-height: 1; min-height: 11px; }
@@ -30,3 +30,13 @@
 .bsw a { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--muted); text-decoration: none; }
 .bsw a:hover { text-decoration: none; color: var(--ink); }
 .bsw a.on { background: var(--accent); color: #fff; }
+.gd .bsw { margin-bottom: 6px; }
+/* Matchup preview */
+.gd-pv { margin-top: 10px; padding: 10px 12px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
+.gd-pv h3 { margin: 0 0 8px; font-size: 14px; }
+.gd-pf > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--line); } .gd-pf > div:first-child { border-top: 0; }
+.gd-pf > div > span:last-child { text-align: right; }
+.gd-ph { margin: 10px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+.gd-pr { display: flex; align-items: baseline; gap: 14px; padding: 3px 0; } .gd-pr > b:first-child { min-width: 52px; }
+.gd-pr .tough, .gd-pr .tough b { color: var(--under); } .gd-pr .easy, .gd-pr .easy b { color: var(--over); }
+.gd-pi { padding: 3px 0; }

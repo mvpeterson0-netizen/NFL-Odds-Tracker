@@ -1040,8 +1040,10 @@ function viewDefense() {
 
 // ---------- routing ----------
 let LIVE = null;
+let GB_KEEP = null; // game strip scroll position, kept across redraws of the same page so tapping a game does not slide the strip back to the start
 function render() {
   const hash = location.hash || "#/board";
+  { const gb = document.querySelector("#app .gamebar:not(.tv-chips)"); GB_KEEP = gb ? { hash: hash.split("/").slice(0, 2).join("/"), left: gb.scrollLeft } : null; }
   const [, tab, arg] = hash.split("/");
   if (tab === "tests") { location.replace("#/rules"); return; } // Signal tests page retired 2026-12-03: old links open Signal check
   const isCfb = tab === "cfb"; // college football (cfb.js): separate tabs, data from the Stix database, sign-in + 21+ required
@@ -1134,6 +1136,7 @@ function render() {
   bind(tab, arg);
   if (isCfb && window.STIX_CFB) { try { window.STIX_CFB.bind(arg); } catch (e) { console.error(e); } }
   try { initWeekSliders(); } catch (e) { console.error(e); }
+  if (GB_KEEP && GB_KEEP.hash === hash.split("/").slice(0, 2).join("/")) { const gb = document.querySelector("#app .gamebar:not(.tv-chips)"); if (gb) gb.scrollLeft = GB_KEEP.left; }
   // Old #/log links open the Guide & Log page at the Log section.
   if (tab === "log") setTimeout(() => { const el = document.getElementById("g-log"); if (el) el.scrollIntoView(); }, 0);
   if (tab === "search" && window.STIX_SEARCH) { try { window.STIX_SEARCH.bind(); } catch (e) { console.error(e); } }
