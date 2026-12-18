@@ -64,6 +64,10 @@ When a slot changes from the prior week, the change and its reason are shown.
 - A player who logged snaps but no stat line is graded with 0 and labeled.
 - Primary line: DraftKings; FanDuel when DraftKings has none. Both are stored.
 
+## Coaching metadata
+
+Historical offensive play-caller attribution is stored in [`data/play_callers_weekly.csv`](data/play_callers_weekly.csv) (one row per team/week, 2023–2026) and [`data/play_callers_intervals.csv`](data/play_callers_intervals.csv). See [`PLAY_CALLERS.md`](PLAY_CALLERS.md) for provenance, confidence definitions, known gaps and join instructions. Preserve weekly granularity when analyzing play-caller effects.
+
 ## Files
 
 | Path | What it holds |
