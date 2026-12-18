@@ -1,0 +1,43 @@
+name: PropLine Free-Tier Feasibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: propline-feasibility
+  cancel-in-progress: false
+
+jobs:
+  feasibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run three-capture DraftKings board test
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: |
+          if [ -z "$PROPLINE_API_KEY" ]; then
+            echo "::error::Missing repository Actions secret PROPLINE_API_KEY."
+            exit 1
+          fi
+          python research/propline_feasibility.py
+
+      - name: Upload feasibility results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: propline-feasibility-${{ github.run_id }}
+          path: propline-feasibility-results/
+          if-no-files-found: warn
+          retention-days: 14
