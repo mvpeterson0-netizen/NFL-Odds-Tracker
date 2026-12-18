@@ -1,5 +1,5 @@
 "use strict";
-// Map (More+ menu, NFL side, #/map). UI only: it reads data the Board already loads (slots, rows, games) and changes
+// Map (Board page switch: List, Map, Grid; NFL side, #/map). UI only: it reads data the Board already loads (slots, rows, games) and changes
 // nothing in the pipeline or the stored data. One tab per market; one dot per player with a line in that market this week:
 //   X = line change vs his previous game's line, color = opponent defense strength vs his position (same top-quarter /
 //   bottom-quarter rule as the Board's Opp D rank).
@@ -196,7 +196,7 @@
     MP.dots = build();
     if (MP.key !== key) { MP.key = key; MP.sel = ""; MP.v = null; }
     if (MP.sel && !MP.dots.some((d) => d.pid === MP.sel)) MP.sel = "";
-    const head = `${gameBar(S.wk)}${weekSlider(S.wk)}<div class="tv-tabs" role="group" aria-label="Market">${TABS.map((t) => `<button type="button" class="tv-tab${t.id === MP.mk ? " on" : ""}" data-mpmk="${t.id}" aria-pressed="${t.id === MP.mk}">${esc(t.label)}</button>`).join("")}</div>`;
+    const head = `${boardSwitch("map")}${gameBar(S.wk)}${weekSlider(S.wk)}<div class="tv-tabs" role="group" aria-label="Market">${TABS.map((t) => `<button type="button" class="tv-tab${t.id === MP.mk ? " on" : ""}" data-mpmk="${t.id}" aria-pressed="${t.id === MP.mk}">${esc(t.label)}</button>`).join("")}</div>`;
     if (!MP.dots.length) return `<div class="tv mp" id="mp">${head}<p class="muted pad">No ${esc(tab().label)} lines with enough history are posted for this selection yet.</p></div>`;
     MP.def = defaults(MP.dots); if (!MP.v) MP.v = { ...MP.def };
     const sel = MP.dots.find((d) => d.pid === MP.sel);
