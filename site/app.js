@@ -1075,6 +1075,10 @@ function render() {
     try { app.innerHTML = window.STIX_TEAM ? window.STIX_TEAM.view() : `<p class="pad">Team view didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Team view hit an error. Try refreshing.</p>`; }
   }
+  else if (tab === "map") {
+    try { app.innerHTML = window.STIX_MAP ? window.STIX_MAP.view() : `<p class="pad">Map didn't load. Try refreshing.</p>`; }
+    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Map hit an error. Try refreshing.</p>`; }
+  }
   else if (tab === "weather") {
     try { app.innerHTML = window.STIX_WEATHER ? window.STIX_WEATHER.view() : `<p class="pad">Weather didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Weather hit an error. Try refreshing.</p>`; }
@@ -1129,6 +1133,7 @@ function render() {
   if (tab === "admin" && window.STIX_ADMIN) { try { window.STIX_ADMIN.bind(); } catch (e) { console.error(e); } }
   if (tab === "locks" && window.STIX_LOCKS) { try { window.STIX_LOCKS.bind(); } catch (e) { console.error(e); } }
   if (tab === "arb" && window.STIX_BOOKS) { try { window.STIX_BOOKS.bind(); } catch (e) { console.error(e); } }
+  if (tab === "map" && window.STIX_MAP) { try { window.STIX_MAP.bind(); } catch (e) { console.error(e); } }
 }
 function bind(tab, arg) {
   const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };

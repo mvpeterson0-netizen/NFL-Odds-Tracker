@@ -10,6 +10,7 @@
     TEN:["#3f86d6","#C8102E"], WAS:["#8a2432","#FFB612"] };
   const I = {
     board: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7.5 9v6M16.5 9v6"/>',
+    map: '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20"/>',
     search: '<g fill="currentColor" stroke="none"><rect x="3" y="13" width="4.6" height="8" rx="1.5"/><rect x="9.7" y="8" width="4.6" height="13" rx="1.5"/><rect x="16.4" y="3" width="4.6" height="18" rx="1.5"/></g>',
     picks: '<path d="M4 20C2.5 11 11 2.5 20 4c1.5 9-7 17.5-16 16zM9 15l6-6M9.5 11.5l3 3M11.5 9.5l3 3"/>',
     arb: '<path d="M12 4v16M5 7h14M7 20h10M5 7l-3 6h6zM19 7l-3 6h6z"/>',
