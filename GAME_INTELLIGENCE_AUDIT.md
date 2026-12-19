@@ -92,7 +92,7 @@ The existing entry point is in `site/grid.js` on the `#/grid` route:
 - The existing `preview(g)` renderer already owns the inline matchup detail area.
 - The implementation extends that preview in place and keeps the current route/state model; it does not introduce a separate application or navigation route.
 
-## Initial implementation on this branch
+## Implemented in main
 
 - Added direct, keyboard-accessible matchup selection to the existing grid header and an `All matchups` return control.
 - Added lazy loading of only the selected matchup's week file after a game is selected, with loading and unavailable-data states. The public site does not download the full multi-season archive.
