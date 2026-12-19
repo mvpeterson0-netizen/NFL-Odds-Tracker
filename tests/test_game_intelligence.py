@@ -57,11 +57,14 @@ class GameIntelligenceTests(unittest.TestCase):
         next_week = add_upcoming_pregame_snapshot(result, raw, [
             {"type": "REG", "wk": 15, "final": True},
             {"type": "REG", "wk": 16, "final": False},
+            {"type": "REG", "wk": 17, "final": False},
         ])
         self.assertEqual(next_week, 16)
         snapshot = result["pregame"]["16"]["AAA"]["o"]["overall"]
         self.assertEqual(snapshot[0], 1)
         self.assertEqual(snapshot[1], 0.5)
+        future_snapshot = result["pregame"]["17"]["AAA"]["o"]["overall"]
+        self.assertEqual(future_snapshot[0], 1)
 
     def test_points_per_drive_uses_drive_count_and_score_changes(self):
         first = play(1, "AAA", "BBB", "pass", 0.5, 20, 1, qb_dropback="1")
