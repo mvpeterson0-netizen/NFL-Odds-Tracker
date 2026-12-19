@@ -2,6 +2,11 @@ name: participation-research-backfill
 
 # Manual only. This CC-BY-SA research data is intentionally isolated from the public site pipeline.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/participation_research.py"
+      - ".github/workflows/participation-research-backfill.yml"
   workflow_dispatch:
     inputs:
       force:
@@ -39,4 +44,8 @@ jobs:
           git add data/research/participation
           if git diff --cached --quiet; then echo "no new participation data"; exit 0; fi
           git commit -m "data(research): refresh FTN participation archive"
-          git push origin HEAD:main
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "push failed"; exit 1
