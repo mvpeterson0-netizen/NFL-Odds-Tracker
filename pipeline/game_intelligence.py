@@ -15,7 +15,7 @@ from . import pbp
 PATH = DATA / "game_intelligence.json"
 SITE_INDEX_PATH = SITE / "data" / "game_intelligence_index.json"
 FIRST_SEASON = 2023
-VERSION = 5
+VERSION = 6
 
 
 def _num(row: dict, key: str) -> float | None:
@@ -188,7 +188,7 @@ def _compact_bucket(b: dict) -> list:
 
 
 def add_upcoming_pregame_snapshot(aggregates: dict, weekly_raw: dict, schedule_games) -> int | None:
-    """Add the next scheduled week using only fully completed prior weeks."""
+    """Build current-season pregame snapshots using fully completed prior weeks only."""
     by_week: dict[int, list[bool]] = {}
     for game in schedule_games or []:
         if game.get("type") not in ("REG", "POST"):
@@ -198,27 +198,37 @@ def add_upcoming_pregame_snapshot(aggregates: dict, weekly_raw: dict, schedule_g
         except (TypeError, ValueError):
             continue
         by_week.setdefault(week, []).append(bool(game.get("final")))
-    complete = [week for week, finals in by_week.items()
-                if week in weekly_raw and finals and all(finals)]
-    if complete:
-        cutoff = max(complete)
-        next_week = cutoff + 1
-    elif by_week:
-        next_week = min(by_week)
-        cutoff = next_week - 1
-    elif weekly_raw:
-        cutoff = max(weekly_raw)
-        next_week = cutoff + 1
-    else:
-        return None
-    if next_week > 22:
-        return None
-    cumulative = {}
-    for week in sorted(weekly_raw):
-        if week <= cutoff:
-            _merge_into(cumulative, weekly_raw[week])
-    aggregates["pregame"][str(next_week)] = _compact_teams(cumulative)
-    return next_week
+
+    if by_week:
+        completed = {
+            week for week, finals in by_week.items()
+            if week in weekly_raw and finals and all(finals)
+        }
+        # Rebuild every scheduled week's pregame view. A partially played week
+        # must never leak into the preview for a later scheduled matchup.
+        for target_week in sorted(by_week):
+            cumulative = {}
+            for prior_week in sorted(w for w in completed if w < target_week):
+                _merge_into(cumulative, weekly_raw[prior_week])
+            aggregates["pregame"][str(target_week)] = _compact_teams(cumulative)
+        next_week = max(completed) + 1 if completed else min(by_week)
+        if next_week <= 22 and str(next_week) not in aggregates["pregame"]:
+            cumulative = {}
+            for prior_week in sorted(completed):
+                _merge_into(cumulative, weekly_raw[prior_week])
+            aggregates["pregame"][str(next_week)] = _compact_teams(cumulative)
+        return next_week if next_week <= 22 else None
+
+    if weekly_raw:
+        next_week = max(weekly_raw) + 1
+        if next_week <= 22:
+            cumulative = {}
+            for prior_week in sorted(weekly_raw):
+                _merge_into(cumulative, weekly_raw[prior_week])
+            aggregates["pregame"][str(next_week)] = _compact_teams(cumulative)
+            return next_week
+    return None
+
 
 
 def _compact_teams(raw: dict) -> dict:
