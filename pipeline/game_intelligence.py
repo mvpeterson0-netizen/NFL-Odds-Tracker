@@ -15,7 +15,7 @@ from . import pbp
 PATH = DATA / "game_intelligence.json"
 SITE_INDEX_PATH = SITE / "data" / "game_intelligence_index.json"
 FIRST_SEASON = 2023
-VERSION = 3
+VERSION = 4
 
 
 def _num(row: dict, key: str) -> float | None:
@@ -42,6 +42,7 @@ def _bucket() -> dict:
         "explosive": 0, "dropbacks": 0, "pass_epa": 0.0, "pass_success": 0, "pass_success_n": 0,
         "pass_yards": 0.0, "pass_yards_n": 0, "rushes": 0, "rush_epa": 0.0, "rush_success": 0,
         "rush_success_n": 0, "rush_yards": 0.0, "rush_yards_n": 0, "pass_explosive": 0, "rush_explosive": 0,
+        "drives": 0, "drive_points": 0.0,
     }
 
 
@@ -116,33 +117,51 @@ def _groups(row: dict, score_diff: float) -> list[str]:
 
 
 def compute(rows) -> dict:
-    """Aggregate regular-season scrimmage plays by week, team, side and situation."""
+    """Aggregate weekly scrimmage efficiency and score changes by offensive drive."""
     weekly: dict[int, dict] = {}
+    drives: dict[tuple, dict] = {}
     for row in rows:
         if row.get("season_type") not in ("REG", "REGULAR", ""):
             continue
+        week = _num(row, "week")
+        offense, defense = (row.get("posteam") or "").strip(), (row.get("defteam") or "").strip()
+        if week and offense and defense:
+            week = int(week)
+            fixed_drive, drive_plays = _num(row, "fixed_drive"), _num(row, "drive_play_count")
+            game_id = row.get("game_id")
+            if fixed_drive is not None and drive_plays is not None and drive_plays > 0 and game_id:
+                key = (week, game_id, int(fixed_drive), offense)
+                drive = drives.setdefault(key, {"offense": offense, "defense": defense, "points": 0.0})
+                drive["defense"] = defense or drive["defense"]
+                score_before, score_after = _num(row, "posteam_score"), _num(row, "posteam_score_post")
+                if score_before is not None and score_after is not None and score_after > score_before:
+                    drive["points"] += score_after - score_before
         if row.get("play_type") not in ("pass", "run"):
             continue
-        epa, week = _num(row, "epa"), _num(row, "week")
-        offense, defense = (row.get("posteam") or "").strip(), (row.get("defteam") or "").strip()
+        epa = _num(row, "epa")
         if epa is None or not week or not offense or not defense:
             continue
-        week = int(week)
         yards, success = _num(row, "yards_gained"), _num(row, "success")
         is_rush = _flag(row, "rush_attempt") or row.get("play_type") == "run"
         is_pass = _flag(row, "qb_dropback") and not _flag(row, "qb_scramble")
-        # Fallback for older PBP rows without qb_dropback.
         if not is_pass and not is_rush and row.get("play_type") == "pass":
             is_pass = True
         score_diff = _num(row, "score_differential") or 0.0
         sides = ((offense, "offense", score_diff), (defense, "defense", -score_diff))
-        wk = weekly.setdefault(week, {})
+        wk = weekly.setdefault(int(week), {})
         for team, side, perspective_diff in sides:
             team_data = wk.setdefault(team, {"offense": {}, "defense": {}})
             split_map = team_data[side]
             for group in _groups(row, perspective_diff):
                 bucket = split_map.setdefault(group, _bucket())
                 _add(bucket, row, epa, yards, None if success is None else bool(success), is_pass, is_rush)
+    for (week, _game_id, _drive_id, _offense), drive in drives.items():
+        wk = weekly.setdefault(week, {})
+        for team, side in ((drive["offense"], "offense"), (drive["defense"], "defense")):
+            team_data = wk.setdefault(team, {"offense": {}, "defense": {}})
+            bucket = team_data[side].setdefault("drive_summary", _bucket())
+            bucket["drives"] += 1
+            bucket["drive_points"] += drive["points"]
     return weekly
 
 
@@ -163,7 +182,7 @@ def _compact_bucket(b: dict) -> list:
         b["explosive"], b["dropbacks"], round(b["pass_epa"], 4), b["pass_success"], b["pass_success_n"],
         round(b["pass_yards"], 2), b["pass_yards_n"], b["pass_explosive"], b["rushes"],
         round(b["rush_epa"], 4), b["rush_success"], b["rush_success_n"], round(b["rush_yards"], 2),
-        b["rush_yards_n"], b["rush_explosive"],
+        b["rush_yards_n"], b["rush_explosive"], b["drives"], round(b["drive_points"], 2),
     ]
 
 
@@ -225,7 +244,7 @@ def refresh(log: list, force_historical: bool = False) -> bool:
         "license": "CC-BY 4.0",
         "attribution": "Data: nflverse (https://github.com/nflverse/nflverse-data)",
         "metric_definitions": {
-            "vector_fields": ["plays", "epa_sum", "success_sum", "success_n", "yards_sum", "yards_n", "explosive_n", "dropbacks", "pass_epa_sum", "pass_success_sum", "pass_success_n", "pass_yards_sum", "pass_yards_n", "pass_explosive_n", "rushes", "rush_epa_sum", "rush_success_sum", "rush_success_n", "rush_yards_sum", "rush_yards_n", "rush_explosive_n"],
+            "vector_fields": ["plays", "epa_sum", "success_sum", "success_n", "yards_sum", "yards_n", "explosive_n", "dropbacks", "pass_epa_sum", "pass_success_sum", "pass_success_n", "pass_yards_sum", "pass_yards_n", "pass_explosive_n", "rushes", "rush_epa_sum", "rush_success_sum", "rush_success_n", "rush_yards_sum", "rush_yards_n", "rush_explosive_n", "drives", "drive_points_sum"],
             "epa_per_play": "epa_sum / plays; pass/run scrimmage plays with non-null epa. No-play, kneels and spikes excluded by play_type filter.",
             "success_rate": "success_sum / success_n; successful plays divided by plays with a non-null success flag.",
             "explosive_rate": "explosive_n / yards_n; pass plays gaining 20+ yards or rush plays gaining 10+ yards, divided by plays with known yards_gained.",
@@ -233,7 +252,8 @@ def refresh(log: list, force_historical: bool = False) -> bool:
             "rush": "Rush splits use rush_attempt, with play_type=run as fallback for older rows; rush rates use their own non-null denominators.",
             "pregame": "Season-to-date aggregates include completed prior weeks only; the selected week's plays are excluded.",
             "defense": "Defensive metrics describe the opposing offense's EPA, success, yards and explosive plays allowed.",
-            "weekly": "Weekly and pregame values are compact 21-element numeric vectors using vector_fields above. Side keys: o=offense, d=defense.",
+            "weekly": "Weekly and pregame values are compact 23-element numeric vectors using vector_fields above. Side keys: o=offense, d=defense.",
+            "points_per_drive": "Sum of positive posteam_score_post - posteam_score changes on plays assigned to fixed_drive, divided by drives with at least one drive_play_count play. The defensive side is points allowed per opposing drive. Extra-point inclusion follows nflverse fixed_drive assignment.",
             "shotgun": "PBP shotgun=1; non_shotgun is shotgun=0 and may include pistol. Unknown rows are excluded.",
             "no_huddle": "PBP no_huddle=1; huddle is no_huddle=0. Unknown rows are excluded.",
         },
