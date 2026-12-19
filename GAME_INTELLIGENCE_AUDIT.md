@@ -21,6 +21,7 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 |---|---|---|
 | Schedule and game identity | `pipeline/nflverse.py`, `data/schedule.csv`, `D.games` | Reuse. Game IDs and kickoff metadata are already normalized. |
 | Weekly player statistics | nflverse `stats_player` download for current `SEASON`; `pipeline/build.py` | Reuse player IDs and player stats. Historical team/player splits need a separate PBP-derived aggregate. |
+| Next Gen Stats | `pipeline/ngs.py`; nflverse `nextgen_stats` release | Added. Stores 2023+ passing/receiving/rushing weekly aggregates and serves only current-season NGS rows to the preview. Uses GSIS IDs. |
 | Snap counts | nflverse `snap_counts`; `pipeline/nflverse.py`; `data/slots.csv` | Reuse. Existing data includes offense/defense participation percentages, but no OL/DL win rates. |
 | Injuries | nflverse official injury reports for current season; ESPN status notes | Expand nflverse injury coverage to all listed positions. ESPN helper currently limits itself to QB/RB/WR/TE and its own source comments flag unofficial endpoints and restrictive Terms. |
 | Depth charts and rosters | nflverse depth charts and weekly rosters | Reuse; current downloader loads the current season only. |
@@ -38,7 +39,7 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 
 1. **Historical play-by-play team efficiency:** the current PBP consumer `pipeline/script.py` downloads the current season's nflverse PBP and stores derived game-script values. No raw or derived team efficiency archive for 2023–2025 was found in the repository. The existing `data/history_2023`–`history_2025` folders are prop-history captures.
 2. **FTN charting:** no FTN charting downloader or stored FTN charting dataset was found.
-3. **Next Gen Stats:** no NGS downloader or stored NGS data was found. nflverse documents public aggregate NGS tables, but the repository does not currently ingest them.
+3. **Next Gen Stats:** now ingested through `pipeline/ngs.py`. The initial audit found no integration; the current implementation downloads all three documented nflverse releases, stores 2023+ historical rows in `data/ngs_stats.json`, and exposes current-season rows in `site/data/ngs_current.json`.
 4. **Actual coverage labels:** no dependable, licensed play-level coverage classification source was found in the repository. Do not infer Cover 1/2/3/4/6 from blitz, box count, or other proxies.
 5. **Offensive/defensive line win rates:** no charted pass-block or pass-rush win-rate feed was found. Pressure and sack outcomes may be computed as clearly labeled proxies, not win rates.
 6. **Historical full-position injury impact:** current injury ingestion and display are incomplete for the requested position groups. The official nflverse injury dataset is the preferred starting point; ESPN's current helper is not a suitable historical all-position source.
@@ -65,8 +66,14 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 
 ### Next Gen Stats
 
-- nflverse documents aggregate NGS tables including time to throw, intended/completed air yards, aggressiveness, completion percentage, expected completion percentage and CPOE, plus rushing/receiving tracking-derived measures where published.
-- These are aggregate weekly/season tables, not a guaranteed public event-level tracking feed. Ingest only documented downloadable releases; do not scrape the NFL site or imply that aggregate NGS fields give play-by-play coverage labels.
+- Implemented direct downloads from the `nextgen_stats` release: `ngs_passing.csv.gz`, `ngs_receiving.csv.gz`, and `ngs_rushing.csv.gz`. Each file is small (roughly 0.3–1.0 MB compressed) and the release updates nightly.
+- Historical target 2023 onward is retained in `data/ngs_stats.json`; current-season player rows are served separately in `site/data/ngs_current.json` and loaded only when a matchup preview is opened.
+- Passing fields include average time to throw, intended/completed air yards, aggressiveness, expected completion percentage and completion percentage over expectation.
+- Receiving fields include average cushion/separation, average YAC, expected YAC, YAC above expectation, target share of intended air yards, targets, receptions and yards.
+- Rushing fields include expected rush yards, rush yards over expected/per attempt, efficiency, average time to line of scrimmage and percentage of attempts against eight or more defenders.
+- These are weekly player-level aggregates, not event-level tracking observations. Week 0 is the regular-season aggregate. NGS only publishes players above minimum attempt/target/carry thresholds, so a missing row is not zero production.
+- The preview displays season-to-date NGS metrics for the slotted QB, RBs, WRs and TE, including sample counts. It does not claim NGS provides play-level coverage or individual defender assignments.
+- The release is published through nflverse's CC-BY 4.0 data distribution; attribution is retained as NFL Next Gen Stats via nflverse. nflverse notes that it does not warrant upstream rights or provide legal advice, so this is a source-license assessment rather than a legal opinion.
 
 ### Coverage and line metrics
 
@@ -82,6 +89,7 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 - Added a responsive team-efficiency comparison in the existing preview: offense versus opponent defense for EPA/play, success rate, explosive rate, passing EPA/dropback, rushing EPA/attempt, plus expandable early-down, third-and-long, red-zone, short-yardage and neutral-script splits.
 - Added `pipeline/pbp.py` as a shared cached nflverse PBP downloader and refactored the existing game-script job to use the same downloaded bytes without changing its calculation logic.
 - Added `pipeline/game_intelligence.py` to aggregate 2023–current weekly offense/defense team efficiency and pregame season-to-date snapshots. It retains denominators, uses compact 21-value vectors, and records the source timestamp and CC-BY 4.0 attribution. The complete archive stays in `data/game_intelligence.json`; the public site receives small per-week pregame files only.
+- Added `pipeline/ngs.py` to ingest free weekly NGS passing/receiving/rushing aggregates and a lazy-loaded player-level NGS section in the selected-game preview.
 - Added unit tests for offense/defense aggregation, denominators, and exclusion of the selected week from pregame snapshots.
 - Wired the archive into the existing five-minute pipeline. The first scheduled run after deployment will backfill missing seasons 2023–2025 plus the current season; later runs refresh the current season only when nflverse's PBP timestamp changes.
 - Historical data is **not yet populated on the live site** because this feature branch has not been merged/deployed. No historical backfill has been executed from this branch.
