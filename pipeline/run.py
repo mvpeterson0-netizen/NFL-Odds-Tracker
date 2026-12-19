@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import kalshi, cfb, espn, espn_box, game_intelligence, history, history_2025, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
+from . import kalshi, cfb, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -118,6 +118,13 @@ def main() -> int:
         changed = nflverse.changed_datasets()
         if changed:
             log.append("nflverse updated: " + ", ".join(changed))
+        # One-time 2023-current injury archive plus immutable deltas when the official source release changes.
+        # Reuses the existing nflverse injury timestamp check; this archive is research-only and does not alter app models.
+        if "injuries" in changed or not (injury_intel.ROOT / "index.json").exists():
+            try:
+                injury_intel.refresh(log)
+            except Exception as ex:
+                log.append(f"injury archive: skipped ({type(ex).__name__}: {str(ex)[:100]})")
         state = read_json(DATA / "build_state.json", {}) or {}
         challenger_version = (read_json(DATA / 'challenger' / 'active.json', {}) or {}).get('version')
         need = (sched_changed or odds_changed or kalshi_changed or history_changed or weather_changed or espn_changed or box_changed or script_changed or game_intel_changed or ngs_changed or rec_changed or changed or not out_path.exists()
