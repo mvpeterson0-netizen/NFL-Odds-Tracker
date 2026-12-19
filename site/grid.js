@@ -129,15 +129,27 @@
       ["Pass rate", "overall", "pass_rate", "plays", 100, true],
       ["Rush rate", "overall", "rush_rate", "plays", 100, true],
       ["Explosive rate", "overall", "explosive_rate", "plays", 100, true],
+      ["Yards / play", "overall", "yards_per_play", "plays", 100, false],
       ["Pass EPA / dropback", "overall", "epa_per_dropback", "dropbacks", 50, false, "pass"],
       ["Rush EPA / attempt", "overall", "epa_per_rush", "attempts", 30, false, "rush"],
     ];
     const situational = [
+      ["First down", "down_1", "epa_per_play", "plays", 25, false],
+      ["Second down", "down_2", "epa_per_play", "plays", 25, false],
+      ["Third down", "down_3", "epa_per_play", "plays", 20, false],
+      ["Fourth down", "down_4", "epa_per_play", "plays", 10, false],
       ["Early downs", "early_down", "epa_per_play", "plays", 25, false],
       ["Third-and-long", "third_and_long", "epa_per_play", "plays", 15, false],
-      ["Red zone", "red_zone", "epa_per_play", "plays", 15, false],
       ["Short yardage", "short_yardage", "epa_per_play", "plays", 15, false],
+      ["Long yardage", "distance_long", "epa_per_play", "plays", 25, false],
+      ["Red zone", "red_zone", "epa_per_play", "plays", 15, false],
+      ["Goal-to-go", "goal_to_go", "epa_per_play", "plays", 10, false],
+      ["Inside own 10", "inside_own_10", "epa_per_play", "plays", 10, false],
       ["Neutral script", "script_neutral", "epa_per_play", "plays", 25, false],
+      ["Leading", "script_leading", "epa_per_play", "plays", 25, false],
+      ["Trailing", "script_trailing", "epa_per_play", "plays", 25, false],
+      ["Large lead", "script_large_lead", "epa_per_play", "plays", 15, false],
+      ["Large deficit", "script_large_deficit", "epa_per_play", "plays", 15, false],
       ["Shotgun", "shotgun", "epa_per_play", "plays", 25, false],
       ["Non-shotgun", "non_shotgun", "epa_per_play", "plays", 25, false],
       ["No huddle", "no_huddle", "epa_per_play", "plays", 15, false],
@@ -150,7 +162,7 @@
         const raw = rawTeam && rawTeam[sideKey] && rawTeam[sideKey][group];
         const m = decodeIntelMetric(raw, side);
         const obj = nested && m ? m[nested] : m;
-        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field === "epa_per_dropback" ? "epa_allowed_per_dropback" : field === "epa_per_rush" ? "epa_allowed_per_rush" : field) : field;
+        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field === "yards_per_play" ? "yards_allowed_per_play" : field === "epa_per_dropback" ? "epa_allowed_per_dropback" : field === "epa_per_rush" ? "epa_allowed_per_rush" : field) : field;
         return intelCell(obj, actualField, count, minN, percent);
       };
       return `<tr><th>${label}</th><td>${make(g.away, "offense")}</td><td>${make(g.home, "defense")}</td><td>${make(g.home, "offense")}</td><td>${make(g.away, "defense")}</td></tr>`;
