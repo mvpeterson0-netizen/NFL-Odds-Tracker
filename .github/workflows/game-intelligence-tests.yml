@@ -8,6 +8,9 @@ on:
       - "pipeline/pbp.py"
       - "pipeline/script.py"
       - "pipeline/participation_research.py"
+      - "pipeline/ngs.py"
+      - "pipeline/run.py"
+      - "site/grid.js"
       - "tests/test_game_intelligence.py"
   pull_request:
     paths:
