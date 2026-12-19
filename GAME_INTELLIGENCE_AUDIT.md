@@ -73,19 +73,25 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 
 ## Initial implementation on this branch
 
-- Added direct matchup selection to the existing grid header.
-- Added an accessible `All matchups` control when one game is selected.
-- Kept the existing grid, preview, game state, route, player cards, odds, and sportsbook links untouched.
-- No new API, service, subscription, database mutation, or recurring job was introduced.
+- Added direct, keyboard-accessible matchup selection to the existing grid header and an `All matchups` return control.
+- Added lazy loading of the Game Intelligence archive only after a matchup is selected, with loading and unavailable-data states.
+- Added a responsive team-efficiency comparison in the existing preview: offense versus opponent defense for EPA/play, success rate, explosive rate, passing EPA/dropback, rushing EPA/attempt, plus expandable early-down, third-and-long, red-zone, short-yardage and neutral-script splits.
+- Added `pipeline/pbp.py` as a shared cached nflverse PBP downloader and refactored the existing game-script job to use the same downloaded bytes without changing its calculation logic.
+- Added `pipeline/game_intelligence.py` to aggregate 2023–current weekly offense/defense team efficiency and pregame season-to-date snapshots. It retains denominators, uses compact 21-value vectors, and records the source timestamp and CC-BY 4.0 attribution.
+- Added unit tests for offense/defense aggregation, denominators, and exclusion of the selected week from pregame snapshots.
+- Wired the archive into the existing five-minute pipeline. The first scheduled run after deployment will backfill missing seasons 2023–2025 plus the current season; later runs refresh the current season only when nflverse's PBP timestamp changes.
+- Historical data is **not yet populated on the live site** because this feature branch has not been merged/deployed. No historical backfill has been executed from this branch.
+- Kept the existing grid, app state, route, player cards, odds, and sportsbook links. No new API, service, subscription, database mutation, or recurring job was introduced.
 
-## Next implementation sequence
+## Remaining implementation sequence
 
-1. Build a versioned 2023–current PBP team-efficiency aggregate (season, week, team, offense/defense, situation, metric, numerator/denominator, source timestamp).
+1. Validate the PBP aggregation against independent team-efficiency references and run the new unit tests.
 2. Add FTN as an isolated research-only ingestion option, with license metadata and no production exposure until cleared.
 3. Ingest documented free NGS aggregate releases where downloadable and map player IDs using GSIS IDs.
-4. Expand the existing preview data contract and selected-game panel with team efficiency, situation, tendencies, injuries, weather/rest, and existing prop market context.
-5. Add pregame preview snapshots and completeness/confidence metadata.
-6. Validate with denominator checks, season/week attribution tests, and regression tests for the existing bet links and board interactions.
+4. Expand injury ingestion to all position groups and add evidence-based unit-with/without impact calculations.
+5. Add defensive tendencies, pressure/blitz splits, player-level usage/performance splits, weather/rest/travel context, and existing prop-market movement to the preview.
+6. Add pregame preview snapshots and completeness/confidence metadata.
+7. Validate historical coverage, sample-size thresholds, player/team identity, and regression behavior for the existing bet links and board interactions.
 
 ## Cost and compatibility
 
