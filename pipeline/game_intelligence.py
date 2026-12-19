@@ -13,7 +13,7 @@ from .common import DATA, SEASON, SITE, iso, read_json, utcnow, write_json
 from . import pbp
 
 PATH = DATA / "game_intelligence.json"
-SITE_PATH = SITE / "data" / "game_intelligence.json"
+SITE_INDEX_PATH = SITE / "data" / "game_intelligence_index.json"
 FIRST_SEASON = 2023
 VERSION = 1
 
@@ -235,8 +235,23 @@ def refresh(log: list, force_historical: bool = False) -> bool:
         "updated_utc": iso(utcnow()),
     }
     write_json(PATH, result, compact=True)
-    write_json(SITE_PATH, result, compact=True)
-    log.append("game intelligence: published 2023–current team efficiency archive")
+    current = seasons.get(str(SEASON), {})
+    site_weeks = {}
+    for week, teams in (current.get("pregame") or {}).items():
+        filename = f"game_intelligence_{SEASON}_{week}.json"
+        week_payload = {
+            "schema_version": VERSION, "source": "nflverse play-by-play", "license": "CC-BY 4.0",
+            "attribution": "Data: nflverse (https://github.com/nflverse/nflverse-data)",
+            "season": SEASON, "week": int(week), "source_updated": current.get("source_updated"),
+            "updated_utc": iso(utcnow()), "teams": teams,
+        }
+        write_json(SITE / "data" / filename, week_payload, compact=True)
+        site_weeks[week] = filename
+    write_json(SITE_INDEX_PATH, {
+        "schema_version": VERSION, "season": SEASON, "weeks": site_weeks,
+        "source_updated": current.get("source_updated"), "updated_utc": iso(utcnow()),
+    }, compact=True)
+    log.append("game intelligence: published historical archive and selected-week preview files")
     return True
 
 
