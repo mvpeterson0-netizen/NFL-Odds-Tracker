@@ -84,6 +84,14 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 - Use pressure rate, number of pass rushers, box counts and personnel as separate measures. Do not equate 5+ pass rushers with a charted blitz label.
 - No charted pass-block win-rate or pass-rush win-rate field was found in these public datasets. Pressure/sack outcomes remain statistical proxies, not win rates.
 
+## Existing board-grid interaction identified
+
+The existing entry point is in `site/grid.js` on the `#/grid` route:
+- Matchup selection uses the existing `data-gd-game` control and `S.game` selected-game state.
+- The selected game is resolved from `D.games[S.game]`.
+- The existing `preview(g)` renderer already owns the inline matchup detail area.
+- The implementation extends that preview in place and keeps the current route/state model; it does not introduce a separate application or navigation route.
+
 ## Initial implementation on this branch
 
 - Added direct, keyboard-accessible matchup selection to the existing grid header and an `All matchups` return control.
