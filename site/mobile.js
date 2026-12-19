@@ -51,7 +51,7 @@
     if (!t) return "";
     if (!t.n) return `<div class="mtgt muted">Targets: no games yet</div>`;
     return `<div class="mtgt" title="Last game: week ${t.lastWk}. (%) = his share of the team's targets (averaged per game for last 3 and avg). Season avg counts starts only.">` +
-      `Targets <b>${num(t.last, 0)}</b> last${pctS(t.lastShare)} · <b>${num(t.last3)}</b> last 3${pctS(t.last3Share)} · <b>${t.avg == null ? "—" : num(t.avg)}</b> avg${t.avg == null ? "" : pctS(t.avgShare)}</div>`;
+      `Targets <b>${num(t.last, 0)}</b> last${pctS(t.lastShare)}, <b>${num(t.last3)}</b> last 3${pctS(t.last3Share)}, <b>${t.avg == null ? "—" : num(t.avg)}</b> avg${t.avg == null ? "" : pctS(t.avgShare)}</div>`;
   }
 
   function trendHtml(f, big) {
@@ -90,7 +90,7 @@
     if (w.roof === "dome") return `<span class="wxb dome">Dome</span>`;
     const s = wxSummary(w); if (!s) return "";
     const v = wxValues(w);
-    return `<span class="wxb ${s.nice ? "nice" : "bad"}">${esc(s.label)}</span> <span class="muted">${v.t}°F · ${v.wind} mph</span>`;
+    return `<span class="wxb ${s.nice ? "nice" : "bad"}">${esc(s.label)}</span> <span class="muted">${v.t}°F, ${v.wind} mph</span>`;
   }
 
   // ---------- Board (cards) ----------
@@ -129,7 +129,7 @@
         rows += `<div class="mrow"><span class="mlab">${esc(mk.label)}</span><span>${lineHtml(m)}</span><span>${f.avg == null ? `<span class="na">—</span>` : num(f.avg)}</span><span>${oppHtml(m)}</span><span>${trendHtml(f)}</span></div>`;
       }
       h += `<a class="mcard${selPid && selPid === s.pid ? " sel" : ""}" href="#/player/${s.pid}">
-        <div class="mcard-h">${headshot(s.pid, 52)}<div><div class="mname">${esc(s.name)} ${window.STIX_NEWS ? window.STIX_NEWS.icon(s.pid) : ""}</div><div class="muted small">${esc(s.team)} · <span class="chip ${s.change ? "chg" : ""} ${s.extra ? "xtra" : ""}">${s.slot}${s.change ? " ↺" : ""}</span></div>${tgtLine(targets(s.pid, pos, wk))}</div><span class="mchev">›</span></div>
+        <div class="mcard-h">${headshot(s.pid, 52)}<div><div class="mname">${esc(s.name)} ${window.STIX_NEWS ? window.STIX_NEWS.icon(s.pid) : ""}</div><div class="muted small">${esc(s.team)} <span class="chip ${s.change ? "chg" : ""} ${s.extra ? "xtra" : ""}">${s.slot}${s.change ? " ↺" : ""}</span></div>${tgtLine(targets(s.pid, pos, wk))}</div><span class="mchev">›</span></div>
         <div class="mrow mhead"><span></span><span>LINE</span><span>AVG</span><span>OPP</span><span>TREND</span></div>${rows}</a>`;
     }
     return h + `</section>`;

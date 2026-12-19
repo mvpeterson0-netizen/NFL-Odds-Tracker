@@ -241,7 +241,7 @@ header .brand { touch-action: manipulation; -webkit-user-select: none; user-sele
 .chip.xtra { border: 1px dashed var(--muted); background: transparent; }
 
 /* Results (Leads tab) */
-.rtot { font-size: 15px; margin: 4px 0 10px; }
+.rtot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 15px; margin: 4px 0 10px; }
 .rtable td:first-child { white-space: nowrap; }
 details.rgame { border-bottom: 1px solid var(--line); padding: 8px 0; }
 details.rgame:last-child { border-bottom: 0; }
@@ -337,7 +337,7 @@ details.rgame table { margin-top: 8px; }
 .scrtab td, .scrtab th { padding: 3px 4px; }
 
 /* Research Leads: "i" on Good / Bad script buttons opens the full rule */
-.rinfo { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 4px; border: 1px solid currentColor; border-radius: 50%; font-size: 11px; font-weight: 700; font-style: italic; font-family: Georgia, serif; line-height: 1; opacity: .75; vertical-align: middle; }
+.rinfo { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 4px; border: 1px solid currentColor; border-radius: 50%; font-size: 11px; font-weight: 700; font-family: inherit; line-height: 1; opacity: .75; vertical-align: middle; }
 
 /* What's new pop-up (whatsnew.js) */
 body.wn-lock { overflow: hidden; }
@@ -550,6 +550,7 @@ body.rv-on footer.foot { display: none; }
 .bk-h { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 .bk-sum { margin: 4px 0; } .bk-t { width: 100%; margin-top: 4px; } .bk-t th, .bk-t td { text-align: left; padding: 2px 6px; }
 .bk-best { font-weight: 700; }
+.arb-meta { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .arb-books { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .arb-legs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0; }
 .legtag { display: inline-block; min-width: 4.4em; padding: 0 6px; border-radius: 6px; font-size: 11px; letter-spacing: .05em; text-align: center; color: #fff; }
@@ -717,7 +718,7 @@ textarea.tp-in { resize: vertical; }
 .rl-dkbtns .rl-both { border-color: var(--accent); border-width: 2px; }
 
 .intro { margin: 0 0 12px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; line-height: 1.4; }
-.intro .intro-links { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.intro .intro-links { display: flex; gap: 16px; margin-top: 4px; font-size: 13px; color: var(--muted); }
 
 /* Board name search: clear (x) button (Michael, 2026-11-16) */
 .qw { position: relative; display: inline-flex; align-items: center; }
