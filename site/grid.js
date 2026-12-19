@@ -139,7 +139,7 @@
       ["Short yardage", "short_yardage", "epa_per_play", "plays", 15, false],
       ["Neutral script", "script_neutral", "epa_per_play", "plays", 25, false],
       ["Shotgun", "shotgun", "epa_per_play", "plays", 25, false],
-      ["Under center", "under_center", "epa_per_play", "plays", 25, false],
+      ["Non-shotgun", "non_shotgun", "epa_per_play", "plays", 25, false],
       ["No huddle", "no_huddle", "epa_per_play", "plays", 15, false],
       ["Huddle", "huddle", "epa_per_play", "plays", 25, false],
     ];
