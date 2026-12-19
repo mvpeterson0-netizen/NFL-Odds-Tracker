@@ -183,6 +183,9 @@ def aggregate(season: int, participation_rows, pbp_by_key: dict) -> dict:
         out_players[pid] = {"name": player["name"]}
         for section in ("qb_by_coverage", "targets_by_coverage", "rushes_by_box"):
             out_players[pid][section] = {k: finish_bucket(v) for k, v in player[section].items()}
+        for k, b in player["targets_by_coverage"].items():
+            out_players[pid]["targets_by_coverage"][k]["catch_rate"] = round(b["receptions"] / b["n"], 3) if b["n"] else None
+            out_players[pid]["targets_by_coverage"][k]["air_yards_per_target"] = round(b["air_yards"] / b["air_yards_n"], 2) if b["air_yards_n"] else None
     return {"season": season, "teams": out_teams, "players": out_players}
 
 
