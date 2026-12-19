@@ -16,7 +16,7 @@ from .common import CACHE, DATA, NFLVERSE, iso, http_get, read_json, utcnow, wri
 from . import pbp
 
 TAG = "pbp_participation"
-SEASONS = (2023, 2024, 2025)  # 2026 is not published until after its postseason
+SEASONS = (2023, 2024, 2025)  # 2026 is not published until after its postseason; current archive target
 OUT_DIR = DATA / "research" / "participation"
 META_PATH = CACHE / "participation_meta.json"
 FIELDS = (
