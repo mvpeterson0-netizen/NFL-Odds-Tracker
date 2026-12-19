@@ -6,6 +6,7 @@ play counts so the UI can suppress small samples and show the denominator.
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import io
 from .common import DATA, SEASON, SITE, iso, read_json, utcnow, write_json
@@ -151,10 +152,6 @@ def _merge_into(target: dict, source: dict) -> None:
                     b[key] += value
 
 
-def _rate(n: float, d: float, digits: int = 3):
-    return round(n / d, digits) if d else None
-
-
 def _compact_bucket(b: dict) -> list:
     # Stable compact vector schema: see metric_definitions in the published file.
     return [
@@ -204,7 +201,7 @@ def refresh(log: list, force_historical: bool = False) -> bool:
             body, fetched_ts = pbp.download(season, ts)
             if not body:
                 raise RuntimeError("empty PBP download")
-            rows = __import__("csv").DictReader(io.StringIO(gzip.decompress(body).decode("utf-8")))
+            rows = csv.DictReader(io.StringIO(gzip.decompress(body).decode("utf-8")))
             aggregates = build_season(compute(rows))
             seasons[str(season)] = {
                 **aggregates,
@@ -216,7 +213,6 @@ def refresh(log: list, force_historical: bool = False) -> bool:
             log.append(f"game intelligence: {season} PBP aggregated ({len(aggregates['weekly'])} weeks)")
         except Exception as ex:
             log.append(f"game intelligence: {season} skipped ({type(ex).__name__}: {str(ex)[:120]})")
-            pass
     if not changed:
         return False
     result = {
