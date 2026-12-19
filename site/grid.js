@@ -111,9 +111,9 @@
     if (S.game) gs = gs.filter(([id]) => id === S.game);
     if (!gs.length) return `<div class="tv gd" id="gd">${head}<p class="muted pad">No games found for week ${wk}.</p></div>`;
     const key = `<span class="gd-key muted">Opp D <span class="gd-sw"><i class="tough"></i><i></i><i class="easy"></i></span></span>`;
-    let h = "", first = true;
+    let h = S.game ? `<div class="gd-selected-tools"><button type="button" class="gd-back" data-gd-clear>← All matchups</button><span class="muted">Game intelligence</span></div>` : "", first = true;
     for (const [gid, g] of gs) {
-      h += `<section class="gd-game"><div class="gd-gh"><span><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></span><span class="gd-wx">${wxSnap(g)}</span></div>` +
+      h += `<section class="gd-game"><div class="gd-gh"><button type="button" class="gd-matchup" data-gd-game="${esc(gid)}" aria-pressed="${S.game === gid}" aria-label="Open game preview: ${esc(g.away)} at ${esc(g.home)}"><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></button><span class="gd-wx">${wxSnap(g)}</span></div>`
         teamBlock(g.away, first ? key : "") + teamBlock(g.home, "") + `</section>`;
       first = false;
     }
@@ -122,6 +122,9 @@
 
   function bind() {
     const root = document.getElementById("gd"); if (!root) return;
+    root.querySelectorAll("[data-gd-game]").forEach((b) => b.addEventListener("click", () => { S.game = b.dataset.gdGame; render(); }));
+    const clear = root.querySelector("[data-gd-clear]");
+    if (clear) clear.addEventListener("click", () => { S.game = ""; render(); });
     root.querySelectorAll("[data-gdmk]").forEach((b) => b.addEventListener("click", () => { if (GV.tab !== b.dataset.gdmk) { GV.tab = b.dataset.gdmk; render(); } }));
     // Tapping a player opens his page on the market this cell shows.
     root.querySelectorAll("[data-gdm]").forEach((a) => a.addEventListener("click", () => { S.market[a.dataset.gdp] = a.dataset.gdm; }));
