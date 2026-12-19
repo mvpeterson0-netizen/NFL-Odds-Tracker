@@ -1,3 +1,4 @@
+# Game Intelligence regression tests: efficiency, coverage joins, and NGS normalization.
 import unittest
 
 from pipeline.game_intelligence import build_season, compute
