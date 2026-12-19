@@ -14,6 +14,7 @@ def play(week, offense, defense, play_type, epa, yards, success, down=1, to_go=1
         "success": str(success), "down": str(down), "ydstogo": str(to_go),
         "score_differential": str(score_diff), "yardline_100": "50", "goal_to_go": "0",
         "qb_dropback": qb_dropback, "rush_attempt": rush_attempt, "qb_scramble": "0",
+        "shotgun": "1", "no_huddle": "0",
     }
 
 
@@ -32,6 +33,8 @@ class GameIntelligenceTests(unittest.TestCase):
         self.assertEqual(offense["explosive"], 1)
         self.assertEqual(offense["dropbacks"], 1)
         self.assertEqual(offense["rushes"], 1)
+        self.assertEqual(offense["shotgun"]["plays"], 2)
+        self.assertEqual(offense["huddle"]["plays"], 2)
         self.assertEqual(defense["plays"], 2)
         self.assertEqual(defense["epa"], 0.5)
 
