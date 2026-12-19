@@ -52,12 +52,15 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 - Add a one-time 2023–current historical aggregation and retain compact, versioned derived data. Continue updating only the current season after backfill.
 - Candidate fields include EPA, success, down, yards to go, yardline, play type, score differential, pass/rush, shotgun, no-huddle, and play-action fields where present. Each metric must declare its denominator and null handling.
 
-### FTN charting
+### FTN charting and play participation
 
-- nflverse publishes FTN charting from 2022 onward and documents a charting turnaround within approximately 48 hours.
-- Documented fields include QB location (under center/shotgun/pistol), backfield count, defensive box count, no-huddle, motion, play action, screen, RPO, QB out of pocket, interception-worthy throws, catchable/contested/drop indicators, read progression, QB sneaks, blitzers, and pass rushers.
-- The published license is CC-BY-SA 4.0, not the CC-BY 4.0 license used by most other nflverse datasets. ShareAlike can require adaptations and published derivatives to carry the same license. Keep FTN-derived metrics in a separate research pipeline until the production licensing choice is explicitly resolved; do not quietly mix them into the public product.
-- The documented FTN subset does not provide actual defensive coverage shell labels. Blitzers/pass rushers and box counts are not coverage classifications.
+- nflverse publishes a smaller FTN charting subset from 2022 onward. Its documented fields include QB location (under center/shotgun/pistol), backfield count, defensive box count, no-huddle, motion, play action, screen, RPO, QB out of pocket, interception-worthy throws, catchable/contested/drop indicators, read progression, QB sneaks, blitzers, and pass rushers.
+- The smaller FTN charting subset does not itself provide actual coverage-shell labels.
+- **Separate, higher-value discovery:** nflverse also publishes `pbp_participation_YYYY.csv` (and Parquet) through the `pbp_participation` release. The documented loader joins on `nflverse_game_id + play_id` and exposes `defense_man_zone_type`, `defense_coverage_type`, `offense_personnel`, `defense_personnel`, `defenders_in_box`, `number_of_pass_rushers`, `was_pressure`, `route`, and player participation IDs.
+- Coverage labels include `COVER_0`, `COVER_1`, `COVER_2`, `2_MAN`, `COVER_3`, `COVER_4`, `COVER_6`, `COVER_9`, `COMBO`, and `BLOWN`. Preserve the source labels; do not force COMBO/BLOWN into a conventional shell.
+- Participation data from 2023 onward is courtesy of FTN and is published after all postseason games are completed. As of this audit, released seasons include 2023, 2024 and 2025; 2026 participation data should not be assumed available until after the 2026 postseason.
+- The participation dataset is CC-BY-SA 4.0. ShareAlike can require adaptations and published derivatives to carry the same license. It is suitable for a separate research pipeline now, but keep its derived metrics out of the production UI until the licensing implications for Stix are explicitly resolved.
+- The field `number_of_pass_rushers` is not identical to an official blitz flag. A threshold such as 5+ rushers must be labeled a proxy, not an exact blitz rate.
 
 ### Next Gen Stats
 
@@ -66,10 +69,10 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 
 ### Coverage and line metrics
 
-- No verified, free, dependable, historically complete 2023+ source for actual Cover 0/1/2/2-Man/3/4/6 labels was identified in the repository or the source documentation reviewed.
-- Until a licensed source is found, coverage frequency and player-vs-coverage splits remain unavailable. Do not fabricate labels.
-- Use pressure rate, sacks, box counts and blitz rate as separate measurable tendencies, with source and denominator attached.
-- Do not label pressure/sack proxies as pass-rush win rate or pass-block win rate.
+- Actual play-level man/zone and coverage labels are available through the nflverse participation release for 2023 onward, subject to CC-BY-SA 4.0 and postseason publication timing.
+- Coverage frequency and player-vs-coverage splits can be calculated in a separate research dataset by joining participation to nflverse PBP on `nflverse_game_id + play_id`.
+- Use pressure rate, number of pass rushers, box counts and personnel as separate measures. Do not equate 5+ pass rushers with a charted blitz label.
+- No charted pass-block win-rate or pass-rush win-rate field was found in these public datasets. Pressure/sack outcomes remain statistical proxies, not win rates.
 
 ## Initial implementation on this branch
 
@@ -86,10 +89,10 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 ## Remaining implementation sequence
 
 1. Validate the PBP aggregation against independent team-efficiency references and run the new unit tests.
-2. Add FTN as an isolated research-only ingestion option, with license metadata and no production exposure until cleared.
+2. Add an isolated participation research ingest for 2023–2025, joining actual coverage labels, personnel, pressure and player IDs to PBP; keep CC-BY-SA-derived outputs out of production until cleared.
 3. Ingest documented free NGS aggregate releases where downloadable and map player IDs using GSIS IDs.
 4. Expand injury ingestion to all position groups and add evidence-based unit-with/without impact calculations.
-5. Add defensive tendencies, pressure/blitz splits, player-level usage/performance splits, weather/rest/travel context, and existing prop-market movement to the preview.
+5. Add defensive tendencies, pressure/coverage splits, player-level usage/performance splits, weather/rest/travel context, and existing prop-market movement to the preview.
 6. Add pregame preview snapshots and completeness/confidence metadata.
 7. Validate historical coverage, sample-size thresholds, player/team identity, and regression behavior for the existing bet links and board interactions.
 
