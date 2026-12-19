@@ -48,3 +48,15 @@
 .gd-selected-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 8px; font-size: 12px; }
 .gd-back { padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .gd-back:hover { border-color: var(--accent); }
+
+/* Historical team-efficiency panel inside the selected matchup preview. */
+.gd-intel-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 4px -2px; }
+.gd-intel-table { width: 100%; min-width: 430px; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+.gd-intel-table th, .gd-intel-table td { padding: 6px 5px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.gd-intel-table thead th { color: var(--muted); font-size: 10px; font-weight: 700; }
+.gd-intel-table th:first-child { text-align: left; }
+.gd-intel-table tbody th { font-weight: 600; }
+.gd-intel-table td small { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; }
+.gd-details { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 7px; }
+.gd-details summary { cursor: pointer; color: var(--ink); font-size: 12px; font-weight: 650; }
+.gd-details[open] summary { margin-bottom: 5px; }
