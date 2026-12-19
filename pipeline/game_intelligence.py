@@ -8,11 +8,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import io
-import json
-from collections import defaultdict
-from copy import deepcopy
-
-from .common import DATA, NFLVERSE, SEASON, SITE, iso, read_json, utcnow, write_json
+from .common import DATA, SEASON, SITE, iso, read_json, utcnow, write_json
 from . import pbp
 
 PATH = DATA / "game_intelligence.json"
@@ -36,9 +32,9 @@ def _flag(row: dict, key: str) -> bool:
 def _bucket() -> dict:
     return {
         "plays": 0, "epa": 0.0, "success": 0, "success_n": 0, "yards": 0.0, "yards_n": 0,
-        "explosive": 0, "dropbacks": 0, "pass_epa": 0.0, "pass_success": 0, "pass_yards": 0.0,
-        "rushes": 0, "rush_epa": 0.0, "rush_success": 0, "rush_yards": 0.0,
-        "pass_explosive": 0, "rush_explosive": 0,
+        "explosive": 0, "dropbacks": 0, "pass_epa": 0.0, "pass_success": 0, "pass_success_n": 0,
+        "pass_yards": 0.0, "pass_yards_n": 0, "rushes": 0, "rush_epa": 0.0, "rush_success": 0,
+        "rush_success_n": 0, "rush_yards": 0.0, "rush_yards_n": 0, "pass_explosive": 0, "rush_explosive": 0,
     }
 
 
@@ -59,16 +55,20 @@ def _add(bucket: dict, row: dict, play_epa: float, yards: float | None, success:
         bucket["pass_epa"] += play_epa
         if success is not None:
             bucket["pass_success"] += int(success)
+            bucket["pass_success_n"] += 1
         if yards is not None:
             bucket["pass_yards"] += yards
+            bucket["pass_yards_n"] += 1
             bucket["pass_explosive"] += int(yards >= 20)
     if is_rush:
         bucket["rushes"] += 1
         bucket["rush_epa"] += play_epa
         if success is not None:
             bucket["rush_success"] += int(success)
+            bucket["rush_success_n"] += 1
         if yards is not None:
             bucket["rush_yards"] += yards
+            bucket["rush_yards_n"] += 1
             bucket["rush_explosive"] += int(yards >= 10)
 
 
@@ -118,7 +118,7 @@ def compute(rows) -> dict:
             continue
         week = int(week)
         yards, success = _num(row, "yards_gained"), _num(row, "success")
-        is_rush = _flag(row, "rush_attempt")
+        is_rush = _flag(row, "rush_attempt") or row.get("play_type") == "run"
         is_pass = _flag(row, "qb_dropback") and not _flag(row, "qb_scramble")
         # Fallback for older PBP rows without qb_dropback.
         if not is_pass and not is_rush and row.get("play_type") == "pass":
@@ -155,21 +155,21 @@ def _serialize_bucket(b: dict, side: str) -> dict:
         "plays": n,
         "epa_per_play": _rate(b["epa"], n),
         "success_rate": _rate(b["success"], b["success_n"]),
-        "explosive_rate": _rate(b["explosive"], n),
+        "explosive_rate": _rate(b["explosive"], b["yards_n"]),
         "yards_per_play": _rate(b["yards"], b["yards_n"], 2),
         "pass": {
             "dropbacks": b["dropbacks"],
             "epa_per_dropback": _rate(b["pass_epa"], b["dropbacks"]),
-            "success_rate": _rate(b["pass_success"], b["dropbacks"]),
-            "explosive_rate": _rate(b["pass_explosive"], b["dropbacks"]),
-            "yards_per_dropback": _rate(b["pass_yards"], b["dropbacks"], 2),
+            "success_rate": _rate(b["pass_success"], b["pass_success_n"]),
+            "explosive_rate": _rate(b["pass_explosive"], b["pass_yards_n"]),
+            "yards_per_dropback": _rate(b["pass_yards"], b["pass_yards_n"], 2),
         },
         "rush": {
             "attempts": b["rushes"],
             "epa_per_rush": _rate(b["rush_epa"], b["rushes"]),
-            "success_rate": _rate(b["rush_success"], b["rushes"]),
-            "explosive_rate": _rate(b["rush_explosive"], b["rushes"]),
-            "yards_per_rush": _rate(b["rush_yards"], b["rushes"], 2),
+            "success_rate": _rate(b["rush_success"], b["rush_success_n"]),
+            "explosive_rate": _rate(b["rush_explosive"], b["rush_yards_n"]),
+            "yards_per_rush": _rate(b["rush_yards"], b["rush_yards_n"], 2),
         },
     }
     if side == "defense":
@@ -203,11 +203,6 @@ def build_season(weekly_raw: dict) -> dict:
     return {"weekly": weekly, "pregame": pregame}
 
 
-def _read_pbp(body: bytes):
-    raw = gzip.decompress(body).decode("utf-8")
-    return json.loads(json.dumps(list(__import__("csv").DictReader(io.StringIO(raw)))))
-
-
 def refresh(log: list, force_historical: bool = False) -> bool:
     old = read_json(PATH, {}) or {}
     seasons = dict(old.get("seasons") or {})
@@ -215,12 +210,11 @@ def refresh(log: list, force_historical: bool = False) -> bool:
     if not ts:
         log.append("game intelligence: nflverse PBP timestamp unavailable; kept prior file")
         return False
-    changed, covered = False, []
+    changed = False
     for season in range(FIRST_SEASON, SEASON + 1):
         prior = seasons.get(str(season))
         needs = force_historical or prior is None or (season == SEASON and prior.get("source_updated") != ts)
         if not needs:
-            covered.append(season)
             continue
         try:
             body, fetched_ts = pbp.download(season, ts)
@@ -235,12 +229,10 @@ def refresh(log: list, force_historical: bool = False) -> bool:
                 "weeks": sorted(int(w) for w in aggregates["weekly"]),
             }
             changed = True
-            covered.append(season)
             log.append(f"game intelligence: {season} PBP aggregated ({len(aggregates['weekly'])} weeks)")
         except Exception as ex:
             log.append(f"game intelligence: {season} skipped ({type(ex).__name__}: {str(ex)[:120]})")
-            if prior:
-                covered.append(season)
+            pass
     if not changed:
         return False
     result = {
