@@ -7,7 +7,7 @@
 (function () {
   const MINUS = "\u2212";
   const GV = { tab: "yds" };
-  let GI = null, GI_LOADING = false, GI_ERR = "";
+  const GI_CACHE = {}, GI_LOADING = {}, GI_ERR = {};
   // Tabs pair the passing and receiving versions of a stat: QBs show the passing market, everyone else the receiving one.
   const dayTime = (iso) => { const d = new Date(iso); if (!iso || isNaN(d)) return ""; return new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); };
   const TABS = [
@@ -117,11 +117,11 @@
     return m;
   }
   function gameIntelPanel(g) {
-    if (!GI) return `<div class="gd-ph">Team efficiency · 2023–current</div><p class="muted small">${GI_LOADING ? "Loading historical team efficiency…" : GI_ERR ? "Team efficiency is temporarily unavailable. Other matchup information is still available." : "Team efficiency will load when this matchup is opened."}</p>`;
-    const season = String(g.season || 2026), week = String(g.wk || S.wk);
-    const seasonData = GI.seasons && GI.seasons[season];
-    const teams = seasonData && seasonData.pregame && seasonData.pregame[week];
-    if (!teams || (!teams[intelTeamCode(g.away)] && !teams[intelTeamCode(g.home)])) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">No prior-week efficiency sample is available for this matchup (typically Week 1 or incomplete historical data).</p>`;
+    const season = String(g.season || 2026), week = String(g.wk || S.wk), key = `${season}_${week}`;
+    const data = GI_CACHE[key];
+    if (!data) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">${GI_LOADING[key] ? "Loading this week's team efficiency…" : GI_ERR[key] ? "Team efficiency is temporarily unavailable. Other matchup information is still available." : "Loading team efficiency for this matchup…"}</p>`;
+    const teams = data.teams || {};
+    if (!teams[intelTeamCode(g.away)] && !teams[intelTeamCode(g.home)]) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">No prior-week efficiency sample is available for this matchup (typically Week 1 or incomplete historical data).</p>`;
     const main = [
       ["EPA / play", "overall", "epa_per_play", "plays", 100, false],
       ["Success rate", "overall", "success_rate", "plays", 100, true],
@@ -188,13 +188,17 @@
 
   function bind() {
     const root = document.getElementById("gd"); if (!root) return;
-    if (S.game && !GI && !GI_LOADING && !GI_ERR) {
-      GI_LOADING = true;
-      const request = fetch("data/game_intelligence.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-      render(); // immediately replace the initial hint with the loading state
-      request.then((data) => { GI = data; GI_LOADING = false; render(); })
-        .catch((e) => { GI_ERR = e && e.message ? e.message : "load failed"; GI_LOADING = false; render(); });
-      return;
+    if (S.game) {
+      const selected = D.games[S.game], season = String((selected && selected.season) || 2026);
+      const week = String((selected && selected.wk) || S.wk), key = `${season}_${week}`;
+      if (!GI_CACHE[key] && !GI_LOADING[key] && !GI_ERR[key]) {
+        GI_LOADING[key] = true;
+        const request = fetch(`data/game_intelligence_${key}.json`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+        render(); // immediately replace the initial hint with the loading state
+        request.then((data) => { GI_CACHE[key] = data; GI_LOADING[key] = false; render(); })
+          .catch((e) => { GI_ERR[key] = e && e.message ? e.message : "load failed"; GI_LOADING[key] = false; render(); });
+        return;
+      }
     }
     root.querySelectorAll("[data-gd-game]").forEach((b) => b.addEventListener("click", () => { S.game = b.dataset.gdGame; render(); }));
     const clear = root.querySelector("[data-gd-clear]");
