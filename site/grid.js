@@ -182,15 +182,15 @@
       const r = index[kind] && index[kind][pid];
       if (!r) return `<tr><th>${esc(slot.team)} ${esc(slot.slot)} · ${esc(lastName(slot.name))}</th><td colspan="3" class="muted">Below NGS publication threshold / unavailable</td></tr>`;
       const vals = pos === "QB"
-        ? [ngsValue(r, "avg_time_to_throw", "sec"), ngsValue(r, "avg_intended_air_yards", "yards"), ngsValue(r, "completion_percentage_above_expectation", "pct")]
+        ? [["Time to throw", ngsValue(r, "avg_time_to_throw", "sec")], ["Intended air yards", ngsValue(r, "avg_intended_air_yards", "yards")], ["CPOE", ngsValue(r, "completion_percentage_above_expectation", "pct")]]
         : pos === "RB"
-          ? [ngsValue(r, "rush_yards_over_expected_per_att", "signed"), ngsValue(r, "percent_attempts_gte_eight_defenders", "pct"), ngsValue(r, "avg_time_to_los", "sec")]
-          : [ngsValue(r, "avg_separation", "yards"), ngsValue(r, "avg_yac_above_expectation", "signed"), ngsValue(r, "percent_share_of_intended_air_yards", "pct")];
+          ? [["Rush YOE / attempt", ngsValue(r, "rush_yards_over_expected_per_att", "signed")], ["Runs vs 8+ in box", ngsValue(r, "percent_attempts_gte_eight_defenders", "pct")], ["Time to LOS", ngsValue(r, "avg_time_to_los", "sec")]]
+          : [["Separation", ngsValue(r, "avg_separation", "yards")], ["YAC over expected", ngsValue(r, "avg_yac_above_expectation", "signed")], ["Share of air yards", ngsValue(r, "percent_share_of_intended_air_yards", "pct")]];
       const sample = pos === "QB" ? r.attempts : pos === "RB" ? r.rush_attempts : r.targets;
-      return `<tr><th>${esc(slot.team)} ${esc(slot.slot)} · ${esc(lastName(slot.name))}<small>n=${sample == null ? "—" : sample}</small></th>${vals.map((v) => `<td>${v}</td>`).join("")}</tr>`;
+      return `<tr><th>${esc(slot.team)} ${esc(slot.slot)} · ${esc(lastName(slot.name))}<small>n=${sample == null ? "—" : sample}</small></th>${vals.map(([label, value]) => `<td>${value}<small>${label}</small></td>`).join("")}</tr>`;
     });
     if (!rows.length) return `<div class="gd-ph">Player tracking · NFL Next Gen Stats</div><p class="muted small">No slotted player IDs are available for this matchup.</p>`;
-    return `<details class="gd-details"><summary>Player tracking · NGS season-to-date</summary><div class="gd-intel-scroll"><table class="gd-intel-table"><thead><tr><th>Player</th><th>Time / YPA</th><th>Depth / box</th><th>Efficiency</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><p class="muted small">Season summary (week 0), last updated ${esc(NGS.source_updated || "unknown")}. NGS publishes only players above minimum volume thresholds; missing rows are not zeroes. Source: NFL Next Gen Stats via nflverse · CC-BY 4.0.</p></details>`;
+    return `<details class="gd-details"><summary>Player tracking · NGS season-to-date</summary><div class="gd-intel-scroll"><table class="gd-intel-table"><thead><tr><th>Player</th><th>NGS metric</th><th>NGS metric</th><th>NGS metric</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><p class="muted small">Season summary (week 0), last updated ${esc(NGS.source_updated || "unknown")}. NGS publishes only players above minimum volume thresholds; missing rows are not zeroes. Source: NFL Next Gen Stats via nflverse · CC-BY 4.0.</p></details>`;
   }
 
   function preview(g) {
