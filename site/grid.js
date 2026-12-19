@@ -95,6 +95,27 @@
     if (n < minN || value == null) return `<span class="muted" title="Insufficient sample: ${n} plays">—</span>`;
     return `<span>${percent ? rateText(value) : numText(value)}<small>${n}</small></span>`;
   }
+  function decodeIntelMetric(v, side) {
+    if (!Array.isArray(v) || v.length < 21) return null;
+    const div = (a, b) => b ? a / b : null;
+    const m = {
+      plays: v[0], success_rate: div(v[2], v[3]), explosive_rate: div(v[6], v[5]),
+      yards_per_play: div(v[4], v[5]),
+      pass: { dropbacks: v[7], epa_per_dropback: div(v[8], v[7]), success_rate: div(v[9], v[10]), explosive_rate: div(v[13], v[12]), yards_per_dropback: div(v[11], v[12]) },
+      rush: { attempts: v[14], epa_per_rush: div(v[15], v[14]), success_rate: div(v[16], v[17]), explosive_rate: div(v[20], v[19]), yards_per_rush: div(v[18], v[19]) },
+    };
+    if (side === "defense") {
+      m.epa_allowed_per_play = div(v[1], v[0]);
+      m.success_rate_allowed = m.success_rate; delete m.success_rate;
+      m.explosive_rate_allowed = m.explosive_rate; delete m.explosive_rate;
+      m.yards_allowed_per_play = m.yards_per_play; delete m.yards_per_play;
+      m.pass.epa_allowed_per_dropback = m.pass.epa_per_dropback; delete m.pass.epa_per_dropback;
+      m.rush.epa_allowed_per_rush = m.rush.epa_per_rush; delete m.rush.epa_per_rush;
+    } else {
+      m.epa_per_play = div(v[1], v[0]);
+    }
+    return m;
+  }
   function gameIntelPanel(g) {
     if (!GI) return `<div class="gd-ph">Team efficiency · 2023–current</div><p class="muted small">${GI_LOADING ? "Loading historical team efficiency…" : GI_ERR ? "Team efficiency is temporarily unavailable. Other matchup information is still available." : "Team efficiency will load when this matchup is opened."}</p>`;
     const season = String(g.season || 2026), week = String(g.wk || S.wk);
@@ -118,7 +139,9 @@
     const fmt = (rows) => rows.map((r) => {
       const [label, group, field, count, minN, percent, nested] = r;
       const make = (team, side) => {
-        const m = teams[team] && teams[team][side] && teams[team][side][group];
+        const code = intelTeamCode(team), rawTeam = teams[code], sideKey = side === "offense" ? "o" : "d";
+        const raw = rawTeam && rawTeam[sideKey] && rawTeam[sideKey][group];
+        const m = decodeIntelMetric(raw, side);
         const obj = nested && m ? m[nested] : m;
         const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field === "epa_per_dropback" ? "epa_allowed_per_dropback" : field === "epa_per_rush" ? "epa_allowed_per_rush" : field) : field;
         return intelCell(obj, actualField, count, minN, percent);
