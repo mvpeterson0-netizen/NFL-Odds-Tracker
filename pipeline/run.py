@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import kalshi, cfb, espn, espn_box, game_intelligence, history, history_2025, nflverse, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
+from . import kalshi, cfb, espn, espn_box, game_intelligence, history, history_2025, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -29,8 +29,10 @@ def main() -> int:
     status, err, built = "ok", "", False
     out_path = SITE / "data" / "data.json"
     intel_path = SITE / "data" / "game_intelligence_index.json"
+    ngs_path = SITE / "data" / "ngs_current.json"
     before = _file_hash(out_path)
     before_intel = _file_hash(intel_path)
+    before_ngs = _file_hash(ngs_path)
     try:
         sched_changed = nflverse.refresh_schedule()
         if sched_changed:
@@ -96,6 +98,12 @@ def main() -> int:
             game_intel_changed = False
             log.append(f"game intelligence: skipped ({type(ex).__name__}: {str(ex)[:100]})")
 
+        try:  # optional source: weekly NFL Next Gen Stats aggregates (2023 onward)
+            ngs_changed = ngs.refresh(log)
+        except Exception as ex:
+            ngs_changed = False
+            log.append(f"NGS: skipped ({type(ex).__name__}: {str(ex)[:100]})")
+
         try:  # optional source: receiving detail (first-half yards, longest catch, catch history) from nflverse play-by-play
             rec_changed = rec_detail.refresh(log)
         except Exception as ex:
@@ -112,7 +120,7 @@ def main() -> int:
             log.append("nflverse updated: " + ", ".join(changed))
         state = read_json(DATA / "build_state.json", {}) or {}
         challenger_version = (read_json(DATA / 'challenger' / 'active.json', {}) or {}).get('version')
-        need = (sched_changed or odds_changed or kalshi_changed or history_changed or weather_changed or espn_changed or box_changed or script_changed or game_intel_changed or rec_changed or changed or not out_path.exists()
+        need = (sched_changed or odds_changed or kalshi_changed or history_changed or weather_changed or espn_changed or box_changed or script_changed or game_intel_changed or ngs_changed or rec_changed or changed or not out_path.exists()
                 or state.get('challenger_version') != challenger_version
                 or state.get("version") != BUILD_VERSION or os.environ.get("FORCE_BUILD") == "1")
         if need:
@@ -152,7 +160,7 @@ def main() -> int:
             "trigger": os.environ.get("GITHUB_EVENT_NAME", "local"), "status": status,
             "built": "yes" if built else "no", "summary": " | ".join(log)[:1500], "error": err,
         }], RUN_FIELDS)
-        site_changed = _file_hash(out_path) != before or _file_hash(intel_path) != before_intel
+        site_changed = _file_hash(out_path) != before or _file_hash(intel_path) != before_intel or _file_hash(ngs_path) != before_ngs
         gh_out = os.environ.get("GITHUB_OUTPUT")
         if gh_out:
             with open(gh_out, "a") as f:
