@@ -2,13 +2,15 @@ name: game-intelligence-tests
 
 on:
   push:
-    branches: [main, feature/game-intelligence]
+    branches: [main, feature/game-intelligence, feature/injury-personnel-intelligence]
     paths:
       - "pipeline/game_intelligence.py"
       - "pipeline/pbp.py"
       - "pipeline/script.py"
       - "pipeline/participation_research.py"
       - "pipeline/ngs.py"
+      - "pipeline/injury_intel.py"
+      - "INJURY_PERSONNEL_INTELLIGENCE.md"
       - "pipeline/run.py"
       - "site/grid.js"
       - "tests/test_game_intelligence.py"
@@ -18,6 +20,8 @@ on:
       - "pipeline/game_intelligence.py"
       - "pipeline/pbp.py"
       - "pipeline/script.py"
+      - "pipeline/run.py"
+      - "pipeline/injury_intel.py"
       - "tests/test_game_intelligence.py"
 
 permissions:
