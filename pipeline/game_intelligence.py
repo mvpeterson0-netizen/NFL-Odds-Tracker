@@ -149,47 +149,25 @@ def _rate(n: float, d: float, digits: int = 3):
     return round(n / d, digits) if d else None
 
 
-def _serialize_bucket(b: dict, side: str) -> dict:
-    n = b["plays"]
-    out = {
-        "plays": n,
-        "epa_per_play": _rate(b["epa"], n),
-        "success_rate": _rate(b["success"], b["success_n"]),
-        "explosive_rate": _rate(b["explosive"], b["yards_n"]),
-        "yards_per_play": _rate(b["yards"], b["yards_n"], 2),
-        "pass": {
-            "dropbacks": b["dropbacks"],
-            "epa_per_dropback": _rate(b["pass_epa"], b["dropbacks"]),
-            "success_rate": _rate(b["pass_success"], b["pass_success_n"]),
-            "explosive_rate": _rate(b["pass_explosive"], b["pass_yards_n"]),
-            "yards_per_dropback": _rate(b["pass_yards"], b["pass_yards_n"], 2),
-        },
-        "rush": {
-            "attempts": b["rushes"],
-            "epa_per_rush": _rate(b["rush_epa"], b["rushes"]),
-            "success_rate": _rate(b["rush_success"], b["rush_success_n"]),
-            "explosive_rate": _rate(b["rush_explosive"], b["rush_yards_n"]),
-            "yards_per_rush": _rate(b["rush_yards"], b["rush_yards_n"], 2),
-        },
+def _compact_bucket(b: dict) -> list:
+    # Stable compact vector schema: see metric_definitions in the published file.
+    return [
+        b["plays"], round(b["epa"], 4), b["success"], b["success_n"], round(b["yards"], 2), b["yards_n"],
+        b["explosive"], b["dropbacks"], round(b["pass_epa"], 4), b["pass_success"], b["pass_success_n"],
+        round(b["pass_yards"], 2), b["pass_yards_n"], b["pass_explosive"], b["rushes"],
+        round(b["rush_epa"], 4), b["rush_success"], b["rush_success_n"], round(b["rush_yards"], 2),
+        b["rush_yards_n"], b["rush_explosive"],
+    ]
+
+
+def _compact_teams(raw: dict) -> dict:
+    return {
+        team: {
+            "o": {group: _compact_bucket(values) for group, values in sides["offense"].items()},
+            "d": {group: _compact_bucket(values) for group, values in sides["defense"].items()},
+        }
+        for team, sides in raw.items()
     }
-    if side == "defense":
-        out["epa_allowed_per_play"] = out.pop("epa_per_play")
-        out["success_rate_allowed"] = out.pop("success_rate")
-        out["explosive_rate_allowed"] = out.pop("explosive_rate")
-        out["yards_allowed_per_play"] = out.pop("yards_per_play")
-        out["pass"]["epa_allowed_per_dropback"] = out["pass"].pop("epa_per_dropback")
-        out["rush"]["epa_allowed_per_rush"] = out["rush"].pop("epa_per_rush")
-    return out
-
-
-def _serialize_teams(raw: dict) -> dict:
-    out = {}
-    for team, sides in raw.items():
-        out[team] = {}
-        for side, groups in sides.items():
-            out[team][side] = {group: _serialize_bucket(b, side) for group, b in groups.items()}
-    return out
-
 
 def build_season(weekly_raw: dict) -> dict:
     """Return weekly results and pregame season-to-date data (prior weeks only)."""
@@ -197,8 +175,8 @@ def build_season(weekly_raw: dict) -> dict:
     weekly, pregame = {}, {}
     for week in sorted(weekly_raw):
         key = str(week)
-        pregame[key] = _serialize_teams(cumulative)
-        weekly[key] = _serialize_teams(weekly_raw[week])
+        pregame[key] = _compact_teams(cumulative)
+        weekly[key] = _compact_teams(weekly_raw[week])
         _merge_into(cumulative, weekly_raw[week])
     return {"weekly": weekly, "pregame": pregame}
 
@@ -241,13 +219,15 @@ def refresh(log: list, force_historical: bool = False) -> bool:
         "license": "CC-BY 4.0",
         "attribution": "Data: nflverse (https://github.com/nflverse/nflverse-data)",
         "metric_definitions": {
-            "epa_per_play": "Mean nflverse epa on pass/run scrimmage plays with non-null epa; no-play, kneels and spikes excluded by play_type filter.",
-            "success_rate": "Successful plays divided by plays with a non-null success flag.",
-            "explosive_rate": "Pass plays gaining 20+ yards or rush plays gaining 10+ yards, divided by eligible scrimmage plays.",
-            "pass": "Dropback splits use qb_dropback, excluding qb_scramble where the field is present.",
-            "rush": "Rush splits use rush_attempt.",
+            "vector_fields": ["plays", "epa_sum", "success_sum", "success_n", "yards_sum", "yards_n", "explosive_n", "dropbacks", "pass_epa_sum", "pass_success_sum", "pass_success_n", "pass_yards_sum", "pass_yards_n", "pass_explosive_n", "rushes", "rush_epa_sum", "rush_success_sum", "rush_success_n", "rush_yards_sum", "rush_yards_n", "rush_explosive_n"],
+            "epa_per_play": "epa_sum / plays; pass/run scrimmage plays with non-null epa. No-play, kneels and spikes excluded by play_type filter.",
+            "success_rate": "success_sum / success_n; successful plays divided by plays with a non-null success flag.",
+            "explosive_rate": "explosive_n / yards_n; pass plays gaining 20+ yards or rush plays gaining 10+ yards, divided by plays with known yards_gained.",
+            "pass": "Dropback splits use qb_dropback, excluding qb_scramble where the field is present; pass rates use their own non-null denominators.",
+            "rush": "Rush splits use rush_attempt, with play_type=run as fallback for older rows; rush rates use their own non-null denominators.",
             "pregame": "Season-to-date aggregates include completed prior weeks only; the selected week's plays are excluded.",
             "defense": "Defensive metrics describe the opposing offense's EPA, success, yards and explosive plays allowed.",
+            "weekly": "Weekly and pregame values are compact 21-element numeric vectors using vector_fields above. Side keys: o=offense, d=defense.",
         },
         "seasons": seasons,
         "updated_utc": iso(utcnow()),
