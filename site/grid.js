@@ -113,7 +113,7 @@
     const key = `<span class="gd-key muted">Opp D <span class="gd-sw"><i class="tough"></i><i></i><i class="easy"></i></span></span>`;
     let h = S.game ? `<div class="gd-selected-tools"><button type="button" class="gd-back" data-gd-clear>← All matchups</button><span class="muted">Game intelligence</span></div>` : "", first = true;
     for (const [gid, g] of gs) {
-      h += `<section class="gd-game"><div class="gd-gh"><button type="button" class="gd-matchup" data-gd-game="${esc(gid)}" aria-pressed="${S.game === gid}" aria-label="Open game preview: ${esc(g.away)} at ${esc(g.home)}"><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></button><span class="gd-wx">${wxSnap(g)}</span></div>`
+      h += `<section class="gd-game"><div class="gd-gh"><button type="button" class="gd-matchup" data-gd-game="${esc(gid)}" aria-pressed="${S.game === gid}" aria-label="Open game preview: ${esc(g.away)} at ${esc(g.home)}"><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></button><span class="gd-wx">${wxSnap(g)}</span></div>` +
         teamBlock(g.away, first ? key : "") + teamBlock(g.home, "") + `</section>`;
       first = false;
     }
