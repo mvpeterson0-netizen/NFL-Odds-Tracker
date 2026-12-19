@@ -57,6 +57,7 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 - nflverse publishes a smaller FTN charting subset from 2022 onward. Its documented fields include QB location (under center/shotgun/pistol), backfield count, defensive box count, no-huddle, motion, play action, screen, RPO, QB out of pocket, interception-worthy throws, catchable/contested/drop indicators, read progression, QB sneaks, blitzers, and pass rushers.
 - The smaller FTN charting subset does not itself provide actual coverage-shell labels.
 - **Separate, higher-value discovery:** nflverse also publishes `pbp_participation_YYYY.csv` (and Parquet) through the `pbp_participation` release. The documented loader joins on `nflverse_game_id + play_id` and exposes `defense_man_zone_type`, `defense_coverage_type`, `offense_personnel`, `defense_personnel`, `defenders_in_box`, `number_of_pass_rushers`, `was_pressure`, `route`, and player participation IDs.
+- Implemented an isolated `pipeline/participation_research.py` downloader/aggregator and manual-only `.github/workflows/participation-research-backfill.yml`. It joins the participation release to PBP and stores derived team coverage/personnel/pressure plus QB, receiver and RB splits under `data/research/participation/`. It is not imported by the production update job and never writes to `site/data`.
 - Coverage labels include `COVER_0`, `COVER_1`, `COVER_2`, `2_MAN`, `COVER_3`, `COVER_4`, `COVER_6`, `COVER_9`, `COMBO`, and `BLOWN`. Preserve the source labels; do not force COMBO/BLOWN into a conventional shell.
 - Participation data from 2023 onward is courtesy of FTN and is published after all postseason games are completed. As of this audit, released seasons include 2023, 2024 and 2025; 2026 participation data should not be assumed available until after the 2026 postseason.
 - The participation dataset is CC-BY-SA 4.0. ShareAlike can require adaptations and published derivatives to carry the same license. It is suitable for a separate research pipeline now, but keep its derived metrics out of the production UI until the licensing implications for Stix are explicitly resolved.
@@ -89,10 +90,10 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 ## Remaining implementation sequence
 
 1. Validate the PBP aggregation against independent team-efficiency references and run the new unit tests.
-2. Add an isolated participation research ingest for 2023–2025, joining actual coverage labels, personnel, pressure and player IDs to PBP; keep CC-BY-SA-derived outputs out of production until cleared.
+2. Run the manual participation research backfill for 2023–2025 and validate coverage completeness, player joins, and sample sizes. The workflow is intentionally manual and does not publish to the site.
 3. Ingest documented free NGS aggregate releases where downloadable and map player IDs using GSIS IDs.
 4. Expand injury ingestion to all position groups and add evidence-based unit-with/without impact calculations.
-5. Add defensive tendencies, pressure/coverage splits, player-level usage/performance splits, weather/rest/travel context, and existing prop-market movement to the preview.
+5. Add defensive tendencies, pressure/coverage splits, player-level usage/performance splits, weather/rest/travel context, and existing prop-market movement to the preview after the production license decision.
 6. Add pregame preview snapshots and completeness/confidence metadata.
 7. Validate historical coverage, sample-size thresholds, player/team identity, and regression behavior for the existing bet links and board interactions.
 
