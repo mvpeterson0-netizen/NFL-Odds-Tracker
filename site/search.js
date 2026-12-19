@@ -365,7 +365,7 @@
       let t = `<div class="panel scroll"><table class="stable"><thead><tr><th>Player</th><th>Game</th><th>Line</th>${flat.map((r) => `<th>${esc(head(r))}</th>`).join("")}</tr></thead><tbody>`;
       for (const { s, cur, results } of list) {
         const mids = named.length ? named : D.markets.filter((m) => m.pos.includes(s.slot.slice(0, 2))).map((m) => m.id);
-        t += `<tr><td><a class="pname" href="#/player/${s.pid}">${headshot(s.pid, 28)}${esc(s.name)}</a> <span class="muted small">${esc(s.team)} · ${s.slot}</span></td>
+        t += `<tr><td><a class="pname" href="#/player/${s.pid}">${headshot(s.pid, 28)}${esc(s.name)}</a> <span class="muted small">${esc(s.team)} ${s.slot}</span></td>
           <td>${cur ? `${cur.ha === "home" ? "vs." : "@"} ${esc(cur.opp)} <span class="muted small">${fmtTime(cur.ko)}</span>` : ""}</td>
           <td class="slines">${mids.map((mid) => lineCell(cur, mid)).join("")}</td>
           ${results.flat().map((x, i) => `<td class="${x.ok ? "sok" : "sno"}" data-label="${esc(head(flat[i]))}">${x.ok ? "✓" : "✗"} ${esc(x.show)}</td>`).join("")}</tr>`;

@@ -14,3 +14,37 @@
   box-shadow: 0 0 0 3px rgba(200,225,255,.85), 0 0 34px 12px rgba(80,150,255,.65), inset 0 0 34px 10px rgba(80,150,255,.45); }
 .mo-pill { transform: translate(-50%, -50%); padding: 11px 20px; border-radius: 999px; white-space: nowrap; font-weight: 700; color: #06131f;
   background: linear-gradient(180deg, #7fe9ff, #2fc4f5); box-shadow: 0 0 26px rgba(70,200,255,.75), inset 0 1px 0 rgba(255,255,255,.75); }
+
+/* State-change motion (Michael 2026-12-18, NFL side, from the "UI Moments" reel): More+ icon turns into an X, loading ring, Arbitrage switch knob, tour dots. Each one plays only when something changes.
+   All of it is off for people who ask their device for reduced motion. To undo, delete this block (and the matching lines in motion.js, glass.js, books.js, app.js, index.html). */
+
+/* More+ icon: bars become an X while the menu is open */
+#more-btn .gl-ic path { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) { #more-btn .gl-ic path { transition: transform .35s cubic-bezier(.25,.8,.25,1), opacity .2s; } }
+#more-btn[aria-expanded="true"] .gl-ic path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+#more-btn[aria-expanded="true"] .gl-ic path:nth-child(2) { opacity: 0; }
+#more-btn[aria-expanded="true"] .gl-ic path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+/* Loading ring in place of the "Loading…" text */
+.ld-ring { width: 28px; height: 28px; margin: 48px auto; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .ld-ring { animation: ld-spin .8s linear infinite; } }
+@keyframes ld-spin { to { transform: rotate(360deg); } }
+
+/* Arbitrage "estimated hit chance" setting as a switch */
+input.swt { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 36px; height: 22px; margin: 0 8px 0 0; vertical-align: middle; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); cursor: pointer; }
+input.swt::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); }
+input.swt:checked { background: var(--accent); border-color: var(--accent); }
+input.swt:checked::after { transform: translateX(14px); background: #fff; }
+input.swt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  input.swt.sw-flip:checked::after { animation: sw-on .25s cubic-bezier(.25,.8,.25,1); }
+  input.swt.sw-flip:not(:checked)::after { animation: sw-off .25s cubic-bezier(.25,.8,.25,1); }
+}
+@keyframes sw-on { from { transform: translateX(0); } to { transform: translateX(14px); } }
+@keyframes sw-off { from { transform: translateX(14px); } to { transform: translateX(0); } }
+
+/* Tour dots: the current dot stretches into a pill */
+.wl-dots i { transition: none; }
+.wl-dots i.on { width: 20px; border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) { .wl-dots i.on { animation: wl-pill .3s cubic-bezier(.25,.8,.25,1); } }
+@keyframes wl-pill { from { width: 7px; } to { width: 20px; } }

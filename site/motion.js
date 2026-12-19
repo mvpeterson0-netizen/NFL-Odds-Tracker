@@ -37,15 +37,12 @@
   document.addEventListener("pointercancel", drop, { capture: true, passive: true });
 
   // 2. Tab lens: a clear lens travels from the old choice to the new one and swells over what it passes.
-  const GROUPS = "#tabs, #tabs-cfb, .sport, .sgview, .wkslider, .mtabs, .tv-tabs, .arb-switch";
+  const GROUPS = "#tabs, #tabs-cfb, .sport, .sgview, .wkslider, .mtabs, .tv-tabs, .arb-switch, .bsw";
   const ON = ".on, [aria-selected=true]";
-  document.addEventListener("click", (e) => {
-    if (still.matches || !e.target.closest) return;
-    const box = e.target.closest(GROUPS); if (!box) return;
-    const to = e.target.closest("a, button"); if (!to || !box.contains(to) || to.id === "more-btn") return;
+  // The lens flies from `a` (the old choice's box) to `to` inside `box`.
+  function fly(a, to, box) {
     const items = [...box.querySelectorAll("a, button")];
-    const from = items.find((x) => x.matches(ON)); if (!from || from === to) return;
-    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(); if (!a.width || !b.width) return;
+    const b = to.getBoundingClientRect(); if (!a.width || !b.width) return;
     const d = fx("mo-lens", b), dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
     box.classList.add("mo-flying");
     run(d, [
@@ -61,6 +58,22 @@
       const part = x1 === x0 ? 1 : (c - x0) / (x1 - x0);
       it.animate([{ scale: "1" }, { scale: "1.06" }, { scale: "1" }], { duration: 480, delay: Math.max(0, part * 340 - 100), easing: "ease-in-out" });
     });
+  }
+  document.addEventListener("click", (e) => {
+    if (still.matches || !e.target.closest) return;
+    const box = e.target.closest(GROUPS); if (!box) return;
+    const to = e.target.closest("a, button"); if (!to || !box.contains(to) || to.id === "more-btn") return;
+    const items = [...box.querySelectorAll("a, button")];
+    const from = items.find((x) => x.matches(ON)); if (!from || from === to) return;
+    const a = from.getBoundingClientRect();
+    if (box.matches(".bsw")) {
+      // The Board / Map / Grid pages are redrawn on tap and the switch can sit at a different height on the new page,
+      // so fly to the new page's button instead of the old one.
+      const idx = items.indexOf(to);
+      setTimeout(() => { const nb = document.querySelector(".bsw"), t = nb && [...nb.querySelectorAll("a, button")][idx]; if (t) fly(a, t, nb); }, 90);
+      return;
+    }
+    fly(a, to, box);
   }, true);
 
   // 3. More+ menu: it drips out of the button on a stretching neck and is sucked back in when it closes.

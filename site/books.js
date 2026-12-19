@@ -147,9 +147,9 @@
     const lo = Math.floor(x.o[1]) + 1, hi = Math.ceil(x.u[1]) - 1, span = lo === hi ? `${lo}` : `${lo} to ${hi}`;
     return `<div class="rlrow arbrow" data-calc="${SHOWN.push(x) - 1}"><div class="rlhead"><a class="pname" href="#/player/${esc(x.pid)}">${esc(name)}</a> <span class="rlstat">${esc(mk)}</span>
         <span class="arb-ev pos">${x.gp.toFixed(1)}% gap</span></div>
-      <div class="muted small">${esc(team)} · ${esc(gameLabel(x.gid))} · ${fmtTime(g.ko)} · lines ${ago(x.cap)}</div>
-      <div class="arb-legs small"><span><b class="legtag over">OVER</b> <b>${num(x.o[1])}</b> ${esc(bname(x.o[0]))} ${px(x.o[0], x.o[2])} · bet <b>$${so.toFixed(2)}</b></span>
-        <span><b class="legtag under">UNDER</b> <b>${num(x.u[1])}</b> ${esc(bname(x.u[0]))} ${px(x.u[0], x.u[3])} · bet <b>$${su.toFixed(2)}</b></span></div>
+      <div class="muted small arb-meta"><span>${esc(gameLabel(x.gid))}</span><span>${fmtTime(g.ko)}</span><span>lines ${ago(x.cap)}</span></div>
+      <div class="arb-legs small"><span><b class="legtag over">OVER</b> <b>${num(x.o[1])}</b> ${esc(bname(x.o[0]))} ${px(x.o[0], x.o[2])}, bet <b>$${so.toFixed(2)}</b></span>
+        <span><b class="legtag under">UNDER</b> <b>${num(x.u[1])}</b> ${esc(bname(x.u[0]))} ${px(x.u[0], x.u[3])}, bet <b>$${su.toFixed(2)}</b></span></div>
       <div class="small">Both win (<b>${usd(x.both)}</b> on $100) if he lands on ${span} (${x.n} result${x.n === 1 ? "" : "s"}). Otherwise one side wins: <b>${usd(x.ret)}</b>. Needs the middle to hit about <b>${(x.need * 100).toFixed(1)}%</b> of the time to break even; estimated chance <b>${x.pHit == null ? "n/a" : (x.pHit * 100).toFixed(1) + "%"}</b>.</div></div>`;
   }
   // Profit on $100 total, rounded to cents (so 0.00% from rounding never counts as a guaranteed profit).
@@ -164,9 +164,9 @@
     const ev = x.both != null ? `≥ ${pct(x.ret)}` : pct(x.ret);
     return `<div class="rlrow arbrow" data-calc="${SHOWN.push(x) - 1}"><div class="rlhead"><a class="pname" href="#/player/${esc(x.pid)}">${esc(name)}</a> <span class="rlstat">${esc(mk)}</span>
         <span class="arb-ev ${cents(x.ret) > 0 ? "pos" : "neg"}">${ev}</span></div>
-      <div class="muted small">${esc(team)} · ${esc(gameLabel(x.gid))} · ${fmtTime(g.ko)} · lines ${ago(x.cap)}</div>
-      <div class="arb-legs small"><span><b class="legtag over">OVER</b> <b>${num(x.o[1])}</b> ${esc(bname(x.o[0]))} ${px(x.o[0], x.o[2])} · bet <b>$${so.toFixed(2)}</b></span>
-        <span><b class="legtag under">UNDER</b> <b>${num(x.u[1])}</b> ${esc(bname(x.u[0]))} ${px(x.u[0], x.u[3])} · bet <b>$${su.toFixed(2)}</b></span></div>
+      <div class="muted small arb-meta"><span>${esc(gameLabel(x.gid))}</span><span>${fmtTime(g.ko)}</span><span>lines ${ago(x.cap)}</span></div>
+      <div class="arb-legs small"><span><b class="legtag over">OVER</b> <b>${num(x.o[1])}</b> ${esc(bname(x.o[0]))} ${px(x.o[0], x.o[2])}, bet <b>$${so.toFixed(2)}</b></span>
+        <span><b class="legtag under">UNDER</b> <b>${num(x.u[1])}</b> ${esc(bname(x.u[0]))} ${px(x.u[0], x.u[3])}, bet <b>$${su.toFixed(2)}</b></span></div>
       <div class="small">If both bet ($100 total): <b>${usd(x.ret)}</b> whichever side wins${x.both != null ? ` · both win (<b>${usd(x.both)}</b>) if he lands between ${num(x.o[1])} and ${num(x.u[1])}` : ""}</div></div>`;
   }
   // ---------- bet calculator (Michael 2026-12-03) ----------
@@ -218,7 +218,7 @@
     ov.id = "calc-ov"; ov.className = "share-ov";
     ov.innerHTML = `<div class="share-box nw-box calc-box" role="dialog" aria-modal="true" aria-label="Bet calculator for ${esc(name)}">
       <div class="nw-h"><b>${esc(name)}</b> <span class="muted">${esc(mk)}</span><button type="button" class="nw-x" aria-label="Close">✕</button></div>
-      <div class="muted small">${esc(gameLabel(x.gid))} · ${fmtTime(D.games[x.gid].ko)} · lines ${ago(x.cap)}</div>
+      <div class="muted small arb-meta"><span>${esc(gameLabel(x.gid))}</span><span>${fmtTime(D.games[x.gid].ko)}</span><span>lines ${ago(x.cap)}</span></div>
       ${leg("o", "over", x.o, x.o[2])}${leg("u", "under", x.u, x.u[3])}
       <label class="calc-free small"><input id="calc-free" type="checkbox"> My two bets don't match (type each one)</label>
       <label class="calc-win"><span id="calc-wl">I want to win ($)</span><input id="calc-w" type="text" inputmode="decimal" autocomplete="off"></label>
@@ -274,12 +274,13 @@
     const n = window.STIX_ARBS.count();
     return `<div class="pk-filter arb-switch"><a class="pk-fbtn${mine ? "" : " on"}" href="#/arb">Opportunities</a><a class="pk-fbtn${mine ? " on" : ""}" href="#/arb/mine">My arbs${n == null ? "" : ` (${n})`}</a></div>`;
   }
+  let FLIP = false; // true for one redraw after the switch is tapped, so its knob slides
   function view(arg) {
-    if (arg === "mine" && window.STIX_ARBS) { SHOWN = []; return `<section class="pad arb"><h2 class="gsec">Arbitrage</h2>${switcher(true)}${window.STIX_ARBS.view(BOOKS)}</section>`; }
+    if (arg === "mine" && window.STIX_ARBS) { SHOWN = []; return `<section class="arb"><h2 class="gsec">Arbitrage</h2>${switcher(true)}${window.STIX_ARBS.view(BOOKS)}</section>`; }
     SHOWN = [];
     const bks = D.books || {}, any = Object.keys(bks).some((gid) => !started(gid));
-    let h = `<section class="pad arb"><h2 class="gsec">Arbitrage</h2>${switcher(false)}
-      <p class="muted small">Best Over at one book and Under at another, from the same pull. "If both bet" splits $100 so either side pays the same. Tap a player for the bet calculator. Lines move: check both books before betting.</p>`;
+    let h = `<section class="arb"><h2 class="gsec">Arbitrage</h2>${switcher(false)}
+      <p class="muted small">Over at one book, Under at another. Tap a player for the bet calculator. Lines move: check both books first.</p>`;
     if (!any) return h + `<p class="muted">No lines from other books for upcoming games yet. They arrive with each game's next line check.</p></section>`;
     const seen = new Set(); for (const g of Object.values(bks)) for (const ms of Object.values(g.p || {})) for (const rows of Object.values(ms)) for (const r of rows) if (!REF.includes(r[0])) seen.add(r[0]);
     h += `<div class="arb-books">${[...seen].sort((a, b) => bname(a).localeCompare(bname(b))).map((b) => `<button type="button" class="gchip ${A.off.includes(b) ? "" : "on"}" data-arbbook="${esc(b)}">${esc(bname(b))}</button>`).join("")}</div>
@@ -289,10 +290,11 @@
     h += arbs.length ? `<div class="panel rlist">${arbs.slice(0, 40).map(row).join("")}</div>` : `<p class="muted small">None right now with these books.</p>`;
     const mids = middles();
     h += `<h3 class="small">Middles (${mids.length})</h3>
-      <div class="filters"><label><input type="checkbox" id="arb-edge" ${A.edge ? "checked" : ""}> Only if estimated hit chance beats break-even</label></div>
+      <div class="filters"><label><input type="checkbox" id="arb-edge" class="swt${FLIP ? " sw-flip" : ""}" ${A.edge ? "checked" : ""}> Only if estimated hit chance beats break-even</label></div>
       <div class="filters"><label>Minimum gap <select id="arb-mid">${MID_OPTS.map((v) => `<option value="${v}" ${v === A.mid ? "selected" : ""}>${v}% of the line</option>`).join("")}</select></label></div>
       <p class="muted small">Over at one book and Under at a higher line at another: if the stat lands between the two lines, both bets win. Gap = Under line minus Over line, as a % of the two lines' midpoint. Both bets must be priced -120 or better (no heavy-juice alt lines), with at least 2 whole-number results inside the gap. The estimated hit chance comes from how far each stat usually lands from its line; it is a model, not a promise, and backtests are still thin. Not guaranteed: you give up a little when it misses.</p>`;
     h += mids.length ? `<div class="panel rlist">${mids.slice(0, 40).map(midRow).join("")}</div>` : `<p class="muted small">None right now${A.edge ? " whose estimated hit chance beats break-even" : ` at ${A.mid}% or wider`} with these books.</p>`;
+    FLIP = false;
     return h + `</section>`;
   }
   function bind() {
@@ -309,7 +311,7 @@
       render();
     }));
     const ed = document.getElementById("arb-edge");
-    if (ed) ed.addEventListener("change", (e) => { A.edge = e.target.checked; try { localStorage.setItem(LS_EDGE, A.edge ? "1" : "0"); } catch (er) { /* this browser only */ } render(); });
+    if (ed) ed.addEventListener("change", (e) => { A.edge = e.target.checked; FLIP = true; try { localStorage.setItem(LS_EDGE, A.edge ? "1" : "0"); } catch (er) { /* this browser only */ } render(); });
     const m = document.getElementById("arb-mid");
     if (m) m.addEventListener("change", (e) => { A.mid = Number(e.target.value); try { localStorage.setItem(LS_MID, String(A.mid)); } catch (er) { /* this browser only */ } render(); });
     const s = document.getElementById("arb-mk"); if (s) s.addEventListener("change", (e) => { A.mk = e.target.value; render(); });

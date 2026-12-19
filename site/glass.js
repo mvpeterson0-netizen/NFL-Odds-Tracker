@@ -14,7 +14,7 @@
     search: '<g fill="currentColor" stroke="none"><rect x="3" y="13" width="4.6" height="8" rx="1.5"/><rect x="9.7" y="8" width="4.6" height="13" rx="1.5"/><rect x="16.4" y="3" width="4.6" height="18" rx="1.5"/></g>',
     picks: '<path d="M4 20C2.5 11 11 2.5 20 4c1.5 9-7 17.5-16 16zM9 15l6-6M9.5 11.5l3 3M11.5 9.5l3 3"/>',
     arb: '<path d="M12 4v16M5 7h14M7 20h10M5 7l-3 6h6zM19 7l-3 6h6z"/>',
-    more: '<path d="M4 7h16M4 12h16M4 17h16"/>' };
+    more: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>' };
   const svg = (k) => '<svg class="gl-ic" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
   document.querySelectorAll("#tabs a").forEach((a) => a.insertAdjacentHTML("afterbegin", svg(a.dataset.tab)));
   const mb = document.getElementById("more-btn"); if (mb) { mb.innerHTML = svg("more") + '<span>More<span class="gl-plus">+</span></span>'; }

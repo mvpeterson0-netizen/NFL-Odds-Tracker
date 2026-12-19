@@ -339,8 +339,8 @@ function boardSwitch(cur) {
 // One-line "what is Stix" strip for visitors who are not signed in (Michael, 2026-11-16: the home page never says what Stix is).
 function introStrip() {
   try { const A = window.STIX_ACCOUNT; if (A && A.signedIn()) return ""; } catch (e) { /* show it */ }
-  return `<div class="intro"><b>Free NFL prop research.</b> Every starter's DraftKings and FanDuel line next to what actually happened, all season.
-    <span class="intro-links"><a href="#/welcome">Take the tour</a> · <a href="https://x.com/StixNFL" target="_blank" rel="noopener">Follow @StixNFL</a></span></div>`;
+  return `<div class="intro"><b>Free NFL prop research.</b> Every starter's DraftKings and FanDuel line next to what happened.
+    <span class="intro-links"><a href="#/welcome">Take the tour</a><a href="https://x.com/StixNFL" target="_blank" rel="noopener">Follow @StixNFL</a></span></div>`;
 }
 
 function viewBoard() {
@@ -777,8 +777,8 @@ function viewResults() {
     </div>`;
   if (!all.length) return h + `<p class="muted">No graded lines yet. Results appear once a game with a captured pre-game line has final stats.</p>`;
   const tot = resCount(f);
-  h += `<div class="rtot"><span><b>${tot.n}</b> props</span> · <span class="res over">${tot.over} over</span> · <span class="res under">${tot.under} under</span>
- · Over % <b>${tot.pct == null ? "—" : tot.pct + "%"}</b></div>`;
+  h += `<div class="rtot"><span><b>${tot.n}</b> props</span><span class="res over">${tot.over} over</span><span class="res under">${tot.under} under</span>
+ <span>Over % <b>${tot.pct == null ? "—" : tot.pct + "%"}</b></span></div>`;
   if (!f.length) return h + `<p class="muted">No graded lines match these filters.</p>`;
   h += `<div class="grid2">`;
   h += resTable("By market", "Market", mkList.filter((m) => !S.resMk || m.id === S.resMk).map((m) => [esc(m.label), f.filter((x) => x.mid === m.id)]));
@@ -1061,7 +1061,7 @@ function render() {
   const mb = document.getElementById("more-btn"); if (mb) mb.classList.toggle("on", !!moreTab);
   closeMore();
   // NFL data (data.json) may still be downloading: college football pages draw without it; NFL pages wait.
-  if (!D && !isCfb) { app.innerHTML = D_ERR ? loadFailed() : `<p class="pad muted">Loading…</p>`; return; }
+  if (!D && !isCfb) { app.innerHTML = D_ERR ? loadFailed() : `<div class="ld-ring" role="status" aria-label="Loading"></div>`; return; }
   // Phone layout (mobile.js) may take over the Board and player pages on narrow screens.
   // If it is missing or throws, the normal desktop view renders instead.
   let mobileHtml = null;
