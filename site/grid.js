@@ -7,6 +7,7 @@
 (function () {
   const MINUS = "\u2212";
   const GV = { tab: "yds" };
+  const GI_CACHE = {}, GI_LOADING = {}, GI_ERR = {};
   // Tabs pair the passing and receiving versions of a stat: QBs show the passing market, everyone else the receiving one.
   const dayTime = (iso) => { const d = new Date(iso); if (!iso || isNaN(d)) return ""; return new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); };
   const TABS = [
@@ -78,7 +79,7 @@
     return `<div class="tv-tabs" role="group" aria-label="Market">` + TABS.map((t) => `<button type="button" class="tv-tab${t.id === GV.tab ? " on" : ""}" data-gdmk="${t.id}" aria-pressed="${t.id === GV.tab}">${esc(t.label)}</button>`).join("") + `</div>`;
   }
 
-  // Matchup preview (shown when one game is picked). First version: only facts the app already holds. More to come.
+  // Matchup preview (shown when one game is picked). Reads the existing board data plus the lazy-loaded PBP efficiency archive.
   const rcls = (c) => (!c || c[2] < 3 ? "" : c[0] <= Math.round(c[3] / 4) ? "tough" : c[0] > c[3] - Math.round(c[3] / 4) ? "easy" : "");
   function defLine(team) {
     const parts = [["Run", "RB", "rush_yds"], ["Pass", "QB", "pass_yds"], ["Rec", "WR", "rec_yds"]].map(([l, pos, mk]) => {
@@ -87,6 +88,70 @@
     });
     return `<div class="gd-pr"><b>${esc(team)} D</b>${parts.join("")}</div>`;
   }
+  const intelTeamCode = (team) => team === "LAR" ? "LA" : team;
+  function intelCell(metric, field, countField, minN, percent) {
+    if (!metric) return `<span class="muted" title="No source data">—</span>`;
+    const n = Number(metric[countField] || 0), value = metric[field];
+    if (n < minN || value == null) return `<span class="muted" title="Insufficient sample: ${n} plays">—</span>`;
+    return `<span>${percent ? rateText(value) : numText(value)}<small>${n}</small></span>`;
+  }
+  function decodeIntelMetric(v, side) {
+    if (!Array.isArray(v) || v.length < 21) return null;
+    const div = (a, b) => b ? a / b : null;
+    const m = {
+      plays: v[0], success_rate: div(v[2], v[3]), explosive_rate: div(v[6], v[5]),
+      yards_per_play: div(v[4], v[5]),
+      pass: { dropbacks: v[7], epa_per_dropback: div(v[8], v[7]), success_rate: div(v[9], v[10]), explosive_rate: div(v[13], v[12]), yards_per_dropback: div(v[11], v[12]) },
+      rush: { attempts: v[14], epa_per_rush: div(v[15], v[14]), success_rate: div(v[16], v[17]), explosive_rate: div(v[20], v[19]), yards_per_rush: div(v[18], v[19]) },
+    };
+    if (side === "defense") {
+      m.epa_allowed_per_play = div(v[1], v[0]);
+      m.success_rate_allowed = m.success_rate; delete m.success_rate;
+      m.explosive_rate_allowed = m.explosive_rate; delete m.explosive_rate;
+      m.yards_allowed_per_play = m.yards_per_play; delete m.yards_per_play;
+      m.pass.epa_allowed_per_dropback = m.pass.epa_per_dropback; delete m.pass.epa_per_dropback;
+      m.rush.epa_allowed_per_rush = m.rush.epa_per_rush; delete m.rush.epa_per_rush;
+    } else {
+      m.epa_per_play = div(v[1], v[0]);
+    }
+    return m;
+  }
+  function gameIntelPanel(g) {
+    const season = String(g.season || 2026), week = String(g.wk || S.wk), key = `${season}_${week}`;
+    const data = GI_CACHE[key];
+    if (!data) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">${GI_LOADING[key] ? "Loading this week's team efficiency…" : GI_ERR[key] ? "Team efficiency is temporarily unavailable. Other matchup information is still available." : "Loading team efficiency for this matchup…"}</p>`;
+    const teams = data.teams || {};
+    if (!teams[intelTeamCode(g.away)] && !teams[intelTeamCode(g.home)]) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">No prior-week efficiency sample is available for this matchup (typically Week 1 or incomplete historical data).</p>`;
+    const main = [
+      ["EPA / play", "overall", "epa_per_play", "plays", 100, false],
+      ["Success rate", "overall", "success_rate", "plays", 100, true],
+      ["Explosive rate", "overall", "explosive_rate", "plays", 100, true],
+      ["Pass EPA / dropback", "overall", "epa_per_dropback", "dropbacks", 50, false, "pass"],
+      ["Rush EPA / attempt", "overall", "epa_per_rush", "attempts", 30, false, "rush"],
+    ];
+    const situational = [
+      ["Early downs", "early_down", "epa_per_play", "plays", 25, false],
+      ["Third-and-long", "third_and_long", "epa_per_play", "plays", 15, false],
+      ["Red zone", "red_zone", "epa_per_play", "plays", 15, false],
+      ["Short yardage", "short_yardage", "epa_per_play", "plays", 15, false],
+      ["Neutral script", "script_neutral", "epa_per_play", "plays", 25, false],
+    ];
+    const fmt = (rows) => rows.map((r) => {
+      const [label, group, field, count, minN, percent, nested] = r;
+      const make = (team, side) => {
+        const code = intelTeamCode(team), rawTeam = teams[code], sideKey = side === "offense" ? "o" : "d";
+        const raw = rawTeam && rawTeam[sideKey] && rawTeam[sideKey][group];
+        const m = decodeIntelMetric(raw, side);
+        const obj = nested && m ? m[nested] : m;
+        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field === "epa_per_dropback" ? "epa_allowed_per_dropback" : field === "epa_per_rush" ? "epa_allowed_per_rush" : field) : field;
+        return intelCell(obj, actualField, count, minN, percent);
+      };
+      return `<tr><th>${label}</th><td>${make(g.away, "offense")}</td><td>${make(g.home, "defense")}</td><td>${make(g.home, "offense")}</td><td>${make(g.away, "defense")}</td></tr>`;
+    }).join("");
+    const table = (rows) => `<div class="gd-intel-scroll"><table class="gd-intel-table"><thead><tr><th>Metric</th><th>${esc(g.away)} O</th><th>${esc(g.home)} D</th><th>${esc(g.home)} O</th><th>${esc(g.away)} D</th></tr></thead><tbody>${fmt(rows)}</tbody></table></div>`;
+    return `<div class="gd-ph">Team efficiency · ${season} through prior weeks</div>${table(main)}<details class="gd-details"><summary>Situational efficiency</summary>${table(situational)}</details><p class="muted small">n = eligible plays/dropbacks/attempts. Season-to-date excludes the selected week. Rates with fewer than the minimum sample are suppressed. Source: nflverse play-by-play · CC-BY 4.0.</p>`;
+  }
+
   function preview(g) {
     const sp = g.spread, spTxt = sp == null ? null : sp === 0 ? "Pick'em" : `${esc(sp > 0 ? g.home : g.away)} ${MINUS}${Math.abs(sp)}`;
     const w = g.wx || {}, v = wxValues(w), roof = w.roof === "dome" ? "Dome" : w.roof === "retractable" ? "Retractable roof" : "";
@@ -99,6 +164,7 @@
     return `<section class="gd-pv"><h3>Matchup preview</h3>` +
       `<div class="gd-pf">${facts.map(([k, x]) => `<div><span class="muted">${k}</span><span>${x}</span></div>`).join("")}</div>` +
       `<div class="gd-ph">Defense, current season (1 = fewest allowed)</div>${defLine(g.away)}${defLine(g.home)}` +
+      gameIntelPanel(g) +
       (inj.length ? `<div class="gd-ph">Injury report, slotted players</div>${inj.map((x) => `<div class="gd-pi"><b>${esc(x.s.team)} ${x.s.slot}</b> ${esc(lastName(x.s.name))} <span class="muted">${esc(x.r.inj.replace(/ on week \d+ injury report/, ""))}</span></div>`).join("")}` : "") +
       `</section>`;
   }
@@ -111,9 +177,9 @@
     if (S.game) gs = gs.filter(([id]) => id === S.game);
     if (!gs.length) return `<div class="tv gd" id="gd">${head}<p class="muted pad">No games found for week ${wk}.</p></div>`;
     const key = `<span class="gd-key muted">Opp D <span class="gd-sw"><i class="tough"></i><i></i><i class="easy"></i></span></span>`;
-    let h = "", first = true;
+    let h = S.game ? `<div class="gd-selected-tools"><button type="button" class="gd-back" data-gd-clear>← All matchups</button><span class="muted">Game intelligence</span></div>` : "", first = true;
     for (const [gid, g] of gs) {
-      h += `<section class="gd-game"><div class="gd-gh"><span><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></span><span class="gd-wx">${wxSnap(g)}</span></div>` +
+      h += `<section class="gd-game"><div class="gd-gh"><button type="button" class="gd-matchup" data-gd-game="${esc(gid)}" aria-pressed="${S.game === gid}" aria-label="Open game preview: ${esc(g.away)} at ${esc(g.home)}"><b>${esc(g.away)} @ ${esc(g.home)}</b> <span class="muted">${g.final ? "Final" : esc(dayTime(g.ko))}</span></button><span class="gd-wx">${wxSnap(g)}</span></div>` +
         teamBlock(g.away, first ? key : "") + teamBlock(g.home, "") + `</section>`;
       first = false;
     }
@@ -122,6 +188,21 @@
 
   function bind() {
     const root = document.getElementById("gd"); if (!root) return;
+    if (S.game) {
+      const selected = D.games[S.game], season = String((selected && selected.season) || 2026);
+      const week = String((selected && selected.wk) || S.wk), key = `${season}_${week}`;
+      if (!GI_CACHE[key] && !GI_LOADING[key] && !GI_ERR[key]) {
+        GI_LOADING[key] = true;
+        const request = fetch(`data/game_intelligence_${key}.json`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+        render(); // immediately replace the initial hint with the loading state
+        request.then((data) => { GI_CACHE[key] = data; GI_LOADING[key] = false; render(); })
+          .catch((e) => { GI_ERR[key] = e && e.message ? e.message : "load failed"; GI_LOADING[key] = false; render(); });
+        return;
+      }
+    }
+    root.querySelectorAll("[data-gd-game]").forEach((b) => b.addEventListener("click", () => { S.game = b.dataset.gdGame; render(); }));
+    const clear = root.querySelector("[data-gd-clear]");
+    if (clear) clear.addEventListener("click", () => { S.game = ""; render(); });
     root.querySelectorAll("[data-gdmk]").forEach((b) => b.addEventListener("click", () => { if (GV.tab !== b.dataset.gdmk) { GV.tab = b.dataset.gdmk; render(); } }));
     // Tapping a player opens his page on the market this cell shows.
     root.querySelectorAll("[data-gdm]").forEach((a) => a.addEventListener("click", () => { S.market[a.dataset.gdp] = a.dataset.gdm; }));

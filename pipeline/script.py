@@ -13,7 +13,8 @@ import gzip
 import io
 import json
 
-from .common import DATA, NFLVERSE, SEASON, http_get, iso, read_json, utcnow, write_json
+from .common import DATA, SEASON, iso, read_json, utcnow, write_json
+from . import pbp
 
 PATH = DATA / "game_script.json"
 TAG = "pbp"
@@ -26,13 +27,7 @@ STATE_MARGIN = 13        # pass rate by score: up 13+ / within 6 / down 13+
 
 
 def _remote_ts() -> str | None:
-    body, _, status = http_get(f"{NFLVERSE}/{TAG}/timestamp.json", timeout=30)
-    if status != 200:
-        return None
-    try:
-        return json.loads(body).get("last_updated")
-    except (ValueError, AttributeError):
-        return None
+    return pbp.remote_timestamp()
 
 
 def _num(v):
@@ -154,9 +149,12 @@ def refresh(log: list) -> bool:
         return False
     if old.get("source_updated") == ts and old.get("margins") == list(MARGINS) and old.get("v") == VERSION:
         return False
-    body, _, status = http_get(f"{NFLVERSE}/{TAG}/{FILE}", timeout=240)
-    if status != 200:
-        log.append(f"game script: play-by-play download failed (HTTP {status}); kept previous")
+    try:
+        body, _ = pbp.download(SEASON, ts)
+        if not body:
+            raise RuntimeError("empty PBP download")
+    except Exception as ex:
+        log.append(f"game script: play-by-play download failed ({type(ex).__name__}: {str(ex)[:100]}); kept previous")
         return False
     rows = csv.DictReader(io.StringIO(gzip.decompress(body).decode("utf-8")))
     games = compute(rows)

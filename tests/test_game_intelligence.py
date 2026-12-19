@@ -1,0 +1,101 @@
+import unittest
+
+from pipeline.game_intelligence import build_season, compute
+from pipeline.participation_research import aggregate
+
+
+def play(week, offense, defense, play_type, epa, yards, success, down=1, to_go=10,
+         score_diff=0, qb_dropback="0", rush_attempt="0"):
+    return {
+        "season_type": "REG", "week": str(week), "posteam": offense, "defteam": defense,
+        "play_type": play_type, "epa": str(epa), "yards_gained": str(yards),
+        "success": str(success), "down": str(down), "ydstogo": str(to_go),
+        "score_differential": str(score_diff), "yardline_100": "50", "goal_to_go": "0",
+        "qb_dropback": qb_dropback, "rush_attempt": rush_attempt, "qb_scramble": "0",
+    }
+
+
+class GameIntelligenceTests(unittest.TestCase):
+    def test_offense_and_defense_efficiency_and_denominators(self):
+        rows = [
+            play(1, "AAA", "BBB", "pass", 1.0, 25, 1, qb_dropback="1"),
+            play(1, "AAA", "BBB", "run", -0.5, 2, 0, rush_attempt="1"),
+        ]
+        weekly = compute(rows)
+        offense = weekly[1]["AAA"]["offense"]["overall"]
+        defense = weekly[1]["BBB"]["defense"]["overall"]
+        self.assertEqual(offense["plays"], 2)
+        self.assertEqual(offense["epa"], 0.5)
+        self.assertEqual(offense["success_n"], 2)
+        self.assertEqual(offense["explosive"], 1)
+        self.assertEqual(offense["dropbacks"], 1)
+        self.assertEqual(offense["rushes"], 1)
+        self.assertEqual(defense["plays"], 2)
+        self.assertEqual(defense["epa"], 0.5)
+
+    def test_pregame_snapshot_excludes_selected_week(self):
+        rows = [
+            play(1, "AAA", "BBB", "pass", 1.0, 25, 1, qb_dropback="1"),
+            play(2, "AAA", "BBB", "run", -1.0, 1, 0, rush_attempt="1"),
+        ]
+        result = build_season(compute(rows))
+        self.assertEqual(result["pregame"]["1"], {})
+        pre_week_2 = result["pregame"]["2"]["AAA"]["o"]["overall"]
+        self.assertEqual(pre_week_2[0], 1)
+        self.assertEqual(pre_week_2[1] / pre_week_2[0], 1.0)
+        self.assertEqual(result["weekly"]["2"]["AAA"]["o"]["overall"][0], 1)
+
+
+    def test_actual_coverage_and_personnel_join(self):
+        pbp_rows = {
+            ("2023_01_AAA_BBB", "1"): {
+                "season_type": "REG", "posteam": "AAA", "defteam": "BBB", "play_type": "pass",
+                "qb_dropback": "1", "qb_scramble": "0", "pass_attempt": "1", "rush_attempt": "0",
+                "passer_player_id": "QB001", "passer_player_name": "Quarterback One",
+                "receiver_player_id": "WR001", "receiver_player_name": "Receiver One",
+                "rusher_player_id": "", "rusher_player_name": "", "epa": "0.5", "success": "1",
+                "yards_gained": "12", "air_yards": "7", "complete_pass": "1",
+            },
+            ("2023_01_AAA_BBB", "2"): {
+                "season_type": "REG", "posteam": "AAA", "defteam": "BBB", "play_type": "run",
+                "qb_dropback": "0", "qb_scramble": "0", "pass_attempt": "0", "rush_attempt": "1",
+                "passer_player_id": "", "passer_player_name": "", "receiver_player_id": "",
+                "receiver_player_name": "", "rusher_player_id": "RB001", "rusher_player_name": "Runner One",
+                "epa": "0.2", "success": "1", "yards_gained": "5", "air_yards": "", "complete_pass": "0",
+            },
+        }
+        participation = [
+            {"nflverse_game_id": "2023_01_AAA_BBB", "play_id": "1", "defense_coverage_type": "COVER_1",
+             "defense_man_zone_type": "MAN", "number_of_pass_rushers": "5", "defenders_in_box": "7",
+             "was_pressure": "true", "defense_personnel": "4 DL, 2 LB, 5 DB", "offense_personnel": "1 RB, 1 TE, 3 WR"},
+            {"nflverse_game_id": "2023_01_AAA_BBB", "play_id": "2", "defense_coverage_type": "",
+             "defense_man_zone_type": "", "number_of_pass_rushers": "4", "defenders_in_box": "8",
+             "was_pressure": "false", "defense_personnel": "4 DL, 3 LB, 4 DB", "offense_personnel": "1 RB, 1 TE, 3 WR"},
+        ]
+        result = aggregate(2023, participation, pbp_rows)
+        defense = result["teams"]["BBB"]
+        self.assertEqual(defense["dropbacks"], 1)
+        self.assertEqual(defense["coverage"]["COVER_1"]["n"], 1)
+        self.assertEqual(defense["man_zone"]["MAN"], 1)
+        self.assertEqual(defense["pressure_rate"], 1.0)
+        self.assertEqual(defense["five_plus_rusher_rate"], 1.0)
+        self.assertEqual(result["players"]["QB001"]["qb_by_coverage"]["COVER_1"]["n"], 1)
+        receiver = result["players"]["WR001"]["targets_by_coverage"]["COVER_1"]
+        self.assertEqual(receiver["catch_rate"], 1.0)
+        self.assertEqual(receiver["air_yards_per_target"], 7.0)
+        self.assertEqual(result["players"]["RB001"]["rushes_by_box"]["8_plus"]["n"], 1)
+
+    def test_small_sample_rates_are_not_hidden_or_fabricated(self):
+        result = build_season(compute([
+            play(1, "AAA", "BBB", "pass", 0.25, 4, 1, qb_dropback="1")
+        ]))
+        metric = result["weekly"]["1"]["AAA"]["o"]["overall"]
+        self.assertEqual(metric[0], 1)
+        self.assertEqual(metric[2] / metric[3], 1.0)
+        self.assertEqual(metric[6] / metric[5], 0.0)
+        self.assertEqual(metric[15], 0.0)
+        self.assertEqual(metric[14], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
