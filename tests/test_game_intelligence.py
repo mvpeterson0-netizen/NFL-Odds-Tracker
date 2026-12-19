@@ -43,7 +43,12 @@ class GameIntelligenceTests(unittest.TestCase):
         regular = play(18, "AAA", "BBB", "pass", 0.5, 12, 1, qb_dropback="1")
         postseason = play(19, "AAA", "BBB", "pass", -0.2, 4, 0, qb_dropback="1")
         postseason["season_type"] = "POST"
-        result = build_season(compute([regular, postseason]))
+        weekly = compute([regular, postseason])
+        result = build_season(weekly)
+        add_upcoming_pregame_snapshot(result, weekly, [
+            {"type": "POST", "wk": 19, "final": True},
+            {"type": "POST", "wk": 20, "final": False},
+        ])
         before_playoffs = result["pregame"]["19"]["AAA"]["o"]["overall"]
         before_round_2 = result["pregame"]["20"]["AAA"]["o"]["overall"]
         self.assertEqual(before_playoffs[0], 1)
