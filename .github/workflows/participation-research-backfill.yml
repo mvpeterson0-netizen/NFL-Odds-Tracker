@@ -1,0 +1,42 @@
+name: participation-research-backfill
+
+# Manual only. This CC-BY-SA research data is intentionally isolated from the public site pipeline.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-download all published participation seasons (2023–2025)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: participation-research-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build isolated CC-BY-SA participation research archive
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python -m pipeline.participation_research --force
+          else
+            python -m pipeline.participation_research
+          fi
+      - name: Commit research-only outputs
+        run: |
+          git config user.name "prop-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research/participation
+          if git diff --cached --quiet; then echo "no new participation data"; exit 0; fi
+          git commit -m "data(research): refresh FTN participation archive"
+          git push origin HEAD:main
