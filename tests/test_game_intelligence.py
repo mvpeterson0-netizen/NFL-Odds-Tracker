@@ -2,6 +2,7 @@ import unittest
 
 from pipeline.game_intelligence import build_season, compute
 from pipeline.participation_research import aggregate
+from pipeline.ngs import _coerce_row
 
 
 def play(week, offense, defense, play_type, epa, yards, success, down=1, to_go=10,
@@ -45,6 +46,18 @@ class GameIntelligenceTests(unittest.TestCase):
         self.assertEqual(pre_week_2[1] / pre_week_2[0], 1.0)
         self.assertEqual(result["weekly"]["2"]["AAA"]["o"]["overall"][0], 1)
 
+
+    def test_ngs_row_coercion_preserves_gsis_and_numeric_metrics(self):
+        row = _coerce_row({
+            "season": "2025", "week": "0", "player_gsis_id": "00-0031234",
+            "avg_time_to_throw": "2.71", "completion_percentage_above_expectation": "4.5",
+            "player_display_name": "Test Quarterback", "attempts": "210",
+        })
+        self.assertEqual(row["season"], 2025)
+        self.assertEqual(row["week"], 0)
+        self.assertEqual(row["player_gsis_id"], "00-0031234")
+        self.assertEqual(row["avg_time_to_throw"], 2.71)
+        self.assertEqual(row["attempts"], 210)
 
     def test_actual_coverage_and_personnel_join(self):
         pbp_rows = {
