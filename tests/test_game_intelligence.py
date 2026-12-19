@@ -39,20 +39,21 @@ class GameIntelligenceTests(unittest.TestCase):
         ]
         result = build_season(compute(rows))
         self.assertEqual(result["pregame"]["1"], {})
-        pre_week_2 = result["pregame"]["2"]["AAA"]["offense"]["overall"]
-        self.assertEqual(pre_week_2["plays"], 1)
-        self.assertEqual(pre_week_2["epa_per_play"], 1.0)
-        self.assertEqual(result["weekly"]["2"]["AAA"]["offense"]["overall"]["plays"], 1)
+        pre_week_2 = result["pregame"]["2"]["AAA"]["o"]["overall"]
+        self.assertEqual(pre_week_2[0], 1)
+        self.assertEqual(pre_week_2[1] / pre_week_2[0], 1.0)
+        self.assertEqual(result["weekly"]["2"]["AAA"]["o"]["overall"][0], 1)
 
     def test_small_sample_rates_are_not_hidden_or_fabricated(self):
         result = build_season(compute([
             play(1, "AAA", "BBB", "pass", 0.25, 4, 1, qb_dropback="1")
         ]))
-        metric = result["weekly"]["1"]["AAA"]["offense"]["overall"]
-        self.assertEqual(metric["plays"], 1)
-        self.assertEqual(metric["success_rate"], 1.0)
-        self.assertEqual(metric["explosive_rate"], 0.0)
-        self.assertIsNone(metric["rush"]["epa_per_rush"])
+        metric = result["weekly"]["1"]["AAA"]["o"]["overall"]
+        self.assertEqual(metric[0], 1)
+        self.assertEqual(metric[2] / metric[3], 1.0)
+        self.assertEqual(metric[6] / metric[5], 0.0)
+        self.assertEqual(metric[15], 0.0)
+        self.assertEqual(metric[14], 0)
 
 
 if __name__ == "__main__":
