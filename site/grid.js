@@ -88,36 +88,19 @@
     });
     return `<div class="gd-pr"><b>${esc(team)} D</b>${parts.join("")}</div>`;
   }
-  const rateText = (v) => v == null ? "—" : `${Math.round(v * 100)}%`;
-  const numText = (v) => v == null ? "—" : Number(v).toFixed(2);
+  const intelTeamCode = (team) => team === "LAR" ? "LA" : team;
   function intelCell(metric, field, countField, minN, percent) {
     if (!metric) return `<span class="muted" title="No source data">—</span>`;
     const n = Number(metric[countField] || 0), value = metric[field];
     if (n < minN || value == null) return `<span class="muted" title="Insufficient sample: ${n} plays">—</span>`;
     return `<span>${percent ? rateText(value) : numText(value)}<small>${n}</small></span>`;
   }
-  function efficiencyTable(g, rows, seasonData) {
-    const teams = seasonData || {};
-    const ao = teams[g.away] && teams[g.away].offense || {}, ad = teams[g.away] && teams[g.away].defense || {};
-    const ho = teams[g.home] && teams[g.home].offense || {}, hd = teams[g.home] && teams[g.home].defense || {};
-    const specs = rows.map((r) => {
-      const [label, group, metric, count, minN, percent, nested] = r;
-      const pick = (side, team) => {
-        const obj = side[group] || {};
-        const m = nested ? obj[nested] : obj;
-        const field = metric;
-        return intelCell(m, field, count, minN, percent);
-      };
-      return `<tr><th>${label}</th><td>${pick(ao, g.away)}</td><td>${pick(hd, g.home)}</td><td>${pick(ho, g.home)}</td><td>${pick(ad, g.away)}</td></tr>`;
-    }).join("");
-    return `<div class="gd-intel-scroll"><table class="gd-intel-table"><thead><tr><th>Metric</th><th>${esc(g.away)} O</th><th>${esc(g.home)} D</th><th>${esc(g.home)} O</th><th>${esc(g.away)} D</th></tr></thead><tbody>${specs}</tbody></table></div>`;
-  }
   function gameIntelPanel(g) {
     if (!GI) return `<div class="gd-ph">Team efficiency · 2023–current</div><p class="muted small">${GI_LOADING ? "Loading historical team efficiency…" : GI_ERR ? "Team efficiency is temporarily unavailable. Other matchup information is still available." : "Team efficiency will load when this matchup is opened."}</p>`;
     const season = String(g.season || 2026), week = String(g.wk || S.wk);
     const seasonData = GI.seasons && GI.seasons[season];
     const teams = seasonData && seasonData.pregame && seasonData.pregame[week];
-    if (!teams || (!teams[g.away] && !teams[g.home])) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">No prior-week efficiency sample is available for this matchup (typically Week 1 or incomplete historical data).</p>`;
+    if (!teams || (!teams[intelTeamCode(g.away)] && !teams[intelTeamCode(g.home)])) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">No prior-week efficiency sample is available for this matchup (typically Week 1 or incomplete historical data).</p>`;
     const main = [
       ["EPA / play", "overall", "epa_per_play", "plays", 100, false],
       ["Success rate", "overall", "success_rate", "plays", 100, true],
@@ -137,7 +120,7 @@
       const make = (team, side) => {
         const m = teams[team] && teams[team][side] && teams[team][side][group];
         const obj = nested && m ? m[nested] : m;
-        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field) : field;
+        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field === "epa_per_dropback" ? "epa_allowed_per_dropback" : field === "epa_per_rush" ? "epa_allowed_per_rush" : field) : field;
         return intelCell(obj, actualField, count, minN, percent);
       };
       return `<tr><th>${label}</th><td>${make(g.away, "offense")}</td><td>${make(g.home, "defense")}</td><td>${make(g.home, "offense")}</td><td>${make(g.away, "defense")}</td></tr>`;
