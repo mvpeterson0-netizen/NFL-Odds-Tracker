@@ -79,7 +79,7 @@
     return `<div class="tv-tabs" role="group" aria-label="Market">` + TABS.map((t) => `<button type="button" class="tv-tab${t.id === GV.tab ? " on" : ""}" data-gdmk="${t.id}" aria-pressed="${t.id === GV.tab}">${esc(t.label)}</button>`).join("") + `</div>`;
   }
 
-  // Matchup preview (shown when one game is picked). First version: only facts the app already holds. More to come.
+  // Matchup preview (shown when one game is picked). Reads the existing board data plus the lazy-loaded PBP efficiency archive.
   const rcls = (c) => (!c || c[2] < 3 ? "" : c[0] <= Math.round(c[3] / 4) ? "tough" : c[0] > c[3] - Math.round(c[3] / 4) ? "easy" : "");
   function defLine(team) {
     const parts = [["Run", "RB", "rush_yds"], ["Pass", "QB", "pass_yds"], ["Rec", "WR", "rec_yds"]].map(([l, pos, mk]) => {
@@ -190,9 +190,11 @@
     const root = document.getElementById("gd"); if (!root) return;
     if (S.game && !GI && !GI_LOADING && !GI_ERR) {
       GI_LOADING = true;
-      fetch("data/game_intelligence.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then((data) => { GI = data; GI_LOADING = false; render(); })
+      const request = fetch("data/game_intelligence.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+      render(); // immediately replace the initial hint with the loading state
+      request.then((data) => { GI = data; GI_LOADING = false; render(); })
         .catch((e) => { GI_ERR = e && e.message ? e.message : "load failed"; GI_LOADING = false; render(); });
+      return;
     }
     root.querySelectorAll("[data-gd-game]").forEach((b) => b.addEventListener("click", () => { S.game = b.dataset.gdGame; render(); }));
     const clear = root.querySelector("[data-gd-clear]");
