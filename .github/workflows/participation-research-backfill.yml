@@ -2,6 +2,10 @@ name: participation-research-backfill
 
 # Manual only. This CC-BY-SA research data is intentionally isolated from the public site pipeline.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/participation_research.py"
   workflow_dispatch:
     inputs:
       force:
