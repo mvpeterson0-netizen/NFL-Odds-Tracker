@@ -7,7 +7,7 @@
 (function () {
   const MINUS = "\u2212";
   const GV = { tab: "yds" };
-  const GI_CACHE = {}, GI_LOADING = {}, GI_ERR = {};
+  const GI_CACHE = {}, GI_LOADING = {}, GI_ERR = {};\n  let NGS = null, NGS_LOADING = false, NGS_ERR = '', NGS_INDEX = null;
   // Tabs pair the passing and receiving versions of a stat: QBs show the passing market, everyone else the receiving one.
   const dayTime = (iso) => { const d = new Date(iso); if (!iso || isNaN(d)) return ""; return new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); };
   const TABS = [
@@ -152,6 +152,47 @@
     return `<div class="gd-ph">Team efficiency · ${season} through prior weeks</div>${table(main)}<details class="gd-details"><summary>Situational efficiency</summary>${table(situational)}</details><p class="muted small">n = eligible plays/dropbacks/attempts. Season-to-date excludes the selected week. Rates with fewer than the minimum sample are suppressed. Source: nflverse play-by-play · CC-BY 4.0.</p>`;
   }
 
+  function ngsIndex() {
+    if (NGS_INDEX || !NGS || !NGS.stats) return NGS_INDEX;
+    NGS_INDEX = { passing: {}, receiving: {}, rushing: {} };
+    for (const kind of Object.keys(NGS_INDEX)) {
+      (NGS.stats[kind] || []).filter((r) => Number(r.week) === 0).forEach((r) => {
+        if (r.player_gsis_id) NGS_INDEX[kind][String(r.player_gsis_id)] = r;
+      });
+    }
+    return NGS_INDEX;
+  }
+  function ngsValue(row, field, type) {
+    if (!row || row[field] == null || row[field] === "") return "—";
+    const v = Number(row[field]);
+    if (!Number.isFinite(v)) return "—";
+    if (type === "pct") return `${v.toFixed(1)}%`;
+    if (type === "sec") return `${v.toFixed(2)}s`;
+    if (type === "yards") return `${v.toFixed(1)} yd`;
+    if (type === "signed") return `${v > 0 ? "+" : ""}${v.toFixed(2)} yd`;
+    return String(Math.round(v));
+  }
+  function ngsPlayerPanel(g) {
+    if (!NGS) return `<div class="gd-ph">Player tracking · NFL Next Gen Stats</div><p class="muted small">${NGS_LOADING ? "Loading weekly NGS player metrics…" : NGS_ERR ? "NGS player metrics are temporarily unavailable." : "Loading NGS metrics for this matchup…"}</p>`;
+    const index = ngsIndex() || {}, slots = slotsFor(S.wk).filter((x) => x.team === g.away || x.team === g.home);
+    const chosen = slots.filter((x) => ["QB1", "RB1", "RB2", "WR1", "WR2", "TE1"].includes(x.slot) && x.pid);
+    const rows = chosen.map((slot) => {
+      const pid = String(slot.pid), pos = slot.slot.slice(0, 2);
+      const kind = pos === "QB" ? "passing" : pos === "RB" ? "rushing" : "receiving";
+      const r = index[kind] && index[kind][pid];
+      if (!r) return `<tr><th>${esc(slot.team)} ${esc(slot.slot)} · ${esc(lastName(slot.name))}</th><td colspan="3" class="muted">Below NGS publication threshold / unavailable</td></tr>`;
+      const vals = pos === "QB"
+        ? [ngsValue(r, "avg_time_to_throw", "sec"), ngsValue(r, "avg_intended_air_yards", "yards"), ngsValue(r, "completion_percentage_above_expectation", "pct")]
+        : pos === "RB"
+          ? [ngsValue(r, "rush_yards_over_expected_per_att", "signed"), ngsValue(r, "percent_attempts_gte_eight_defenders", "pct"), ngsValue(r, "avg_time_to_los", "sec")]
+          : [ngsValue(r, "avg_separation", "yards"), ngsValue(r, "avg_yac_above_expectation", "signed"), ngsValue(r, "percent_share_of_intended_air_yards", "pct")];
+      const sample = pos === "QB" ? r.attempts : pos === "RB" ? r.rush_attempts : r.targets;
+      return `<tr><th>${esc(slot.team)} ${esc(slot.slot)} · ${esc(lastName(slot.name))}<small>n=${sample == null ? "—" : sample}</small></th>${vals.map((v) => `<td>${v}</td>`).join("")}</tr>`;
+    });
+    if (!rows.length) return `<div class="gd-ph">Player tracking · NFL Next Gen Stats</div><p class="muted small">No slotted player IDs are available for this matchup.</p>`;
+    return `<details class="gd-details"><summary>Player tracking · NGS season-to-date</summary><div class="gd-intel-scroll"><table class="gd-intel-table"><thead><tr><th>Player</th><th>Time / YPA</th><th>Depth / box</th><th>Efficiency</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><p class="muted small">Season summary (week 0), last updated ${esc(NGS.source_updated || "unknown")}. NGS publishes only players above minimum volume thresholds; missing rows are not zeroes. Source: NFL Next Gen Stats via nflverse · CC-BY 4.0.</p></details>`;
+  }
+
   function preview(g) {
     const sp = g.spread, spTxt = sp == null ? null : sp === 0 ? "Pick'em" : `${esc(sp > 0 ? g.home : g.away)} ${MINUS}${Math.abs(sp)}`;
     const w = g.wx || {}, v = wxValues(w), roof = w.roof === "dome" ? "Dome" : w.roof === "retractable" ? "Retractable roof" : "";
@@ -165,6 +206,7 @@
       `<div class="gd-pf">${facts.map(([k, x]) => `<div><span class="muted">${k}</span><span>${x}</span></div>`).join("")}</div>` +
       `<div class="gd-ph">Defense, current season (1 = fewest allowed)</div>${defLine(g.away)}${defLine(g.home)}` +
       gameIntelPanel(g) +
+      ngsPlayerPanel(g) +
       (inj.length ? `<div class="gd-ph">Injury report, slotted players</div>${inj.map((x) => `<div class="gd-pi"><b>${esc(x.s.team)} ${x.s.slot}</b> ${esc(lastName(x.s.name))} <span class="muted">${esc(x.r.inj.replace(/ on week \d+ injury report/, ""))}</span></div>`).join("")}` : "") +
       `</section>`;
   }
@@ -191,14 +233,20 @@
     if (S.game) {
       const selected = D.games[S.game], season = String((selected && selected.season) || 2026);
       const week = String((selected && selected.wk) || S.wk), key = `${season}_${week}`;
+      let pending = false;
       if (!GI_CACHE[key] && !GI_LOADING[key] && !GI_ERR[key]) {
-        GI_LOADING[key] = true;
-        const request = fetch(`data/game_intelligence_${key}.json`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-        render(); // immediately replace the initial hint with the loading state
-        request.then((data) => { GI_CACHE[key] = data; GI_LOADING[key] = false; render(); })
+        GI_LOADING[key] = true; pending = true;
+        fetch(`data/game_intelligence_${key}.json`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then((data) => { GI_CACHE[key] = data; GI_LOADING[key] = false; render(); })
           .catch((e) => { GI_ERR[key] = e && e.message ? e.message : "load failed"; GI_LOADING[key] = false; render(); });
-        return;
       }
+      if (!NGS && !NGS_LOADING && !NGS_ERR) {
+        NGS_LOADING = true; pending = true;
+        fetch("data/ngs_current.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then((data) => { NGS = data; NGS_LOADING = false; NGS_INDEX = null; render(); })
+          .catch((e) => { NGS_ERR = e && e.message ? e.message : "load failed"; NGS_LOADING = false; render(); });
+      }
+      if (pending) { render(); return; }
     }
     root.querySelectorAll("[data-gd-game]").forEach((b) => b.addEventListener("click", () => { S.game = b.dataset.gdGame; render(); }));
     const clear = root.querySelector("[data-gd-clear]");
