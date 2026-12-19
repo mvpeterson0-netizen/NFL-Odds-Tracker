@@ -97,15 +97,16 @@
     return `<span>${percent ? rateText(value) : numText(value)}<small>${n}</small></span>`;
   }
   function decodeIntelMetric(v, side) {
-    if (!Array.isArray(v) || v.length < 21) return null;
+    if (!Array.isArray(v) || v.length < 23) return null;
     const div = (a, b) => b ? a / b : null;
     const m = {
-      plays: v[0], success_rate: div(v[2], v[3]), explosive_rate: div(v[6], v[5]),
+      plays: v[0], drives: v[21], success_rate: div(v[2], v[3]), explosive_rate: div(v[6], v[5]),
       yards_per_play: div(v[4], v[5]), pass_rate: div(v[7], v[0]), rush_rate: div(v[14], v[0]),
       pass: { dropbacks: v[7], epa_per_dropback: div(v[8], v[7]), success_rate: div(v[9], v[10]), explosive_rate: div(v[13], v[12]), yards_per_dropback: div(v[11], v[12]) },
       rush: { attempts: v[14], epa_per_rush: div(v[15], v[14]), success_rate: div(v[16], v[17]), explosive_rate: div(v[20], v[19]), yards_per_rush: div(v[18], v[19]) },
     };
     if (side === "defense") {
+      m.points_allowed_per_drive = div(v[22], v[21]);
       m.epa_allowed_per_play = div(v[1], v[0]);
       m.success_rate_allowed = m.success_rate; delete m.success_rate;
       m.explosive_rate_allowed = m.explosive_rate; delete m.explosive_rate;
@@ -113,6 +114,7 @@
       m.pass.epa_allowed_per_dropback = m.pass.epa_per_dropback; delete m.pass.epa_per_dropback;
       m.rush.epa_allowed_per_rush = m.rush.epa_per_rush; delete m.rush.epa_per_rush;
     } else {
+      m.points_per_drive = div(v[22], v[21]);
       m.epa_per_play = div(v[1], v[0]);
     }
     return m;
@@ -130,6 +132,7 @@
       ["Rush rate", "overall", "rush_rate", "plays", 100, true],
       ["Explosive rate", "overall", "explosive_rate", "plays", 100, true],
       ["Yards / play", "overall", "yards_per_play", "plays", 100, false],
+      ["Points / drive", "drive_summary", "points_per_drive", "drives", 10, false],
       ["Pass EPA / dropback", "overall", "epa_per_dropback", "dropbacks", 50, false, "pass"],
       ["Rush EPA / attempt", "overall", "epa_per_rush", "attempts", 30, false, "rush"],
     ];
@@ -162,7 +165,7 @@
         const raw = rawTeam && rawTeam[sideKey] && rawTeam[sideKey][group];
         const m = decodeIntelMetric(raw, side);
         const obj = nested && m ? m[nested] : m;
-        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field === "yards_per_play" ? "yards_allowed_per_play" : field === "epa_per_dropback" ? "epa_allowed_per_dropback" : field === "epa_per_rush" ? "epa_allowed_per_rush" : field) : field;
+        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field === "yards_per_play" ? "yards_allowed_per_play" : field === "points_per_drive" ? "points_allowed_per_drive" : field === "epa_per_dropback" ? "epa_allowed_per_dropback" : field === "epa_per_rush" ? "epa_allowed_per_rush" : field) : field;
         return intelCell(obj, actualField, count, minN, percent);
       };
       return `<tr><th>${label}</th><td>${make(g.away, "offense")}</td><td>${make(g.home, "defense")}</td><td>${make(g.home, "offense")}</td><td>${make(g.away, "defense")}</td></tr>`;
