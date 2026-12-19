@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
-
 from .common import CACHE, NFLVERSE, http_get, write_json
 
 TAG = "pbp"
