@@ -1,7 +1,7 @@
 # Game Intelligence regression tests: efficiency, coverage joins, and NGS normalization.
 import unittest
 
-from pipeline.game_intelligence import build_season, compute
+from pipeline.game_intelligence import add_upcoming_pregame_snapshot, build_season, compute
 from pipeline.participation_research import aggregate
 from pipeline.ngs import _coerce_row
 
@@ -38,6 +38,30 @@ class GameIntelligenceTests(unittest.TestCase):
         self.assertEqual(offense_groups["huddle"]["plays"], 2)
         self.assertEqual(defense["plays"], 2)
         self.assertEqual(defense["epa"], 0.5)
+
+    def test_postseason_week_pregame_carries_regular_season_forward(self):
+        regular = play(18, "AAA", "BBB", "pass", 0.5, 12, 1, qb_dropback="1")
+        postseason = play(19, "AAA", "BBB", "pass", -0.2, 4, 0, qb_dropback="1")
+        postseason["season_type"] = "POST"
+        result = build_season(compute([regular, postseason]))
+        before_playoffs = result["pregame"]["19"]["AAA"]["o"]["overall"]
+        before_round_2 = result["pregame"]["20"]["AAA"]["o"]["overall"]
+        self.assertEqual(before_playoffs[0], 1)
+        self.assertEqual(before_round_2[0], 2)
+
+    def test_upcoming_week_snapshot_excludes_partial_current_week(self):
+        week_15 = play(15, "AAA", "BBB", "pass", 0.5, 12, 1, qb_dropback="1")
+        week_16_partial = play(16, "AAA", "BBB", "run", -0.2, 2, 0, rush_attempt="1")
+        raw = compute([week_15, week_16_partial])
+        result = build_season(raw)
+        next_week = add_upcoming_pregame_snapshot(result, raw, [
+            {"type": "REG", "wk": 15, "final": True},
+            {"type": "REG", "wk": 16, "final": False},
+        ])
+        self.assertEqual(next_week, 16)
+        snapshot = result["pregame"]["16"]["AAA"]["o"]["overall"]
+        self.assertEqual(snapshot[0], 1)
+        self.assertEqual(snapshot[1], 0.5)
 
     def test_points_per_drive_uses_drive_count_and_score_changes(self):
         first = play(1, "AAA", "BBB", "pass", 0.5, 20, 1, qb_dropback="1")
