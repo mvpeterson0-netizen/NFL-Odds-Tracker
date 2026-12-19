@@ -7,6 +7,7 @@
 (function () {
   const MINUS = "\u2212";
   const GV = { tab: "yds" };
+  let GI = null, GI_LOADING = false, GI_ERR = "";
   // Tabs pair the passing and receiving versions of a stat: QBs show the passing market, everyone else the receiving one.
   const dayTime = (iso) => { const d = new Date(iso); if (!iso || isNaN(d)) return ""; return new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); };
   const TABS = [
@@ -87,6 +88,64 @@
     });
     return `<div class="gd-pr"><b>${esc(team)} D</b>${parts.join("")}</div>`;
   }
+  const rateText = (v) => v == null ? "—" : `${Math.round(v * 100)}%`;
+  const numText = (v) => v == null ? "—" : Number(v).toFixed(2);
+  function intelCell(metric, field, countField, minN, percent) {
+    if (!metric) return `<span class="muted" title="No source data">—</span>`;
+    const n = Number(metric[countField] || 0), value = metric[field];
+    if (n < minN || value == null) return `<span class="muted" title="Insufficient sample: ${n} plays">—</span>`;
+    return `<span>${percent ? rateText(value) : numText(value)}<small>${n}</small></span>`;
+  }
+  function efficiencyTable(g, rows, seasonData) {
+    const teams = seasonData || {};
+    const ao = teams[g.away] && teams[g.away].offense || {}, ad = teams[g.away] && teams[g.away].defense || {};
+    const ho = teams[g.home] && teams[g.home].offense || {}, hd = teams[g.home] && teams[g.home].defense || {};
+    const specs = rows.map((r) => {
+      const [label, group, metric, count, minN, percent, nested] = r;
+      const pick = (side, team) => {
+        const obj = side[group] || {};
+        const m = nested ? obj[nested] : obj;
+        const field = metric;
+        return intelCell(m, field, count, minN, percent);
+      };
+      return `<tr><th>${label}</th><td>${pick(ao, g.away)}</td><td>${pick(hd, g.home)}</td><td>${pick(ho, g.home)}</td><td>${pick(ad, g.away)}</td></tr>`;
+    }).join("");
+    return `<div class="gd-intel-scroll"><table class="gd-intel-table"><thead><tr><th>Metric</th><th>${esc(g.away)} O</th><th>${esc(g.home)} D</th><th>${esc(g.home)} O</th><th>${esc(g.away)} D</th></tr></thead><tbody>${specs}</tbody></table></div>`;
+  }
+  function gameIntelPanel(g) {
+    if (!GI) return `<div class="gd-ph">Team efficiency · 2023–current</div><p class="muted small">${GI_LOADING ? "Loading historical team efficiency…" : GI_ERR ? "Team efficiency is temporarily unavailable. Other matchup information is still available." : "Team efficiency will load when this matchup is opened."}</p>`;
+    const season = String(g.season || 2026), week = String(g.wk || S.wk);
+    const seasonData = GI.seasons && GI.seasons[season];
+    const teams = seasonData && seasonData.pregame && seasonData.pregame[week];
+    if (!teams || (!teams[g.away] && !teams[g.home])) return `<div class="gd-ph">Team efficiency · ${season}</div><p class="muted small">No prior-week efficiency sample is available for this matchup (typically Week 1 or incomplete historical data).</p>`;
+    const main = [
+      ["EPA / play", "overall", "epa_per_play", "plays", 100, false],
+      ["Success rate", "overall", "success_rate", "plays", 100, true],
+      ["Explosive rate", "overall", "explosive_rate", "plays", 100, true],
+      ["Pass EPA / dropback", "overall", "epa_per_dropback", "dropbacks", 50, false, "pass"],
+      ["Rush EPA / attempt", "overall", "epa_per_rush", "attempts", 30, false, "rush"],
+    ];
+    const situational = [
+      ["Early downs", "early_down", "epa_per_play", "plays", 25, false],
+      ["Third-and-long", "third_and_long", "epa_per_play", "plays", 15, false],
+      ["Red zone", "red_zone", "epa_per_play", "plays", 15, false],
+      ["Short yardage", "short_yardage", "epa_per_play", "plays", 15, false],
+      ["Neutral script", "script_neutral", "epa_per_play", "plays", 25, false],
+    ];
+    const fmt = (rows) => rows.map((r) => {
+      const [label, group, field, count, minN, percent, nested] = r;
+      const make = (team, side) => {
+        const m = teams[team] && teams[team][side] && teams[team][side][group];
+        const obj = nested && m ? m[nested] : m;
+        const actualField = side === "defense" ? (field === "epa_per_play" ? "epa_allowed_per_play" : field === "success_rate" ? "success_rate_allowed" : field === "explosive_rate" ? "explosive_rate_allowed" : field) : field;
+        return intelCell(obj, actualField, count, minN, percent);
+      };
+      return `<tr><th>${label}</th><td>${make(g.away, "offense")}</td><td>${make(g.home, "defense")}</td><td>${make(g.home, "offense")}</td><td>${make(g.away, "defense")}</td></tr>`;
+    }).join("");
+    const table = (rows) => `<div class="gd-intel-scroll"><table class="gd-intel-table"><thead><tr><th>Metric</th><th>${esc(g.away)} O</th><th>${esc(g.home)} D</th><th>${esc(g.home)} O</th><th>${esc(g.away)} D</th></tr></thead><tbody>${fmt(rows)}</tbody></table></div>`;
+    return `<div class="gd-ph">Team efficiency · ${season} through prior weeks</div>${table(main)}<details class="gd-details"><summary>Situational efficiency</summary>${table(situational)}</details><p class="muted small">n = eligible plays/dropbacks/attempts. Season-to-date excludes the selected week. Rates with fewer than the minimum sample are suppressed. Source: nflverse play-by-play · CC-BY 4.0.</p>`;
+  }
+
   function preview(g) {
     const sp = g.spread, spTxt = sp == null ? null : sp === 0 ? "Pick'em" : `${esc(sp > 0 ? g.home : g.away)} ${MINUS}${Math.abs(sp)}`;
     const w = g.wx || {}, v = wxValues(w), roof = w.roof === "dome" ? "Dome" : w.roof === "retractable" ? "Retractable roof" : "";
@@ -99,6 +158,7 @@
     return `<section class="gd-pv"><h3>Matchup preview</h3>` +
       `<div class="gd-pf">${facts.map(([k, x]) => `<div><span class="muted">${k}</span><span>${x}</span></div>`).join("")}</div>` +
       `<div class="gd-ph">Defense, current season (1 = fewest allowed)</div>${defLine(g.away)}${defLine(g.home)}` +
+      gameIntelPanel(g) +
       (inj.length ? `<div class="gd-ph">Injury report, slotted players</div>${inj.map((x) => `<div class="gd-pi"><b>${esc(x.s.team)} ${x.s.slot}</b> ${esc(lastName(x.s.name))} <span class="muted">${esc(x.r.inj.replace(/ on week \d+ injury report/, ""))}</span></div>`).join("")}` : "") +
       `</section>`;
   }
@@ -122,6 +182,12 @@
 
   function bind() {
     const root = document.getElementById("gd"); if (!root) return;
+    if (S.game && !GI && !GI_LOADING && !GI_ERR) {
+      GI_LOADING = true;
+      fetch("data/game_intelligence.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then((data) => { GI = data; GI_LOADING = false; render(); })
+        .catch((e) => { GI_ERR = e && e.message ? e.message : "load failed"; GI_LOADING = false; render(); });
+    }
     root.querySelectorAll("[data-gd-game]").forEach((b) => b.addEventListener("click", () => { S.game = b.dataset.gdGame; render(); }));
     const clear = root.querySelector("[data-gd-clear]");
     if (clear) clear.addEventListener("click", () => { S.game = ""; render(); });
