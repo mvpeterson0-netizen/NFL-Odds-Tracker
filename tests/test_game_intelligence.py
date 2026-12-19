@@ -46,6 +46,7 @@ class GameIntelligenceTests(unittest.TestCase):
         weekly = compute([regular, postseason])
         result = build_season(weekly)
         add_upcoming_pregame_snapshot(result, weekly, [
+            {"type": "REG", "wk": 18, "final": True},
             {"type": "POST", "wk": 19, "final": True},
             {"type": "POST", "wk": 20, "final": False},
         ])
