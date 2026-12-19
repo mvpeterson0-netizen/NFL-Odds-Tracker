@@ -15,7 +15,7 @@ from . import pbp
 PATH = DATA / "game_intelligence.json"
 SITE_INDEX_PATH = SITE / "data" / "game_intelligence_index.json"
 FIRST_SEASON = 2023
-VERSION = 4
+VERSION = 5
 
 
 def _num(row: dict, key: str) -> float | None:
@@ -121,7 +121,7 @@ def compute(rows) -> dict:
     weekly: dict[int, dict] = {}
     drives: dict[tuple, dict] = {}
     for row in rows:
-        if row.get("season_type") not in ("REG", "REGULAR", ""):
+        if row.get("season_type") not in ("REG", "POST", "REGULAR", ""):
             continue
         week = _num(row, "week")
         offense, defense = (row.get("posteam") or "").strip(), (row.get("defteam") or "").strip()
@@ -186,6 +186,41 @@ def _compact_bucket(b: dict) -> list:
     ]
 
 
+
+def add_upcoming_pregame_snapshot(aggregates: dict, weekly_raw: dict, schedule_games) -> int | None:
+    """Add the next scheduled week using only fully completed prior weeks."""
+    by_week: dict[int, list[bool]] = {}
+    for game in schedule_games or []:
+        if game.get("type") not in ("REG", "POST"):
+            continue
+        try:
+            week = int(game.get("wk"))
+        except (TypeError, ValueError):
+            continue
+        by_week.setdefault(week, []).append(bool(game.get("final")))
+    complete = [week for week, finals in by_week.items()
+                if week in weekly_raw and finals and all(finals)]
+    if complete:
+        cutoff = max(complete)
+        next_week = cutoff + 1
+    elif by_week:
+        next_week = min(by_week)
+        cutoff = next_week - 1
+    elif weekly_raw:
+        cutoff = max(weekly_raw)
+        next_week = cutoff + 1
+    else:
+        return None
+    if next_week > 22:
+        return None
+    cumulative = {}
+    for week in sorted(weekly_raw):
+        if week <= cutoff:
+            _merge_into(cumulative, weekly_raw[week])
+    aggregates["pregame"][str(next_week)] = _compact_teams(cumulative)
+    return next_week
+
+
 def _compact_teams(raw: dict) -> dict:
     return {
         team: {
@@ -225,12 +260,21 @@ def refresh(log: list, force_historical: bool = False) -> bool:
             if not body:
                 raise RuntimeError("empty PBP download")
             rows = csv.DictReader(io.StringIO(gzip.decompress(body).decode("utf-8")))
-            aggregates = build_season(compute(rows))
+            weekly_raw = compute(rows)
+            aggregates = build_season(weekly_raw)
+            if season == SEASON:
+                schedule_data = read_json(SITE / "data" / "data.json", {}) or {}
+                next_week = add_upcoming_pregame_snapshot(
+                    aggregates, weekly_raw, list((schedule_data.get("games") or {}).values())
+                )
+                if next_week:
+                    log.append(f"game intelligence: prepared pregame snapshot for upcoming week {next_week}")
             seasons[str(season)] = {
                 **aggregates,
                 "source_updated": fetched_ts,
                 "fetched_utc": iso(utcnow()),
                 "weeks": sorted(int(w) for w in aggregates["weekly"]),
+                "pregame_weeks": sorted(int(w) for w in aggregates["pregame"]),
             }
             changed = True
             log.append(f"game intelligence: {season} PBP aggregated ({len(aggregates['weekly'])} weeks)")
@@ -245,7 +289,7 @@ def refresh(log: list, force_historical: bool = False) -> bool:
         "attribution": "Data: nflverse (https://github.com/nflverse/nflverse-data)",
         "metric_definitions": {
             "vector_fields": ["plays", "epa_sum", "success_sum", "success_n", "yards_sum", "yards_n", "explosive_n", "dropbacks", "pass_epa_sum", "pass_success_sum", "pass_success_n", "pass_yards_sum", "pass_yards_n", "pass_explosive_n", "rushes", "rush_epa_sum", "rush_success_sum", "rush_success_n", "rush_yards_sum", "rush_yards_n", "rush_explosive_n", "drives", "drive_points_sum"],
-            "epa_per_play": "epa_sum / plays; pass/run scrimmage plays with non-null epa. No-play, kneels and spikes excluded by play_type filter.",
+            "epa_per_play": "epa_sum / plays; regular-season and postseason pass/run scrimmage plays with non-null epa. No-play, kneels and spikes excluded by play_type filter.",
             "success_rate": "success_sum / success_n; successful plays divided by plays with a non-null success flag.",
             "explosive_rate": "explosive_n / yards_n; pass plays gaining 20+ yards or rush plays gaining 10+ yards, divided by plays with known yards_gained.",
             "pass": "Dropback splits use qb_dropback, excluding qb_scramble where the field is present; pass rates use their own non-null denominators.",
