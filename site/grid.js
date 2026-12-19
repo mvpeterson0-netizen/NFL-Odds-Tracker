@@ -7,7 +7,8 @@
 (function () {
   const MINUS = "\u2212";
   const GV = { tab: "yds" };
-  const GI_CACHE = {}, GI_LOADING = {}, GI_ERR = {};\n  let NGS = null, NGS_LOADING = false, NGS_ERR = '', NGS_INDEX = null;
+  const GI_CACHE = {}, GI_LOADING = {}, GI_ERR = {};
+  let NGS = null, NGS_LOADING = false, NGS_ERR = '', NGS_INDEX = null;
   // Tabs pair the passing and receiving versions of a stat: QBs show the passing market, everyone else the receiving one.
   const dayTime = (iso) => { const d = new Date(iso); if (!iso || isNaN(d)) return ""; return new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(d); };
   const TABS = [
