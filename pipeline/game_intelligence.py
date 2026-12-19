@@ -26,7 +26,13 @@ def _num(row: dict, key: str) -> float | None:
 
 
 def _flag(row: dict, key: str) -> bool:
-    return str(row.get(key, "")).strip().lower() in ("1", "true", "t", "yes")
+    value = str(row.get(key, "")).strip().lower()
+    if value in ("true", "t", "yes"):
+        return True
+    try:
+        return float(value) != 0
+    except (TypeError, ValueError):
+        return False
 
 
 def _bucket() -> dict:
