@@ -101,7 +101,7 @@
     const div = (a, b) => b ? a / b : null;
     const m = {
       plays: v[0], success_rate: div(v[2], v[3]), explosive_rate: div(v[6], v[5]),
-      yards_per_play: div(v[4], v[5]),
+      yards_per_play: div(v[4], v[5]), pass_rate: div(v[7], v[0]), rush_rate: div(v[14], v[0]),
       pass: { dropbacks: v[7], epa_per_dropback: div(v[8], v[7]), success_rate: div(v[9], v[10]), explosive_rate: div(v[13], v[12]), yards_per_dropback: div(v[11], v[12]) },
       rush: { attempts: v[14], epa_per_rush: div(v[15], v[14]), success_rate: div(v[16], v[17]), explosive_rate: div(v[20], v[19]), yards_per_rush: div(v[18], v[19]) },
     };
@@ -126,6 +126,8 @@
     const main = [
       ["EPA / play", "overall", "epa_per_play", "plays", 100, false],
       ["Success rate", "overall", "success_rate", "plays", 100, true],
+      ["Pass rate", "overall", "pass_rate", "plays", 100, true],
+      ["Rush rate", "overall", "rush_rate", "plays", 100, true],
       ["Explosive rate", "overall", "explosive_rate", "plays", 100, true],
       ["Pass EPA / dropback", "overall", "epa_per_dropback", "dropbacks", 50, false, "pass"],
       ["Rush EPA / attempt", "overall", "epa_per_rush", "attempts", 30, false, "rush"],
@@ -136,6 +138,10 @@
       ["Red zone", "red_zone", "epa_per_play", "plays", 15, false],
       ["Short yardage", "short_yardage", "epa_per_play", "plays", 15, false],
       ["Neutral script", "script_neutral", "epa_per_play", "plays", 25, false],
+      ["Shotgun", "shotgun", "epa_per_play", "plays", 25, false],
+      ["Under center", "under_center", "epa_per_play", "plays", 25, false],
+      ["No huddle", "no_huddle", "epa_per_play", "plays", 15, false],
+      ["Huddle", "huddle", "epa_per_play", "plays", 25, false],
     ];
     const fmt = (rows) => rows.map((r) => {
       const [label, group, field, count, minN, percent, nested] = r;
