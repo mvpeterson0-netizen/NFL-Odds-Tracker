@@ -1,8 +1,9 @@
 /* Map page (#/map). Uses the app's own colors; no new palette. */
 .mp { padding-bottom: 24px; }
 .mp-plot { position: relative; margin-top: 12px; padding: 6px 6px 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-.mp-plot svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: grab; touch-action: none; }
-.mp-plot { touch-action: none; }
+.mp-plot svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: grab; touch-action: pan-y; }
+.mp-plot { touch-action: pan-y; }
+.mp-plot.mp-zoomed, .mp-plot.mp-zoomed svg { touch-action: none; }
 .mp-g { stroke: var(--line); stroke-width: 1; } .mp-g.z { stroke-width: 1.6; }
 .mp-t { fill: var(--muted); }
 .mp-dot { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; }

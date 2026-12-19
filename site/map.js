@@ -202,7 +202,7 @@
     const sel = MP.dots.find((d) => d.pid === MP.sel);
     const sw = [1, 6, 11, 16, 21, 26, 32].map((r) => `<span style="background:${dcol({ drk: r, dof: 32, dn: 13 })}"></span>`).join("");
     return `<div class="tv mp" id="mp">${head}
-      <div class="mp-plot"><svg id="mp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${esc(tab().label)} lines: line change against ${esc(tab().yl.toLowerCase())}, colored by opponent defense">${plotSvg()}</svg>
+      <div class="mp-plot${zoomed() ? " mp-zoomed" : ""}"><svg id="mp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${esc(tab().label)} lines: line change against ${esc(tab().yl.toLowerCase())}, colored by opponent defense">${plotSvg()}</svg>
       <div class="mp-zoom"><button type="button" id="mp-zin" class="mp-zb" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="mp-zout" class="mp-zb" aria-label="Zoom out" title="Zoom out">${MINUS}</button>
       <button type="button" id="mp-reset" class="mp-zb" aria-label="Reset zoom" title="Reset zoom" ${zoomed() ? "" : "hidden"}>${RESET}</button></div></div>
       <div class="mp-key muted">Opp D <span class="mp-sw">${sw}</span></div>
@@ -214,6 +214,7 @@
     const svg = document.getElementById("mp-svg"); if (!svg) return;
     svg.innerHTML = plotSvg();
     const rb = document.getElementById("mp-reset"); if (rb) rb.hidden = !zoomed();
+    if (svg.parentElement) svg.parentElement.classList.toggle("mp-zoomed", !!zoomed());
   }
   function clamp(v) {
     const d = MP.def, minW = (d.x1 - d.x0) / 16, minH = (d.y1 - d.y0) / 16;
@@ -254,9 +255,10 @@
     const strip = root && root.querySelector(".tv-tabs"), on = strip && strip.querySelector(".tv-tab.on");
     if (on) strip.scrollLeft = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
     const svg = document.getElementById("mp-svg"); if (!svg) return;
-    // The chart owns every touch on it (touch-action: none in map.css), and Safari's own pinch-to-zoom gesture is cancelled
-    // here, so pinching or double-tapping the chart zooms only the chart. One finger moving up or down at the full view still
-    // scrolls the page.
+    // Safari's own pinch-to-zoom gesture is cancelled here, so pinching or double-tapping the chart zooms only the chart.
+    // At the full view the browser scrolls the page natively on a vertical drag (touch-action: pan-y in map.css); once the
+    // chart is zoomed it owns every touch (class mp-zoomed, touch-action: none) so one finger pans the chart. The page is never
+    // scrolled from script here: doing that from pointermove made iPhone scroll jump back and forth (2026-12-19).
     const plot = svg.parentElement;
     for (const t of ["gesturestart", "gesturechange", "gestureend"]) plot.addEventListener(t, (e) => e.preventDefault(), { passive: false });
     plot.addEventListener("dblclick", (e) => e.preventDefault());
@@ -280,11 +282,7 @@
         if (pinch.d > 0 && d > 0) zoomAt(svg, (a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch.d);
         pinch.d = d; return;
       }
-      if (ptrs.size === 1 && !zoomed()) {
-        const dy = e.clientY - prev.y;
-        if (Math.abs(dy) > Math.abs(e.clientX - prev.x)) window.scrollBy(0, -dy);
-        return;
-      }
+      if (ptrs.size === 1 && !zoomed()) return;
       if (ptrs.size === 1 && zoomed()) {
         const r = svg.getBoundingClientRect(), v = MP.v;
         const dx = ((e.clientX - prev.x) / r.width) * W * ((v.x1 - v.x0) / (W - PL - PR)), dy = ((e.clientY - prev.y) / r.height) * H * ((v.y1 - v.y0) / (H - PT - PB));
