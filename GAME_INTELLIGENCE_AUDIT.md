@@ -106,6 +106,40 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 6. Add pregame preview snapshots and completeness/confidence metadata.
 7. Validate historical coverage, sample-size thresholds, player/team identity, and regression behavior for the existing bet links and board interactions.
 
+## Backfill results verified (2026-12-19)
+
+### Team efficiency archive
+
+The first production pipeline run completed successfully and populated `data/game_intelligence.json`:
+
+| Season | Weeks present | Historical coverage |
+|---|---:|---|
+| 2023 | 18 | Complete regular season |
+| 2024 | 18 | Complete regular season |
+| 2025 | 18 | Complete regular season |
+| 2026 | 15 | Current season through the latest published PBP week |
+
+The complete archive is approximately 16.2 MB. The public app receives only the selected week's pregame snapshot files; it does not download the full multi-season archive.
+
+### Next Gen Stats archive
+
+- `data/ngs_stats.json`: approximately 6.8 MB, 2023 onward.
+- `site/data/ngs_current.json`: approximately 1.36 MB for the current season, lazy-loaded after a matchup is selected.
+- Current-season rows present at backfill: 456 passing, 1,078 receiving and 468 rushing rows; week-0 season summaries include 36 QBs, 116 receivers and 46 rushers.
+- These are source-published player rows, not a claim that every rostered player has a qualifying NGS sample.
+
+### Participation / actual coverage research
+
+The separate CC-BY-SA research backfill completed and populated all published seasons:
+
+| Season | Defenses | Player IDs with a QB/target/rush split | Joined dropbacks | Coverage label present |
+|---|---:|---:|---:|---:|
+| 2023 | 32 | 587 | 19,740 | 99.6% |
+| 2024 | 32 | 600 | 19,153 | 99.8% |
+| 2025 | 32 | 604 | 18,741 | 99.9% |
+
+Coverage completeness is the share of joined dropbacks with a non-empty charted coverage label. It measures field availability, not label accuracy. Raw source categories `COMBO` and `BLOWN` are retained. 2026 participation data is not expected until after the 2026 postseason.
+
 ## Cost and compatibility
 
 - New paid services: **$0**.
