@@ -2,7 +2,7 @@
 
 This module is deliberately NOT called by the production update pipeline and never
 writes to site/data. Participation data from 2023 onward is supplied by FTN and is
-published after the postseason. Derived outputs stay under data/research/participation.
+published after the postseason. Derived outputs stay under data/research/participation. Regular-season and postseason rows are included when present.
 """
 from __future__ import annotations
 
