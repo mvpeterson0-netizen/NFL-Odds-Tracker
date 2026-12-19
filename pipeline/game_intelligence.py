@@ -15,7 +15,7 @@ from . import pbp
 PATH = DATA / "game_intelligence.json"
 SITE_INDEX_PATH = SITE / "data" / "game_intelligence_index.json"
 FIRST_SEASON = 2023
-VERSION = 2
+VERSION = 3
 
 
 def _num(row: dict, key: str) -> float | None:
@@ -102,7 +102,7 @@ def _groups(row: dict, score_diff: float) -> list[str]:
             groups.append("inside_own_10")
         groups.append("field_own_half" if yardline > 50 else "field_opponent_half")
     if row.get("shotgun") not in (None, "", "NA"):
-        groups.append("shotgun" if _flag(row, "shotgun") else "under_center")
+        groups.append("shotgun" if _flag(row, "shotgun") else "non_shotgun")
     if row.get("no_huddle") not in (None, "", "NA"):
         groups.append("no_huddle" if _flag(row, "no_huddle") else "huddle")
     groups.append("script_tied" if score_diff == 0 else "script_leading" if score_diff > 0 else "script_trailing")
@@ -234,7 +234,7 @@ def refresh(log: list, force_historical: bool = False) -> bool:
             "pregame": "Season-to-date aggregates include completed prior weeks only; the selected week's plays are excluded.",
             "defense": "Defensive metrics describe the opposing offense's EPA, success, yards and explosive plays allowed.",
             "weekly": "Weekly and pregame values are compact 21-element numeric vectors using vector_fields above. Side keys: o=offense, d=defense.",
-            "shotgun": "PBP shotgun=1; under_center is shotgun=0. Unknown rows are excluded.",
+            "shotgun": "PBP shotgun=1; non_shotgun is shotgun=0 and may include pistol. Unknown rows are excluded.",
             "no_huddle": "PBP no_huddle=1; huddle is no_huddle=0. Unknown rows are excluded.",
         },
         "seasons": seasons,
