@@ -28,7 +28,7 @@ def main() -> int:
     log: list[str] = []
     status, err, built = "ok", "", False
     out_path = SITE / "data" / "data.json"
-    intel_path = SITE / "data" / "game_intelligence.json"
+    intel_path = SITE / "data" / "game_intelligence_index.json"
     before = _file_hash(out_path)
     before_intel = _file_hash(intel_path)
     try:
