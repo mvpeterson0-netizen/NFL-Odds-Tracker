@@ -4,6 +4,7 @@ import unittest
 from pipeline.game_intelligence import add_upcoming_pregame_snapshot, build_season, compute
 from pipeline.participation_research import aggregate
 from pipeline.ngs import _coerce_row
+from pipeline.injury_intel import _records, _fingerprint
 
 
 def play(week, offense, defense, play_type, epa, yards, success, down=1, to_go=10,
@@ -166,6 +167,28 @@ class GameIntelligenceTests(unittest.TestCase):
         self.assertEqual(metric[6] / metric[5], 0.0)
         self.assertEqual(metric[15], 0.0)
         self.assertEqual(metric[14], 0)
+
+    def test_injury_archive_preserves_all_position_groups_and_gsis_ids(self):
+        rows = [
+            {"season": "2026", "week": "15", "team": "BUF", "gsis_id": "00-001", "position": "OT",
+             "full_name": "Tackle One", "practice_status": "DNP", "report_status": "Questionable"},
+            {"season": "2026", "week": "15", "team": "BUF", "gsis_id": "00-002", "position": "CB",
+             "full_name": "Corner One", "practice_status": "Full", "report_status": ""},
+            {"season": "2026", "week": "15", "team": "BUF", "gsis_id": "00-003", "position": "K",
+             "full_name": "Kicker One", "practice_status": "", "report_status": "Out"},
+            {"season": "2026", "week": "15", "team": "BUF", "gsis_id": "", "position": "WR",
+             "full_name": "No ID", "practice_status": "Limited", "report_status": "Questionable"},
+        ]
+        result = _records(rows, 2026)
+        self.assertEqual(len(result), 3)
+        self.assertEqual({r["position"] for r in result}, {"OT", "CB", "K"})
+        self.assertEqual(result[0]["gsis_id"], "00-001")
+        self.assertEqual(result[0]["practice_status"], "DNP")
+
+    def test_injury_report_revision_has_distinct_immutable_fingerprint(self):
+        first = {"gsis_id": "00-001", "week": "15", "report_status": "Questionable"}
+        revised = {"gsis_id": "00-001", "week": "15", "report_status": "Out"}
+        self.assertNotEqual(_fingerprint(first), _fingerprint(revised)
 
 
 if __name__ == "__main__":
