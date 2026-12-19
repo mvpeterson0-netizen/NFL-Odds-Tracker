@@ -51,7 +51,7 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 - Public, downloadable play-by-play is the best foundation for 2023 onward team efficiency and situational splits.
 - The repository already downloads the current season's PBP in `pipeline/script.py`, but only retains derived game-script outputs.
 - Add a one-time 2023–current historical aggregation and retain compact, versioned derived data. Continue updating only the current season after backfill.
-- Candidate fields include EPA, success, down, yards to go, yardline, play type, score differential, pass/rush, shotgun and no-huddle. The production aggregate now calculates shotgun/non-shotgun and no-huddle/huddle efficiency splits plus pass/run rates. PBP's `shotgun=0` can include pistol, so the UI deliberately says non-shotgun rather than claiming every such play was under center. Each metric declares its denominator and null handling.
+- Candidate fields include EPA, success, down, yards to go, yardline, play type, score differential, pass/rush, shotgun and no-huddle. The production aggregate now calculates points per drive (offensive points divided by drives with at least one scrimmage play), shotgun/non-shotgun and no-huddle/huddle efficiency splits plus pass/run rates. PBP's `shotgun=0` can include pistol, so the UI deliberately says non-shotgun rather than claiming every such play was under center. Each metric declares its denominator and null handling.
 - Play action, RPO, motion, and some pressure/formation charting fields come from the separate FTN charting/participation products, not the standard CC-BY PBP file. Those remain research-only unless the licensing choice is resolved.
 
 ### FTN charting and play participation
@@ -90,7 +90,7 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 - Added lazy loading of only the selected matchup's week file after a game is selected, with loading and unavailable-data states. The public site does not download the full multi-season archive.
 - Added a responsive team-efficiency comparison in the existing preview: offense versus opponent defense for EPA/play, success rate, explosive rate, passing EPA/dropback, rushing EPA/attempt, plus expandable early-down, third-and-long, red-zone, short-yardage and neutral-script splits.
 - Added `pipeline/pbp.py` as a shared cached nflverse PBP downloader and refactored the existing game-script job to use the same downloaded bytes without changing its calculation logic.
-- Added `pipeline/game_intelligence.py` to aggregate 2023–current weekly offense/defense team efficiency and pregame season-to-date snapshots. It retains denominators, uses compact 21-value vectors, and records the source timestamp and CC-BY 4.0 attribution. It includes down/distance, red-zone, goal-to-go, field-position, score-state, shotgun/non-shotgun and no-huddle/huddle splits, plus pass/run rates. The complete archive stays in `data/game_intelligence.json`; the public site receives small per-week pregame files only.
+- Added `pipeline/game_intelligence.py` to aggregate 2023–current weekly offense/defense team efficiency and pregame season-to-date snapshots. It retains denominators, uses compact 21-value vectors, and records the source timestamp and CC-BY 4.0 attribution. It includes down/distance, red-zone, goal-to-go, field-position, score-state, shotgun/non-shotgun and no-huddle/huddle splits, pass/run rates, and points per drive/points allowed per drive. The complete archive stays in `data/game_intelligence.json`; the public site receives small per-week pregame files only.
 - Added `pipeline/ngs.py` to ingest free weekly NGS passing/receiving/rushing aggregates and a lazy-loaded player-level NGS section in the selected-game preview.
 - Added unit tests for offense/defense aggregation, denominators, and exclusion of the selected week from pregame snapshots.
 - Wired the archive into the existing five-minute pipeline. The first scheduled run after deployment will backfill missing seasons 2023–2025 plus the current season; later runs refresh the current season only when nflverse's PBP timestamp changes.
@@ -99,7 +99,7 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 
 ## Remaining implementation sequence
 
-1. Add points-per-drive and any further drive-level measures using a documented drive definition; add independent reference validation.
+1. Add independent reference validation for the PBP-derived efficiency and drive-level metrics.
 2. Expand injury ingestion to all position groups and add evidence-based unit-with/without impact calculations.
 3. Expand the selected-game preview with player role/usage context, injury impact, weather/rest, current/opening prop-market movement and matchup-specific evidence.
 4. Add pregame preview snapshots and completeness/confidence metadata.
