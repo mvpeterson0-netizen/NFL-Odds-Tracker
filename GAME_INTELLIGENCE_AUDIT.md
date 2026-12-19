@@ -78,10 +78,10 @@ The repository is a static JavaScript application deployed with GitHub Pages. Th
 ## Initial implementation on this branch
 
 - Added direct, keyboard-accessible matchup selection to the existing grid header and an `All matchups` return control.
-- Added lazy loading of the Game Intelligence archive only after a matchup is selected, with loading and unavailable-data states.
+- Added lazy loading of only the selected matchup's week file after a game is selected, with loading and unavailable-data states. The public site does not download the full multi-season archive.
 - Added a responsive team-efficiency comparison in the existing preview: offense versus opponent defense for EPA/play, success rate, explosive rate, passing EPA/dropback, rushing EPA/attempt, plus expandable early-down, third-and-long, red-zone, short-yardage and neutral-script splits.
 - Added `pipeline/pbp.py` as a shared cached nflverse PBP downloader and refactored the existing game-script job to use the same downloaded bytes without changing its calculation logic.
-- Added `pipeline/game_intelligence.py` to aggregate 2023–current weekly offense/defense team efficiency and pregame season-to-date snapshots. It retains denominators, uses compact 21-value vectors, and records the source timestamp and CC-BY 4.0 attribution.
+- Added `pipeline/game_intelligence.py` to aggregate 2023–current weekly offense/defense team efficiency and pregame season-to-date snapshots. It retains denominators, uses compact 21-value vectors, and records the source timestamp and CC-BY 4.0 attribution. The complete archive stays in `data/game_intelligence.json`; the public site receives small per-week pregame files only.
 - Added unit tests for offense/defense aggregation, denominators, and exclusion of the selected week from pregame snapshots.
 - Wired the archive into the existing five-minute pipeline. The first scheduled run after deployment will backfill missing seasons 2023–2025 plus the current season; later runs refresh the current season only when nflverse's PBP timestamp changes.
 - Historical data is **not yet populated on the live site** because this feature branch has not been merged/deployed. No historical backfill has been executed from this branch.
