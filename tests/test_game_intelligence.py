@@ -39,6 +39,26 @@ class GameIntelligenceTests(unittest.TestCase):
         self.assertEqual(defense["plays"], 2)
         self.assertEqual(defense["epa"], 0.5)
 
+    def test_points_per_drive_uses_drive_count_and_score_changes(self):
+        first = play(1, "AAA", "BBB", "pass", 0.5, 20, 1, qb_dropback="1")
+        first.update({"game_id": "2026_01_AAA_BBB", "fixed_drive": "1", "drive_play_count": "2",
+                      "posteam_score": "0", "posteam_score_post": "6"})
+        extra_point = {
+            "season_type": "REG", "week": "1", "posteam": "AAA", "defteam": "BBB",
+            "play_type": "extra_point", "game_id": "2026_01_AAA_BBB", "fixed_drive": "1",
+            "drive_play_count": "2", "posteam_score": "6", "posteam_score_post": "7",
+        }
+        second_drive = play(1, "AAA", "BBB", "run", -0.2, 1, 0, rush_attempt="1")
+        second_drive.update({"game_id": "2026_01_AAA_BBB", "fixed_drive": "2", "drive_play_count": "1",
+                             "posteam_score": "7", "posteam_score_post": "7"})
+        weekly = compute([first, extra_point, second_drive])
+        offense = weekly[1]["AAA"]["offense"]["drive_summary"]
+        defense = weekly[1]["BBB"]["defense"]["drive_summary"]
+        self.assertEqual(offense["drives"], 2)
+        self.assertEqual(offense["drive_points"], 7.0)
+        self.assertEqual(offense["drive_points"] / offense["drives"], 3.5)
+        self.assertEqual(defense["drive_points"], 7.0)
+
     def test_pregame_snapshot_excludes_selected_week(self):
         rows = [
             play(1, "AAA", "BBB", "pass", 1.0, 25, 1, qb_dropback="1"),
