@@ -188,7 +188,7 @@ class GameIntelligenceTests(unittest.TestCase):
     def test_injury_report_revision_has_distinct_immutable_fingerprint(self):
         first = {"gsis_id": "00-001", "week": "15", "report_status": "Questionable"}
         revised = {"gsis_id": "00-001", "week": "15", "report_status": "Out"}
-        self.assertNotEqual(_fingerprint(first), _fingerprint(revised)
+        self.assertNotEqual(_fingerprint(first), _fingerprint(revised))
 
 
 if __name__ == "__main__":
