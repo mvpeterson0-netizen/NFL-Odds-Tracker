@@ -215,10 +215,10 @@ def _participation_timestamp() -> str | None:
         return None
 
 
-def _download_participation(season: int, timestamp: str):
+def _download_participation(season: int, timestamp: str, force: bool = False):
     path = CACHE / f"pbp_participation_{season}.csv"
     meta = read_json(META_PATH, {}) or {}
-    if path.exists() and meta.get(str(season)) == timestamp:
+    if not force and path.exists() and meta.get(str(season)) == timestamp:
         return path
     url = f"{NFLVERSE}/{TAG}/pbp_participation_{season}.csv"
     body, _, status = http_get(url, timeout=240)
@@ -244,7 +244,7 @@ def refresh(log: list, seasons=SEASONS, force: bool = False) -> bool:
             continue
         try:
             pbp_index, pbp_ts = _load_pbp_index(season)
-            source = _download_participation(season, timestamp)
+            source = _download_participation(season, timestamp, force=force)
             with source.open("r", encoding="utf-8", newline="") as f:
                 data = aggregate(season, csv.DictReader(f), pbp_index)
             result = {
