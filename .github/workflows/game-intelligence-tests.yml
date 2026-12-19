@@ -1,0 +1,30 @@
+name: game-intelligence-tests
+
+on:
+  push:
+    branches: [main, feature/game-intelligence]
+    paths:
+      - "pipeline/game_intelligence.py"
+      - "pipeline/pbp.py"
+      - "pipeline/script.py"
+      - "tests/test_game_intelligence.py"
+  pull_request:
+    paths:
+      - "pipeline/game_intelligence.py"
+      - "pipeline/pbp.py"
+      - "pipeline/script.py"
+      - "tests/test_game_intelligence.py"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Game Intelligence unit tests
+        run: python -m unittest discover -s tests -p "test_game_intelligence.py" -v
