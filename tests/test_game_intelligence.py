@@ -25,7 +25,8 @@ class GameIntelligenceTests(unittest.TestCase):
             play(1, "AAA", "BBB", "run", -0.5, 2, 0, rush_attempt="1"),
         ]
         weekly = compute(rows)
-        offense = weekly[1]["AAA"]["offense"]["overall"]
+        offense_groups = weekly[1]["AAA"]["offense"]
+        offense = offense_groups["overall"]
         defense = weekly[1]["BBB"]["defense"]["overall"]
         self.assertEqual(offense["plays"], 2)
         self.assertEqual(offense["epa"], 0.5)
@@ -33,8 +34,8 @@ class GameIntelligenceTests(unittest.TestCase):
         self.assertEqual(offense["explosive"], 1)
         self.assertEqual(offense["dropbacks"], 1)
         self.assertEqual(offense["rushes"], 1)
-        self.assertEqual(offense["shotgun"]["plays"], 2)
-        self.assertEqual(offense["huddle"]["plays"], 2)
+        self.assertEqual(offense_groups["shotgun"]["plays"], 2)
+        self.assertEqual(offense_groups["huddle"]["plays"], 2)
         self.assertEqual(defense["plays"], 2)
         self.assertEqual(defense["epa"], 0.5)
 
