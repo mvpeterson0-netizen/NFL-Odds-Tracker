@@ -122,12 +122,12 @@ The first production pipeline run completed successfully and populated `data/gam
 
 | Season | Weeks present | Historical coverage |
 |---|---:|---|
-| 2023 | 18 | Complete regular season |
-| 2024 | 18 | Complete regular season |
-| 2025 | 18 | Complete regular season |
+| 2023 | 22 | Complete regular season plus postseason |
+| 2024 | 22 | Complete regular season plus postseason |
+| 2025 | 22 | Complete regular season plus postseason |
 | 2026 | 15 | Current season through the latest published PBP week |
 
-The complete archive is approximately 16.2 MB. The public app receives only the selected week's pregame snapshot files; it does not download the full multi-season archive.
+The complete archive is approximately 24.4 MB. The current season's scheduled pregame snapshots are available for weeks 1–18; weeks 15–18 currently use the same completed-week cutoff because week 15 has not finished. The public app receives only the selected week's pregame file (about 194 KB for the current late-season snapshot); it does not download the full multi-season archive.
 
 ### Next Gen Stats archive
 
@@ -142,9 +142,9 @@ The separate CC-BY-SA research backfill completed and populated all published se
 
 | Season | Defenses | Player IDs with a QB/target/rush split | Joined dropbacks | Coverage label present |
 |---|---:|---:|---:|---:|
-| 2023 | 32 | 587 | 19,740 | 99.6% |
-| 2024 | 32 | 600 | 19,153 | 99.8% |
-| 2025 | 32 | 604 | 18,741 | 99.9% |
+| 2023 | 32 | 590 | 20,728 | 99.6% |
+| 2024 | 32 | 605 | 20,007 | 99.8% |
+| 2025 | 32 | 610 | 19,737 | 99.9% |
 
 Coverage completeness is the share of joined dropbacks with a non-empty charted coverage label. It measures field availability, not label accuracy. Raw source categories `COMBO` and `BLOWN` are retained. 2026 participation data is not expected until after the 2026 postseason.
 
