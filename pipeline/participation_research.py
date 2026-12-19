@@ -16,7 +16,7 @@ from .common import CACHE, DATA, NFLVERSE, iso, http_get, read_json, utcnow, wri
 from . import pbp
 
 TAG = "pbp_participation"
-SEASONS = (2023, 2024, 2025)  # 2026 is not published until after its postseason; current archive target
+VERSION = 2\nSEASONS = (2023, 2024, 2025)  # 2026 is not published until after its postseason; current archive target
 OUT_DIR = DATA / "research" / "participation"
 META_PATH = CACHE / "participation_meta.json"
 FIELDS = (
@@ -91,7 +91,7 @@ def aggregate(season: int, participation_rows, pbp_by_key: dict) -> dict:
     for row in participation_rows:
         gid, pid = row.get("nflverse_game_id"), _play_id(row.get("play_id"))
         pb = pbp_by_key.get((gid, pid))
-        if not pb or pb.get("season_type") not in ("REG", "REGULAR", ""):
+        if not pb or pb.get("season_type") not in ("REG", "POST", "REGULAR", ""):
             continue
         offense, defense = (pb.get("posteam") or "").strip(), (pb.get("defteam") or "").strip()
         if not offense or not defense:
@@ -197,7 +197,7 @@ def _load_pbp_index(season: int) -> tuple[dict, str]:
     keep = set(FIELDS)
     index = {}
     for row in reader:
-        if row.get("season_type") not in ("REG", "REGULAR", ""):
+        if row.get("season_type") not in ("REG", "POST", "REGULAR", ""):
             continue
         key = (row.get("game_id"), _play_id(row.get("play_id")))
         index[key] = {k: row.get(k, "") for k in keep}
@@ -240,7 +240,7 @@ def refresh(log: list, seasons=SEASONS, force: bool = False) -> bool:
     for season in seasons:
         path = OUT_DIR / f"participation_{season}.json"
         old = read_json(path, {}) or {}
-        if not force and old.get("participation_updated") == timestamp:
+        if not force and old.get("schema_version") == VERSION and old.get("participation_updated") == timestamp:
             continue
         try:
             pbp_index, pbp_ts = _load_pbp_index(season)
@@ -248,7 +248,7 @@ def refresh(log: list, seasons=SEASONS, force: bool = False) -> bool:
             with source.open("r", encoding="utf-8", newline="") as f:
                 data = aggregate(season, csv.DictReader(f), pbp_index)
             result = {
-                "schema_version": 1, "source": "nflverse play-by-play participation (FTN Data)",
+                "schema_version": VERSION, "source": "nflverse play-by-play participation (FTN Data)",
                 "license": "CC-BY-SA 4.0", "attribution": "FTN Data via nflverse",
                 "participation_updated": timestamp, "pbp_updated": pbp_ts, "fetched_utc": iso(utcnow()),
                 "coverage_labels": ["COVER_0", "COVER_1", "COVER_2", "2_MAN", "COVER_3", "COVER_4", "COVER_6", "COVER_9", "COMBO", "BLOWN", "UNKNOWN"],
