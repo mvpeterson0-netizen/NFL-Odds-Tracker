@@ -115,7 +115,8 @@ TRACK_DIR = DATA / "line_checks"
 # every upcoming game costs 1 request per run (96 a day at 15 min of the 1,000 free). Poll lines go to the same files as line
 # checks (data/line_checks, data/other_books) but ONLY the player-markets whose line or prices changed since their last stored
 # row are appended (a player-market whose line disappeared gets one marker row with a blank line). prop_captures.csv is never
-# touched by a poll. Readers take "the latest row per player-market" as the current state (see build.book_lines).
+# touched by a poll, and neither are the week_NN.csv files: polls go to one file per Central-time day, week_NN_poll_YYYY-MM-DD.csv
+# in the same two folders (poll_path). Readers take "the latest row per player-market" as the current state (build.book_lines).
 POLL_INTERVAL = timedelta(minutes=15)
 POLL_SLACK = timedelta(minutes=3)  # runs start on a ~5 min grid; a poll is due once this much of the interval has passed
 
@@ -159,29 +160,44 @@ def _sig(r):
 _state_cache: dict = {}
 
 
-def stored_state(path, game_id):
-    """Latest stored state of each player-market of one game in a line-check / other-books file:
+def poll_path(directory, g, captured):
+    """Where a 15-minute poll's rows go: one file per Central-time day (data/line_checks/week_15_poll_2026-12-21.csv, and the same
+    in data/other_books), so no single file grows past GitHub's 50 MiB warning / 100 MiB block. The week_NN.csv files are never
+    written by a poll."""
+    return directory / f"week_{int(g['week']):02d}_poll_{captured.astimezone(CT).strftime('%Y-%m-%d')}.csv"
+
+
+def week_files(directory, g):
+    """Every stored file for one game's week in a directory: the week file, then its daily poll files."""
+    wk = f"week_{int(g['week']):02d}"
+    return [directory / f"{wk}.csv"] + sorted(directory.glob(f"{wk}_poll_*.csv"))
+
+
+def stored_state(paths, game_id):
+    """Latest stored state of each player-market of one game across a week's files (week file + daily poll files):
     {(book, market, player name): (captured_utc, {(line, over, under), ...}, gsis_id)}. A marker row (blank line) = empty set.
-    The file is read once per run and path."""
-    if path not in _state_cache:
+    The files are read once per run."""
+    key = tuple(str(p) for p in paths)
+    if key not in _state_cache:
         by_game = defaultdict(dict)
-        for r in read_csv(path):
-            k, cap = _pm_key(r), r.get("captured_utc", "")
-            cur = by_game[r.get("game_id", "")].get(k)
-            if cur is None or cap > cur[0]:
-                cur = by_game[r.get("game_id", "")][k] = (cap, set(), r.get("gsis_id", ""))
-            if cap == cur[0] and _num(r.get("line")) is not None:
-                cur[1].add(_sig(r))
-        _state_cache[path] = by_game
-    return _state_cache[path].get(game_id, {})
+        for path in paths:
+            for r in read_csv(path):
+                k, cap = _pm_key(r), r.get("captured_utc", "")
+                cur = by_game[r.get("game_id", "")].get(k)
+                if cur is None or cap > cur[0]:
+                    cur = by_game[r.get("game_id", "")][k] = (cap, set(), r.get("gsis_id", ""))
+                if cap == cur[0] and _num(r.get("line")) is not None:
+                    cur[1].add(_sig(r))
+        _state_cache[key] = by_game
+    return _state_cache[key].get(game_id, {})
 
 
-def changed_rows(rows, path, game_id):
+def changed_rows(rows, paths, game_id):
     """Rows of a poll worth storing: every row of a player-market whose line/prices differ from its latest stored state (or
     that has none), plus one marker row (blank line and prices) for a stored player-market that this pull no longer returns,
     but only for books+markets the pull did return (a whole book missing is an outage, not a removal).
     Returns (rows to append, unchanged rows skipped, markers added)."""
-    state = stored_state(path, game_id)
+    state = stored_state(paths, game_id)
     by = defaultdict(list)
     for r in rows:
         by[_pm_key(r)].append(r)
@@ -829,13 +845,13 @@ def run(keys, games, name_index_for_game, log):
         poll_note = ""
         if pt == "poll":  # a poll stores only the player-markets that changed (see POLL_INTERVAL)
             try:
-                others, o_skip, o_mark = changed_rows(others, other_path(g), g["game_id"])
+                others, o_skip, o_mark = changed_rows(others, week_files(OTHER_DIR, g), g["game_id"])
                 poll_note = f"; poll: other books {o_skip} unchanged rows skipped" + (f", {o_mark} removed" if o_mark else "")
             except Exception as ex:
                 log.append(f"odds: poll change check (other books) skipped ({type(ex).__name__}: {str(ex)[:80]})")
         if others:
             try:  # other books are extra: a problem here must never cost the DK/FD lines
-                append_csv(other_path(g), others, CAPTURE_FIELDS)
+                append_csv(poll_path(OTHER_DIR, g, captured) if pt == "poll" else other_path(g), others, CAPTURE_FIELDS)
                 cnt = defaultdict(int)
                 for c in others:
                     cnt[c["book"]] += 1
@@ -852,11 +868,11 @@ def run(keys, games, name_index_for_game, log):
             continue
         if pt == "poll":
             try:
-                stored, d_skip, d_mark = changed_rows(caps, track_path(g), g["game_id"])
+                stored, d_skip, d_mark = changed_rows(caps, week_files(TRACK_DIR, g), g["game_id"])
             except Exception as ex:  # never lose a poll: if the change check fails, store the full snapshot
                 stored, d_skip, d_mark = caps, 0, 0
                 log.append(f"odds: poll change check failed, full snapshot stored ({type(ex).__name__}: {str(ex)[:80]})")
-            append_csv(track_path(g), stored, CAPTURE_FIELDS)
+            append_csv(poll_path(TRACK_DIR, g, captured), stored, CAPTURE_FIELDS)
             poll_note = f"; poll: DK/FD {len(stored) - d_mark} changed rows stored, {d_skip} unchanged skipped" + \
                         (f", {d_mark} removed" if d_mark else "") + poll_note.replace("; poll: ", "; ")
         else:

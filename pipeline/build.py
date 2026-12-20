@@ -530,10 +530,8 @@ def build(log):
     chk_by = {}  # (game, player, market) -> (captured_utc, [rows at that capture time])
     chk_all = defaultdict(lambda: defaultdict(list))  # (game, player, market) -> captured_utc -> rows (Line movement panel)
     for wk_ in sorted({int(g["week"]) for g in games if parse_iso(g["kickoff_utc"]) > now}):
-        chk_path = TRACK_DIR / f"week_{wk_:02d}.csv"
-        if not chk_path.exists():
-            continue
-        for c in read_csv(chk_path):
+        chk_files = [TRACK_DIR / f"week_{wk_:02d}.csv"] + sorted(TRACK_DIR.glob(f"week_{wk_:02d}_poll_*.csv"))  # + 15-minute poll days
+        for c in (r_ for f_ in chk_files for r_ in read_csv(f_)):
             if not c.get("gsis_id") or to_float(c.get("line")) is None:  # (blank line = a 15-minute poll's "line removed" marker)
                 continue
             k = (c["game_id"], c["gsis_id"], c["market"])

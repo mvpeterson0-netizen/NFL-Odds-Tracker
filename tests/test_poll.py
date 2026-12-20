@@ -34,35 +34,35 @@ class ChangedRows(unittest.TestCase):
 
     def test_unchanged_player_market_is_skipped(self):
         self.stored([row(pt="track", cap="2026-12-20T10:00:00Z")])
-        out, skipped, marks = odds.changed_rows([row()], self.path, GID)
+        out, skipped, marks = odds.changed_rows([row()], [self.path], GID)
         self.assertEqual((out, skipped, marks), ([], 1, 0))
 
     def test_price_or_line_change_stores_all_rows_of_that_player_market(self):
         self.stored([row(pt="track", over=-110), row(pt="track", line=31.5, over=-130)])
-        out, skipped, _ = odds.changed_rows([row(over=-115), row(line=31.5, over=-130)], self.path, GID)
+        out, skipped, _ = odds.changed_rows([row(over=-115), row(line=31.5, over=-130)], [self.path], GID)
         self.assertEqual(len(out), 2)  # both rungs of the changed player-market, so the stored state stays complete
         self.assertEqual(skipped, 0)
 
     def test_other_player_not_affected(self):
         self.stored([row(pt="track"), row(pt="track", player="Other Guy", gsis="00-0000002")])
-        out, skipped, _ = odds.changed_rows([row(), row(player="Other Guy", gsis="00-0000002", over=-125)], self.path, GID)
+        out, skipped, _ = odds.changed_rows([row(), row(player="Other Guy", gsis="00-0000002", over=-125)], [self.path], GID)
         self.assertEqual([r["player_book_name"] for r in out], ["Other Guy"])
         self.assertEqual(skipped, 1)
 
     def test_line_moving_back_to_an_old_value_is_stored(self):
         # 30.5 -> 31.5 -> back to 30.5: the second move must be kept even though 30.5 was stored long ago
         self.stored([row(pt="track", line=30.5, cap="2026-12-20T08:00:00Z"), row(line=31.5, cap="2026-12-20T09:00:00Z")])
-        out, skipped, _ = odds.changed_rows([row(line=30.5)], self.path, GID)
+        out, skipped, _ = odds.changed_rows([row(line=30.5)], [self.path], GID)
         self.assertEqual((len(out), skipped), (1, 0))
 
     def test_new_player_market_is_stored(self):
-        out, skipped, _ = odds.changed_rows([row()], self.path, GID)
+        out, skipped, _ = odds.changed_rows([row()], [self.path], GID)
         self.assertEqual((len(out), skipped), (1, 0))
 
     def test_removed_line_gets_one_marker_row_only_when_book_and_market_still_returned(self):
         self.stored([row(pt="track"), row(player="Gone Guy", gsis="00-0000003", pt="track"),
                      row(book="fanduel", pt="track", player="Gone Guy", gsis="00-0000003")])
-        out, skipped, marks = odds.changed_rows([row()], self.path, GID)  # DK still returned; FD returned nothing at all
+        out, skipped, marks = odds.changed_rows([row()], [self.path], GID)  # DK still returned; FD returned nothing at all
         self.assertEqual(marks, 1)
         m = [r for r in out if r["line"] == ""][0]
         self.assertEqual((m["book"], m["player_book_name"], m["gsis_id"], m["over_price"]), ("draftkings", "Gone Guy", "00-0000003", ""))
@@ -71,10 +71,38 @@ class ChangedRows(unittest.TestCase):
     def test_marker_state_then_return_is_stored_and_marker_not_repeated(self):
         self.stored([row(pt="track", cap="2026-12-20T08:00:00Z"), row(line="", over="", under="", cap="2026-12-20T09:00:00Z"),
                      row(player="Keep", gsis="00-0000004", cap="2026-12-20T09:00:00Z")])
-        out, _, marks = odds.changed_rows([row(player="Keep", gsis="00-0000004")], self.path, GID)
+        out, _, marks = odds.changed_rows([row(player="Keep", gsis="00-0000004")], [self.path], GID)
         self.assertEqual((out, marks), ([], 0))  # still removed: nothing new
-        out, _, _ = odds.changed_rows([row(player="Keep", gsis="00-0000004"), row()], self.path, GID)
+        out, _, _ = odds.changed_rows([row(player="Keep", gsis="00-0000004"), row()], [self.path], GID)
         self.assertEqual(len(out), 1)  # the line is back
+
+
+class PollFiles(unittest.TestCase):
+    G = {"week": 15}
+
+    def test_one_file_per_central_day(self):
+        d = Path("x")
+        self.assertEqual(odds.poll_path(d, self.G, datetime(2026, 12, 21, 5, 30, tzinfo=timezone.utc)).name, "week_15_poll_2026-12-20.csv")  # 11:30 PM CT
+        self.assertEqual(odds.poll_path(d, self.G, datetime(2026, 12, 21, 6, 30, tzinfo=timezone.utc)).name, "week_15_poll_2026-12-21.csv")  # 12:30 AM CT
+        self.assertEqual(odds.poll_path(d, {"week": 3}, NOW).name, "week_03_poll_2026-12-20.csv")
+
+    def test_week_files_lists_week_file_then_poll_days_of_that_week_only(self):
+        t = Path(tempfile.mkdtemp())
+        for n in ("week_15_poll_2026-12-21.csv", "week_15_poll_2026-12-20.csv", "week_14_poll_2026-12-14.csv", "week_150.csv"):
+            (t / n).write_text("x")
+        self.assertEqual([p.name for p in odds.week_files(t, self.G)],
+                         ["week_15.csv", "week_15_poll_2026-12-20.csv", "week_15_poll_2026-12-21.csv"])
+
+    def test_state_spans_week_file_and_poll_files(self):
+        odds._state_cache.clear()
+        t = Path(tempfile.mkdtemp())
+        append_csv(t / "week_15.csv", [row(pt="track", cap="2026-12-20T08:00:00Z")], odds.CAPTURE_FIELDS)
+        append_csv(t / "week_15_poll_2026-12-20.csv", [row(line=31.5, cap="2026-12-20T09:00:00Z")], odds.CAPTURE_FIELDS)
+        out, skipped, _ = odds.changed_rows([row(line=31.5)], odds.week_files(t, self.G), GID)
+        self.assertEqual((out, skipped), ([], 1))  # the poll file's newer line is the stored state
+        odds._state_cache.clear()
+        out, skipped, _ = odds.changed_rows([row(line=30.5)], odds.week_files(t, self.G), GID)
+        self.assertEqual((len(out), skipped), (1, 0))  # back to the week file's older line = a move
 
 
 class PlanPolls(unittest.TestCase):
@@ -124,6 +152,12 @@ def pl_event(ko, over=-114, line=298.5):
 class EndToEndPoll(unittest.TestCase):
     """Two polls 15 minutes apart through odds.run: the second stores nothing when nothing moved, then only what moved."""
 
+    @staticmethod
+    def rows(folder):
+        """Rows of the 15-minute poll day files in a folder; the week file itself must stay untouched by polls."""
+        assert not (folder / "week_15.csv").exists()
+        return [r for f in sorted(folder.glob("week_15_poll_*.csv")) for r in read_csv(f)]
+
     def run_once(self, tmp, game, event, now):
         env = {"ODDS_PROVIDER": "propline", "PROPLINE_API_KEY": "k"}
         with patch.dict(os.environ, env), patch.object(odds, "PULL_LOG_PATH", tmp / "pull_log.csv"), \
@@ -143,21 +177,21 @@ class EndToEndPoll(unittest.TestCase):
         append_csv(tmp / "pull_log.csv", [{"game_id": game["game_id"], "pull_type": "track", "status": "ok",
                                            "attempted_utc": iso(NOW - timedelta(minutes=40)), "kickoff_utc": iso(ko)}], odds.PULL_FIELDS)
         self.run_once(tmp, game, pl_event(ko), NOW)  # poll 1: nothing stored before -> everything stored
-        track = read_csv(tmp / "track" / "week_15.csv")
-        other = read_csv(tmp / "other" / "week_15.csv")
+        track = self.rows(tmp / "track")
+        other = self.rows(tmp / "other")
         self.assertEqual(len(track), 1)
         self.assertEqual(len(other), 1)
         self.run_once(tmp, game, pl_event(ko), NOW + timedelta(minutes=15))  # poll 2: identical odds
-        self.assertEqual(len(read_csv(tmp / "track" / "week_15.csv")), 1)
-        self.assertEqual(len(read_csv(tmp / "other" / "week_15.csv")), 1)
+        self.assertEqual(len(self.rows(tmp / "track")), 1)
+        self.assertEqual(len(self.rows(tmp / "other")), 1)
         pulls = [r for r in read_csv(tmp / "pull_log.csv") if r["pull_type"] == "poll"]
         self.assertEqual([r["status"] for r in pulls], ["ok", "ok"])  # every poll is still logged
         self.assertIn("unchanged", pulls[1]["note"])
         self.run_once(tmp, game, pl_event(ko, over=-120), NOW + timedelta(minutes=30))  # poll 3: DraftKings over price moved
-        track = read_csv(tmp / "track" / "week_15.csv")
+        track = self.rows(tmp / "track")
         self.assertEqual(len(track), 2)
         self.assertEqual((track[1]["over_price"], track[1]["pull_type"]), ("-120", "poll"))
-        self.assertEqual(len(read_csv(tmp / "other" / "week_15.csv")), 1)  # Hard Rock unchanged
+        self.assertEqual(len(self.rows(tmp / "other")), 1)  # Hard Rock unchanged
         self.assertFalse((tmp / "cap.csv").exists())  # graded captures untouched
         links = read_csv(tmp / "links.csv")  # links are refreshed on every poll
         self.assertTrue(links and all(r["captured_utc"] == iso(NOW + timedelta(minutes=30)) for r in links))
@@ -179,7 +213,9 @@ class BookLinesWithPolls(unittest.TestCase):
         t = Path(tempfile.mkdtemp())
         (t / "other").mkdir()
         (t / "track").mkdir()
-        append_csv(t / "other" / "week_15.csv", other, odds.CAPTURE_FIELDS)
+        # polled rows (pull_type "poll") live in a daily poll file, the rest in the week file, as odds.run writes them
+        append_csv(t / "other" / "week_15.csv", [r for r in other if r["pull_type"] != "poll"], odds.CAPTURE_FIELDS)
+        append_csv(t / "other" / "week_15_poll_2026-12-20.csv", [r for r in other if r["pull_type"] == "poll"], odds.CAPTURE_FIELDS)
         append_csv(t / "track" / "week_15.csv", track, odds.CAPTURE_FIELDS)
         games = {GID: {"kickoff_utc": iso(KO), "home_team": "BBB", "away_team": "AAA"}}
         with patch.object(odds, "OTHER_DIR", t / "other"), patch.object(odds, "TRACK_DIR", t / "track"), \
