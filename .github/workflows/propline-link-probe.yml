@@ -1,0 +1,24 @@
+name: PropLine link probe (read-only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [probe/propline-links]
+    paths: [research/propline_link_probe.py, .github/workflows/propline-link-probe.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: One PropLine request, compare to stored links (prints only)
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: python research/propline_link_probe.py
