@@ -40,7 +40,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import kalshi
+from . import kalshi, odds_propline
 from .credit_policy import floor_for, pick_live
 from .common import (DATA, TEAM_NAME_TO_ABBR, append_csv, http_get, iso, norm_name, parse_iso, read_csv,
                      redact, utcnow, write_csv, write_json, COLLECTION_START_UTC)
@@ -339,6 +339,21 @@ def fetch_events(key):
     return json.loads(body), h
 
 
+def _provider_events(key):
+    """The upcoming-games list for this run's NFL pre-game pulls from the selected provider. (fetch_events itself stays
+    Odds API only: the 2025 history code imports it.)"""
+    if odds_propline.active():
+        return odds_propline.fetch_events(key)
+    return fetch_events(key)
+
+
+def _event_odds(e, params):
+    """One game's odds from the selected provider: (body bytes, headers, status)."""
+    if odds_propline.active():
+        return odds_propline.fetch_event_odds(e["id"])
+    return http_get(f"{API}/sports/{SPORT}/events/{e['id']}/odds", params)
+
+
 def match_event(game, events):
     ko = parse_iso(game["kickoff_utc"])
     for e in events:
@@ -352,7 +367,7 @@ def match_event(game, events):
     return None
 
 
-def _main_line_rows(event, game_id, pull_type, captured, ko, mins, in_window, name_index):
+def _main_line_rows(event, game_id, pull_type, captured, ko, mins, in_window, name_index, source="The Odds API"):
     """Flatten bookmaker outcomes into one row per (book, market, player, line)."""
     rows = []
     for bk in event.get("bookmakers", []):
@@ -372,7 +387,7 @@ def _main_line_rows(event, game_id, pull_type, captured, ko, mins, in_window, na
                     "in_window": in_window, "book": bk.get("key", ""), "market": m.get("key", ""),
                     "player_book_name": player, "gsis_id": name_index.get(norm_name(player), ""),
                     "line": point, "over_price": sides.get("over", ""), "under_price": sides.get("under", ""),
-                    "book_last_update": m.get("last_update", ""), "source": "The Odds API",
+                    "book_last_update": m.get("last_update", ""), "source": source,
                 })
     return rows
 
@@ -515,6 +530,9 @@ def link_test(keys, games, name_index_for_game, log):
 
 def run(keys, games, name_index_for_game, log):
     """Execute due pulls. Returns True if any data/log rows were written."""
+    if odds_propline.active():  # ODDS_PROVIDER=propline: its one key replaces the Odds API keys for this run
+        keys = odds_propline.keys()
+        log.append("odds: provider PropLine")
     if isinstance(keys, str):
         keys = [keys]
     keys = [k for k in (keys or []) if k]
@@ -524,7 +542,7 @@ def run(keys, games, name_index_for_game, log):
     test_wrote = False
     kalshi_cache = {}  # Kalshi markets, fetched once per run
     try:  # the one-time link test must never stop the regular pulls
-        test_wrote = link_test(keys, games, name_index_for_game, log)
+        test_wrote = False if odds_propline.active() else link_test(keys, games, name_index_for_game, log)
     except Exception as ex:
         log.append(f"odds: link test skipped ({type(ex).__name__})")
     now = utcnow()
@@ -556,7 +574,7 @@ def run(keys, games, name_index_for_game, log):
     events, left = None, {}
     for i, k in enumerate(keys, 1):
         try:
-            ev, h = fetch_events(k)
+            ev, h = _provider_events(k)
         except RuntimeError as ex:
             log.append(f"odds: key #{i} events call failed ({str(ex)[:80]})")
             continue
@@ -590,7 +608,7 @@ def run(keys, games, name_index_for_game, log):
         base = {"game_id": g["game_id"], "pull_type": pt, "attempted_utc": iso(now),
                 "kickoff_utc": g["kickoff_utc"]}
         if e is None:
-            append_csv(PULL_LOG_PATH, [{**base, "status": "error", "note": "event not found in Odds API events list"}],
+            append_csv(PULL_LOG_PATH, [{**base, "status": "error", "note": "event not found in " + ("PropLine" if odds_propline.active() else "Odds API") + " events list"}],
                        PULL_FIELDS)
             log.append(f"odds: {g['game_id']} not found in events list")
             wrote = True
@@ -651,13 +669,13 @@ def run(keys, games, name_index_for_game, log):
                       "oddsFormat": "american", "dateFormat": "iso"}
             if LINKS_ENABLED:
                 params.update({"includeLinks": "true", "includeSids": "true"})
-            body, h, status = http_get(f"{API}/sports/{SPORT}/events/{e['id']}/odds", params)
+            body, h, status = _event_odds(e, params)
             if LINKS_ENABLED and status not in (200, 401, 429):
                 # The link options must never cost us a line: if the request fails with them, ask again without.
                 log.append(f"odds: request with link options failed (HTTP {status}); retrying without links")
                 for k in ("includeLinks", "includeSids"):
                     params.pop(k, None)
-                body, h, status = http_get(f"{API}/sports/{SPORT}/events/{e['id']}/odds", params)
+                body, h, status = _event_odds(e, params)
             _last, rem = _headers_credits(h)
             if rem.isdigit():
                 left[ki] = int(rem)
@@ -697,7 +715,7 @@ def run(keys, games, name_index_for_game, log):
             continue
         event = json.loads(body)
         all_caps = _main_line_rows(event, g["game_id"], pt, captured, ko, mins, in_window,
-                                   name_index_for_game(g))
+                                   name_index_for_game(g), odds_propline.SOURCE if odds_propline.active() else "The Odds API")
         all_caps = narrow_novig(all_caps)  # Novig only: its ladder of lines cut to the useful rungs
         caps = [c for c in all_caps if c["book"] in BOOKS]  # DraftKings/FanDuel: unchanged destination and rules
         others = [c for c in all_caps if c["book"] not in BOOKS]
