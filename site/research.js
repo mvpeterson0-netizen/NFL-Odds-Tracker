@@ -718,7 +718,8 @@
       if (!chosen.has(rowKey(x))) continue;
       const { p, r, mid } = x.c;
       // Leads 1–8 have one side for the whole rule; frozen leads 9–12 carry each row's own recorded side (the models can pick Over or Under per player).
-      const side = (x.side || t.side) === "over" ? "o" : "u";
+      const originalSide = (x.side || t.side) === "over" ? "o" : "u";
+      const side = (RL.inverse || {})[t.id] ? (originalSide === "o" ? "u" : "o") : originalSide;
       const e = ((((D.links || {})[p.id] || {})[mid]) || {}).fanduel, o = e && e[side], g = e && D.games[e.gid];
       let m = null, sel = null;
       if (o && FD_SLIP.test(o.url || "") && g && e.gid === r.gid && new Date(g.ko).getTime() > now) {
@@ -746,7 +747,8 @@
     RL.fdT = t; RL.fdRows = rows;
     const f = fdSlip(t, rows); RL.fdChunks = f.chunks;
     const nSel = selOf(t.id).size;
-    const picker = `<div class="small rl-pick" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap"><span class="rl-pick-actions"><button type="button" class="linkbtn" data-rlall="1">Select all</button> · <button type="button" class="linkbtn" data-rlall="0">Clear</button> <span class="muted">${nSel} selected</span></span><button type="button" class="linkbtn rl-inverse" data-rlall="inverse" title="Select every eligible player except the ones currently selected" style="margin-left:auto;border:1px solid var(--accent);border-radius:999px;padding:7px 13px;color:var(--ink);white-space:nowrap">⇄ Inverse Stix</button></div>`;
+    const inverseOn = !!((RL.inverse || {})[t.id]);
+    const picker = `<div class="small rl-pick" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap"><span class="rl-pick-actions"><button type="button" class="linkbtn" data-rlall="1">Select all</button> · <button type="button" class="linkbtn" data-rlall="0">Clear</button> <span class="muted">${nSel} selected</span></span><button type="button" class="linkbtn rl-inverse" data-rlall="inverse" aria-pressed="${inverseOn}" title="Bet the opposite side for the selected players" style="margin-left:auto;border:1px solid var(--accent);border-radius:999px;padding:7px 13px;color:var(--ink);white-space:nowrap">${inverseOn ? "⇄ Inverse Stix ON" : "⇄ Inverse Stix"}</button></div>`;
     if (!f.legs.length && !f.missing.length) return `<div class="betbox rl-fd">${picker}<span class="betbtn rl-off" aria-disabled="true" style="opacity:.5">Check players to add them to the FanDuel slip</span></div>`;
     if (!f.legs.length) return `<div class="betbox rl-fd">${picker}<span class="betbtn rl-off" aria-disabled="true" style="opacity:.5">None of the checked players are on FanDuel</span><span class="muted small">Not on FanDuel: ${esc(f.missing.join(", "))}</span></div>`;
     // Frozen leads 9–12: the slip only opens FanDuel with the recorded side at FanDuel's current line. It never changes the frozen
@@ -760,11 +762,9 @@
     if (a && RL.fdT && RL.fdRows) {
       const s = selOf(RL.fdT.id);
       if (a.dataset.rlall === "inverse") {
-        // Invert only the current eligible/filtered player list. Rows already saved to My picks
-        // have already been removed by playerRows(), and are therefore never re-selected.
-        const next = RL.fdRows.filter((x) => !s.has(rowKey(x))).map(rowKey);
-        s.clear();
-        next.forEach((k) => s.add(k));
+        // Keep the selected players; reverse each selected signal's Over/Under direction.
+        RL.inverse = RL.inverse || {};
+        RL.inverse[RL.fdT.id] = !RL.inverse[RL.fdT.id];
       } else {
         s.clear();
         if (a.dataset.rlall === "1") RL.fdRows.forEach((x) => s.add(rowKey(x)));
