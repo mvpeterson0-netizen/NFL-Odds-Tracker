@@ -119,3 +119,34 @@ class EndToEnd(unittest.TestCase):
         self.assertTrue(all(c["source"] == "PropLine" for c in caps))
         links = read_csv(tmp / "links.csv")
         self.assertEqual({r["outcome_link"] for r in links if r["outcome_link"]}, {DK_URL, FD_URL})
+
+
+class ForwardOnly(unittest.TestCase):
+    """PropLine is for games that have not started. History and past games stay on The Odds API."""
+
+    def test_history_code_stays_on_odds_api_while_propline_is_selected(self):
+        from pipeline import history, history_2025
+        self.assertIs(history.fetch_events, odds.fetch_events)
+        self.assertIs(history_2025.fetch_events, odds.fetch_events)
+        self.assertTrue(history.HIST.startswith("https://api.the-odds-api.com/v4/historical/"))
+        with patch.dict(os.environ, {"ODDS_PROVIDER": "propline"}):
+            rows = odds._main_line_rows(pl.convert_event(event()), "g", "pregame", odds.utcnow(), odds.utcnow(), 1, "n/a", {})
+        self.assertTrue(all(r["source"] == "The Odds API" for r in rows))  # history calls don't pass the PropLine label
+
+    def test_started_game_is_never_requested_from_propline(self):
+        import tempfile
+        from datetime import timedelta
+        from pathlib import Path
+        from pipeline.common import iso
+        tmp = Path(tempfile.mkdtemp())
+        ko = odds.utcnow() - timedelta(hours=1)
+        game = {"game_id": "2026_15_ATL_WAS", "kickoff_utc": iso(ko), "home_team": "WAS", "away_team": "ATL", "week": 15}
+        (tmp / "pull_log.csv").write_text("")
+        with patch.dict(os.environ, {"ODDS_PROVIDER": "propline", "PROPLINE_API_KEY": "k"}), \
+                patch.object(odds, "PULL_LOG_PATH", tmp / "pull_log.csv"), patch.object(odds, "CAPTURES_PATH", tmp / "cap.csv"), \
+                patch.object(odds, "LINKS_PATH", tmp / "links.csv"), patch.object(odds, "TRACK_DIR", tmp / "track"), \
+                patch.object(odds, "OTHER_DIR", tmp / "other"), \
+                patch.object(pl, "_request", side_effect=AssertionError("PropLine must not be called for a started game")):
+            odds.run(["k"], [game], lambda g: {}, [])
+        self.assertFalse((tmp / "cap.csv").exists())
+        self.assertFalse((tmp / "links.csv").exists())
