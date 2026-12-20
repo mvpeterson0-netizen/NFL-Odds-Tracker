@@ -87,8 +87,10 @@ for ev in events:
                     st["id_equals_stored_sid"] += 1
                 elif bid and (bid in link or bid in sid or sid.endswith(bid)):
                     st["id_inside_stored_link"] += 1
-                elif bid and book == "fanduel" and bid in (sid.split(".")[-1], re.sub(r"\D", "", sid)):
-                    st["id_equals_fd_selection"] += 1
+                elif book == "fanduel" and bid.split(":")[-1] == sid:
+                    st["fd_selection_equals_stored"] += 1
+                    mk = (o.get("book_market_id") or "")
+                    st["fd_market_equals_stored" if mk and ("marketId=" + mk) in link else "fd_market_differs"] += 1
                 else:
                     st["id_differs"] += 1
                     if st["id_differs"] <= 4:
