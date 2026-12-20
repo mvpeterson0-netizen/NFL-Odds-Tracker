@@ -746,7 +746,7 @@
     RL.fdT = t; RL.fdRows = rows;
     const f = fdSlip(t, rows); RL.fdChunks = f.chunks;
     const nSel = selOf(t.id).size;
-    const picker = `<span class="small rl-pick"><button type="button" class="linkbtn" data-rlall="1">Select all</button> · <button type="button" class="linkbtn" data-rlall="0">Clear</button> <span class="muted">${nSel} selected</span></span>`;
+    const picker = `<div class="small rl-pick" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex-wrap:wrap"><span class="rl-pick-actions"><button type="button" class="linkbtn" data-rlall="1">Select all</button> · <button type="button" class="linkbtn" data-rlall="0">Clear</button> <span class="muted">${nSel} selected</span></span><button type="button" class="linkbtn rl-inverse" data-rlall="inverse" title="Select every eligible player except the ones currently selected" style="margin-left:auto;border:1px solid var(--accent);border-radius:999px;padding:7px 13px;color:var(--ink);white-space:nowrap">⇄ Inverse Stix</button></div>`;
     if (!f.legs.length && !f.missing.length) return `<div class="betbox rl-fd">${picker}<span class="betbtn rl-off" aria-disabled="true" style="opacity:.5">Check players to add them to the FanDuel slip</span></div>`;
     if (!f.legs.length) return `<div class="betbox rl-fd">${picker}<span class="betbtn rl-off" aria-disabled="true" style="opacity:.5">None of the checked players are on FanDuel</span><span class="muted small">Not on FanDuel: ${esc(f.missing.join(", "))}</span></div>`;
     // Frozen leads 9–12: the slip only opens FanDuel with the recorded side at FanDuel's current line. It never changes the frozen
@@ -758,8 +758,17 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("[data-rlall]");
     if (a && RL.fdT && RL.fdRows) {
-      const s = selOf(RL.fdT.id); s.clear();
-      if (a.dataset.rlall === "1") RL.fdRows.forEach((x) => s.add(rowKey(x)));
+      const s = selOf(RL.fdT.id);
+      if (a.dataset.rlall === "inverse") {
+        // Invert only the current eligible/filtered player list. Rows already saved to My picks
+        // have already been removed by playerRows(), and are therefore never re-selected.
+        const next = RL.fdRows.filter((x) => !s.has(rowKey(x))).map(rowKey);
+        s.clear();
+        next.forEach((k) => s.add(k));
+      } else {
+        s.clear();
+        if (a.dataset.rlall === "1") RL.fdRows.forEach((x) => s.add(rowKey(x)));
+      }
       document.querySelectorAll("[data-rlck]").forEach((el) => { el.checked = s.has(el.dataset.rlck); });
       refreshSlipBox(); return;
     }
