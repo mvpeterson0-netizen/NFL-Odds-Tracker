@@ -1,0 +1,26 @@
+name: PropLine adapter check (read-only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/odds-provider-switch]
+    paths: [research/propline_adapter_check.py, .github/workflows/propline-adapter-check.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests for the provider switch
+        run: python -m unittest tests.test_odds_provider
+      - name: One PropLine request through the adapter; compare links to stored ones (prints only)
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: python research/propline_adapter_check.py
