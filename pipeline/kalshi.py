@@ -137,6 +137,8 @@ def refresh(games, name_index_for_game, log, now=None):
     newest = {}  # (game, book, market, player) -> latest sportsbook line, to choose which Kalshi line to show
     for f in [CAPTURES_PATH] + sorted(TRACK_DIR.glob("*.csv")):
         for r in read_csv(f):
+            if r.get("line") in (None, ""):
+                continue  # a 15-minute poll's "line removed" marker row
             k = (r.get("game_id"), r.get("book"), r.get("market"), r.get("gsis_id"))
             if k not in newest or r["captured_utc"] >= newest[k]["captured_utc"]:
                 newest[k] = r
