@@ -259,9 +259,37 @@ def book_lines(name_index, games_by_id, now):
             latest[r["game_id"]] = r["captured_utc"]
     if not latest:
         return {}
-    rows = [r for r in other if latest.get(r["game_id"]) == r["captured_utc"]]
+    # 15-minute polls (ODDS_PROVIDER=propline, odds.py POLL_INTERVAL) store only the player-markets that changed, so the
+    # current lines are: the game's last FULL pull (its latest non-poll capture; the first poll's if it has none), then every
+    # later poll row on top, the newest row per book/market/player winning. A blank line is a "line removed" marker. With no
+    # polls this is exactly "the rows of the latest capture", as before.
+    base, first = {}, {}
+    for r in other:
+        g_, cap_ = r["game_id"], r["captured_utc"]
+        first[g_] = min(cap_, first.get(g_, cap_))
+        if ptype(r) != "poll" and cap_ > base.get(g_, ""):
+            base[g_] = cap_
+    for g_, cap_ in first.items():  # a game with only poll rows: its earliest capture was the full one
+        base.setdefault(g_, cap_)
+    for p_ in read_csv(PULL_LOG_PATH):  # the poll clock: an unchanged poll writes no rows but still confirms the lines
+        if ptype(p_) == "poll" and p_.get("status") == "ok" and p_.get("game_id") in latest \
+                and p_.get("attempted_utc", "") > latest[p_["game_id"]]:
+            latest[p_["game_id"]] = p_["attempted_utc"]
+    cand = list(other)
     for f in [CAPTURES_PATH] + sorted(TRACK_DIR.glob("*.csv")):
-        rows += [r for r in read_csv(f) if r.get("game_id") in latest and latest[r["game_id"]] == r.get("captured_utc")]
+        cand += [r for r in read_csv(f) if r.get("game_id") in latest]
+    newest = {}  # (game, book, market, player) -> (captured_utc, [rows at that capture])
+    for r in cand:
+        cap, gid = r.get("captured_utc", ""), r["game_id"]
+        if cap < base[gid] or (cap > base[gid] and ptype(r) != "poll"):
+            continue
+        k = (gid, r.get("book"), r.get("market"), r.get("player_book_name"))
+        cur = newest.get(k)
+        if cur is None or cap > cur[0]:
+            newest[k] = (cap, [r])
+        elif cap == cur[0]:
+            cur[1].append(r)
+    rows = [r for _cap, rs in newest.values() for r in rs if to_float(r.get("line")) is not None]
     pts = defaultdict(list)  # (gid, pid, mid, book) -> [(line, op, up)]
     for r in rows:
         if r.get("book") in HIDDEN_BOOKS:
@@ -502,11 +530,9 @@ def build(log):
     chk_by = {}  # (game, player, market) -> (captured_utc, [rows at that capture time])
     chk_all = defaultdict(lambda: defaultdict(list))  # (game, player, market) -> captured_utc -> rows (Line movement panel)
     for wk_ in sorted({int(g["week"]) for g in games if parse_iso(g["kickoff_utc"]) > now}):
-        chk_path = TRACK_DIR / f"week_{wk_:02d}.csv"
-        if not chk_path.exists():
-            continue
-        for c in read_csv(chk_path):
-            if not c.get("gsis_id"):
+        chk_files = [TRACK_DIR / f"week_{wk_:02d}.csv"] + sorted(TRACK_DIR.glob(f"week_{wk_:02d}_poll_*.csv"))  # + 15-minute poll days
+        for c in (r_ for f_ in chk_files for r_ in read_csv(f_)):
+            if not c.get("gsis_id") or to_float(c.get("line")) is None:  # (blank line = a 15-minute poll's "line removed" marker)
                 continue
             k = (c["game_id"], c["gsis_id"], c["market"])
             chk_all[k][c["captured_utc"]].append(c)
@@ -905,7 +931,7 @@ def build(log):
     wk_games = {g["game_id"] for g in games if cur is not None and int(g["week"]) == cur}
     # Line checks (pull type "track", 2026-10-29) are left out of the app's pull lists for now so data.json doesn't
     # grow; their lines are kept in data/line_checks/ and not shown yet.
-    wk_pulls = [p for p in pull_rows if p["game_id"] in wk_games and ptype(p) != "track"]
+    wk_pulls = [p for p in pull_rows if p["game_id"] in wk_games and ptype(p) not in ("track", "poll")]
     tracked = defaultdict(dict)  # game -> {gsis: [name, slot]}
     for s_ in slots:
         if cur is not None and int(s_["week"]) == cur:
@@ -993,7 +1019,7 @@ def build(log):
                  "games_captured": len({p["game_id"] for p in last_ok}),
                  "last_capture_utc": max((p["attempted_utc"] for p in last_ok), default=""),
                  "credits_remaining": credits},
-        "pull_log": [p for p in pull_rows if ptype(p) != "track"][-300:],
+        "pull_log": [p for p in pull_rows if ptype(p) not in ("track", "poll")][-300:],
         "week_pulls": {"week": cur, "pulls": wk_pulls, "lines": pull_lines,
                        "tracked": {g: [[pid, v[0], v[1]] for pid, v in t.items()] for g, t in tracked.items()}},
         "unmatched": unmatched[-100:],

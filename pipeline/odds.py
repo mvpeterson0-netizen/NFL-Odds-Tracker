@@ -43,7 +43,7 @@ from zoneinfo import ZoneInfo
 from . import kalshi, odds_propline
 from .credit_policy import floor_for, pick_live
 from .common import (DATA, TEAM_NAME_TO_ABBR, append_csv, http_get, iso, norm_name, parse_iso, read_csv,
-                     redact, utcnow, write_csv, write_json, COLLECTION_START_UTC)
+                     redact, to_float, utcnow, write_csv, write_json, COLLECTION_START_UTC)
 
 API = "https://api.the-odds-api.com/v4"
 SPORT = "americanfootball_nfl"
@@ -111,6 +111,14 @@ TRACK_DAILY_UNTIL = timedelta(hours=4)
 TRACK_EARLY_CT = [(14, 0)]  # days before game day (Central): one check a day
 TRACK_OFFSETS = [timedelta(minutes=m) for m in (240, 150, 120, 60, 30)]  # before kickoff, largest first (120 added 2026-11-19)
 TRACK_DIR = DATA / "line_checks"
+# 15-minute polls (Michael 2026-12-19, ODDS_PROVIDER=propline only): PropLine returns every game in one request, so a pull for
+# every upcoming game costs 1 request per run (96 a day at 15 min of the 1,000 free). Poll lines go to the same files as line
+# checks (data/line_checks, data/other_books) but ONLY the player-markets whose line or prices changed since their last stored
+# row are appended (a player-market whose line disappeared gets one marker row with a blank line). prop_captures.csv is never
+# touched by a poll, and neither are the week_NN.csv files: polls go to one file per Central-time day, week_NN_poll_YYYY-MM-DD.csv
+# in the same two folders (poll_path). Readers take "the latest row per player-market" as the current state (build.book_lines).
+POLL_INTERVAL = timedelta(minutes=15)
+POLL_SLACK = timedelta(minutes=3)  # runs start on a ~5 min grid; a poll is due once this much of the interval has passed
 
 
 def track_path(g):
@@ -134,6 +142,82 @@ CAPTURE_FIELDS = ["game_id", "event_id", "pull_type", "captured_utc", "kickoff_u
 PULL_FIELDS = ["game_id", "event_id", "pull_type", "status", "attempted_utc", "kickoff_utc",
                "minutes_before_kickoff", "in_window", "markets", "outcomes", "credits_last", "credits_remaining",
                "note"]
+
+
+def _num(v):
+    f = to_float(v)
+    return None if f is None else round(f, 4)
+
+
+def _pm_key(r):
+    return (r.get("book", ""), r.get("market", ""), r.get("player_book_name", ""))
+
+
+def _sig(r):
+    return (_num(r.get("line")), _num(r.get("over_price")), _num(r.get("under_price")))
+
+
+_state_cache: dict = {}
+
+
+def poll_path(directory, g, captured):
+    """Where a 15-minute poll's rows go: one file per Central-time day (data/line_checks/week_15_poll_2026-12-21.csv, and the same
+    in data/other_books), so no single file grows past GitHub's 50 MiB warning / 100 MiB block. The week_NN.csv files are never
+    written by a poll."""
+    return directory / f"week_{int(g['week']):02d}_poll_{captured.astimezone(CT).strftime('%Y-%m-%d')}.csv"
+
+
+def week_files(directory, g):
+    """Every stored file for one game's week in a directory: the week file, then its daily poll files."""
+    wk = f"week_{int(g['week']):02d}"
+    return [directory / f"{wk}.csv"] + sorted(directory.glob(f"{wk}_poll_*.csv"))
+
+
+def stored_state(paths, game_id):
+    """Latest stored state of each player-market of one game across a week's files (week file + daily poll files):
+    {(book, market, player name): (captured_utc, {(line, over, under), ...}, gsis_id)}. A marker row (blank line) = empty set.
+    The files are read once per run."""
+    key = tuple(str(p) for p in paths)
+    if key not in _state_cache:
+        by_game = defaultdict(dict)
+        for path in paths:
+            for r in read_csv(path):
+                k, cap = _pm_key(r), r.get("captured_utc", "")
+                cur = by_game[r.get("game_id", "")].get(k)
+                if cur is None or cap > cur[0]:
+                    cur = by_game[r.get("game_id", "")][k] = (cap, set(), r.get("gsis_id", ""))
+                if cap == cur[0] and _num(r.get("line")) is not None:
+                    cur[1].add(_sig(r))
+        _state_cache[key] = by_game
+    return _state_cache[key].get(game_id, {})
+
+
+def changed_rows(rows, paths, game_id):
+    """Rows of a poll worth storing: every row of a player-market whose line/prices differ from its latest stored state (or
+    that has none), plus one marker row (blank line and prices) for a stored player-market that this pull no longer returns,
+    but only for books+markets the pull did return (a whole book missing is an outage, not a removal).
+    Returns (rows to append, unchanged rows skipped, markers added)."""
+    state = stored_state(paths, game_id)
+    by = defaultdict(list)
+    for r in rows:
+        by[_pm_key(r)].append(r)
+    out, skipped = [], 0
+    for k, rs in by.items():
+        old = state.get(k)
+        if old is not None and old[1] == {_sig(r) for r in rs}:
+            skipped += len(rs)
+        else:
+            out += rs
+    present = {(b, m) for (b, m, _p) in by}
+    markers = 0
+    if rows:
+        for k, (_cap, sigs, gsis) in state.items():
+            if k in by or not sigs or (k[0], k[1]) not in present:
+                continue
+            out.append({**rows[0], "book": k[0], "market": k[1], "player_book_name": k[2], "gsis_id": gsis, "line": "",
+                        "over_price": "", "under_price": "", "book_last_update": "line removed"})
+            markers += 1
+    return out, skipped, markers
 
 
 def ptype(r):
@@ -301,6 +385,30 @@ def plan_tracking(games, now=None, skip=()):
         last = max((p for r in rows if r["status"] in ("ok", "empty") and (p := parse_iso(r.get("attempted_utc", "")))),
                    default=None)
         if last is None or last < target:
+            due.append(g)
+    return due
+
+
+def plan_polls(games, now=None, skip=()):
+    """15-minute polls (ODDS_PROVIDER=propline only): upcoming games whose last successful or empty pull of any type was at
+    least POLL_INTERVAL minus POLL_SLACK ago (games with no such pull yet are left to the other rules). Games in skip are pulled this run anyway. A game PropLine has
+    no event for is dropped silently when the events list arrives."""
+    if not odds_propline.active():
+        return []
+    now = now or utcnow()
+    last_by = {}
+    for r in read_csv(PULL_LOG_PATH):
+        if r.get("status") in ("ok", "empty") and (t := parse_iso(r.get("attempted_utc", ""))):
+            last_by[r["game_id"]] = max(t, last_by.get(r["game_id"], t))
+    due = []
+    for g in games:
+        ko = parse_iso(g.get("kickoff_utc", ""))
+        if ko is None or ko <= now or ko < COLLECTION_START_UTC or g["game_id"] in skip or not g.get("week"):
+            continue
+        last = last_by.get(g["game_id"])
+        # A game with no successful pull yet is left to the Mon/Thu/Sun and pre-game rules (so a future week with no lines
+        # never makes a run spend a request).
+        if last is not None and now - last >= POLL_INTERVAL - POLL_SLACK:
             due.append(g)
     return due
 
@@ -561,13 +669,20 @@ def run(keys, games, name_index_for_game, log):
     except Exception as ex:  # a sweep problem must never block the main pre-game pull
         sweeps = []
         log.append(f"odds: sweep check skipped ({type(ex).__name__}: {str(ex)[:80]})")
+    busy = {g["game_id"] for g in due} | {g["game_id"] for g, _t in snaps} | {g["game_id"] for g, _n in sweeps}
     try:
-        busy = {g["game_id"] for g in due} | {g["game_id"] for g, _t in snaps} | {g["game_id"] for g, _n in sweeps}
         tracks = [g for g in plan_tracking(games, now, skip=busy) if not graded_only(g)]
     except Exception as ex:  # a line-check problem must never block the other pulls
         tracks = []
         log.append(f"odds: line check planning skipped ({type(ex).__name__}: {str(ex)[:80]})")
-    if not due and not snaps and not sweeps and not tracks:
+    _state_cache.clear()
+    polls = []
+    if odds_propline.active():
+        try:  # the 15-minute polls must never block the other pulls
+            polls = [g for g in plan_polls(games, now, skip=busy | {g["game_id"] for g in tracks}) if not graded_only(g)]
+        except Exception as ex:
+            log.append(f"odds: poll planning skipped ({type(ex).__name__}: {str(ex)[:80]})")
+    if not due and not snaps and not sweeps and not tracks and not polls:
         return wrote or test_wrote
 
     # Check every key (the events call is free). Keep the events list from the first key that works.
@@ -598,7 +713,8 @@ def run(keys, games, name_index_for_game, log):
     jobs = [(g, "pregame") for g in sorted(due, key=lambda x: x["kickoff_utc"])] + \
            [(g, "pregame") for g, _n in sorted(sweeps, key=lambda x: x[0]["kickoff_utc"]) if g["game_id"] not in due_ids] + \
            sorted(snaps, key=lambda x: x[0]["kickoff_utc"]) + \
-           [(g, "track") for g in sorted(tracks, key=lambda x: x["kickoff_utc"])]
+           [(g, "track") for g in sorted(tracks, key=lambda x: x["kickoff_utc"])] + \
+           [(g, "poll") for g in sorted(polls, key=lambda x: x["kickoff_utc"])]
     for g, pt in jobs:
         ko = parse_iso(g["kickoff_utc"])
         now = utcnow()
@@ -607,6 +723,8 @@ def run(keys, games, name_index_for_game, log):
         e = match_event(g, events)
         base = {"game_id": g["game_id"], "pull_type": pt, "attempted_utc": iso(now),
                 "kickoff_utc": g["kickoff_utc"]}
+        if e is None and pt == "poll":
+            continue  # a poll never logs an error for a game the provider has no event for (lines not posted yet)
         if e is None:
             append_csv(PULL_LOG_PATH, [{**base, "status": "error", "note": "event not found in " + ("PropLine" if odds_propline.active() else "Odds API") + " events list"}],
                        PULL_FIELDS)
@@ -724,9 +842,16 @@ def run(keys, games, name_index_for_game, log):
         except Exception as ex:
             log.append(f"odds: Kalshi skipped ({type(ex).__name__}: {str(ex)[:80]})")
         other_note = ""
+        poll_note = ""
+        if pt == "poll":  # a poll stores only the player-markets that changed (see POLL_INTERVAL)
+            try:
+                others, o_skip, o_mark = changed_rows(others, week_files(OTHER_DIR, g), g["game_id"])
+                poll_note = f"; poll: other books {o_skip} unchanged rows skipped" + (f", {o_mark} removed" if o_mark else "")
+            except Exception as ex:
+                log.append(f"odds: poll change check (other books) skipped ({type(ex).__name__}: {str(ex)[:80]})")
         if others:
             try:  # other books are extra: a problem here must never cost the DK/FD lines
-                append_csv(other_path(g), others, CAPTURE_FIELDS)
+                append_csv(poll_path(OTHER_DIR, g, captured) if pt == "poll" else other_path(g), others, CAPTURE_FIELDS)
                 cnt = defaultdict(int)
                 for c in others:
                     cnt[c["book"]] += 1
@@ -741,7 +866,17 @@ def run(keys, games, name_index_for_game, log):
             log.append(f"odds: {g['game_id']} {pt} returned no props (cost {last})")
             wrote = True
             continue
-        append_csv(track_path(g) if pt == "track" else CAPTURES_PATH, caps, CAPTURE_FIELDS)
+        if pt == "poll":
+            try:
+                stored, d_skip, d_mark = changed_rows(caps, week_files(TRACK_DIR, g), g["game_id"])
+            except Exception as ex:  # never lose a poll: if the change check fails, store the full snapshot
+                stored, d_skip, d_mark = caps, 0, 0
+                log.append(f"odds: poll change check failed, full snapshot stored ({type(ex).__name__}: {str(ex)[:80]})")
+            append_csv(poll_path(TRACK_DIR, g, captured), stored, CAPTURE_FIELDS)
+            poll_note = f"; poll: DK/FD {len(stored) - d_mark} changed rows stored, {d_skip} unchanged skipped" + \
+                        (f", {d_mark} removed" if d_mark else "") + poll_note.replace("; poll: ", "; ")
+        else:
+            append_csv(track_path(g) if pt == "track" else CAPTURES_PATH, caps, CAPTURE_FIELDS)
         if LINKS_ENABLED:
             try:  # links are an experiment: any problem here is logged and ignored
                 lrows = [r for r in _link_rows(event, g["game_id"], pt, captured, ko, name_index_for_game(g))
@@ -757,7 +892,7 @@ def run(keys, games, name_index_for_game, log):
                 log.append(f"odds: link save skipped ({type(ex).__name__}: {str(ex)[:80]})")
         books = sorted({c["book"] for c in caps})
         unmatched = sorted({c["player_book_name"] for c in caps if not c["gsis_id"]})
-        note = f"books: {','.join(books)}{other_note}; {keynote}"
+        note = f"books: {','.join(books)}{other_note}{poll_note}; {keynote}"
         if pt == "pregame" and g["game_id"] in sweep_note and g["game_id"] not in due_ids:
             note = sweep_note[g["game_id"]] + "; " + note
         if unmatched:
