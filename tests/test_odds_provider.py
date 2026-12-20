@@ -46,7 +46,7 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(fd[0]["link"], FD_URL)
         self.assertEqual(fd[0]["sid"], "11869843")
         self.assertNotIn("link", fd[1])  # no market id returned: no link is invented
-        self.assertNotIn("link", e["bookmakers"][0]["markets"][0]["outcomes"][1])  # milestone outcome, not a DK slip id
+        self.assertEqual(len(e["bookmakers"][0]["markets"][0]["outcomes"]), 1)  # the lineless milestone outcome is dropped
 
     def test_books_renamed_and_filtered(self):
         e = pl.convert_event(event())

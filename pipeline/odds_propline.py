@@ -69,6 +69,10 @@ def convert_event(ev: dict) -> dict:
             nm.setdefault("last_update", bk.get("last_update", ""))
             nm["outcomes"] = []
             for o in m.get("outcomes", []):
+                # Only Over/Under outcomes with a line are ever used (milestone ladders like "30+ Passing Attempts" carry no
+                # line and would only bloat data/prop_links.csv).
+                if (o.get("name") or "").lower() not in ("over", "under") or o.get("point") is None:
+                    continue
                 o = dict(o)
                 bid = str(o.get("book_outcome_id") or "")
                 if key == "draftkings" and DK_ID.match(bid):

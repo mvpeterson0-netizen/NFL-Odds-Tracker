@@ -1,7 +1,7 @@
 """Live check of pipeline/odds_propline.py (read-only, prints only): one PropLine request through the real adapter, then
 (1) every upcoming game in data/schedule.csv must match a PropLine event (odds.match_event),
 (2) the generated bet-slip links are compared character-for-character with the links The Odds API stored in data/prop_links.csv."""
-import csv, os, sys
+import csv, json, os, sys
 from collections import Counter
 from datetime import datetime, timezone
 
@@ -53,5 +53,20 @@ for g in games:
         elif r["outcome_link"] and shown < 6:
             shown += 1
             print("  DIFF", r["book"], r["player_book_name"], r["market"], r["side"], r["point"], "\n    stored:", s["outcome_link"], "\n    new   :", r["outcome_link"])
+multi = Counter()
+for g in games:
+    e = odds.match_event(g, meta)
+    if e:
+        ev = json.loads(pl.fetch_event_odds(e["id"])[0])
+        pts = {}
+        for bk in ev["bookmakers"]:
+            for m in bk["markets"]:
+                for o in m["outcomes"]:
+                    pts.setdefault((bk["key"], m["key"], o.get("description")), set()).add(o["point"])
+        for k, v in pts.items():
+            if k[0] in odds.BOOKS:
+                multi[(k[0], "player_markets")] += 1
+                multi[(k[0], "with_more_than_one_line")] += len(v) > 1
+print("lines per player-market:", dict(multi))
 for b in ("draftkings", "fanduel"):
     print(b, {k[1]: v for k, v in c.items() if k[0] == b})
