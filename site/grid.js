@@ -90,6 +90,9 @@
     return `<div class="gd-pr"><b>${esc(team)} D</b>${parts.join("")}</div>`;
   }
   const intelTeamCode = (team) => team === "LAR" ? "LA" : team;
+  // Team efficiency cells: rates are stored as fractions (0.45 = 45.0%); everything else shows two decimals.
+  const rateText = (v) => `${(v * 100).toFixed(1)}%`;
+  const numText = (v) => `${v < 0 ? MINUS : ""}${Math.abs(v).toFixed(2)}`;
   function intelCell(metric, field, countField, minN, percent) {
     if (!metric) return `<span class="muted" title="No source data">—</span>`;
     const n = Number(metric[countField] || 0), value = metric[field];
