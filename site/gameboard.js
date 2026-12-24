@@ -102,7 +102,8 @@
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const ly = (v) => H - (21 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
     let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
-    if (thr && movedWeek(o)) s += `<rect class="gmb-box" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
+    const hit = thr && movedWeek(o);
+    if (hit) s += `<rect class="gmb-box" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
     const cols = o.weeks.concat([{ line: o.now, act: o.act }]), off = 6 - cols.length;
     cols.forEach((c, i) => {
       const cx = step * (i + off) + step / 2;
@@ -121,6 +122,8 @@
       const cx = step * c.i + step / 2, col = c.now ? "var(--accent)" : "var(--ink)";
       s += `<circle cx="${cx}" cy="${f1(ly(c.v))}" r="${c.now ? 2.8 : 1.8}" fill="${col}"/><text x="${cx}" y="${f1(ly(c.v) - 5)}" text-anchor="middle" font-size="${c.now ? 11.5 : 9.5}" font-weight="${c.now ? 750 : 500}" fill="${c.now ? "var(--accent)" : "var(--muted)"}">${num(c.v)}</text>`;
     }
+    // Tap target over the boxed column, on top of its bar and labels.
+    if (hit) s += `<rect class="gmb-box-hit" data-gbo="week" x="${5 * step}" y="0" width="${step}" height="${H}" fill="transparent"/>`;
     return s + "</svg>";
   }
 
@@ -145,8 +148,8 @@
     const td = tabDef(), d = o.now - o.open, inj = (o.r.inj || "").match(/Questionable|Doubtful|\bOut\b|Injured Reserve/i);
     const flag = inj ? ` <b class="gmb-inj" title="${esc(o.r.inj)}">${{ q: "Q", d: "D", o: "O", i: "IR" }[inj[0][0].toLowerCase()]}</b>` : "";
     return `<a class="gmb-r${o.qb ? " qb" : ""}" data-q="${esc(o.p.name.toLowerCase())}" href="#/player/${esc(o.pid)}" data-gbp="${esc(o.pid)}" data-gbm="${o.mid}"><div class="gmb-t">${headshot(o.pid, 24)}<span class="gmb-n">${esc(lastName(o.p.name))}${flag}</span><span class="gmb-pos">${esc(o.slot)}</span>` +
-      `<span class="gmb-mv${td.thr && movedOpen(o) ? " gmb-hi" : ""}" title="Line since open">${spark(o, t0, t1)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : signed(d)}</b></span>` +
-      `<span class="gmb-m${movedSnap(o) ? " gmb-hi" : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` +
+      `<span class="gmb-mv${td.thr && movedOpen(o) ? ' gmb-hi" data-gbo="open' : ""}" title="Line since open">${spark(o, t0, t1)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : signed(d)}</b></span>` +
+      `<span class="gmb-m${movedSnap(o) ? ' gmb-hi" data-gbo="snap' : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` +
       `<span class="gmb-m ad">${o.adot == null || GB.tab === "rush" ? "" : `<i>aDOT</i> ${o.adot < 0 ? MINUS : ""}${f1(Math.abs(o.adot))}`}</span></div>` +
       `<div class="gmb-g">${chart(o, td.thr)}${volume(o)}</div></a>`;
   }
@@ -192,11 +195,14 @@
     return `<div class="gmb-gh"><b>${esc(g.away)} @ ${esc(g.home)}</b>${bits.map((x) => `<span>${esc(x)}</span>`).join("")}</div>`;
   }
 
+  const shown = {}; // the player objects on screen, for the outlier pop-up
+
   function view() {
     GB.wk = boardWeek();
     if (S.game && !(D.games[S.game] && D.games[S.game].wk === GB.wk)) S.game = "";
     const gs = gamesFor(GB.wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0)).filter(([gid]) => !S.game || gid === S.game);
     const lists = gs.map(([gid, g]) => [gid, g, players(gid)]);
+    for (const [, , list] of lists) for (const o of list) shown[o.pid] = o;
     const tabs = `<div class="gmb-tabs" role="group" aria-label="Market">${TABS.map((t) => `<button type="button" class="${t.id === GB.tab ? "on" : ""}" data-gbt="${t.id}" aria-pressed="${t.id === GB.tab}">${t.label}</button>`).join("")}</div>`;
     const search = `<input type="search" id="gmb-q" placeholder="Search player" aria-label="Search player" autocomplete="off" value="${esc(S.q)}">`;
     let h = "";
@@ -226,8 +232,16 @@
     root.querySelectorAll("[data-gbt]").forEach((b) => b.addEventListener("click", () => { if (GB.tab !== b.dataset.gbt) { GB.tab = b.dataset.gbt; render(); } }));
     root.querySelector("#gmb-q").addEventListener("input", (e) => { S.q = e.target.value; filter(root); });
     filter(root);
-    // Tapping a player opens his page on the market shown, and coming back returns to the same spot.
-    root.querySelectorAll("[data-gbp]").forEach((a) => a.addEventListener("click", () => { S.market[a.dataset.gbp] = a.dataset.gbm; S.wk = GB.wk; GB.keepY = window.scrollY; }));
+    // Tapping an amber box opens its outlier pop-up; anywhere else on a player opens his page on the market shown,
+    // and coming back returns to the same spot.
+    root.querySelectorAll("[data-gbp]").forEach((a) => a.addEventListener("click", (e) => {
+      const box = e.target.closest("[data-gbo]");
+      if (box && window.STIX_OUTLIER) {
+        try { window.STIX_OUTLIER.open(shown[a.dataset.gbp], box.dataset.gbo); e.preventDefault(); return; }
+        catch (err) { console.error("outlier popup failed", err); } // fall through to the player page
+      }
+      S.market[a.dataset.gbp] = a.dataset.gbm; S.wk = GB.wk; GB.keepY = window.scrollY;
+    }));
     if (GB.keepY != null) { const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0); }
   }
 
