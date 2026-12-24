@@ -16,6 +16,11 @@ on:
         type: choice
         options: ["", "oddsapi", "propline"]
         default: ""
+      cfb_odds_provider:
+        description: "College football odds source for this run: oddsapi, propline, or empty to use the repository variable CFB_ODDS_PROVIDER (default oddsapi)"
+        type: choice
+        options: ["", "oddsapi", "propline"]
+        default: ""
       cfb_backfill_weeks:
         description: "College football: back-fill the 1-hour-before-kickoff lines for these ESPN weeks, e.g. 9 (spends Odds API credits; leave empty normally)"
         type: string
@@ -84,6 +89,7 @@ jobs:
           # Odds provider for the NFL pre-game pulls: "oddsapi" (default) or "propline". Switch without a code change by setting the
           # repository variable ODDS_PROVIDER (Settings > Secrets and variables > Actions > Variables), or per manual run below.
           ODDS_PROVIDER: ${{ inputs.odds_provider || vars.ODDS_PROVIDER || 'oddsapi' }}
+          CFB_ODDS_PROVIDER: ${{ inputs.cfb_odds_provider || vars.CFB_ODDS_PROVIDER || 'oddsapi' }}
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}

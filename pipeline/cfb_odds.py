@@ -12,12 +12,14 @@ Stops for the run on a bad key, rate limit or low balance. Never touches the NFL
 from __future__ import annotations
 
 import json
+import os
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 from .common import http_get, iso, norm_name, parse_iso, utcnow
 from .cfb_store import Store
 from .odds import API, BOOKS, EXTRA_BOOKS
+from . import odds_propline
 
 SPORT = "americanfootball_ncaaf"
 MARKETS = ["player_pass_yds", "player_rush_yds", "player_reception_yds"]
@@ -66,7 +68,7 @@ def match_event(game: dict, events: list[dict]) -> dict | None:
     return None
 
 
-def parse_lines(event: dict, game_id: str, pull_type: str, captured, mins: int) -> list[dict]:
+def parse_lines(event: dict, game_id: str, pull_type: str, captured, mins: int, source: str = "The Odds API") -> list[dict]:
     """One cfb_lines row per (book, market, player, line)."""
     rows = []
     for bk in event.get("bookmakers") or []:
@@ -84,7 +86,7 @@ def parse_lines(event: dict, game_id: str, pull_type: str, captured, mins: int) 
                              "minutes_before_kickoff": mins, "book": bk.get("key", ""), "market": m["key"],
                              "player_name": player, "line": point, "over_price": sides.get("over"),
                              "under_price": sides.get("under"), "book_last_update": m.get("last_update") or None,
-                             "source": "The Odds API"})
+                             "source": source})
     return rows
 
 
@@ -142,6 +144,8 @@ def pick_key(keys: list[str], get=_get, now=None):
 
 def run(store: Store, keys: list[str], games: list[dict], log: list[str], now, get=_get) -> int:
     """Check/pull lines for upcoming games. Returns the number of lines stored."""
+    if propline_active():    # CFB_ODDS_PROVIDER=propline: PropLine's key replaces the Odds API keys for CFB lines
+        return run_propline(store, odds_propline.keys(), games, log, now)
     todo = [g for g in games if g["status"] == "scheduled" and 0 < (parse_iso(g["kickoff"]) - now).total_seconds() <= CHECK_HORIZON.total_seconds()]
     if not todo or not keys:
         return 0
@@ -221,4 +225,116 @@ def run(store: Store, keys: list[str], games: list[dict], log: list[str], now, g
         stored += len(rows)
     if checked:
         log.append(f"cfb odds: {checked} request(s), {empty} empty, {stored} lines stored")
+    return stored
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# PropLine for college football (Michael, 2026-12-24): switched on with the repository variable CFB_ODDS_PROVIDER=propline
+# (default oddsapi, so nothing changes until it is set). Separate from the NFL switch ODDS_PROVIDER. Only upcoming games are
+# pulled here; CFB history/back-fill (cfb_history.py) stays on The Odds API. PropLine has NO DraftKings college props (probe
+# 2026-12-24), so DraftKings lines/links are simply absent from CFB while this is on; FanDuel and the other PropLine books stay.
+# One PropLine request returns every upcoming game and counts as 1 of the 1,000 free requests a day shared with the NFL pull,
+# so a request is made at most once per PROPLINE_MIN_GAP and only when a game's check is due.
+# ---------------------------------------------------------------------------------------------------------------------------
+PROPLINE_MIN_GAP = timedelta(minutes=12)
+PROPLINE_FLOOR = 25      # stop for the run when fewer than this many of today's requests are left
+
+
+def propline_active() -> bool:
+    return os.environ.get("CFB_ODDS_PROVIDER", "oddsapi").strip().lower() == "propline"
+
+
+def _team_keys(full: str, short: str) -> set:
+    return {k for k in (norm_name(full), norm_name(short)) if k}
+
+
+def _same_team(event_name: str, full: str, short: str) -> bool:
+    """PropLine writes 'Miami FL' / 'Utah' where ESPN says 'Miami Hurricanes' / 'Utah Utes': equal, or one is the other plus words."""
+    n = norm_name(event_name)
+    if not n:
+        return False
+    for k in _team_keys(full, short):
+        if n == k or k.startswith(n + " ") or n.startswith(k + " "):
+            return True
+    return False
+
+
+def match_event_propline(game: dict, events: list[dict]) -> dict | None:
+    ko = parse_iso(game["kickoff"])
+    for e in events:
+        ct = parse_iso(e.get("commence_time", ""))
+        if ct is None or abs(ct - ko) > MATCH_TOLERANCE:
+            continue
+        h, a = e.get("home_team", ""), e.get("away_team", "")
+        if (_same_team(h, game["home_team"], game.get("home_short", "")) and _same_team(a, game["away_team"], game.get("away_short", ""))) or \
+           (_same_team(a, game["home_team"], game.get("home_short", "")) and _same_team(h, game["away_team"], game.get("away_short", ""))):
+            return e
+    return None
+
+
+def run_propline(store: Store, keys: list[str], games: list[dict], log: list[str], now, fetch=None) -> int:
+    """Same rules as run() (when to check, first/pregame pulls, what is stored) with PropLine as the source. Returns lines stored."""
+    todo = [g for g in games if g["status"] == "scheduled" and 0 < (parse_iso(g["kickoff"]) - now).total_seconds() <= CHECK_HORIZON.total_seconds()]
+    if not todo or not keys:
+        return 0
+    ids = ",".join(g["game_id"] for g in todo)
+    states = {r["game_id"]: r for r in store.select("cfb_pull_state", {"game_id": f"in.({ids})"})}
+    plans = [(g, choose_pull(g, states.get(g["game_id"]) or {}, now)) for g in todo]
+    plans = [(g, p) for g, p in plans if p]
+
+    def due(g):
+        last = parse_iso((states.get(g["game_id"]) or {}).get("last_check_utc") or "")
+        return last is None or now - last >= PROPLINE_MIN_GAP
+    plans = [(g, p) for g, p in plans if due(g)]
+    if not plans:
+        return 0
+    try:
+        events, h = (fetch or odds_propline.fetch_ncaaf_events)(keys[0])
+    except Exception as ex:
+        log.append(f"cfb odds (PropLine): no pull ({type(ex).__name__}: {str(ex)[:80]})")
+        return 0
+    try:
+        left = int(h.get("x-requests-remaining", ""))
+    except (ValueError, AttributeError):
+        left = None
+    if left is not None and left < PROPLINE_FLOOR:
+        log.append("cfb odds (PropLine): stopped, daily request allowance almost used")
+        return 0
+    stored = checked = empty = unlisted = 0
+    first = True
+    for g, (ptype, mins) in plans:
+        st = states.get(g["game_id"]) or {}
+        base = {"game_id": g["game_id"], "empty_checks": st.get("empty_checks") or 0, "last_check_utc": st.get("last_check_utc"),
+                "first_ok_utc": st.get("first_ok_utc"), "pregame_ok_utc": st.get("pregame_ok_utc"),
+                "results_fetched_utc": st.get("results_fetched_utc")}
+        ev = match_event_propline(g, events)
+        if ev is None:    # not listed yet: remember the check so it is not repeated every 5 minutes (a request is not free here)
+            unlisted += 1
+            store.upsert("cfb_pull_state", [{**base, "last_check_utc": iso(now), "updated_at": iso(now)}], "game_id")
+            continue
+        rows = parse_lines(ev, g["game_id"], ptype, now, mins, odds_propline.SOURCE)
+        checked += 1
+        if not rows:
+            empty += 1
+            store.upsert("cfb_pull_state", [{**base, "empty_checks": base["empty_checks"] + 1, "last_check_utc": iso(now),
+                                             "updated_at": iso(now)}], "game_id")
+            continue
+        store.insert_ignore("cfb_lines", rows, "game_id,pull_type,captured_utc,book,market,player_name,line")
+        if LINKS_ENABLED:
+            try:
+                links = parse_links(ev, g["game_id"], now)
+                if links:
+                    store.upsert("cfb_links", links, "game_id,book,market,player_name,side")
+            except Exception as ex:
+                log.append(f"cfb odds (PropLine): links not saved ({type(ex).__name__}: {str(ex)[:80]})")
+        store.insert("cfb_pulls", [{"game_id": g["game_id"], "pull_type": ptype, "status": "ok", "attempted_utc": iso(now),
+                                    "minutes_before_kickoff": mins, "outcomes": len(rows),
+                                    "credits_last": 1 if first else 0, "credits_remaining": left}])
+        first = False
+        upd = {**base, "last_check_utc": iso(now), "first_ok_utc": base["first_ok_utc"] or iso(now), "updated_at": iso(now)}
+        if ptype == "pregame":
+            upd["pregame_ok_utc"] = iso(now)
+        store.upsert("cfb_pull_state", [upd], "game_id")
+        stored += len(rows)
+    log.append(f"cfb odds (PropLine): 1 request, {checked} game(s) listed, {empty} empty, {unlisted} not listed, {stored} lines stored")
     return stored
