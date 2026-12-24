@@ -35,7 +35,8 @@ if sports:
     print("football-like sport keys:", keys)
 cands = [k for k in keys if "ncaaf" in k.lower() or "college" in k.lower()] or ["football_ncaaf", "americanfootball_ncaaf"]
 for sk in cands[:3]:
-    st, body, h = get(f"/sports/{sk}/odds", {"markets": ",".join(MARKETS), "includeLinks": "true", "includeBookIds": "true"})
+    st, body, h = get(f"/sports/{sk}/odds", {"markets": ",".join(MARKETS), "includeLinks": "true", "includeBookIds": "true",
+                                              "bookmakers": "draftkings,fanduel,betmgm,betrivers,hardrock,ballybet,fliff,pinnacle,novig"})
     print(f"\n== {sk}: status {st}; daily-remaining {h.get('x-daily-remaining')}")
     if st != 200 or body is None:
         continue
