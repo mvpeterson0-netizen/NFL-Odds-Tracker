@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-24: CFB Board amber boxes open a pop-up: the move, weekly chart, pick boxes and facts tagged Fits / Against / Doesn't explain.
 - 2026-12-24: CFB Board is now game by game like the NFL Board (Yards and Rush yds tabs; no snaps, targets, spread or weather for college). Old list kept at #/cfb/list.
 - 2026-12-24: CFB team search now finds players in games not yet played (team taken from the rosters).
 - 2026-12-24: CFB search box keeps what you typed instead of going blank.
