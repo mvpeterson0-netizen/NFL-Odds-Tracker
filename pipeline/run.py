@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import kalshi, cfb, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, weather
+from . import kalshi, cfb, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, trim, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -67,10 +67,16 @@ def main() -> int:
             log.append(f"cfb: skipped ({type(ex).__name__}: {str(ex)[:80]})")
 
         try:  # current Kalshi prices every run (free); never fails the run
-            kalshi_changed = kalshi.refresh(games, idx_for, log)
+            kalshi_changed = odds.other_books_due(start) and kalshi.refresh(games, idx_for, log)
         except Exception as ex:
             kalshi_changed = False
             log.append(f"kalshi: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+
+        try:  # once a day: trim older line history (pipeline/trim.py); never fails the run
+            trim_changed = trim.run(games, log)
+        except Exception as ex:
+            trim_changed = False
+            log.append(f"trim: skipped ({type(ex).__name__}: {str(ex)[:80]})")
 
         weather_changed = weather.refresh(games, log)
 
@@ -127,7 +133,7 @@ def main() -> int:
                 log.append(f"injury archive: skipped ({type(ex).__name__}: {str(ex)[:100]})")
         state = read_json(DATA / "build_state.json", {}) or {}
         challenger_version = (read_json(DATA / 'challenger' / 'active.json', {}) or {}).get('version')
-        need = (sched_changed or odds_changed or kalshi_changed or history_changed or weather_changed or espn_changed or box_changed or script_changed or game_intel_changed or ngs_changed or rec_changed or changed or not out_path.exists()
+        need = (sched_changed or odds_changed or trim_changed or kalshi_changed or history_changed or weather_changed or espn_changed or box_changed or script_changed or game_intel_changed or ngs_changed or rec_changed or changed or not out_path.exists()
                 or state.get('challenger_version') != challenger_version
                 or state.get("version") != BUILD_VERSION or os.environ.get("FORCE_BUILD") == "1")
         if need:

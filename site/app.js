@@ -1324,7 +1324,7 @@ const loadFailed = () => `<div class="pad"><p>Could not load data (${esc(D_ERR)}
     else if (!SITE_V && v) SITE_V = v;
   };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkVer(); });
-  // Pick up new lines / snapshots / stats without a manual reload: check for new site data every 5 minutes.
+  // Pick up new lines / snapshots / stats without a manual reload: check for new site data every 2 minutes.
   // A tiny stamp (data/stamp.txt, the build time) is checked first; the full data file (~1 MB) is downloaded only when it differs.
   // If the stamp can't be read, the data file is downloaded as before.
   setInterval(async () => {
@@ -1340,7 +1340,7 @@ const loadFailed = () => `<div class="pad"><p>Could not load data (${esc(D_ERR)}
       if (!typing) { render(); const b2 = document.querySelector(".panel.board"); if (b2) b2.scrollTop = keep; }
       status();
     } catch { /* try again next time */ }
-  }, 5 * 60 * 1000);
+  }, 2 * 60 * 1000);
 })();
 // Display-only team abbreviations: nflverse uses "LA" for the Rams; the app shows "LAR".
 // Stored data (CSV files, captured lines, game ids) keeps nflverse codes; only the in-memory copy is relabeled.
