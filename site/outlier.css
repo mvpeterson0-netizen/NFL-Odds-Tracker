@@ -49,4 +49,10 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 .ol-tag.vs { color: var(--under); border-color: color-mix(in srgb, var(--under) 45%, transparent); }
 .ol-f b { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; }
 .ol-f small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+/* NFL pop-up: one fixed height, outlined. .ol-fits = nothing to scroll, so the outline closes all the way round. CFB keeps the base sheet. */
+.ol-sheet.ol-tall { box-sizing: border-box; border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 0 -8px 30px rgba(0,0,0,.6); }
+@media (max-width: 699px) {
+  .ol-sheet.ol-tall { height: 90vh; height: 90dvh; max-height: none; margin: 0 6px; border-bottom: 0; }
+  .ol-sheet.ol-tall.ol-fits { --gap: max(8px, env(safe-area-inset-bottom)); height: calc(90vh - var(--gap)); height: calc(90dvh - var(--gap)); margin-bottom: var(--gap); padding-bottom: 14px; border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 22px; }
+}
 .gmb-hi, .gmb-box-hit { cursor: pointer; }
