@@ -119,6 +119,20 @@ TRACK_DIR = DATA / "line_checks"
 # in the same two folders (poll_path). Readers take "the latest row per player-market" as the current state (build.book_lines).
 POLL_INTERVAL = timedelta(minutes=15)
 POLL_SLACK = timedelta(minutes=3)  # runs start on a ~5 min grid; a poll is due once this much of the interval has passed
+# Game day (Michael 2026-12-24): a game kicking off today (Central) is polled every 5 minutes. The faster pulls save only
+# DraftKings/FanDuel; other books and Kalshi are still saved about every 30 minutes (other_books_due).
+GAMEDAY_INTERVAL = timedelta(minutes=5)
+OTHER_EVERY_MIN, OTHER_GRACE_MIN = 30, 5
+PREGAME_RETRY = timedelta(minutes=30)  # empty/failed pre-game pulls wait this long, so MAX_ATTEMPTS still spans the window
+
+
+def poll_interval(ko, now):
+    return GAMEDAY_INTERVAL if ko.astimezone(CT).date() == now.astimezone(CT).date() else POLL_INTERVAL
+
+
+def other_books_due(now):
+    """True for runs in the first few minutes of each half hour (:00-:04 and :30-:34)."""
+    return now.minute % OTHER_EVERY_MIN < OTHER_GRACE_MIN
 
 
 def track_path(g):
@@ -408,7 +422,7 @@ def plan_polls(games, now=None, skip=()):
         last = last_by.get(g["game_id"])
         # A game with no successful pull yet is left to the Mon/Thu/Sun and pre-game rules (so a future week with no lines
         # never makes a run spend a request).
-        if last is not None and now - last >= POLL_INTERVAL - POLL_SLACK:
+        if last is not None and now - last >= poll_interval(ko, now) - POLL_SLACK:
             due.append(g)
     return due
 
@@ -431,7 +445,9 @@ def plan(games, now=None):
             continue
         if ko - now <= WINDOW_OPEN:
             attempts = sum(1 for r in rows if r["status"] in ("empty", "error", "late", "quota"))
-            if attempts < MAX_ATTEMPTS:
+            failed = [t for r in rows if r["status"] in ("empty", "error", "late", "quota")
+                      and (t := parse_iso(r.get("attempted_utc", "")))]
+            if attempts < MAX_ATTEMPTS and not (failed and now - max(failed) < PREGAME_RETRY - RETRY_SLACK):
                 due.append(g)
     return due, missed
 
@@ -843,7 +859,9 @@ def run(keys, games, name_index_for_game, log):
             log.append(f"odds: Kalshi skipped ({type(ex).__name__}: {str(ex)[:80]})")
         other_note = ""
         poll_note = ""
-        if pt == "poll":  # a poll stores only the player-markets that changed (see POLL_INTERVAL)
+        if pt == "poll" and not other_books_due(captured):
+            others = []
+        if pt == "poll" and others:  # a poll stores only the player-markets that changed (see POLL_INTERVAL)
             try:
                 others, o_skip, o_mark = changed_rows(others, week_files(OTHER_DIR, g), g["game_id"])
                 poll_note = f"; poll: other books {o_skip} unchanged rows skipped" + (f", {o_mark} removed" if o_mark else "")

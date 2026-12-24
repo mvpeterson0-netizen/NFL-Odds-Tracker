@@ -103,7 +103,7 @@ jobs:
       - name: Export frozen rule ledger (More+ > Frozen rules page)
         # Added 2026-12-01. Loads the built site in the runner's Chrome, asks the app's own rule code for every frozen rule's bets and writes
         # site/data/ledger.json for site/ledger.html. Display data only; if anything fails the page keeps showing the last committed file.
-        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        if: steps.run.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
         continue-on-error: true
         run: |
           npm install --no-save --no-audit --no-fund playwright-core@1.49.1
@@ -133,7 +133,7 @@ jobs:
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable" || true
 
       - name: Stamp site version (so phones and browsers load new code right away)
-        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        if: steps.run.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
         # The version is a hash of the site's code files only, so it changes when the code changes,
         # not on every data update. Only the uploaded copy is stamped; nothing is committed.
         run: |
@@ -143,27 +143,27 @@ jobs:
           grep -c "?v=$V" site/index.html
 
       - name: Split data file (core.json for first screens, extra.json loaded later; uploaded copy only)
-        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        if: steps.run.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
         # data.json stays whole and published. If this step fails, the app falls back to data.json.
         continue-on-error: true
         run: python -m pipeline.split_site_data site/data
 
       - name: Write widget stats (daily use counts and API credits; uploaded copy only, never committed)
-        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        if: steps.run.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
         continue-on-error: true
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python -m pipeline.stats site/data/stats.json
 
       - name: Upload site
-        if: steps.run.outputs.site_changed == 'true' || github.event_name != 'schedule'
+        if: steps.run.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
     needs: update
-    if: needs.update.outputs.site_changed == 'true' || github.event_name != 'schedule'
+    if: needs.update.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -121,8 +121,12 @@ class PlanPolls(unittest.TestCase):
 
     def test_due_after_about_15_minutes_of_any_pull_type(self):
         env = {"ODDS_PROVIDER": "propline"}
+        tomorrow = [{"game_id": GID, "kickoff_utc": iso(NOW + timedelta(hours=30)), "week": 15}]  # not game day
         with patch.dict(os.environ, env):
             for ago, due in ((5, False), (11, False), (12, True), (16, True), (400, True)):
+                with patch.object(odds, "PULL_LOG_PATH", self.log(ago, pt="pregame")):
+                    self.assertEqual(len(odds.plan_polls(tomorrow, NOW)), 1 if due else 0, ago)
+            for ago, due in ((1, False), (3, True), (5, True)):  # game day: every 5 minutes
                 with patch.object(odds, "PULL_LOG_PATH", self.log(ago, pt="pregame")):
                     self.assertEqual(len(odds.plan_polls(self.games(), NOW)), 1 if due else 0, ago)
 
