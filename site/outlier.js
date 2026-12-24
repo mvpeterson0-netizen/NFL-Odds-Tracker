@@ -4,6 +4,7 @@
 (function () {
   const MINUS = "\u2212";
   const MARKET = { rec_yds: "Receiving yards", rush_yds: "Rushing yards", pass_yds: "Passing yards", rec: "Receptions", pass_cmp: "Completions" };
+  const SHORT = { rec_yds: "Rec yds", rush_yds: "Rush yds", pass_yds: "Pass yds", rec: "Receptions", pass_cmp: "Completions" };
   const whole = (v) => Math.round(Math.abs(v));
   const chg = (d, unit, base) => `${d > 0 ? "+" : d < 0 ? MINUS : ""}${whole(d)}${unit ? " " + unit : ""}${base > 0 ? ` (${d > 0 ? "+" : d < 0 ? MINUS : ""}${whole((d / base) * 100)}%)` : ""}`;
   const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s);
@@ -102,12 +103,12 @@
     }
     const order = { fit: 0, vs: 1, no: 2 };
     out.sort((a, b) => order[a.tag] - order[b.tag]);
-    const list = out.slice(0, 5);
+    const list = out.slice(0, 4); // four at most, so the pop-up fits a phone screen
     // The newest injury or roster note the app holds from this week, shown as written (no tag judgement).
     const from = Date.parse(g.ko) - 3.5 * 864e5;
     const notes = (D.updates[o.pid] || []).filter((u) => /^(ESPN|Injury|Practice)/.test(u.kind) && Date.parse(u.t) >= from);
     const n = notes.find((u) => u.kind === "ESPN") || notes[0];
-    if (n) list.push({ tag: "note", title: "Latest note", sub: clip(n.text, 200) });
+    if (n) list.push({ tag: "note", title: "Latest note", sub: clip(n.text, 140) });
     return list;
   }
 
@@ -158,6 +159,26 @@
     return s + "</svg>";
   }
 
+  // Small chart floating in the card's corner, no axes: actual as bars, the prop line as a line, ending at this week's line.
+  function miniChart(o) {
+    const cols = weeksOf(o).concat([{ now: true, line: o.now, act: null }]), W = 114, cw = W / cols.length, base = 54, zero = base - 11; // room for the actual inside its bar
+    const max = Math.max(...cols.flatMap((c) => [c.line, c.act]).filter((v) => v != null), 1), Y = (v) => zero - ((zero - 10) * Math.max(v, 0)) / max;
+    let over = 0, under = 0, bars = "", pts = [];
+    cols.forEach((c, i) => {
+      const cx = i * cw + cw / 2, side = c.line == null || c.act == null || c.act === c.line ? "" : c.act > c.line ? "over" : "under";
+      if (side === "over") over++; else if (side === "under") under++;
+      const col = side ? `var(--${side})` : "var(--muted)";
+      if (c.act != null) bars += `<rect x="${cx - 7.5}" y="${Y(c.act)}" width="15" height="${base - Y(c.act)}" rx="2" fill="${col}" opacity=".28"/><text x="${cx}" y="${base - 3}" fill="${col}">${num(c.act)}</text>`;
+      if (c.line != null) pts.push({ x: cx, y: Y(c.line), v: c.line, now: c.now });
+    });
+    if (!bars) return "";
+    const path = `<polyline points="${pts.map((p) => `${p.x},${p.y}`).join(" ")}"/>` +
+      pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${p.now ? 2.4 : 1.5}" fill="${p.now ? "var(--accent)" : "var(--ink)"}"/>`).join("");
+    const labels = pts.map((p) => `<text class="ol-mln" x="${p.x}" y="${p.y - 4}" fill="${p.now ? "var(--accent)" : "var(--ink)"}">${num(p.v)}</text>`).join("");
+    return `<div class="ol-mini"><svg viewBox="0 0 ${W} ${base}" role="img" aria-label="${MARKET[o.mid]} by week: actual as bars, line as a line. Over ${over}, under ${under}.">${bars}${path}${labels}</svg>` +
+      `<div>${SHORT[o.mid]}</div></div>`;
+  }
+
   // DraftKings buttons. They reuse the player page's markup (data-bet), so "Save to My picks" behaves the same.
   function buttons(o) {
     const k = (((D.links || {})[o.pid] || {})[o.mid] || {}).draftkings, g = D.games[o.r.gid];
@@ -180,12 +201,17 @@
   }
   const onKey = (e) => { if (e.key === "Escape") close(); };
 
-  // o = the Board's player object; kind = "open" (moved since open), "week" (vs last game) or "snap".
+  // o = the Board's player object; kind = "open" (moved since open), "week" (vs last game) or "snap". A "week" or "snap"
+  // box can also be there for a recent trend only; then the header and figures describe the trend.
   function open(o, kind) {
     close();
-    const from = kind === "open" ? o.open : kind === "week" ? o.lastLine : o.snapAvg, to = kind === "snap" ? o.snap1 : o.now, up = to > from, snap = kind === "snap";
+    const snap = kind === "snap";
+    const single = snap ? o.snapAvg != null && o.snap1 != null && Math.abs(o.snap1 - o.snapAvg) >= 15
+      : kind !== "week" || (o.lastLine > 0 && Math.abs(o.now - o.lastLine) >= 10 && Math.abs(o.now - o.lastLine) / o.lastLine >= 0.1);
+    const trend = single ? null : snap ? o.snapTr : o.lineTr;
+    const from = trend ? trend.from : kind === "open" ? o.open : kind === "week" ? o.lastLine : o.snapAvg, to = trend ? trend.to : snap ? o.snap1 : o.now, up = to > from;
     const show = (v) => (snap ? Math.round(v) + "%" : num(v));
-    const chip = { open: "Moved since open", week: "Vs last game", snap: "Snaps vs season" }[kind];
+    const chip = trend ? (snap ? "3-game trend" : "3-week trend") : { open: "Since open", week: "Vs last game", snap: "Vs season" }[kind];
     const g = D.games[o.r.gid], when = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko));
     const list = reasons(o, kind, up), TAG = { fit: "Fits", vs: "Against", no: "Doesn’t explain", note: "Note" };
     const color = ((window.STIX_TEAM_COLORS || {})[o.team === "LAR" ? "LA" : o.team] || [])[0];
@@ -193,10 +219,10 @@
     el.className = "ol-back";
     el.innerHTML = `<div class="ol-sheet" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
-      `<div class="ol-chips"><span class="ol-mkt">${snap ? "Snap share" : MARKET[o.mid]}</span><span class="ol-flag">${chip}</span></div>` +
-      `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span><span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
+      `<div class="ol-chart${kind === "week" ? "" : " has-mini"}">${kind === "week" ? "" : miniChart(o)}<div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em> <span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
+      `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span></div>` +
+      `${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">DraftKings, every line recorded this week</div>` : ""}</div>` +
       buttons(o) +
-      `<div class="ol-chart">${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">DraftKings, every line recorded this week</div>` : ""}</div>` +
       `<div class="ol-sec">What could explain it</div>` +
       (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
       list.map((f) => `<div class="ol-f"><span class="ol-tag ${f.tag}">${TAG[f.tag]}</span><div><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></div></div>`).join("") +
@@ -204,9 +230,9 @@
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest(".ol-x")) close(); });
     document.body.appendChild(el);
     document.body.classList.add("ol-open");
-    // The move stays on one line: shrink the change text if the numbers are long.
-    const hero = el.querySelector(".ol-hero"), d = el.querySelector(".ol-d");
-    for (let px = 17; px >= 12 && hero.scrollWidth > hero.clientWidth; px--) d.style.fontSize = px + "px";
+    // The move stays on one line and clear of the corner chart: shrink the big number if the figures are long.
+    const hero = el.querySelector(".ol-hero"), big = el.querySelector(".ol-to");
+    for (let px = parseFloat(getComputedStyle(big).fontSize); px > 24 && hero.scrollWidth > hero.clientWidth; px--) big.style.fontSize = px - 1 + "px";
     addEventListener("keydown", onKey); addEventListener("hashchange", close);
   }
 

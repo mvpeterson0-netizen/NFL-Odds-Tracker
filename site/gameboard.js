@@ -75,7 +75,26 @@
     return { pid, p, team, slot, r, wk, mid, qb: p.pos === "QB", now: now.v, act: r.final && m.act != null ? m.act : null, hist, open: hist[0].v,
       weeks, lastLine: prior.length ? prior[prior.length - 1].line : null, snap1,
       snapAvg: prev.length ? prev.reduce((s, v) => s + v, 0) / prev.length : null,
+      snapTr: p.pos === "QB" ? null : snapTrend(played.filter((x) => x.snap != null), GB.wk), lineTr: lineTrend(prior.map((w) => w.line), now.v),
       adot: p.pos === "QB" || !tg ? null : l3.reduce((s, x) => s + (x.ay || 0), 0) / tg };
+  }
+
+  // Recent trends (Michael 2026-12-24), so an outlier is not only about the latest game.
+  // Snaps: the last 3 games average 15+ points from the games before them (3 or more), with all 3 on that side. Those 3
+  // must fall inside the last 5 weeks, so games from before a long absence don't count as recent.
+  function snapTrend(games, wk) {
+    if (games.length < 6 || games[games.length - 3].wk < wk - 5) return null;
+    const s = games.map((x) => x.snap);
+    const avg = (a) => a.reduce((t, v) => t + v, 0) / a.length;
+    const last = s.slice(-3), from = avg(s.slice(0, -3)), to = avg(last), d = to - from;
+    return Math.abs(d) >= 15 && last.every((v) => (v - from) * d > 0) ? { from, to } : null;
+  }
+  // Line: moved the same way three weeks running (this week included), 10+ yards and 10%+ in total.
+  function lineTrend(lines, now) {
+    const s = lines.slice(-3).concat(now);
+    if (s.length < 4 || !(s[0] > 0)) return null;
+    const d = now - s[0], steady = s.slice(1).every((v, i) => (v - s[i]) * d > 0);
+    return steady && Math.abs(d) >= 10 && Math.abs(d) / s[0] >= 0.1 ? { from: s[0], to: now } : null;
   }
 
   // Outliers (amber boxes). Line rules apply to the yardage tabs only.
@@ -102,7 +121,7 @@
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const ly = (v) => H - (21 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
     let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
-    const hit = thr && movedWeek(o);
+    const hit = thr && (movedWeek(o) || !!o.lineTr);
     if (hit) s += `<rect class="gmb-box" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
     const cols = o.weeks.concat([{ line: o.now, act: o.act }]), off = 6 - cols.length;
     cols.forEach((c, i) => {
@@ -149,7 +168,7 @@
     const flag = inj ? ` <b class="gmb-inj" title="${esc(o.r.inj)}">${{ q: "Q", d: "D", o: "O", i: "IR" }[inj[0][0].toLowerCase()]}</b>` : "";
     return `<a class="gmb-r${o.qb ? " qb" : ""}" data-q="${esc(o.p.name.toLowerCase())}" href="#/player/${esc(o.pid)}" data-gbp="${esc(o.pid)}" data-gbm="${o.mid}"><div class="gmb-t">${headshot(o.pid, 24)}<span class="gmb-n">${esc(lastName(o.p.name))}${flag}</span><span class="gmb-pos">${esc(o.slot)}</span>` +
       `<span class="gmb-mv${td.thr && movedOpen(o) ? ' gmb-hi" data-gbo="open' : ""}" title="Line since open">${spark(o, t0, t1)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : signed(d)}</b></span>` +
-      `<span class="gmb-m${movedSnap(o) ? ' gmb-hi" data-gbo="snap' : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` +
+      `<span class="gmb-m${movedSnap(o) || o.snapTr ? ' gmb-hi" data-gbo="snap' : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` +
       `<span class="gmb-m ad">${o.adot == null || GB.tab === "rush" ? "" : `<i>aDOT</i> ${o.adot < 0 ? MINUS : ""}${f1(Math.abs(o.adot))}`}</span></div>` +
       `<div class="gmb-g">${chart(o, td.thr)}${volume(o)}</div></a>`;
   }
