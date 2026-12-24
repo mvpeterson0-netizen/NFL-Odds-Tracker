@@ -72,7 +72,7 @@
   // is drawn from the copy instead of downloaded. The copy belongs to the signed-in user and is deleted on sign-out.
   // Any storage problem (private browsing, blocked) just means the week is downloaded as before.
   const WC = (() => {
-    const NAME = "stix", STORE = "files", PREFIX = "cfb-wk-", MAX_AGE = 24 * 3600e3, WAIT_MS = 1500, VER = 1;
+    const NAME = "stix", STORE = "files", PREFIX = "cfb-wk-", MAX_AGE = 24 * 3600e3, WAIT_MS = 1500, VER = 2;
     const open = () => new Promise((ok, bad) => {
       const rq = indexedDB.open(NAME, 1);
       rq.onupgradeneeded = () => rq.result.createObjectStore(STORE);
@@ -134,21 +134,35 @@
     await pool(need.map((wk) => async () => {
       const sig = weekSig(wk), kept = await WC.get(wk, sig);
       if (kept) { raw[wk] = kept; return; } // unchanged since this device saved it
-      const ids = C.games.filter((g) => g.week === wk).map((g) => g.game_id), d = { board: [], lines: [], results: [] };
+      const ids = C.games.filter((g) => g.week === wk).map((g) => g.game_id), d = { board: [], lines: [], results: [], players: [] };
       if (ids.length) {
         const inIds = inList(ids);
-        const [board, built, posted, results] = await Promise.all([
+        // rosters of the teams still to play: their players have no box score yet, so this is where team search gets their team
+        const tids = [...new Set(C.games.filter((g) => g.week === wk && g.status !== "final").flatMap((g) => [g.home_id, g.away_id]).filter(Boolean))];
+        const [board, built, posted, results, players] = await Promise.all([
           getAll(`/rest/v1/cfb_board?select=game_id,market,player_key,player_name,kind,books&game_id=in.${inIds}&order=game_id.asc,market.asc,player_key.asc`),
           getAll(`/rest/v1/cfb_board_state?select=game_id&game_id=in.${inIds}&order=game_id.asc`),
           getAll(`/rest/v1/cfb_pull_state?select=game_id&first_ok_utc=not.is.null&game_id=in.${inIds}&order=game_id.asc`),
-          getAll(`/rest/v1/cfb_results_pos?select=game_id,athlete_id,player_name,team_name,pass_att,pass_yds,rush_att,rush_yds,rec,rec_yds,pos&game_id=in.${inIds}&order=game_id.asc,athlete_id.asc`)]);
+          getAll(`/rest/v1/cfb_results_pos?select=game_id,athlete_id,player_name,team_name,pass_att,pass_yds,rush_att,rush_yds,rec,rec_yds,pos&game_id=in.${inIds}&order=game_id.asc,athlete_id.asc`),
+          tids.length ? getAll(`/rest/v1/cfb_players?select=name,team_name&team_id=in.${inList(tids)}&order=athlete_id.asc`).catch(() => null) : []]);
+        d.players = players || [];
+        d.noRoster = !players; // not kept on the device, so the next visit asks again
         const have = new Set(built.map((b) => b.game_id)), missing = posted.map((p) => p.game_id).filter((g) => !have.has(g));
         d.board = board.filter((b) => have.has(b.game_id));
         d.results = results;
         if (missing.length) d.lines = await getAll(`/rest/v1/cfb_lines?select=game_id,pull_type,captured_utc,book,market,player_name,line,over_price,under_price&game_id=in.${inList(missing)}&order=id.asc`);
+        // ESPN's roster stops at 100 players a team: anyone it misses gets the team from his earlier box scores
+        const listed = new Set(d.players.concat(results.map((r) => ({ name: r.player_name }))).map((p) => norm(p.name)));
+        const openIds = new Set(C.games.filter((g) => g.week === wk && g.status !== "final").map((g) => g.game_id));
+        const names = [...new Set(d.board.concat(d.lines).filter((x) => openIds.has(x.game_id) && !listed.has(norm(x.player_name))).map((x) => x.player_name))];
+        if (names.length) {
+          const quoted = inList(names.map((n) => `"${n.replace(/["\\]/g, "")}"`));
+          const past = await getAll(`/rest/v1/cfb_results_pos?select=name:player_name,team_name&player_name=in.${quoted}&order=game_id.asc,athlete_id.asc`).catch(() => null);
+          if (past) d.players = d.players.concat(past); else d.noRoster = true;
+        }
       }
       raw[wk] = d;
-      if (gen === C.gen) WC.put(wk, sig, d);
+      if (gen === C.gen && !d.noRoster) WC.put(wk, sig, d);
     }), 3);
     if (gen !== C.gen) return; // signed out while loading: drop it
     for (const wk of need) {
@@ -195,6 +209,8 @@
       });
       entries.push({ gid: ls[0].game_id, kind, books });
     }
+    const roster = new Map(); // name -> teams with a player of that name
+    for (const p of d.players || []) { const k = norm(p.name); (roster.get(k) || roster.set(k, new Set()).get(k)).add(p.team_name); }
     const rows = [];
     for (const { gid, kind, books } of entries) {
       const g = games.get(gid); if (!g || !books.length) continue;
@@ -213,14 +229,18 @@
       let ruled = false;
       if (outcome === "nomatch") { const ru = C.rulings[ruleKey(g.game_id, norm(main.player_name), main.market)]; if (ru === "over" || ru === "under") { outcome = ru; ruled = true; } } // admin ruling: only where the box score has no result
       const side = res ? sideOf(g, res.team_name) : null;
-      rows.push({ g, wk, mk, name: main.player_name, key: norm(main.player_name), team: res ? res.team_name : "", side, pos: res ? res.pos : "",
+      // No box score yet: the roster's team, only when exactly one of the game's two teams lists the name. Used for search and the
+      // team label only; grading, signals and ranks still go by the box score.
+      const on = res ? [] : [...(roster.get(norm(main.player_name)) || [])].filter((t) => sideOf(g, t));
+      const rside = on.length === 1 ? sideOf(g, on[0]) : null;
+      rows.push({ g, wk, mk, rside, name: main.player_name, key: norm(main.player_name), team: res ? res.team_name : "", side, pos: res ? res.pos : "",
         main, books, kind, act, outcome, ruled, dnp });
     }
     rows.sort((a, b) => a.g.kickoff.localeCompare(b.g.kickoff) || a.g.game_id.localeCompare(b.g.game_id) || (a.side || "").localeCompare(b.side || "") || a.name.localeCompare(b.name) || MK.indexOf(a.mk) - MK.indexOf(b.mk)); // same player, same game: Passing, Rushing, Receiving
     return rows;
   }
-  const teamAbbr = (r) => (r.side ? abbr(r.g, r.side) : "");
-  const teamSchool = (r) => (r.side ? school(r.g, r.side) : "");
+  const teamAbbr = (r) => (r.side || r.rside ? abbr(r.g, r.side || r.rside) : "");
+  const teamSchool = (r) => (r.side || r.rside ? school(r.g, r.side || r.rside) : "");
   const graded = (r) => r.g.status === "final" && r.outcome !== "nomatch" && r.outcome !== "";
 
   async function start() {
@@ -374,7 +394,7 @@
   function resRow(x) {
     const r = x.r, cls = r.outcome === "over" ? "la-hit" : r.outcome === "under" ? "la-miss" : "la-push";
     return `<div class="rlrow ${cls}"><div class="rlhead">${pLink(r)}<span class="rlstat">${esc(r.mk.short)}</span><span class="rlsize ${r.outcome === "over" ? "over" : r.outcome === "under" ? "under" : ""}">${r.outcome === "push" ? "push" : r.outcome === "over" ? "Over" : "Under"}</span></div>
-      <div class="muted small">${r.pos ? esc(r.pos) + " · " : ""}${r.side ? esc(teamAbbr(r)) + " · " : ""}${esc(matchup(r.g))} · ${r.wk === POST_WK ? "postseason" : `wk ${r.wk}`}</div>
+      <div class="muted small">${r.pos ? esc(r.pos) + " · " : ""}${teamAbbr(r) ? esc(teamAbbr(r)) + " · " : ""}${esc(matchup(r.g))} · ${r.wk === POST_WK ? "postseason" : `wk ${r.wk}`}</div>
       <div class="rlcells"><span><span class="muted small">Line</span> <b>${num(r.main.line)}</b> <span class="muted small">${odds(r.main.over_price)} / ${odds(r.main.under_price)}</span></span><span><span class="muted small">Actual</span> <b>${num(r.act)}</b></span></div></div>`;
   }
   const sectionRows = (xs, k, title) => {
