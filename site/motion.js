@@ -37,7 +37,7 @@
   document.addEventListener("pointercancel", drop, { capture: true, passive: true });
 
   // 2. Tab lens: a clear lens travels from the old choice to the new one and swells over what it passes.
-  const GROUPS = "#tabs, #tabs-cfb, .sport, .sgview, .wkslider, .mtabs, .tv-tabs, .arb-switch, .bsw";
+  const GROUPS = "#tabs, #tabs-cfb, .sport, .sgview, .wkslider, .mtabs, .tv-tabs, .arb-switch, .gmb-tabs";
   const ON = ".on, [aria-selected=true]";
   // The lens flies from `a` (the old choice's box) to `to` inside `box`.
   function fly(a, to, box) {
@@ -66,13 +66,6 @@
     const items = [...box.querySelectorAll("a, button")];
     const from = items.find((x) => x.matches(ON)); if (!from || from === to) return;
     const a = from.getBoundingClientRect();
-    if (box.matches(".bsw")) {
-      // The Board / Map / Grid pages are redrawn on tap and the switch can sit at a different height on the new page,
-      // so fly to the new page's button instead of the old one.
-      const idx = items.indexOf(to);
-      setTimeout(() => { const nb = document.querySelector(".bsw"), t = nb && [...nb.querySelectorAll("a, button")][idx]; if (t) fly(a, t, nb); }, 90);
-      return;
-    }
     fly(a, to, box);
   }, true);
 

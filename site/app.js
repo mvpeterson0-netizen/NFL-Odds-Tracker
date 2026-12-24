@@ -330,12 +330,6 @@ function gameBar(wk) {
   return h + `</div>`;
 }
 
-// Board page switch: List (this page), Map and Grid. All three share the week, game and market picks held in S.
-function boardSwitch(cur) {
-  const a = (id, href, label) => `<a href="${href}" class="${cur === id ? "on" : ""}" ${cur === id ? 'aria-current="page"' : ""}>${label}</a>`;
-  return `<nav class="bsw" aria-label="Board view">${a("list", "#/board", "List")}${a("map", "#/map", "Map")}${a("grid", "#/grid", "Grid")}</nav>`;
-}
-
 // One-line "what is Stix" strip for visitors who are not signed in (Michael, 2026-11-16: the home page never says what Stix is).
 function introStrip() {
   try { const A = window.STIX_ACCOUNT; if (A && A.signedIn()) return ""; } catch (e) { /* show it */ }
@@ -361,7 +355,7 @@ function viewBoard() {
   // Players with a line showing come first; then, within each group, finished games' players go to the bottom
   // (same order as the game chip row), then kickoff, game, team, slot.
   items.sort((a, b) => (hasLineNow(a.r) ? 0 : 1) - (hasLineNow(b.r) ? 0 : 1) || (a.r.final ? 1 : 0) - (b.r.final ? 1 : 0) || a.ko.localeCompare(b.ko) || a.r.gid.localeCompare(b.r.gid) || a.s.team.localeCompare(b.s.team) || slotRank(a.s.slot) - slotRank(b.s.slot));
-  let html = introStrip() + boardSwitch("list") + gameBar(wk) + `<div class="filters">
+  let html = introStrip() + gameBar(wk) + `<div class="filters">
     <div class="flab">Week ${weekSlider(wk)}</div>
     <label>Player <span class="qw"><input type="search" id="f-q" placeholder="Search name" value="${esc(S.q)}"><button type="button" class="qx" id="f-qx" aria-label="Clear search"${S.q ? "" : " hidden"}>×</button></span></label>
   </div>`;
@@ -1047,6 +1041,7 @@ let LIVE = null;
 let GB_KEEP = null; // game strip scroll position, kept across redraws of the same page so tapping a game does not slide the strip back to the start
 function render() {
   const hash = location.hash || "#/board";
+  if (/^#\/(map|grid)\b/.test(hash)) { location.replace("#/board"); return; } // Map and Grid removed 2026-12-24
   { const gb = document.querySelector("#app .gamebar:not(.tv-chips)"); GB_KEEP = gb ? { hash: hash.split("/").slice(0, 2).join("/"), left: gb.scrollLeft } : null; }
   const [, tab, arg] = hash.split("/");
   if (tab === "tests") { location.replace("#/rules"); return; } // Signal tests page retired 2026-12-03: old links open Signal check
@@ -1058,7 +1053,7 @@ function render() {
   document.querySelectorAll(".sport a").forEach((a) => a.classList.toggle("on", (a.dataset.sport === "cfb") === isCfb));
   document.querySelectorAll("#tabs-cfb a").forEach((a) => a.classList.toggle("on", a.dataset.ctab === (arg === "results" || arg === "signals" || arg === "picks" ? arg : "board")));
   document.body.classList.toggle("rv-on", tab === "review"); // review queue: site footer shrinks to one line (review.js)
-  document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === (tab === "player" || tab === "map" || tab === "grid" ? "board" : tab === "review" ? "picks" : tab)));
+  document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === (tab === "player" || tab === "list" ? "board" : tab === "review" ? "picks" : tab)));
   // More+ menu (Results, Defense and the three Guide pages): the button is lit while one of those pages is open.
   const moreTab = ({ leads: "leads", defense: "defense", team: "team", weather: "weather", ledger: "ledger", locks: "locks", rules: "rules", guide: "guide", log: "guide", slots: "slots", account: "account" })[tab];
   document.querySelectorAll("#more-menu a").forEach((a) => a.classList.toggle("on", a.dataset.tab === moreTab));
@@ -1087,13 +1082,10 @@ function render() {
     try { app.innerHTML = window.STIX_TEAM ? window.STIX_TEAM.view() : `<p class="pad">Team view didn't load. Try refreshing.</p>`; }
     catch (e) { console.error(e); app.innerHTML = `<p class="pad">Team view hit an error. Try refreshing.</p>`; }
   }
-  else if (tab === "map") {
-    try { app.innerHTML = window.STIX_MAP ? window.STIX_MAP.view() : `<p class="pad">Map didn't load. Try refreshing.</p>`; }
-    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Map hit an error. Try refreshing.</p>`; }
-  }
-  else if (tab === "grid") {
-    try { app.innerHTML = window.STIX_GRID ? window.STIX_GRID.view(arg) : `<p class="pad">Grid didn't load. Try refreshing.</p>`; }
-    catch (e) { console.error(e); app.innerHTML = `<p class="pad">Grid hit an error. Try refreshing.</p>`; }
+  else if (tab === "list") app.innerHTML = viewBoard(); // the older list view, unlinked (kept 2026-12-24)
+  else if (!tab || tab === "board") {
+    try { app.innerHTML = window.STIX_BOARD ? window.STIX_BOARD.view() : viewBoard(); }
+    catch (e) { console.error(e); app.innerHTML = viewBoard(); }
   }
   else if (tab === "weather") {
     try { app.innerHTML = window.STIX_WEATHER ? window.STIX_WEATHER.view() : `<p class="pad">Weather didn't load. Try refreshing.</p>`; }
@@ -1150,8 +1142,7 @@ function render() {
   if (tab === "admin" && window.STIX_ADMIN) { try { window.STIX_ADMIN.bind(); } catch (e) { console.error(e); } }
   if (tab === "locks" && window.STIX_LOCKS) { try { window.STIX_LOCKS.bind(); } catch (e) { console.error(e); } }
   if (tab === "arb" && window.STIX_BOOKS) { try { window.STIX_BOOKS.bind(); } catch (e) { console.error(e); } }
-  if (tab === "map" && window.STIX_MAP) { try { window.STIX_MAP.bind(); } catch (e) { console.error(e); } }
-  if (tab === "grid" && window.STIX_GRID) { try { window.STIX_GRID.bind(); } catch (e) { console.error(e); } }
+  if ((!tab || tab === "board") && window.STIX_BOARD) { try { window.STIX_BOARD.bind(); } catch (e) { console.error(e); } }
 }
 function bind(tab, arg) {
   const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
