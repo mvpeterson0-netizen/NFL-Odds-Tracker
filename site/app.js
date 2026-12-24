@@ -316,7 +316,7 @@ function gamesFor(wk) {
   return Object.entries(D.games).filter(([, g]) => g.wk === wk)
     .sort((a, b) => a[1].ko.localeCompare(b[1].ko) || a[0].localeCompare(b[0]));
 }
-function gameBar(wk) {
+function gameBar(wk, opts = {}) { // opts.spread: show each game's spread (the game-by-game Board)
   // Finished games move to the far right of the chip row (still in kickoff order among themselves).
   const gs = gamesFor(wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0));
   if (!gs.length) return "";
@@ -325,7 +325,9 @@ function gameBar(wk) {
   let h = `<div class="gamebar" role="group" aria-label="Filter by game">` + chip("", "All games", `${gs.length} games`);
   for (const [gid, g] of gs) {
     const when = new Date(g.ko).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
-    h += chip(gid, `<b>${esc(g.away)} @ ${esc(g.home)}</b>`, g.final ? "Final" : esc(when), `title="${esc(fmtTime(g.ko))}"`);
+    const sp = opts.spread ? g.spread : null; // same wording as the Board's game header
+    const line = sp == null ? "" : `<i class="gsp">${esc(sp === 0 ? "Pick'em" : `${sp > 0 ? g.home : g.away} \u2212${Math.abs(sp)}`)}</i> `;
+    h += chip(gid, `<b>${esc(g.away)} @ ${esc(g.home)}</b>`, line + (g.final ? "Final" : esc(when)), `title="${esc(fmtTime(g.ko))}"`);
   }
   return h + `</div>`;
 }
