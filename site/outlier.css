@@ -8,22 +8,20 @@ body.ol-open { overflow: hidden; }
 .ol-name { font-size: 19px; font-weight: 700; }
 .ol-sub { font-size: 12px; color: var(--muted); }
 .ol-sheet .ol-x { margin: 0 0 0 auto; flex: none; width: 34px; height: 34px; min-height: 0; padding: 0; border-radius: 50%; border: 0; background: var(--chip); color: var(--ink); font-size: 20px; line-height: 1; }
-.ol-chips { display: flex; gap: 6px; margin-top: 10px; text-transform: uppercase; font-size: 11px; font-weight: 700; }
-.ol-mkt { background: var(--chip); border: 1.5px solid transparent; border-radius: 6px; padding: 2px 7px; }
-.ol-flag { border: 1.5px solid var(--push); color: var(--push); border-radius: 6px; padding: 2px 7px; }
-.ol-hero { display: flex; align-items: baseline; gap: 6px; min-height: 58px; margin: 2px 0 6px; white-space: nowrap; }
-.ol-from { font-size: 33px; font-weight: 600; color: var(--muted); }
-.ol-to { font-weight: 800; }
-.ol-to.up { font-size: 48px; } .ol-to.dn { font-size: 25px; }
-.ol-arrow { width: 26px; height: 26px; flex: none; align-self: center; fill: none; stroke: var(--push); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.ol-arrow.up { transform: rotate(-40deg); } .ol-arrow.dn { transform: rotate(40deg); }
-.ol-d { margin-left: auto; font-size: 18px; font-weight: 700; color: var(--push); }
 .ol-btns { display: flex; gap: 6px; padding: 0 24px; }
 a.ol-bet { flex: 1; display: flex; justify-content: center; align-items: baseline; gap: 5px; padding: 6px 0; border-radius: 9px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); text-decoration: none; }
 a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--muted); }
-.ol-bets.betbox { display: block; background: none; border: 0; padding: 0; margin: 0 0 8px; text-align: center; }
+.ol-bets.betbox { display: block; background: none; border: 0; padding: 0; margin: 8px 0 0; text-align: center; }
 .ol-book { font-size: 10px; color: var(--muted); margin-top: 3px; }
-.ol-chart { background: color-mix(in srgb, var(--ink) 4%, transparent); border-radius: 12px; padding: 6px 0; }
+.ol-chart { background: color-mix(in srgb, var(--ink) 4%, transparent); border-radius: 12px; padding: 6px 0 2px; margin-top: 8px; }
+.ol-ct { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 24px; gap: 2px 8px; padding: 0 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ol-ct em { font-style: normal; color: var(--push); }
+.ol-rec { font-size: 11px; text-transform: none; } .ol-rec i { font-style: normal; }
+.ol-rec .up { color: var(--over); } .ol-rec .dn { color: var(--under); }
+.ol-hero { display: flex; align-items: baseline; gap: 4px; margin-left: auto; white-space: nowrap; text-transform: none; }
+.ol-from, .ol-arr { font-size: 13px; color: var(--muted); }
+.ol-to { font-size: 19px; font-weight: 800; } .ol-to.up { color: var(--over); } .ol-to.dn { color: var(--under); }
+.ol-d { font-size: 12px; color: var(--push); margin-left: 4px; }
 .ol-chart svg { display: block; width: 100%; height: auto; }
 .ol-grid { stroke: color-mix(in srgb, var(--ink) 12%, transparent); }
 .ol-link { stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.5; }
@@ -32,9 +30,10 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 .ol-ln { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 .ol-start { text-anchor: start; }
 .ol-leg { font-size: 10.5px; color: var(--muted); padding: 2px 10px 0; }
-.ol-sec { font-size: 13px; font-weight: 700; margin: 12px 0 2px; }
+.ol-sec { font-size: 13px; font-weight: 700; margin: 8px 0 0; }
 .ol-none { font-size: 12px; color: var(--muted); margin: 4px 0; }
-.ol-f { display: flex; gap: 9px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.ol-f { display: flex; gap: 9px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.ol-f:last-child { border-bottom: 0; }
 .ol-tag { flex: 0 0 62px; height: max-content; text-align: center; font-size: 10px; font-weight: 700; line-height: 1.25; padding: 2px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
 .ol-tag.fit { color: var(--over); border-color: color-mix(in srgb, var(--over) 45%, transparent); }
 .ol-tag.vs { color: var(--under); border-color: color-mix(in srgb, var(--under) 45%, transparent); }

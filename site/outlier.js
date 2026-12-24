@@ -4,6 +4,7 @@
 (function () {
   const MINUS = "\u2212";
   const MARKET = { rec_yds: "Receiving yards", rush_yds: "Rushing yards", pass_yds: "Passing yards", rec: "Receptions", pass_cmp: "Completions" };
+  const SHORT = { rec_yds: "Rec yds", rush_yds: "Rush yds", pass_yds: "Pass yds", rec: "Receptions", pass_cmp: "Completions" };
   const whole = (v) => Math.round(Math.abs(v));
   const chg = (d, unit, base) => `${d > 0 ? "+" : d < 0 ? MINUS : ""}${whole(d)}${unit ? " " + unit : ""}${base > 0 ? ` (${d > 0 ? "+" : d < 0 ? MINUS : ""}${whole((d / base) * 100)}%)` : ""}`;
   const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s);
@@ -102,21 +103,21 @@
     }
     const order = { fit: 0, vs: 1, no: 2 };
     out.sort((a, b) => order[a.tag] - order[b.tag]);
-    const list = out.slice(0, 5);
+    const list = out.slice(0, 4); // four at most, so the pop-up fits a phone screen
     // The newest injury or roster note the app holds from this week, shown as written (no tag judgement).
     const from = Date.parse(g.ko) - 3.5 * 864e5;
     const notes = (D.updates[o.pid] || []).filter((u) => /^(ESPN|Injury|Practice)/.test(u.kind) && Date.parse(u.t) >= from);
     const n = notes.find((u) => u.kind === "ESPN") || notes[0];
-    if (n) list.push({ tag: "note", title: "Latest note", sub: clip(n.text, 200) });
+    if (n) list.push({ tag: "note", title: "Latest note", sub: clip(n.text, 140) });
     return list;
   }
 
-  // Weekly bars (actual) with the line on the same y axis; "Now" is the line only.
+  // Weekly bars (actual) with the line on the same y axis; "Now" is the line only. The snap chart has no "Now" column.
   function weekChart(o, snaps) {
-    const cols = weeksOf(o).concat([{ now: true, opp: o.r.opp, line: o.now, snap: null, on: true, act: null }]);
-    const W = 358, cw = W / cols.length, base = 150, H = base + 30;
+    const cols = snaps ? weeksOf(o) : weeksOf(o).concat([{ now: true, opp: o.r.opp, line: o.now, snap: null, on: true, act: null }]);
+    const W = 358, cw = W / cols.length, base = snaps ? 58 : 82, H = base + 27;
     const vals = cols.flatMap((c) => (snaps ? [c.snap] : [c.line, c.act])).filter((v) => v != null);
-    const max = Math.max(...vals, 1), Y = (v) => base - ((base - 20) * Math.max(v, 0)) / max;
+    const max = Math.max(...vals, 1), Y = (v) => base - ((base - 18) * Math.max(v, 0)) / max;
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${snaps ? "Snap share" : "Line and actual"} by week"><line x1="6" x2="${W - 6}" y1="${base}" y2="${base}" class="ol-grid"/>`;
     cols.forEach((c, i) => {
       const cx = i * cw + cw / 2, bw = Math.min(cw * 0.66, 40), v = snaps ? c.snap : c.act;
@@ -125,7 +126,7 @@
         const h = Math.max(2, base - Y(v));
         s += `<rect x="${cx - bw / 2}" y="${base - h}" width="${bw}" height="${h}" rx="${Math.min(5, h / 2)}" fill="${col}" opacity=".26"/><text x="${cx}" y="${base - 5}" class="ol-act" fill="${col}">${snaps ? Math.round(v) + "%" : num(v)}</text>`;
       } else if (!c.now) s += `<text x="${cx}" y="${base - 5}" class="ol-ax">${c.bye ? "bye" : c.on ? MINUS : "out"}</text>`;
-      s += `<text x="${cx}" y="${base + 13}" class="ol-ax">${c.now ? "Now" : "W" + c.wk}</text><text x="${cx}" y="${base + 25}" class="ol-ax">${esc(c.opp)}</text>`;
+      s += `<text x="${cx}" y="${base + 12}" class="ol-ax">${c.now ? "Now" : "W" + c.wk}</text><text x="${cx}" y="${base + 23}" class="ol-ax">${esc(c.opp)}</text>`;
     });
     if (!snaps) {
       const pts = cols.map((c, i) => ({ i, x: i * cw + cw / 2, v: c.line, now: c.now })).filter((p) => p.v != null);
@@ -140,7 +141,7 @@
 
   // Every DraftKings line recorded this week, as steps.
   function openChart(o) {
-    const h = o.hist, W = 358, H = 140, L = 8, R = 36, T = 16, B = 20, vals = h.map((p) => p.v);
+    const h = o.hist, W = 358, H = 96, L = 8, R = 36, T = 16, B = 20, vals = h.map((p) => p.v);
     const lo = Math.min(...vals) - 2, hi = Math.max(...vals) + 2;
     const t0 = h[0].t, t1 = Math.max(Date.now(), h[h.length - 1].t), X = (t) => L + ((W - L - R) * (t - t0)) / Math.max(1, t1 - t0), Y = (v) => T + ((H - T - B) * (hi - v)) / (hi - lo);
     let d = `M${X(h[0].t).toFixed(1)} ${Y(h[0].v).toFixed(1)}`;
@@ -156,6 +157,16 @@
     s += `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(t0)}" cy="${Y(o.open)}" r="3.2" fill="var(--ink)"/><text x="${X(t0)}" y="${Y(o.open) - 7}" class="ol-ln ol-start" fill="var(--ink)">${num(o.open)}</text>`;
     s += `<circle cx="${W - R}" cy="${Y(o.now)}" r="3.4" fill="var(--accent)"/><text x="${W - R + 6}" y="${Y(o.now) + 4}" class="ol-ln ol-start" fill="var(--accent)">${num(o.now)}</text>`;
     return s + "</svg>";
+  }
+
+  // One card per chart: a header naming it, with the figures on the right.
+  const card = (title, right, body) => `<div class="ol-chart"><div class="ol-ct"><span>${title}</span>${right}</div>${body}</div>`;
+  // Line against actual for the same weeks, with how often he went over.
+  function lineCard(o) {
+    const played = weeksOf(o).filter((w) => w.line != null && w.act != null);
+    const over = played.filter((w) => w.act > w.line).length, under = played.filter((w) => w.act < w.line).length;
+    const rec = played.length ? `<b class="ol-rec"><i class="up">Over ${over}</i> · <i class="dn">Under ${under}</i></b>` : "";
+    return card(`${SHORT[o.mid]} · line vs actual`, rec, weekChart(o, false));
   }
 
   // DraftKings buttons. They reuse the player page's markup (data-bet), so "Save to My picks" behaves the same.
@@ -180,12 +191,17 @@
   }
   const onKey = (e) => { if (e.key === "Escape") close(); };
 
-  // o = the Board's player object; kind = "open" (moved since open), "week" (vs last game) or "snap".
+  // o = the Board's player object; kind = "open" (moved since open), "week" (vs last game) or "snap". A "week" or "snap"
+  // box can also be there for a recent trend only; then the header and figures describe the trend.
   function open(o, kind) {
     close();
-    const from = kind === "open" ? o.open : kind === "week" ? o.lastLine : o.snapAvg, to = kind === "snap" ? o.snap1 : o.now, up = to > from, snap = kind === "snap";
+    const snap = kind === "snap";
+    const single = snap ? o.snapAvg != null && o.snap1 != null && Math.abs(o.snap1 - o.snapAvg) >= 15
+      : kind !== "week" || (o.lastLine > 0 && Math.abs(o.now - o.lastLine) >= 10 && Math.abs(o.now - o.lastLine) / o.lastLine >= 0.1);
+    const trend = single ? null : snap ? o.snapTr : o.lineTr;
+    const from = trend ? trend.from : kind === "open" ? o.open : kind === "week" ? o.lastLine : o.snapAvg, to = trend ? trend.to : snap ? o.snap1 : o.now, up = to > from;
     const show = (v) => (snap ? Math.round(v) + "%" : num(v));
-    const chip = { open: "Moved since open", week: "Vs last game", snap: "Snaps vs season" }[kind];
+    const chip = trend ? (snap ? "3-game trend" : "3-week trend") : { open: "Since open", week: "Vs last game", snap: "Vs season" }[kind];
     const g = D.games[o.r.gid], when = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko));
     const list = reasons(o, kind, up), TAG = { fit: "Fits", vs: "Against", no: "Doesn’t explain", note: "Note" };
     const color = ((window.STIX_TEAM_COLORS || {})[o.team === "LAR" ? "LA" : o.team] || [])[0];
@@ -193,10 +209,11 @@
     el.className = "ol-back";
     el.innerHTML = `<div class="ol-sheet" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
-      `<div class="ol-chips"><span class="ol-mkt">${snap ? "Snap share" : MARKET[o.mid]}</span><span class="ol-flag">${chip}</span></div>` +
-      `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span><span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
+      card(`${snap ? "Snap %" : SHORT[o.mid]} · <em>${chip}</em>`,
+        `<span class="ol-hero"><span class="ol-from">${show(from)}</span><span class="ol-arr">→</span><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span><span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></span>`,
+        kind === "open" ? openChart(o) : weekChart(o, snap)) +
+      (kind === "week" ? "" : lineCard(o)) +
       buttons(o) +
-      `<div class="ol-chart">${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">DraftKings, every line recorded this week</div>` : ""}</div>` +
       `<div class="ol-sec">What could explain it</div>` +
       (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
       list.map((f) => `<div class="ol-f"><span class="ol-tag ${f.tag}">${TAG[f.tag]}</span><div><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></div></div>`).join("") +
@@ -204,9 +221,6 @@
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest(".ol-x")) close(); });
     document.body.appendChild(el);
     document.body.classList.add("ol-open");
-    // The move stays on one line: shrink the change text if the numbers are long.
-    const hero = el.querySelector(".ol-hero"), d = el.querySelector(".ol-d");
-    for (let px = 17; px >= 12 && hero.scrollWidth > hero.clientWidth; px--) d.style.fontSize = px + "px";
     addEventListener("keydown", onKey); addEventListener("hashchange", close);
   }
 
