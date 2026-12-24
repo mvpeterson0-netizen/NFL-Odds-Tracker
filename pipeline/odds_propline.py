@@ -20,6 +20,8 @@ import urllib.parse
 import urllib.request
 
 ROOT = "https://api.prop-line.com/v1/sports/football_nfl/odds"
+NCAAF_ROOT = "https://api.prop-line.com/v1/sports/football_ncaaf/odds"   # college football (cfb_odds.py); not used by the NFL pull
+CFB_MARKETS = ["player_pass_yds", "player_rush_yds", "player_reception_yds"]
 SOURCE = "PropLine"
 MARKETS = ["player_pass_yds", "player_rush_attempts", "player_rush_yds", "player_receptions", "player_reception_yds",
            "player_pass_attempts", "player_pass_completions"]
@@ -50,7 +52,7 @@ def fd_link(market_id: str, selection_id: str) -> str:
     return f"https://sportsbook.fanduel.com/addToBetslip?marketId={market_id}&selectionId={selection_id}"
 
 
-def convert_event(ev: dict) -> dict:
+def convert_event(ev: dict, markets: list = None) -> dict:
     """One PropLine event -> The Odds API event shape (books renamed, only wanted books, bet-slip links added)."""
     out = {k: v for k, v in ev.items() if k != "bookmakers"}
     out["id"] = str(ev.get("id") or ev.get("event_id") or "")
@@ -63,7 +65,7 @@ def convert_event(ev: dict) -> dict:
         nb["key"] = key
         nb["markets"] = []
         for m in bk.get("markets", []):
-            if m.get("key") not in MARKETS:
+            if m.get("key") not in (markets or MARKETS):
                 continue
             nm = {k: v for k, v in m.items() if k != "outcomes"}
             nm.setdefault("last_update", bk.get("last_update", ""))
@@ -88,10 +90,10 @@ def convert_event(ev: dict) -> dict:
     return out
 
 
-def _request(key: str):
-    params = urllib.parse.urlencode({"markets": ",".join(MARKETS), "bookmakers": ",".join(BOOK_MAP),
+def _request(key: str, root: str = None, markets: list = None):
+    params = urllib.parse.urlencode({"markets": ",".join(markets or MARKETS), "bookmakers": ",".join(BOOK_MAP),
                                      "includeLinks": "true", "includeBookIds": "true"})
-    req = urllib.request.Request(ROOT + "?" + params, headers={
+    req = urllib.request.Request((root or ROOT) + "?" + params, headers={
         "X-API-Key": key, "Accept-Encoding": "gzip", "User-Agent": "nfl-odds-tracker/1.0 (+github actions)"})
     last = None
     for attempt in range(2):
@@ -135,3 +137,11 @@ def fetch_event_odds(event_id: str):
     if not hit:
         return b"", {}, 404
     return json.dumps(hit[0]).encode("utf-8"), hit[1], 200
+
+
+def fetch_ncaaf_events(key: str):
+    """College football: ONE request returns every upcoming game. Returns ([events in The Odds API's shape], credit headers).
+    Only the 3 yardage markets cfb_odds.py stores. Own list, never the NFL cache, so the NFL pull is untouched."""
+    payload, h = _request(key, NCAAF_ROOT, CFB_MARKETS)
+    events = payload if isinstance(payload, list) else payload.get("events", payload.get("data", []))
+    return [convert_event(ev, CFB_MARKETS) for ev in events], _credit_headers(h)

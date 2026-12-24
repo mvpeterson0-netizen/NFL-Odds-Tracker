@@ -64,3 +64,39 @@ for sk in cands[:3]:
         print("  ", g)
     if mk:
         break
+
+# ---- real-name matching test (2026-12-24): ESPN scoreboard games vs PropLine NCAAF events, using the new matcher ----
+print("\n== matching ESPN games to PropLine events")
+from datetime import datetime, timezone
+from pipeline import cfb, cfb_odds, odds_propline as pl2
+from pipeline.common import parse_iso
+events, _h = pl2.fetch_ncaaf_events(KEY)
+now = datetime.now(timezone.utc)
+seen = {}
+for wk in (None,):
+    cur = cfb._get_json(f"{cfb.BASE}/scoreboard?groups=80&limit=300")
+    for e in cur.get("events") or []:
+        g = cfb.parse_event(e)
+        if g:
+            seen[g["game_id"]] = g
+for url in (f"{cfb.BASE}/scoreboard?groups=80&seasontype=3&limit=300",):
+    try:
+        for e in cfb._get_json(url).get("events") or []:
+            g = cfb.parse_event(e)
+            if g:
+                seen[g["game_id"]] = g
+    except Exception as ex:
+        print("postseason scoreboard failed", ex)
+up = [g for g in seen.values() if g["status"] == "scheduled" and parse_iso(g["kickoff"]) > now]
+print("ESPN Power 4 upcoming games:", len(up), "| PropLine events:", len(events))
+m = [g for g in up if cfb_odds.match_event_propline(g, events)]
+print("matched:", len(m), "unmatched:", len(up) - len(m))
+for g in up:
+    ev = cfb_odds.match_event_propline(g, events)
+    print(("OK   " if ev else "MISS ") + f"{g['kickoff'][:16]} {g['away_team']} @ {g['home_team']}  [short: {g['away_short']} @ {g['home_short']}]"
+          + (f"  -> {ev['away_team']} @ {ev['home_team']}" if ev else ""))
+if len(up) - len(m):
+    print("PropLine events not matched by any ESPN game:")
+    for e in events:
+        if not any(cfb_odds.match_event_propline(g, [e]) for g in up):
+            print("  ", e.get("commence_time"), e.get("away_team"), "@", e.get("home_team"))
