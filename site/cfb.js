@@ -270,10 +270,43 @@
     return rowsFor(C.wk).filter((r) => at.has(r.g.game_id) && r.mk.id === C.mk && (!C.game || r.g.game_id === C.game) &&
       (!q || r.key.includes(q) || norm(teamSchool(r)).includes(q) || norm(teamAbbr(r)).includes(q))).sort((a, b) => at.get(a.g.game_id) - at.get(b.g.game_id)); // stable: keeps each game's own order
   }
+  // Phone Board (Michael 2026-12-24: same look as the NFL side): a header per game and a card per player line, week pills, short search.
+  // Wider screens keep the table below.
+  const PHONE = window.matchMedia("(max-width: 760px)");
+  if (PHONE.addEventListener) PHONE.addEventListener("change", rerender);
+  function phoneCard(r) {
+    const sub = [teamAbbr(r), r.pos].filter(Boolean).join(" · ");
+    const right = r.g.status === "final" ? `<span class="small">${r.act == null ? "" : `Act <b>${num(r.act)}</b> `}${resCell(r)}</span>`
+      : r.kind === "first" ? `<span class="chip snapchip" title="First-posted line. The graded line is captured about 1 hour before kickoff.">1st</span>` : "";
+    return `<a class="mcard ccard" href="#/cfb/player-${esc(r.key.replace(/ /g, "_"))}"><div class="mcard-h"><div><div class="mname">${esc(r.name)}</div>${sub ? `<div class="muted small">${esc(sub)}</div>` : ""}</div>
+      <div class="ccard-r"><div><span class="muted small">${r.mk.short}</span> <b class="ccard-line">${num(r.main.line)}</b></div>${right}</div><span class="mchev">›</span></div></a>`;
+  }
+  function phoneBoard(gs, v, rows) {
+    const count = (done) => C.games.filter((g) => g.week === POST_WK && (g.status === "final") === done).length;
+    const state = (g) => (g.status === "final" ? `Final ${g.away_score}–${g.home_score}` : esc(fmtKo(g.kickoff)));
+    let h = mkTabs(C.mk, "data-cm") +
+      (v ? `<div class="mtabs" role="group" aria-label="Postseason games">${[["up", "Upcoming", false], ["done", "Finished", true]].map(([k, l, d]) => `<button class="gchip ${v === k ? "on" : ""}" data-cpost="${k}" ${count(d) ? "" : "disabled"}><b>${l} (${count(d)})</b></button>`).join("")}</div>` : "") +
+      `<div class="gamebar" role="group" aria-label="Choose a game"><button class="gchip ${C.game ? "" : "on"}" data-cg=""><b>All games</b><span class="muted small">${gs.length} games</span></button>` +
+      gs.map((g) => `<button class="gchip ${C.game === g.game_id ? "on" : ""}" data-cg="${esc(g.game_id)}"><b>${esc(matchup(g))}</b><span class="muted small">${state(g)}</span></button>`).join("") + `</div>` +
+      `<div class="filters mfilters"><div class="flab">Week <div class="wkslider" role="tablist" aria-label="Week">${weeksList().map((w) => `<button type="button" class="wkchip ${w === C.wk ? "on" : ""}" data-cwk-pick="${w}">${w === POST_WK ? "Bowl" : `W${w}`}</button>`).join("")}</div></div>
+      <label>Player <span class="qw">${searchBox.replace("Search player or team", "Name or team")}<button type="button" class="qx" id="c-qx" aria-label="Clear search"${C.q ? "" : " hidden"}>×</button></span></label></div>`;
+    if (!rows.length) return h + `<p class="muted pad">No lines for this filter yet. Lines are collected starting midweek and again about 1 hour before kickoff.</p>` + foot;
+    let last = "";
+    for (const r of rows) {
+      if (r.g.game_id !== last) {
+        if (last) h += `</section>`;
+        last = r.g.game_id;
+        h += `<section class="mgame${C.game ? " one" : ""}"><div class="mgame-h"><div><b>${esc(matchup(r.g))}</b> <span class="muted">${state(r.g)}</span></div></div>`;
+      }
+      h += phoneCard(r);
+    }
+    return h + `</section>` + foot;
+  }
   function board() {
     const gs = boardGames(), v = postView();
     const count = (done) => C.games.filter((g) => g.week === POST_WK && (g.status === "final") === done).length;
     const rows = boardRows();
+    if (PHONE.matches) return phoneBoard(gs, v, rows);
     const anyFinal = rows.some((r) => r.g.status === "final");
     let h = `<div class="c-bar"><label class="small">Week <select id="c-wk">${weeksList().map((w) => `<option value="${w}" ${w === C.wk ? "selected" : ""}>${w === POST_WK ? "Postseason" : w}</option>`).join("")}</select></label>${mkTabs(C.mk, "data-cm")}${searchBox}</div>
       ${v ? `<div class="mtabs" role="group" aria-label="Postseason games">${[["up", "Upcoming", false], ["done", "Finished", true]].map(([k, l, d]) => `<button class="gchip ${v === k ? "on" : ""}" data-cpost="${k}" ${count(d) ? "" : "disabled"}><b>${l} (${count(d)})</b></button>`).join("")}</div>` : ""}
@@ -717,6 +750,8 @@
     const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
     on("c-retry", "click", () => { C.err = ""; start(); rerender(); });
     on("c-wk", "change", (e) => { C.wk = +e.target.value; C.game = ""; C.note = ""; start(); rerender(); });
+    document.querySelectorAll("[data-cwk-pick]").forEach((b) => b.addEventListener("click", () => { C.wk = +b.dataset.cwkPick; C.game = ""; C.note = ""; start(); rerender(); }));
+    on("c-qx", "click", () => { C.q = ""; rerender(); });
     document.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { C[{ pos: "rPos", mk: "rMk", wk: "rWk" }[b.dataset.rf]] = b.dataset.v; rerender(); }));
     document.querySelectorAll("[data-cg]").forEach((b) => b.addEventListener("click", () => { C.game = b.dataset.cg; rerender(); }));
     document.querySelectorAll("[data-cpost]").forEach((b) => b.addEventListener("click", () => { C.post = b.dataset.cpost; C.game = ""; rerender(); }));
