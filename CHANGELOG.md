@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-24 · PR: new What's new pop-up · both sides (the pop-up is shared), UI only (site/whatsnew-release.js, two images in site/whatsnew/): asks what people like and want changed (buttons for X and email), shows the new Board and outlier pop-ups; everyone sees it once. No data, pick or pipeline change. Undo: the PR's Revert button.
 - 2026-12-24: CFB Board amber boxes open a pop-up: the move, weekly chart, pick boxes and facts tagged Fits / Against / Doesn't explain.
 - 2026-12-24: CFB Board is now game by game like the NFL Board (Yards and Rush yds tabs; no snaps, targets, spread or weather for college). Old list kept at #/cfb/list.
 - 2026-12-24: CFB team search now finds players in games not yet played (team taken from the rosters).
