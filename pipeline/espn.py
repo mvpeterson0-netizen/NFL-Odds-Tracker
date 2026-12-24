@@ -23,6 +23,7 @@ NEWS_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limi
 PATH = DATA / "espn_news.json"
 POSITIONS = {"QB", "RB", "WR", "TE"}
 _ID_RE = re.compile(r"/id/(\d+)")
+RAW: dict = {}  # this run's unfiltered replies, read only by pipeline/context_log.py
 
 
 def _get_json(url):
@@ -89,13 +90,15 @@ def refresh(log: list) -> bool:
            "status_utc": old.get("status_utc", ""), "news_utc": old.get("news_utc", "")}
     ok = []
     try:
-        new["status"] = parse_injuries(_get_json(INJURIES_URL))
+        RAW["injuries"] = _get_json(INJURIES_URL)
+        new["status"] = parse_injuries(RAW["injuries"])
         new["status_utc"] = iso(utcnow())
         ok.append(f"{len(new['status'])} status notes")
     except Exception as ex:  # keep the previous notes
         log.append(f"espn: status notes skipped ({type(ex).__name__}: {str(ex)[:80]})")
     try:
-        new["news"] = parse_news(_get_json(NEWS_URL))
+        RAW["news"] = _get_json(NEWS_URL)
+        new["news"] = parse_news(RAW["news"])
         new["news_utc"] = iso(utcnow())
         ok.append(f"headlines for {len(new['news'])} players")
     except Exception as ex:

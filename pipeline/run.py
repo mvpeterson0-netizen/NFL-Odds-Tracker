@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import kalshi, cfb, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, trim, weather
+from . import kalshi, cfb, context_log, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, trim, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -85,6 +85,11 @@ def main() -> int:
         except Exception as ex:
             espn_changed = False
             log.append(f"espn: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+
+        try:  # record-only history for the line rationale study; nothing reads it, and it never fails the run
+            context_log.record(games, log)
+        except Exception as ex:
+            log.append(f"context log: skipped ({type(ex).__name__}: {str(ex)[:80]})")
 
         try:  # optional source: box scores for finished games until nflverse publishes them
             box_changed = espn_box.refresh(games, log)
