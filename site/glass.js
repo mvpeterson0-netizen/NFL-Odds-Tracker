@@ -8,6 +8,7 @@
     MIN:["#6b3fb0","#FFC62F"], NE:["#1f4a86","#C60C30"], NO:["#b9975b","#6e5a33"], NYG:["#1648a6","#A71930"], NYJ:["#1c7a52","#5a8f75"],
     PHI:["#006f78","#8a9ba0"], PIT:["#FFB612","#8a6a10"], SEA:["#3a7d2c","#1d4a7a"], SF:["#c0101c","#B3995D"], TB:["#D50A0A","#FF7900"],
     TEN:["#3f86d6","#C8102E"], WAS:["#8a2432","#FFB612"] };
+  window.STIX_TEAM_COLORS = T; // also read by the outlier pop-up (outlier.js)
   const I = {
     board: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7.5 9v6M16.5 9v6"/>',
     map: '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20"/>',
