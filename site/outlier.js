@@ -161,22 +161,22 @@
 
   // Small chart floating in the card's corner, no axes: actual as bars, the prop line as a line, ending at this week's line.
   function miniChart(o) {
-    const cols = weeksOf(o).concat([{ now: true, line: o.now, act: null }]), W = 114, cw = W / cols.length, base = 48;
-    const max = Math.max(...cols.flatMap((c) => [c.line, c.act]).filter((v) => v != null), 1), Y = (v) => base - ((base - 9) * Math.max(v, 0)) / max;
+    const cols = weeksOf(o).concat([{ now: true, line: o.now, act: null }]), W = 114, cw = W / cols.length, base = 54, zero = base - 11; // room for the actual inside its bar
+    const max = Math.max(...cols.flatMap((c) => [c.line, c.act]).filter((v) => v != null), 1), Y = (v) => zero - ((zero - 10) * Math.max(v, 0)) / max;
     let over = 0, under = 0, bars = "", pts = [];
     cols.forEach((c, i) => {
       const cx = i * cw + cw / 2, side = c.line == null || c.act == null || c.act === c.line ? "" : c.act > c.line ? "over" : "under";
       if (side === "over") over++; else if (side === "under") under++;
       const col = side ? `var(--${side})` : "var(--muted)";
-      if (c.act != null) bars += `<rect x="${cx - 6.5}" y="${Math.min(Y(c.act), base - 1.5)}" width="13" height="${Math.max(1.5, base - Y(c.act))}" rx="2" fill="${col}" opacity=".45"/><text x="${cx}" y="${base + 9}" fill="${col}">${num(c.act)}</text>`;
+      if (c.act != null) bars += `<rect x="${cx - 7.5}" y="${Y(c.act)}" width="15" height="${base - Y(c.act)}" rx="2" fill="${col}" opacity=".28"/><text x="${cx}" y="${base - 3}" fill="${col}">${num(c.act)}</text>`;
       if (c.line != null) pts.push({ x: cx, y: Y(c.line), v: c.line, now: c.now });
     });
     if (!bars) return "";
     const path = `<polyline points="${pts.map((p) => `${p.x},${p.y}`).join(" ")}"/>` +
       pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${p.now ? 2.4 : 1.5}" fill="${p.now ? "var(--accent)" : "var(--ink)"}"/>`).join("");
-    const now = pts.find((p) => p.now);
-    return `<div class="ol-mini"><svg viewBox="0 0 ${W} ${base + 11}" role="img" aria-label="${MARKET[o.mid]} by week: actual as bars, line as a line. Over ${over}, under ${under}.">${bars}${path}${now ? `<text x="${now.x}" y="${now.y - 4}" fill="var(--accent)">${num(now.v)}</text>` : ""}</svg>` +
-      `<div>${SHORT[o.mid]} <i class="up">${over} over</i> <i class="dn">${under} under</i></div></div>`;
+    const labels = pts.map((p) => `<text class="ol-mln" x="${p.x}" y="${p.y - 4}" fill="${p.now ? "var(--accent)" : "var(--ink)"}">${num(p.v)}</text>`).join("");
+    return `<div class="ol-mini"><svg viewBox="0 0 ${W} ${base}" role="img" aria-label="${MARKET[o.mid]} by week: actual as bars, line as a line. Over ${over}, under ${under}.">${bars}${path}${labels}</svg>` +
+      `<div>${SHORT[o.mid]}</div></div>`;
   }
 
   // DraftKings buttons. They reuse the player page's markup (data-bet), so "Save to My picks" behaves the same.

@@ -28,7 +28,7 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 .ol-mini svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ol-mini text { font-size: 8px; font-weight: 700; text-anchor: middle; }
 .ol-mini polyline { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.ol-mini i { font-style: normal; font-weight: 700; } .ol-mini .up { color: var(--over); } .ol-mini .dn { color: var(--under); }
+.ol-mini .ol-mln { paint-order: stroke; stroke: var(--bg); stroke-width: 2px; }
 .has-mini .ol-ct { padding-right: 126px; }
 .has-mini .ol-d { display: inline-block; white-space: nowrap; }
 .has-mini .ol-hero { padding-right: 126px; overflow: hidden; }
