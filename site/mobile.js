@@ -110,7 +110,7 @@
     // Players with a line showing come first (hasLineNow, app.js); then, within each group, finished games' players
     // go to the bottom (same order as the game chip row), then kickoff, game, team, slot.
     items.sort((a, b) => (hasLineNow(a.r) ? 0 : 1) - (hasLineNow(b.r) ? 0 : 1) || (a.r.final ? 1 : 0) - (b.r.final ? 1 : 0) || a.r.ko.localeCompare(b.r.ko) || a.r.gid.localeCompare(b.r.gid) || a.s.team.localeCompare(b.s.team) || slotRank(a.s.slot) - slotRank(b.s.slot));
-    let h = (typeof introStrip === "function" ? introStrip() : "") + (typeof boardSwitch === "function" ? boardSwitch("list") : "") + gameBar(wk) + `<div class="filters mfilters">
+    let h = (typeof introStrip === "function" ? introStrip() : "") + gameBar(wk) + `<div class="filters mfilters">
       <div class="flab">Week ${weekSlider(wk)}</div>
       <label>Player <span class="qw"><input type="search" id="f-q" placeholder="Search name" value="${esc(S.q)}"><button type="button" class="qx" id="f-qx" aria-label="Clear search"${S.q ? "" : " hidden"}>×</button></span></label></div>`;
     if (!items.length) return h + `<p class="muted">No slotted players match these filters for week ${wk}.</p>`;
@@ -250,7 +250,7 @@
     duoKeep = { l: l ? l.scrollTop : 0, r: r && r.dataset.pid === (arg || "") ? r.scrollTop : 0 };
     const sel = tab === "player" && playerById[arg] ? arg : "";
     const right = sel ? player(arg) : `<div class="duo-empty"><b>Pick a player</b><span class="muted small">Tap a card on the left to see his chart, line movement and game log here.</span></div>`;
-    return `<div class="duo"><div class="duo-l">${board(sel)}</div><div class="duo-r" data-pid="${esc(sel)}">${right}</div></div>`;
+    return `<div class="duo"><div class="duo-l">${tab !== "list" && window.STIX_BOARD ? window.STIX_BOARD.view() : board(sel)}</div><div class="duo-r" data-pid="${esc(sel)}">${right}</div></div>`;
   }
   function duoBind() {
     const app = document.getElementById("app"), l = document.querySelector(".duo-l"), r = document.querySelector(".duo-r");
@@ -318,9 +318,9 @@
     gameLog, // game log panel, reused by the review queue (review.js)
     render(tab, arg) {
       duoSync();
-      if (duoOn() && (tab === "player" || !tab || tab === "board" || tab === "")) return duoView(tab, arg);
+      if (duoOn() && (tab === "player" || tab === "list" || !tab || tab === "board" || tab === "")) return duoView(tab, arg);
       if (tab === "player") return player(arg);
-      if (!tab || tab === "board" || tab === "") return firstFirst(board());
+      if (tab === "list") return firstFirst(board());
       return null; // other tabs use the shared views
     },
     bind(tab) {

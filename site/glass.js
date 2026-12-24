@@ -21,9 +21,18 @@
   document.querySelectorAll("#tabs-cfb a").forEach((a) => a.insertAdjacentHTML("afterbegin", svg(a.dataset.ctab === "signals" ? "search" : a.dataset.ctab)));
   const mb = document.getElementById("more-btn"); if (mb) { mb.innerHTML = svg("more") + '<span>More<span class="gl-plus">+</span></span>'; }
   let last = null;
+  // On the Board the color is that of the last team heading to have scrolled under the top bar.
+  function boardTeam() {
+    const teams = document.querySelectorAll(".gmb-team"), top = document.querySelector("header.top");
+    const edge = (top ? top.getBoundingClientRect().bottom : 0) + window.innerHeight * 0.3;
+    let t = teams.length ? teams[0].dataset.t : "";
+    for (const x of teams) { if (x.getBoundingClientRect().top > edge) break; t = x.dataset.t; }
+    return t === "LAR" ? "LA" : t;
+  }
   function sync() {
     const el = document.querySelector(".mp-h .mp-info .muted, .ph .chip");
-    const team = el && !document.body.classList.contains("cfb-on") ? el.textContent.split("·")[0].trim() : "";
+    const cfb = document.body.classList.contains("cfb-on");
+    const team = cfb ? "" : el ? el.textContent.split("·")[0].trim() : boardTeam();
     const key = T[team] ? team : "";
     if (key === last) return;
     last = key;
@@ -33,7 +42,7 @@
   }
   new MutationObserver(sync).observe(document.getElementById("app"), { childList: true, subtree: true });
   sync();
-  const scrolled = () => document.body.classList.toggle("gl-scrolled", window.scrollY > 8);
+  const scrolled = () => { document.body.classList.toggle("gl-scrolled", window.scrollY > 8); if (document.querySelector(".gmb")) sync(); };
   window.addEventListener("scroll", scrolled, { passive: true });
   scrolled();
   // Phone tab bar: keep it out of the sticky header. A fixed bar nested inside a sticky, blurred header

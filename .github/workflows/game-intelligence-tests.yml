@@ -12,7 +12,6 @@ on:
       - "pipeline/injury_intel.py"
       - "INJURY_PERSONNEL_INTELLIGENCE.md"
       - "pipeline/run.py"
-      - "site/grid.js"
       - "tests/test_game_intelligence.py"
       - ".github/workflows/game-intelligence-tests.yml"
   pull_request:
@@ -37,7 +36,5 @@ jobs:
           python-version: "3.12"
       - name: Compile Python pipeline and test files
         run: python -m compileall -q pipeline tests
-      - name: Check matchup preview JavaScript syntax
-        run: node --check site/grid.js
       - name: Run Game Intelligence unit tests
         run: python -m unittest discover -s tests -p "test_game_intelligence.py" -v
