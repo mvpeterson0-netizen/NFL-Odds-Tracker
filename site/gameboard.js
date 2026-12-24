@@ -5,7 +5,7 @@
 // this week, and target share (pass attempts for QBs, carries on the Rush tab). The older list view is at #/list.
 (function () {
   const MINUS = "\u2212";
-  const GB = { tab: "yds", keepY: null };
+  const GB = { tab: "yds", keepY: null, wk: null };
   const TABS = [
     { id: "yds", label: "Yards", qb: "pass_yds", other: "rec_yds", thr: true },
     { id: "rec", label: "Rec", qb: "pass_cmp", other: "rec", thr: false },
@@ -21,6 +21,22 @@
     while (p.length > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(p[p.length - 1])) p.pop();
     return p.length > 1 ? p.slice(1).join(" ") : p[0] || "";
   };
+
+  // The Board always shows the current week: it changes at midnight Central between Monday and Tuesday (Michael 2026-12-24).
+  // Times are compared as Central wall-clock readings.
+  const central = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+  const wall = (ms) => { const p = {}; for (const x of central.formatToParts(ms)) p[x.type] = +x.value; return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute); };
+  function boardWeek() {
+    const last = {};
+    for (const g of Object.values(D.games)) { const t = Date.parse(g.ko); if (!(last[g.wk] >= t)) last[g.wk] = t; }
+    const now = wall(Date.now());
+    for (const w of D.weeks) {
+      if (!last[w]) continue;
+      const d = new Date(wall(last[w])), days = ((2 - d.getUTCDay() + 7) % 7) || 7; // the Tuesday after the week's last game
+      if (now < Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + days)) return w;
+    }
+    return D.weeks[D.weeks.length - 1];
+  }
 
   // This week's line: the graded pre-game line, or the latest snapshot until it arrives.
   function nowLine(m) {
@@ -45,11 +61,11 @@
   function info(pid, team, slot, r, mid) {
     const p = playerById[pid], m = r.m[mid], now = nowLine(m);
     if (!p || !now) return null;
-    const rows = D.rows[pid] || [], wk = r.wk || S.wk;
-    const played = rows.filter((x) => x.wk < S.wk && x.played === true && x.final).sort((a, b) => a.wk - b.wk);
+    const rows = D.rows[pid] || [], wk = r.wk || GB.wk;
+    const played = rows.filter((x) => x.wk < GB.wk && x.played === true && x.final).sort((a, b) => a.wk - b.wk);
     const snaps = played.map((x) => x.snap).filter((v) => v != null);
     const l3 = played.slice(-3).filter((x) => x.tgt != null), tg = l3.reduce((s, x) => s + x.tgt, 0);
-    const weeks = D.weeks.filter((w) => w < S.wk).slice(-5).map((w) => {
+    const weeks = D.weeks.filter((w) => w < GB.wk).slice(-5).map((w) => {
       const x = rows.find((y) => y.wk === w) || {}, mm = (x.m || {})[mid] || {}, on = x.played === true;
       return { line: mm.lstat === "ok" ? mm.line : null, act: on && mm.act != null ? mm.act : null,
         share: on ? x.tshare : null, att: on ? ((x.m || {}).pass_att || {}).act : null, car: on ? (x.car ?? ((x.m || {}).rush_att || {}).act) : null };
@@ -128,7 +144,7 @@
   function row(o, t0, t1) {
     const td = tabDef(), d = o.now - o.open, inj = (o.r.inj || "").match(/Questionable|Doubtful|\bOut\b|Injured Reserve/i);
     const flag = inj ? ` <b class="gmb-inj" title="${esc(o.r.inj)}">${{ q: "Q", d: "D", o: "O", i: "IR" }[inj[0][0].toLowerCase()]}</b>` : "";
-    return `<a class="gmb-r${o.qb ? " qb" : ""}" href="#/player/${esc(o.pid)}" data-gbp="${esc(o.pid)}" data-gbm="${o.mid}"><div class="gmb-t">${headshot(o.pid, 24)}<span class="gmb-n">${esc(lastName(o.p.name))}${flag}</span><span class="gmb-pos">${esc(o.slot)}</span>` +
+    return `<a class="gmb-r${o.qb ? " qb" : ""}" data-q="${esc(o.p.name.toLowerCase())}" href="#/player/${esc(o.pid)}" data-gbp="${esc(o.pid)}" data-gbm="${o.mid}"><div class="gmb-t">${headshot(o.pid, 24)}<span class="gmb-n">${esc(lastName(o.p.name))}${flag}</span><span class="gmb-pos">${esc(o.slot)}</span>` +
       `<span class="gmb-mv${td.thr && movedOpen(o) ? " gmb-hi" : ""}" title="Line since open">${spark(o, t0, t1)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : signed(d)}</b></span>` +
       `<span class="gmb-m${movedSnap(o) ? " gmb-hi" : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` +
       `<span class="gmb-m ad">${o.adot == null || GB.tab === "rush" ? "" : `<i>aDOT</i> ${o.adot < 0 ? MINUS : ""}${f1(Math.abs(o.adot))}`}</span></div>` +
@@ -138,10 +154,10 @@
   // Players in a game with a line in this tab's market: the week's slots first, then anyone else with a line.
   function players(gid) {
     const td = tabDef(), slot = {};
-    for (const s of slotsFor(S.wk)) slot[s.pid] = s;
+    for (const s of slotsFor(GB.wk)) slot[s.pid] = s;
     const out = [];
     for (const p of D.players) {
-      const r = rowFor(p.id, S.wk);
+      const r = rowFor(p.id, GB.wk);
       if (!r || r.gid !== gid) continue;
       const mid = p.pos === "QB" ? td.qb : td.other;
       const o = info(p.id, r.team || p.team, slot[p.id] ? slot[p.id].slot : p.pos, r, mid);
@@ -177,36 +193,42 @@
   }
 
   function view() {
-    const gs = gamesFor(S.wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0));
+    GB.wk = boardWeek();
+    if (S.game && !(D.games[S.game] && D.games[S.game].wk === GB.wk)) S.game = "";
+    const gs = gamesFor(GB.wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0)).filter(([gid]) => !S.game || gid === S.game);
     const lists = gs.map(([gid, g]) => [gid, g, players(gid)]);
-    const times = lists.flatMap((x) => x[2].flatMap((o) => o.hist.map((p) => p.t))).filter((t) => t > 0);
-    const t1 = times.length ? Math.max(...times) : 0;
     const tabs = `<div class="gmb-tabs" role="group" aria-label="Market">${TABS.map((t) => `<button type="button" class="${t.id === GB.tab ? "on" : ""}" data-gbt="${t.id}" aria-pressed="${t.id === GB.tab}">${t.label}</button>`).join("")}</div>`;
+    const search = `<input type="search" id="gmb-q" placeholder="Search player" aria-label="Search player" autocomplete="off" value="${esc(S.q)}">`;
     let h = "";
     for (const [gid, g, list] of lists) {
-      const own = list.flatMap((o) => o.hist.map((p) => p.t)).filter((t) => t > 0), t0 = own.length ? Math.min(...own) : 0, end = own.length ? Math.max(...own) : t1;
+      const times = list.flatMap((o) => o.hist.map((p) => p.t)).filter((t) => t > 0);
+      const t0 = times.length ? Math.min(...times) : 0, t1 = times.length ? Math.max(...times) : 0;
       const teams = [g.away, g.home].map((t) => {
         const mine = list.filter((o) => o.team === t);
-        return mine.length ? `<div class="gmb-team" data-t="${esc(t)}">${teamHead(t, t === g.home ? g.away : g.home, mine)}${mine.map((o) => row(o, t0, end)).join("")}</div>` : "";
+        return mine.length ? `<div class="gmb-team" data-t="${esc(t)}">${teamHead(t, t === g.home ? g.away : g.home, mine)}${mine.map((o) => row(o, t0, t1)).join("")}</div>` : "";
       }).join("");
-      h += `<section class="gmb-game" data-gbg="${esc(gid)}">${gameHead(g)}${teams || `<p class="muted small gmb-none">No ${esc(tabDef().label.toLowerCase())} lines posted yet.</p>`}</section>`;
+      h += `<section class="gmb-game">${gameHead(g)}${teams || `<p class="muted small gmb-none">No ${esc(tabDef().label.toLowerCase())} lines posted yet.</p>`}</section>`;
     }
     const intro = typeof introStrip === "function" ? introStrip() : "";
-    return `<div class="gmb" id="gmb">${intro}${tabs}${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${S.wk}.</p>`}</div>`;
+    return `<div class="gmb" id="gmb">${intro}${gameBar(GB.wk)}<div class="gmb-bar">${tabs}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player with a line matches.</p></div>`;
+  }
+
+  // Search hides the other players in place (no redraw, so the keyboard stays up).
+  function filter(root) {
+    const q = S.q.trim().toLowerCase();
+    root.querySelectorAll(".gmb-r").forEach((a) => { a.hidden = !!q && !a.dataset.q.includes(q); });
+    for (const sel of [".gmb-team", ".gmb-game"]) root.querySelectorAll(sel).forEach((el) => { el.hidden = !!q && !el.querySelector(".gmb-r:not([hidden])"); });
+    root.querySelector("#gmb-nomatch").hidden = !q || !!root.querySelector(".gmb-r:not([hidden])");
   }
 
   function bind() {
     const root = document.getElementById("gmb"); if (!root) return;
     root.querySelectorAll("[data-gbt]").forEach((b) => b.addEventListener("click", () => { if (GB.tab !== b.dataset.gbt) { GB.tab = b.dataset.gbt; render(); } }));
+    root.querySelector("#gmb-q").addEventListener("input", (e) => { S.q = e.target.value; filter(root); });
+    filter(root);
     // Tapping a player opens his page on the market shown, and coming back returns to the same spot.
-    root.querySelectorAll("[data-gbp]").forEach((a) => a.addEventListener("click", () => { S.market[a.dataset.gbp] = a.dataset.gbm; GB.keepY = window.scrollY; }));
-    // A game picked elsewhere (Guide tab "Week N lines") scrolls to that game.
-    if (S.game) {
-      const el = root.querySelector(`[data-gbg="${CSS.escape(S.game)}"]`); S.game = ""; GB.keepY = null;
-      if (el) setTimeout(() => el.scrollIntoView(), 0);
-    } else if (GB.keepY != null) {
-      const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0);
-    }
+    root.querySelectorAll("[data-gbp]").forEach((a) => a.addEventListener("click", () => { S.market[a.dataset.gbp] = a.dataset.gbm; S.wk = GB.wk; GB.keepY = window.scrollY; }));
+    if (GB.keepY != null) { const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0); }
   }
 
   window.STIX_BOARD = { view, bind };

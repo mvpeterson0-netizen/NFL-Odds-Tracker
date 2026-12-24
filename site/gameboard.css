@@ -1,7 +1,13 @@
 /* Board (gameboard.js): all players in a game, game by game. */
 .gmb { font-variant-numeric: tabular-nums; }
-.gmb-tabs { display: flex; gap: 6px; margin: 0 0 5px; }
-.gmb-tabs button { font: inherit; font-size: 12px; min-height: 0; line-height: 1.3; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); }
+.gmb-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.gmb-tabs { display: flex; gap: 4px; flex: none; }
+.gmb-bar input { flex: 1; min-width: 0; max-width: 220px; margin-left: auto; font: inherit; font-size: 16px; min-height: 0; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); }
+.gmb .gamebar { padding: 0 6px 5px; margin: 0; gap: 6px; }
+.gmb .gchip { display: flex; flex-direction: row; flex: none; align-items: baseline; gap: 5px; min-height: 0; padding: 3px 10px; font-size: 12px; white-space: nowrap; }
+.gmb .gchip .small { font-size: 10px; }
+.gmb [hidden] { display: none !important; }
+.gmb-tabs button { font: inherit; font-size: 12px; min-height: 0; line-height: 1.3; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); }
 .gmb-tabs button.on { background: var(--chip); color: var(--ink); border-color: var(--accent); font-weight: 700; }
 .gmb-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(378px, 100%), 1fr)); gap: 0 24px; align-items: start; }
 .gmb-game { min-width: 0; max-width: 480px; scroll-margin-top: var(--top-h, 70px); }
@@ -16,7 +22,7 @@
 .gmb-dp { border-radius: 6px; padding: 1px 5px; background: var(--chip); }
 .gmb-dp.tough { background: rgba(255,100,90,.2); }
 .gmb-dp.easy { background: rgba(80,200,130,.22); }
-a.gmb-r, a.gmb-r:hover { display: block; height: 79px; overflow: hidden; padding-top: 2px; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink); text-decoration: none; }
+a.gmb-r, a.gmb-r:hover { display: block; height: 77px; overflow: hidden; padding-top: 2px; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink); text-decoration: none; }
 a.gmb-r.qb { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .gmb-t { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 2px; line-height: 1.15; }
 .gmb-t .hs { width: 24px; height: 24px; flex: none; border-radius: 50%; object-fit: cover; margin: 0; }
