@@ -1,4 +1,4 @@
-// Smoother taps on the NFL side (Michael 2026-12-04: tabs lagged, the player page jumped). Visual only; to undo, remove this file.
+// Smoother taps (Michael 2026-12-04: tabs lagged, the player page jumped; CFB tabs added 2026-12-24). Visual only; to undo, remove this file.
 (function () {
   const app = document.getElementById("app"), nav = document.getElementById("tabs");
   if (!app || !nav) return;
@@ -37,13 +37,13 @@
 
   // Tabs: light the tapped tab and start the highlight moving first, then draw the new page.
   let turn = 0;
-  nav.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a[data-tab]");
-    if (!a || !nfl() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  [nav, document.getElementById("tabs-cfb")].forEach((bar) => bar && bar.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-tab], a[data-ctab]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const to = a.getAttribute("href"), mine = ++turn;
     if (to === location.hash) return;
     e.preventDefault();
-    nav.querySelectorAll("a[data-tab], .tabbtn").forEach((x) => x.classList.toggle("on", x === a));
+    bar.querySelectorAll("a[data-tab], a[data-ctab], .tabbtn").forEach((x) => x.classList.toggle("on", x === a));
     const from = location.hash;
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
       if (mine !== turn || location.hash !== from) return; // another tap or link won
@@ -52,5 +52,5 @@
       }, { once: true });
       location.hash = to;
     }, 0)));
-  });
+  }));
 })();
