@@ -194,10 +194,17 @@
   }
 
   let el = null;
+  // Close the outline along the bottom only when everything shows without scrolling.
+  function fit() {
+    const s = el && el.firstElementChild;
+    if (!s) return;
+    s.classList.add("ol-fits");
+    if (s.scrollHeight > s.clientHeight + 1) s.classList.remove("ol-fits");
+  }
   function close() {
     if (!el) return;
     el.remove(); el = null; document.body.classList.remove("ol-open");
-    removeEventListener("keydown", onKey); removeEventListener("hashchange", close);
+    removeEventListener("keydown", onKey); removeEventListener("hashchange", close); removeEventListener("resize", fit);
   }
   const onKey = (e) => { if (e.key === "Escape") close(); };
 
@@ -217,7 +224,7 @@
     const color = ((window.STIX_TEAM_COLORS || {})[o.team === "LAR" ? "LA" : o.team] || [])[0];
     el = document.createElement("div");
     el.className = "ol-back";
-    el.innerHTML = `<div class="ol-sheet" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
+    el.innerHTML = `<div class="ol-sheet ol-tall" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
       `<div class="ol-chart${kind === "week" ? "" : " has-mini"}">${kind === "week" ? "" : miniChart(o)}<div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em> <span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
       `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span></div>` +
@@ -233,6 +240,7 @@
     // The move stays on one line and clear of the corner chart: shrink the big number if the figures are long.
     const hero = el.querySelector(".ol-hero"), big = el.querySelector(".ol-to");
     for (let px = parseFloat(getComputedStyle(big).fontSize); px > 24 && hero.scrollWidth > hero.clientWidth; px--) big.style.fontSize = px - 1 + "px";
+    fit(); addEventListener("resize", fit);
     addEventListener("keydown", onKey); addEventListener("hashchange", close);
   }
 
