@@ -14,7 +14,7 @@
   const BOOK = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", fanatics: "Fanatics", betrivers: "BetRivers", espnbet: "ESPN BET", hardrockbet: "Hard Rock", ballybet: "Bally Bet", fliff: "Fliff" };
   const BOOK_RANK = ["draftkings", "fanduel"];
   const C = { rulings: {}, rulingsAt: 0, games: null, wk: null, weekData: {}, loading: false, err: "", mk: "player_pass_yds", q: "", game: "", note: "",
-    rWk: "", rMk: "", rPos: "", rBy: "week", rGame: "", open: {}, pMk: "", pos: {}, gen: 0, marks: null };
+    rWk: "", rMk: "", rPos: "", rBy: "week", rGame: "", post: "up", open: {}, pMk: "", pos: {}, gen: 0, marks: null };
 
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "")
     .replace(/[^a-z ]+/g, " ").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim();
@@ -43,9 +43,16 @@
     }
   }
   const inList = (a) => "(" + a.map((x) => encodeURIComponent(x)).join(",") + ")";
+  // Postseason (Michael 2026-12-24): every game after Army-Navy (Dec 12, 2026). ESPN numbers these "postseason week 1", and only the
+  // week number is stored, so here they are moved to their own slot after the last regular week. Display only; nothing stored changes.
+  const POST_FROM = Date.parse("2026-12-13T08:00:00Z"), POST_WK = 99; // ESPN's 2026 postseason start
+  const tagPost = (gs) => { for (const g of gs) if (Date.parse(g.kickoff) >= POST_FROM) { if (g.dbWeek === undefined) g.dbWeek = g.week; g.week = POST_WK; } return gs; };
+  const wkName = (w) => (w === POST_WK ? "Postseason" : `Week ${w}`);
+  const wkShort = (w) => (w === POST_WK ? "Bowl" : w);
+  const fmtDay = (iso) => new Date(iso).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
   const weeksList = () => [...new Set(C.games.map((g) => g.week).filter((w) => w != null))].sort((a, b) => a - b);
 
-  async function loadGames() { C.games = await getAll("/rest/v1/cfb_games?select=*&order=kickoff.asc,game_id.asc"); }
+  async function loadGames() { C.games = tagPost(await getAll("/rest/v1/cfb_games?select=*&order=kickoff.asc,game_id.asc")); }
   // Admin rulings (supabase/021_prop_rulings.sql): when a finished game has no box-score result for a prop, an admin can rule it Over or Under.
   // Used only where the box score gives no result; a real stat always wins. Key: game id | normalized player name | market.
   const ruleKey = (gid, key, mk) => `${gid}|${key}|${mk}`;
@@ -229,7 +236,7 @@
         let pick = up != null ? up : weeks[weeks.length - 1];
         await loadWeek(pick);
         if (!C.weekData[pick].board.length && !C.weekData[pick].lines.length && weeks.indexOf(pick) > 0) { // next week's lines aren't posted yet: show last week
-          C.note = `Week ${pick}'s lines aren't posted yet (they usually appear midweek). Showing week ${weeks[weeks.indexOf(pick) - 1]}.`;
+          C.note = `${wkName(pick)} lines aren't posted yet. Showing ${wkName(weeks[weeks.indexOf(pick) - 1]).toLowerCase()}.`;
           pick = weeks[weeks.indexOf(pick) - 1];
           await loadWeek(pick);
         }
@@ -250,22 +257,36 @@
   const searchBox = `<input id="c-q" type="search" placeholder="Search player or team" value="${esc(C.q)}" autocomplete="off">`;
 
   // ---------- Board ----------
+  // The postseason spans a month, so its board shows either the games still to be played (soonest first) or the finished ones
+  // (newest first), with a heading for each day.
+  const postView = () => (C.wk !== POST_WK ? "" : !C.games.some((g) => g.week === POST_WK && g.status !== "final") ? "done"
+    : !C.games.some((g) => g.week === POST_WK && g.status === "final") ? "up" : C.post);
+  function boardGames() {
+    const v = postView(), gs = C.games.filter((g) => g.week === C.wk && (!v || (g.status === "final") === (v === "done")));
+    return v === "done" ? gs.reverse() : gs;
+  }
   function boardRows() {
-    const q = norm(C.q);
-    return rowsFor(C.wk).filter((r) => r.mk.id === C.mk && (!C.game || r.g.game_id === C.game) &&
-      (!q || r.key.includes(q) || norm(teamSchool(r)).includes(q) || norm(teamAbbr(r)).includes(q)));
+    const q = norm(C.q), at = new Map(boardGames().map((g, i) => [g.game_id, i]));
+    return rowsFor(C.wk).filter((r) => at.has(r.g.game_id) && r.mk.id === C.mk && (!C.game || r.g.game_id === C.game) &&
+      (!q || r.key.includes(q) || norm(teamSchool(r)).includes(q) || norm(teamAbbr(r)).includes(q))).sort((a, b) => at.get(a.g.game_id) - at.get(b.g.game_id)); // stable: keeps each game's own order
   }
   function board() {
-    const gs = C.games.filter((g) => g.week === C.wk);
+    const gs = boardGames(), v = postView();
+    const count = (done) => C.games.filter((g) => g.week === POST_WK && (g.status === "final") === done).length;
     const rows = boardRows();
     const anyFinal = rows.some((r) => r.g.status === "final");
-    let h = `<div class="c-bar"><label class="small">Week <select id="c-wk">${weeksList().map((w) => `<option value="${w}" ${w === C.wk ? "selected" : ""}>${w}</option>`).join("")}</select></label>${mkTabs(C.mk, "data-cm")}${searchBox}</div>
+    let h = `<div class="c-bar"><label class="small">Week <select id="c-wk">${weeksList().map((w) => `<option value="${w}" ${w === C.wk ? "selected" : ""}>${w === POST_WK ? "Postseason" : w}</option>`).join("")}</select></label>${mkTabs(C.mk, "data-cm")}${searchBox}</div>
+      ${v ? `<div class="mtabs" role="group" aria-label="Postseason games">${[["up", "Upcoming", false], ["done", "Finished", true]].map(([k, l, d]) => `<button class="gchip ${v === k ? "on" : ""}" data-cpost="${k}" ${count(d) ? "" : "disabled"}><b>${l} (${count(d)})</b></button>`).join("")}</div>` : ""}
       <div class="gamebar" role="group" aria-label="Choose a game"><button class="gchip ${C.game ? "" : "on"}" data-cg=""><b>All</b><span class="muted small">${gs.length}</span></button>` +
       gs.map((g) => `<button class="gchip ${C.game === g.game_id ? "on" : ""}" data-cg="${esc(g.game_id)}"><b>${esc(matchup(g))}</b><span class="muted small">${g.status === "final" ? `Final ${g.away_score}–${g.home_score}` : esc(fmtKo(g.kickoff))}</span></button>`).join("") + `</div>`;
     if (!rows.length) return h + `<p class="muted pad">No lines for this filter yet. Lines are collected starting midweek and again about 1 hour before kickoff.</p>` + foot;
     h += `<div class="panel"><table class="ctable"><thead><tr><th>Player</th><th>Team</th><th class="num">Line</th>${anyFinal ? `<th class="num">Act</th><th>Result</th>` : ""}</tr></thead><tbody>`;
-    let last = "";
+    let last = "", day = "";
     for (const r of rows) {
+      if (v && fmtDay(r.g.kickoff) !== day) {
+        day = fmtDay(r.g.kickoff);
+        h += `<tr class="ghead"><td colspan="${anyFinal ? 5 : 3}"><b>${esc(day.toUpperCase())}</b></td></tr>`;
+      }
       if (r.g.game_id !== last) {
         last = r.g.game_id;
         h += `<tr class="ghead"><td colspan="${anyFinal ? 5 : 3}"><b>${esc(matchup(r.g))}</b> <span class="muted">· ${r.g.status === "final" ? `Final ${r.g.away_score}–${r.g.home_score}` : esc(fmtKo(r.g.kickoff))}</span></td></tr>`;
@@ -320,7 +341,7 @@
   function resRow(x) {
     const r = x.r, cls = r.outcome === "over" ? "la-hit" : r.outcome === "under" ? "la-miss" : "la-push";
     return `<div class="rlrow ${cls}"><div class="rlhead">${pLink(r)}<span class="rlstat">${esc(r.mk.short)}</span><span class="rlsize ${r.outcome === "over" ? "over" : r.outcome === "under" ? "under" : ""}">${r.outcome === "push" ? "push" : r.outcome === "over" ? "Over" : "Under"}</span></div>
-      <div class="muted small">${r.pos ? esc(r.pos) + " · " : ""}${r.side ? esc(teamAbbr(r)) + " · " : ""}${esc(matchup(r.g))} · wk ${r.wk}</div>
+      <div class="muted small">${r.pos ? esc(r.pos) + " · " : ""}${r.side ? esc(teamAbbr(r)) + " · " : ""}${esc(matchup(r.g))} · ${r.wk === POST_WK ? "postseason" : `wk ${r.wk}`}</div>
       <div class="rlcells"><span><span class="muted small">Line</span> <b>${num(r.main.line)}</b> <span class="muted small">${odds(r.main.over_price)} / ${odds(r.main.under_price)}</span></span><span><span class="muted small">Actual</span> <b>${num(r.act)}</b></span></div></div>`;
   }
   const sectionRows = (xs, k, title) => {
@@ -343,7 +364,7 @@
     h += `<div class="la-sum c3"><div><span class="muted small">Graded lines</span><b>${n}</b><span class="muted small">${p ? `${p} push${p === 1 ? "" : "es"}` : "no pushes"}</span></div>
       <div><span class="muted small">Over finished</span><b>${o} · ${pct(o, n)}</b><span class="small ${cls(to)}">${sideTxt(to)}</span></div>
       <div><span class="muted small">Under finished</span><b>${u} · ${pct(u, n)}</b><span class="small ${cls(tu)}">${sideTxt(tu)}</span></div></div>`;
-    const by = "week", keyOf = (x) => `Week ${x.r.wk}`;
+    const by = "week", keyOf = (x) => wkName(x.r.wk);
     const groups = new Map(), xsAll = lineRows(base);
     for (const x of xsAll) (groups.get(keyOf(x)) || groups.set(keyOf(x), []).get(keyOf(x))).push(x);
     const arr = [...groups].map(([k, xs]) => ({ k, xs, n: xs.length, o: xs.filter((x) => x.r.outcome === "over").length, u: xs.filter((x) => x.r.outcome === "under").length }));
@@ -458,13 +479,13 @@
     if (PK()) h += PK().playerBox(rs);
     h += `<div class="panel"><div class="chart">${chart(rs)}</div><div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Line (green = over hit, red = under)</span>${hasFirst ? `<span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>First-posted line (not graded yet)</span>` : ""}</div></div>`;
     h += `<div class="panel"><table class="ctable"><thead><tr><th>Wk</th><th>Opp</th><th class="num">Line</th><th class="num">Act</th><th>Result</th><th class="num">Score</th></tr></thead><tbody>` +
-      rs.map((r) => `<tr><td>${r.wk}</td><td>${r.side ? (r.side === "home" ? "vs " : "@ ") + esc(abbr(r.g, r.side === "home" ? "away" : "home")) + rankCell(oppRank(r, pg), pg, r.mk) : esc(matchup(r.g))}</td>
+      rs.map((r) => `<tr><td>${wkShort(r.wk)}</td><td>${r.side ? (r.side === "home" ? "vs " : "@ ") + esc(abbr(r.g, r.side === "home" ? "away" : "home")) + rankCell(oppRank(r, pg), pg, r.mk) : esc(matchup(r.g))}</td>
         <td class="num"><b>${num(r.main.line)}</b>${r.kind === "first" ? ` <span class="chip snapchip" title="First-posted line; graded line not captured yet">1st</span>` : ""}</td>
         <td class="num">${r.act == null ? '<span class="muted">–</span>' : `<b>${num(r.act)}</b>`}</td><td>${resCell(r)}</td><td class="num">${scoreCell(r)}</td></tr>`).join("") + `</tbody></table></div>
       <p class="muted small">${pg ? `Rank next to the opponent: where that defense stood against ${pg} ${esc(mkObj.label.toLowerCase())} before the game (1 = fewest allowed per game), among Power 4 defenses. Hover for the numbers. Positions come from ESPN rosters.` : `No position on file for this player, so there's no opponent rank.`} Score is from this player's team's side (W/L).</p>`;
     // Every book's line for each game (the "other books" box, like the NFL side)
     h += `<div class="panel"><h3>${esc(mkObj.label)}: lines by book</h3><div class="body">` + rs.slice().reverse().map((r, i) =>
-      `<details ${i === 0 ? "open" : ""}><summary class="small"><b>Week ${r.wk}</b> ${esc(matchup(r.g))} <span class="muted">· ${r.kind === "first" ? "first-posted lines" : "~1 h before kickoff"}</span></summary>
+      `<details ${i === 0 ? "open" : ""}><summary class="small"><b>${wkName(r.wk)}</b> ${esc(matchup(r.g))} <span class="muted">· ${r.kind === "first" ? "first-posted lines" : "~1 h before kickoff"}</span></summary>
       <table class="ctable inner"><thead><tr><th>Book</th><th class="num">Line</th><th class="num">Over</th><th class="num">Under</th></tr></thead><tbody>` +
       r.books.map((b) => `<tr><td>${esc(BOOK[b.book] || b.book)}</td><td class="num"><b>${num(b.line)}</b></td><td class="num">${odds(b.over_price)}</td><td class="num">${odds(b.under_price)}</td></tr>`).join("") + `</tbody></table></details>`).join("") + `</div></div>`;
     return h + foot;
@@ -479,7 +500,7 @@
         snaps: ok ? [] : [{ label: "1st", line, book: bk, cap: r.main.captured_utc, op: r.main.over_price, up: r.main.under_price }] } } };
     });
     const phone = window.STIX_MOBILE && window.STIX_MOBILE.active && window.STIX_MOBILE.active();
-    return chartSVG(rows, "x", phone ? { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12 } : {});
+    return chartSVG(rows, "x", phone ? { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12 } : {}).replace(new RegExp(`>W${POST_WK}<`, "g"), ">Bowl<");
   }
 
   // ---------- Signals (CFB side, Michael 2026-11-27): the "big game, line raised, now Under" variants and the QB passing line-move
@@ -599,7 +620,7 @@
       ${band ? `<rect class="sg-band" x="${l}" y="${Y(band.hi).toFixed(1)}" width="${w - r - l}" height="${Math.max(1, Y(band.lo) - Y(band.hi)).toFixed(1)}"><title>95% interval from the study ${fmt(band.lo)} to ${fmt(band.hi)}</title></rect>${(() => { const yh = Y(band.hi), yl = Y(band.lo), tall = yl - yh >= 17; return `<g class="sg-bl"><text x="${l + 2}" y="${Math.max(tp + 6, tall ? yh + 6.5 : yh - 1.5).toFixed(1)}">${fmt(band.hi)}</text><text x="${l + 2}" y="${Math.min(base - 1.5, tall ? yl - 1.5 : yl + 6.5).toFixed(1)}">${fmt(band.lo)}</text></g>`; })()}` : ""}
       <line x1="${l}" x2="${w - r}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" style="stroke:var(--line)" stroke-dasharray="3 3"/>
       <path d="${cp.map(([i, q], k) => `${k ? "L" : "M"}${X(i).toFixed(1)},${Y(q.cum).toFixed(1)}`).join(" ")}" fill="none" style="stroke:var(${last >= 0 ? "--over" : "--under"})" stroke-width="1.6" stroke-linejoin="round"/>
-      ${pts.filter((q) => q.n).map((q) => `<circle cx="${X(pts.indexOf(q)).toFixed(1)}" cy="${Y(q.roi).toFixed(1)}" r="2.3" style="fill:var(${q.roi >= 0 ? "--over" : "--under"})"><title>Week ${q.w}: ${fmt(q.roi)} ROI (${q.n} bets) · running ${fmt(q.cum)}</title></circle>`).join("")}</svg>`;
+      ${pts.filter((q) => q.n).map((q) => `<circle cx="${X(pts.indexOf(q)).toFixed(1)}" cy="${Y(q.roi).toFixed(1)}" r="2.3" style="fill:var(${q.roi >= 0 ? "--over" : "--under"})"><title>${wkName(q.w)}: ${fmt(q.roi)} ROI (${q.n} bets) · running ${fmt(q.cum)}</title></circle>`).join("")}</svg>`;
   }
   function sgTile(t) {
     const o = sgOpt(t), st = sgRec(t), s = st.s, on = SG.sel === t.id, cls = s.n ? (s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : "") : "";
@@ -638,8 +659,8 @@
       <p class="small">${esc(o.def)}</p>
       <p class="muted small">Frozen 2026-11-27. Study record (weeks 1–12, found on these same games, so it overstates the edge): ${esc(ds)}. Only games from week ${SG_FREEZE_WK} on are a fair test.</p>
       <details><summary><b>Week by week</b> (${st.by.filter((x) => x.list.length).length} weeks)</summary><table class="ctable inner"><thead><tr><th>Wk</th><th class="num">Record</th><th class="num">Units</th></tr></thead><tbody>` +
-      st.by.filter((x) => x.list.length).slice().reverse().map((x) => { const s = tally(x.list); return `<tr><td>${x.w}${x.w >= SG_FREEZE_WK ? ` <span class="muted small">fwd</span>` : ""}</td><td class="num">${recTxt(s)}</td><td class="num ${s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : ""}">${unitsTxt(s.U)}</td></tr>`; }).join("") + `</tbody></table></details></div></div>`;
-    h += `<h3 class="sg-sec">Players who fit this signal (${up.length})</h3>` + (up.length ? `<div class="panel rlist">${up.map((b) => sgRow(b)).join("")}</div>` : `<p class="muted small">None for week ${sgCurWk()} yet.</p>`);
+      st.by.filter((x) => x.list.length).slice().reverse().map((x) => { const s = tally(x.list); return `<tr><td>${wkShort(x.w)}${x.w >= SG_FREEZE_WK ? ` <span class="muted small">fwd</span>` : ""}</td><td class="num">${recTxt(s)}</td><td class="num ${s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : ""}">${unitsTxt(s.U)}</td></tr>`; }).join("") + `</tbody></table></details></div></div>`;
+    h += `<h3 class="sg-sec">Players who fit this signal (${up.length})</h3>` + (up.length ? `<div class="panel rlist">${up.map((b) => sgRow(b)).join("")}</div>` : `<p class="muted small">None for ${wkName(sgCurWk()).toLowerCase()} yet.</p>`);
     if (done.length) h += `<h3 class="sg-sec">Completed this week (${done.length})</h3><p class="muted small">${(() => { const c = done.filter((b) => b.counts), t = tally(c); return c.length ? `${t.W} hit · ${t.L} missed. ` : ""; })()}Graded against the line the signal used; first-posted lines are shown but not counted.</p><div class="panel rlist">${done.map((b) => sgRow(b)).join("")}</div>`;
     return h;
   }
@@ -648,7 +669,7 @@
     if (PK()) PK().prepare(C.games.filter((g) => g.week === cw && g.status === "scheduled").map((g) => g.game_id));
     let h = `<div class="sg-ttl"><h2 class="gsec">Signals${SG.fwd ? ` <span class="muted small" style="font-weight:600">· since freeze</span>` : ""}</h2></div>
       <div class="mtabs"><button class="gchip ${SG.fwd ? "" : "on"}" data-csgfwd="0"><b>Season</b></button><button class="gchip ${SG.fwd ? "on" : ""}" data-csgfwd="1"><b>Since freeze</b></button></div>
-      <p class="muted small">From the 2026-11-27 CFB study: "big game, line raised, now Under" and the QB line-move fade. Tap a tile for its players; the small buttons pick the version. Week ${cw} is the current week.</p>`;
+      <p class="muted small">From the 2026-11-27 CFB study: "big game, line raised, now Under" and the QB line-move fade. Tap a tile for its players; the small buttons pick the version. ${wkName(cw)} is current.</p>`;
     const rows = [SGT.slice(0, 2), SGT.slice(2)];
     for (const row of rows) h += `<div class="sg-grid">${row.map(sgTile).join("")}</div>`;
     h += PK() ? PK().slot(sgPool()) : ""; // Select all / the one FanDuel button sit under the tiles, above the player lists
@@ -667,7 +688,7 @@
       const PAGE = 25, pages = Math.max(1, Math.ceil(up.length / PAGE)), pg = Math.min(Math.max(SG.pg || 0, 0), pages - 1); SG.pg = pg;
       h += `<h3 class="sg-sec">Players hitting the most signals (${up.length})</h3>` + (up.length ? `<div class="panel rlist">${up.slice(pg * PAGE, pg * PAGE + PAGE).map((e) => sgRow(e.b, e.tags.join(""))).join("")}</div>` +
         (pages > 1 ? `<div class="rl-pager small"><button type="button" class="linkbtn" data-csgpg="-1" ${pg === 0 ? "disabled" : ""}>‹ Prev</button><span class="muted">Page ${pg + 1} of ${pages} · ${pg * PAGE + 1}–${Math.min(up.length, pg * PAGE + PAGE)} of ${up.length}</span><button type="button" class="linkbtn" data-csgpg="1" ${pg === pages - 1 ? "disabled" : ""}>Next ›</button></div>` : "")
-        : `<p class="muted small">No upcoming players for week ${cw} yet. Players show up once their lines are posted.</p>`);
+        : `<p class="muted small">No upcoming players for ${wkName(cw).toLowerCase()} yet. Players show up once their lines are posted.</p>`);
       if (done.length) h += `<h3 class="sg-sec">Completed this week (${done.length})</h3><div class="panel rlist">${done.map((e) => sgRow(e.b, e.tags.join(""))).join("")}</div>`;
     }
     return h + `<p class="muted small">Records: 1 unit per bet at the saved price, graded only on lines captured about 1 hour before kickoff (FanDuel first, then other books; there are no DraftKings CFB lines). "1st" = first-posted line: the player is shown, but the bet never counts in a record. Players on Power 4 teams only. Study details: weeks 9–12 for receiving signals, 1–12 for QB Fade; nothing in the study cleared a multiple-testing check. Research tool only.</p>`;
@@ -698,6 +719,7 @@
     on("c-wk", "change", (e) => { C.wk = +e.target.value; C.game = ""; C.note = ""; start(); rerender(); });
     document.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { C[{ pos: "rPos", mk: "rMk", wk: "rWk" }[b.dataset.rf]] = b.dataset.v; rerender(); }));
     document.querySelectorAll("[data-cg]").forEach((b) => b.addEventListener("click", () => { C.game = b.dataset.cg; rerender(); }));
+    document.querySelectorAll("[data-cpost]").forEach((b) => b.addEventListener("click", () => { C.post = b.dataset.cpost; C.game = ""; rerender(); }));
     document.querySelectorAll("[data-cm]").forEach((b) => b.addEventListener("click", () => { C.mk = b.dataset.cm; rerender(); }));
     document.querySelectorAll("[data-rb]").forEach((b) => b.addEventListener("click", () => { C.rBy = b.dataset.rb; rerender(); }));
     document.querySelectorAll("[data-pm]").forEach((b) => b.addEventListener("click", () => { C.pMk = b.dataset.pm; rerender(); }));
@@ -732,5 +754,5 @@
       return null;
     },
   };
-  window.STIX_CFB = { view, bind, norm, rowsFor, api, _state: C, rulings: { key: ruleKey, get: (gid, key, mk) => C.rulings[ruleKey(gid, key, mk)] || null, load: loadRulings, set: setRuling } };
+  window.STIX_CFB = { view, bind, norm, rowsFor, tagPost, wkName, api, _state: C, rulings: { key: ruleKey, get: (gid, key, mk) => C.rulings[ruleKey(gid, key, mk)] || null, load: loadRulings, set: setRuling } };
 })();
