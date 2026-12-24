@@ -2376,7 +2376,7 @@
   "kind": "fc"
  },
  "2026_16_BUF_DEN": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
@@ -2442,63 +2442,63 @@
   "kind": "fc"
  },
  "2026_16_CAR_PIT": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 51,
-    "feel": 32,
+    "code": 73,
+    "feel": 31,
     "gust": 10,
     "pp": 27,
-    "rain": 0.004,
-    "snow": 0.0,
+    "rain": 0.016,
+    "snow": 0.14,
     "t": "2026-12-27T17:00:00Z",
     "temp": 36,
     "vis": 0.01,
-    "wind": 2
+    "wind": 4
    },
    {
-    "code": 51,
-    "feel": 32,
+    "code": 71,
+    "feel": 31,
     "gust": 13,
     "pp": 32,
-    "rain": 0.004,
-    "snow": 0.0,
+    "rain": 0.012,
+    "snow": 0.06,
     "t": "2026-12-27T18:00:00Z",
-    "temp": 37,
+    "temp": 36,
     "vis": 0.01,
     "wind": 4
    },
    {
     "code": 51,
-    "feel": 32,
+    "feel": 31,
     "gust": 17,
     "pp": 32,
-    "rain": 0.008,
+    "rain": 0.012,
     "snow": 0.0,
     "t": "2026-12-27T19:00:00Z",
-    "temp": 37,
+    "temp": 36,
     "vis": 0.01,
-    "wind": 4
+    "wind": 5
    },
    {
     "code": 51,
     "feel": 32,
     "gust": 16,
     "pp": 32,
-    "rain": 0.004,
+    "rain": 0.008,
     "snow": 0.0,
     "t": "2026-12-27T20:00:00Z",
-    "temp": 37,
+    "temp": 36,
     "vis": 0.01,
-    "wind": 6
+    "wind": 4
    },
    {
-    "code": 45,
+    "code": 71,
     "feel": 32,
     "gust": 19,
     "pp": 32,
     "rain": 0,
-    "snow": 0.0,
+    "snow": 0.03,
     "t": "2026-12-27T21:00:00Z",
     "temp": 37,
     "vis": 0.02,
@@ -2508,7 +2508,7 @@
   "kind": "fc"
  },
  "2026_16_CIN_IND": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
@@ -2518,9 +2518,9 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-26T20:00:00Z",
-    "temp": 44,
+    "temp": 45,
     "vis": 15.0,
-    "wind": 11
+    "wind": 12
    },
    {
     "code": 3,
@@ -2530,25 +2530,25 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-26T21:00:00Z",
-    "temp": 44,
+    "temp": 45,
     "vis": 15.0,
-    "wind": 10
+    "wind": 12
    },
    {
-    "code": 3,
-    "feel": 37,
+    "code": 51,
+    "feel": 35,
     "gust": 22,
     "pp": 2,
-    "rain": 0,
+    "rain": 0.004,
     "snow": 0.0,
     "t": "2026-12-26T22:00:00Z",
     "temp": 44,
     "vis": 15.0,
-    "wind": 9
+    "wind": 12
    },
    {
     "code": 51,
-    "feel": 37,
+    "feel": 35,
     "gust": 21,
     "pp": 2,
     "rain": 0.004,
@@ -2556,91 +2556,91 @@
     "t": "2026-12-26T23:00:00Z",
     "temp": 43,
     "vis": 15.0,
-    "wind": 8
+    "wind": 10
    },
    {
     "code": 51,
-    "feel": 36,
+    "feel": 35,
     "gust": 23,
     "pp": 36,
-    "rain": 0.012,
+    "rain": 0.016,
     "snow": 0.0,
     "t": "2026-12-27T00:00:00Z",
     "temp": 43,
+    "vis": 15.0,
+    "wind": 11
+   }
+  ],
+  "kind": "fc"
+ },
+ "2026_16_CLE_BAL": {
+  "fetched_utc": "2026-12-24T12:31:10Z",
+  "hours": [
+   {
+    "code": 1,
+    "feel": 37,
+    "gust": 18,
+    "pp": 1,
+    "rain": 0,
+    "snow": 0.0,
+    "t": "2026-12-27T17:00:00Z",
+    "temp": 45,
+    "vis": 15.0,
+    "wind": 10
+   },
+   {
+    "code": 51,
+    "feel": 39,
+    "gust": 6,
+    "pp": 10,
+    "rain": 0.004,
+    "snow": 0.0,
+    "t": "2026-12-27T18:00:00Z",
+    "temp": 47,
+    "vis": 15.0,
+    "wind": 11
+   },
+   {
+    "code": 3,
+    "feel": 37,
+    "gust": 3,
+    "pp": 10,
+    "rain": 0,
+    "snow": 0.0,
+    "t": "2026-12-27T19:00:00Z",
+    "temp": 44,
+    "vis": 14.63,
+    "wind": 10
+   },
+   {
+    "code": 3,
+    "feel": 38,
+    "gust": 9,
+    "pp": 10,
+    "rain": 0,
+    "snow": 0.0,
+    "t": "2026-12-27T20:00:00Z",
+    "temp": 44,
+    "vis": 15.0,
+    "wind": 6
+   },
+   {
+    "code": 3,
+    "feel": 38,
+    "gust": 3,
+    "pp": 10,
+    "rain": 0,
+    "snow": 0.0,
+    "t": "2026-12-27T21:00:00Z",
+    "temp": 44,
     "vis": 15.0,
     "wind": 7
    }
   ],
   "kind": "fc"
  },
- "2026_16_CLE_BAL": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
-  "hours": [
-   {
-    "code": 3,
-    "feel": 36,
-    "gust": 18,
-    "pp": 1,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2026-12-27T17:00:00Z",
-    "temp": 44,
-    "vis": 15.0,
-    "wind": 8
-   },
-   {
-    "code": 2,
-    "feel": 38,
-    "gust": 6,
-    "pp": 10,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2026-12-27T18:00:00Z",
-    "temp": 45,
-    "vis": 15.0,
-    "wind": 8
-   },
-   {
-    "code": 3,
-    "feel": 42,
-    "gust": 3,
-    "pp": 10,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2026-12-27T19:00:00Z",
-    "temp": 47,
-    "vis": 14.63,
-    "wind": 3
-   },
-   {
-    "code": 3,
-    "feel": 42,
-    "gust": 9,
-    "pp": 10,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2026-12-27T20:00:00Z",
-    "temp": 47,
-    "vis": 15.0,
-    "wind": 2
-   },
-   {
-    "code": 3,
-    "feel": 40,
-    "gust": 3,
-    "pp": 10,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2026-12-27T21:00:00Z",
-    "temp": 46,
-    "vis": 15.0,
-    "wind": 4
-   }
-  ],
-  "kind": "fc"
- },
  "2026_16_GB_CHI": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 0,
@@ -2682,7 +2682,7 @@
     "code": 1,
     "feel": 18,
     "gust": 30,
-    "pp": 0,
+    "pp": 1,
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-25T20:00:00Z",
@@ -2694,7 +2694,7 @@
     "code": 3,
     "feel": 20,
     "gust": 31,
-    "pp": 0,
+    "pp": 2,
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-25T21:00:00Z",
@@ -2706,73 +2706,73 @@
   "kind": "fc"
  },
  "2026_16_HOU_PHI": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 63,
-    "feel": 63,
+    "feel": 60,
     "gust": 26,
-    "pp": 91,
-    "rain": 0.126,
+    "pp": 92,
+    "rain": 0.197,
     "snow": 0.0,
     "t": "2026-12-25T00:00:00Z",
-    "temp": 63,
-    "vis": 1.8,
-    "wind": 10
+    "temp": 62,
+    "vis": 1.68,
+    "wind": 13
    },
    {
     "code": 61,
-    "feel": 51,
-    "gust": 22,
-    "pp": 90,
+    "feel": 49,
+    "gust": 20,
+    "pp": 95,
     "rain": 0.071,
     "snow": 0.0,
     "t": "2026-12-25T01:00:00Z",
-    "temp": 56,
-    "vis": 2.49,
-    "wind": 13
+    "temp": 53,
+    "vis": 2.11,
+    "wind": 11
+   },
+   {
+    "code": 61,
+    "feel": 48,
+    "gust": 24,
+    "pp": 94,
+    "rain": 0.087,
+    "snow": 0.0,
+    "t": "2026-12-25T02:00:00Z",
+    "temp": 52,
+    "vis": 3.42,
+    "wind": 9
    },
    {
     "code": 55,
-    "feel": 50,
-    "gust": 27,
-    "pp": 90,
+    "feel": 46,
+    "gust": 19,
+    "pp": 91,
     "rain": 0.043,
-    "snow": 0.0,
-    "t": "2026-12-25T02:00:00Z",
-    "temp": 54,
-    "vis": 3.54,
-    "wind": 10
-   },
-   {
-    "code": 51,
-    "feel": 44,
-    "gust": 22,
-    "pp": 100,
-    "rain": 0.016,
     "snow": 0.0,
     "t": "2026-12-25T03:00:00Z",
     "temp": 50,
-    "vis": 4.91,
-    "wind": 13
+    "vis": 3.04,
+    "wind": 10
    },
    {
     "code": 53,
-    "feel": 44,
+    "feel": 45,
     "gust": 17,
-    "pp": 98,
+    "pp": 87,
     "rain": 0.028,
     "snow": 0.0,
     "t": "2026-12-25T04:00:00Z",
-    "temp": 49,
-    "vis": 8.95,
-    "wind": 10
+    "temp": 50,
+    "vis": 4.85,
+    "wind": 8
    }
   ],
   "kind": "fc"
  },
  "2026_16_JAX_DAL": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 0,
@@ -2788,7 +2788,7 @@
    },
    {
     "code": 0,
-    "feel": 46,
+    "feel": 47,
     "gust": 20,
     "pp": 1,
     "rain": 0,
@@ -2796,11 +2796,11 @@
     "t": "2026-12-28T01:00:00Z",
     "temp": 54,
     "vis": 15.0,
-    "wind": 8
+    "wind": 6
    },
    {
     "code": 0,
-    "feel": 44,
+    "feel": 45,
     "gust": 21,
     "pp": 1,
     "rain": 0,
@@ -2808,23 +2808,23 @@
     "t": "2026-12-28T02:00:00Z",
     "temp": 53,
     "vis": 15.0,
-    "wind": 9
+    "wind": 7
    },
    {
     "code": 0,
-    "feel": 43,
+    "feel": 42,
     "gust": 22,
     "pp": 1,
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-28T03:00:00Z",
-    "temp": 52,
+    "temp": 51,
     "vis": 15.0,
-    "wind": 8
+    "wind": 9
    },
    {
     "code": 0,
-    "feel": 42,
+    "feel": 41,
     "gust": 24,
     "pp": 1,
     "rain": 0,
@@ -2832,16 +2832,16 @@
     "t": "2026-12-28T04:00:00Z",
     "temp": 51,
     "vis": 15.0,
-    "wind": 9
+    "wind": 11
    }
   ],
   "kind": "fc"
  },
  "2026_16_LAC_MIA": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 3,
+    "code": 0,
     "feel": 77,
     "gust": 9,
     "pp": 42,
@@ -2854,7 +2854,7 @@
    },
    {
     "code": 0,
-    "feel": 80,
+    "feel": 79,
     "gust": 8,
     "pp": 40,
     "rain": 0,
@@ -2866,7 +2866,7 @@
    },
    {
     "code": 1,
-    "feel": 81,
+    "feel": 80,
     "gust": 9,
     "pp": 40,
     "rain": 0,
@@ -2878,7 +2878,7 @@
    },
    {
     "code": 1,
-    "feel": 80,
+    "feel": 79,
     "gust": 9,
     "pp": 40,
     "rain": 0,
@@ -2886,25 +2886,25 @@
     "t": "2026-12-27T20:00:00Z",
     "temp": 80,
     "vis": 15.0,
-    "wind": 10
+    "wind": 9
    },
    {
-    "code": 1,
-    "feel": 79,
+    "code": 0,
+    "feel": 78,
     "gust": 10,
     "pp": 40,
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-27T21:00:00Z",
-    "temp": 80,
+    "temp": 79,
     "vis": 15.0,
-    "wind": 10
+    "wind": 9
    }
   ],
   "kind": "fc"
  },
  "2026_16_LA_SEA": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
@@ -2970,73 +2970,73 @@
   "kind": "fc"
  },
  "2026_16_NE_NYJ": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 3,
-    "feel": 39,
+    "code": 51,
+    "feel": 38,
     "gust": 14,
     "pp": 2,
-    "rain": 0,
+    "rain": 0.004,
     "snow": 0.0,
     "t": "2026-12-27T17:00:00Z",
     "temp": 46,
     "vis": 15.0,
-    "wind": 7
+    "wind": 9
    },
    {
-    "code": 3,
-    "feel": 40,
+    "code": 53,
+    "feel": 37,
     "gust": 14,
     "pp": 6,
-    "rain": 0,
+    "rain": 0.024,
     "snow": 0.0,
     "t": "2026-12-27T18:00:00Z",
-    "temp": 47,
+    "temp": 44,
     "vis": 15.0,
     "wind": 7
    },
    {
-    "code": 3,
-    "feel": 40,
+    "code": 55,
+    "feel": 37,
     "gust": 12,
     "pp": 6,
-    "rain": 0,
+    "rain": 0.043,
     "snow": 0.0,
     "t": "2026-12-27T19:00:00Z",
-    "temp": 47,
+    "temp": 42,
     "vis": 15.0,
-    "wind": 7
+    "wind": 5
    },
    {
-    "code": 3,
+    "code": 61,
     "feel": 39,
     "gust": 3,
     "pp": 6,
-    "rain": 0,
+    "rain": 0.055,
     "snow": 0.0,
     "t": "2026-12-27T20:00:00Z",
-    "temp": 46,
+    "temp": 42,
     "vis": 15.0,
-    "wind": 7
+    "wind": 1
    },
    {
-    "code": 3,
-    "feel": 40,
+    "code": 51,
+    "feel": 37,
     "gust": 4,
     "pp": 6,
-    "rain": 0,
+    "rain": 0.004,
     "snow": 0.0,
     "t": "2026-12-27T21:00:00Z",
-    "temp": 45,
+    "temp": 42,
     "vis": 15.0,
-    "wind": 2
+    "wind": 4
    }
   ],
   "kind": "fc"
  },
  "2026_16_SF_KC": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
@@ -3046,9 +3046,9 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-27T20:00:00Z",
-    "temp": 47,
+    "temp": 46,
     "vis": 15.0,
-    "wind": 12
+    "wind": 11
    },
    {
     "code": 3,
@@ -3064,7 +3064,7 @@
    },
    {
     "code": 3,
-    "feel": 35,
+    "feel": 36,
     "gust": 26,
     "pp": 0,
     "rain": 0,
@@ -3072,19 +3072,19 @@
     "t": "2026-12-27T22:00:00Z",
     "temp": 44,
     "vis": 15.0,
-    "wind": 11
+    "wind": 10
    },
    {
     "code": 3,
-    "feel": 32,
+    "feel": 33,
     "gust": 30,
     "pp": 0,
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-27T23:00:00Z",
-    "temp": 42,
+    "temp": 41,
     "vis": 15.0,
-    "wind": 11
+    "wind": 9
    },
    {
     "code": 3,
@@ -3096,17 +3096,17 @@
     "t": "2026-12-28T00:00:00Z",
     "temp": 40,
     "vis": 15.0,
-    "wind": 11
+    "wind": 10
    }
   ],
   "kind": "fc"
  },
  "2026_16_TB_ATL": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
-    "feel": 36,
+    "feel": 34,
     "gust": 26,
     "pp": 47,
     "rain": 0,
@@ -3114,19 +3114,19 @@
     "t": "2026-12-27T17:00:00Z",
     "temp": 44,
     "vis": 15.0,
-    "wind": 13
+    "wind": 12
    },
    {
     "code": 3,
-    "feel": 37,
+    "feel": 36,
     "gust": 26,
     "pp": 27,
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-27T18:00:00Z",
-    "temp": 44,
+    "temp": 46,
     "vis": 15.0,
-    "wind": 12
+    "wind": 14
    },
    {
     "code": 3,
@@ -3136,21 +3136,21 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-27T19:00:00Z",
-    "temp": 44,
+    "temp": 46,
     "vis": 15.0,
-    "wind": 12
+    "wind": 15
    },
    {
     "code": 3,
-    "feel": 36,
+    "feel": 35,
     "gust": 27,
     "pp": 27,
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-27T20:00:00Z",
-    "temp": 44,
+    "temp": 45,
     "vis": 15.0,
-    "wind": 12
+    "wind": 14
    },
    {
     "code": 3,
@@ -3160,7 +3160,7 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2026-12-27T21:00:00Z",
-    "temp": 44,
+    "temp": 45,
     "vis": 15.0,
     "wind": 12
    }
@@ -3168,11 +3168,11 @@
   "kind": "fc"
  },
  "2026_17_BAL_CIN": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 0,
-    "feel": 27,
+    "feel": 26,
     "gust": 7,
     "pp": 6,
     "rain": 0,
@@ -3180,23 +3180,23 @@
     "t": "2027-01-01T00:00:00Z",
     "temp": 34,
     "vis": 15.0,
-    "wind": 4
+    "wind": 5
    },
    {
     "code": 0,
-    "feel": 26,
+    "feel": 25,
     "gust": 9,
     "pp": 6,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-01T01:00:00Z",
-    "temp": 33,
+    "temp": 32,
     "vis": 15.0,
-    "wind": 4
+    "wind": 5
    },
    {
     "code": 0,
-    "feel": 25,
+    "feel": 24,
     "gust": 10,
     "pp": 6,
     "rain": 0,
@@ -3204,7 +3204,7 @@
     "t": "2027-01-01T02:00:00Z",
     "temp": 32,
     "vis": 15.0,
-    "wind": 4
+    "wind": 5
    },
    {
     "code": 0,
@@ -3216,7 +3216,7 @@
     "t": "2027-01-01T03:00:00Z",
     "temp": 31,
     "vis": 15.0,
-    "wind": 4
+    "wind": 5
    },
    {
     "code": 0,
@@ -3228,16 +3228,16 @@
     "t": "2027-01-01T04:00:00Z",
     "temp": 31,
     "vis": 15.0,
-    "wind": 4
+    "wind": 5
    }
   ],
   "kind": "fc"
  },
  "2026_17_BUF_MIA": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 2,
+    "code": 3,
     "feel": 68,
     "gust": 22,
     "pp": 6,
@@ -3246,43 +3246,43 @@
     "t": "2027-01-03T17:00:00Z",
     "temp": 73,
     "vis": 15.0,
-    "wind": 16
+    "wind": 14
    },
    {
-    "code": 51,
+    "code": 3,
     "feel": 68,
     "gust": 22,
     "pp": 6,
-    "rain": 0.004,
+    "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T18:00:00Z",
-    "temp": 74,
+    "temp": 73,
     "vis": 15.0,
-    "wind": 16
+    "wind": 14
    },
    {
-    "code": 51,
+    "code": 3,
     "feel": 68,
     "gust": 22,
     "pp": 6,
-    "rain": 0.004,
+    "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T19:00:00Z",
     "temp": 74,
     "vis": 15.0,
-    "wind": 17
+    "wind": 15
    },
    {
-    "code": 51,
-    "feel": 68,
+    "code": 3,
+    "feel": 69,
     "gust": 22,
     "pp": 6,
-    "rain": 0.004,
+    "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
     "temp": 74,
     "vis": 15.0,
-    "wind": 17
+    "wind": 15
    },
    {
     "code": 3,
@@ -3292,27 +3292,63 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 74,
+    "temp": 73,
     "vis": 15.0,
-    "wind": 17
+    "wind": 14
    }
   ],
   "kind": "fc"
  },
  "2026_17_DEN_NE": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 2,
-    "feel": 40,
+    "code": 0,
+    "feel": 44,
     "gust": 24,
     "pp": 9,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T17:00:00Z",
+    "temp": 48,
+    "vis": 15.0,
+    "wind": 3
+   },
+   {
+    "code": 1,
+    "feel": 45,
+    "gust": 23,
+    "pp": 9,
+    "rain": 0,
+    "snow": 0.0,
+    "t": "2027-01-03T18:00:00Z",
+    "temp": 49,
+    "vis": 15.0,
+    "wind": 3
+   },
+   {
+    "code": 2,
+    "feel": 45,
+    "gust": 22,
+    "pp": 9,
+    "rain": 0,
+    "snow": 0.0,
+    "t": "2027-01-03T19:00:00Z",
+    "temp": 48,
+    "vis": 15.0,
+    "wind": 2
+   },
+   {
+    "code": 2,
+    "feel": 43,
+    "gust": 21,
+    "pp": 9,
+    "rain": 0,
+    "snow": 0.0,
+    "t": "2027-01-03T20:00:00Z",
     "temp": 46,
     "vis": 15.0,
-    "wind": 9
+    "wind": 2
    },
    {
     "code": 2,
@@ -3321,112 +3357,76 @@
     "pp": 9,
     "rain": 0,
     "snow": 0.0,
-    "t": "2027-01-03T18:00:00Z",
-    "temp": 47,
-    "vis": 15.0,
-    "wind": 9
-   },
-   {
-    "code": 2,
-    "feel": 40,
-    "gust": 22,
-    "pp": 9,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2027-01-03T19:00:00Z",
-    "temp": 46,
-    "vis": 15.0,
-    "wind": 9
-   },
-   {
-    "code": 2,
-    "feel": 38,
-    "gust": 21,
-    "pp": 9,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2027-01-03T20:00:00Z",
-    "temp": 44,
-    "vis": 15.0,
-    "wind": 9
-   },
-   {
-    "code": 2,
-    "feel": 35,
-    "gust": 23,
-    "pp": 9,
-    "rain": 0,
-    "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 42,
+    "temp": 45,
     "vis": 15.0,
-    "wind": 9
+    "wind": 2
    }
   ],
   "kind": "fc"
  },
  "2026_17_DET_CHI": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 3,
-    "feel": 47,
+    "code": 1,
+    "feel": 49,
     "gust": 26,
     "pp": 20,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 53,
+    "temp": 56,
     "vis": 15.0,
-    "wind": 10
+    "wind": 13
    },
    {
-    "code": 3,
-    "feel": 48,
+    "code": 1,
+    "feel": 50,
     "gust": 29,
     "pp": 20,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 54,
+    "temp": 57,
     "vis": 15.0,
-    "wind": 11
+    "wind": 14
    },
    {
     "code": 3,
-    "feel": 47,
+    "feel": 49,
     "gust": 34,
     "pp": 20,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T22:00:00Z",
-    "temp": 54,
+    "temp": 56,
     "vis": 15.0,
-    "wind": 12
+    "wind": 15
    },
    {
     "code": 3,
-    "feel": 46,
+    "feel": 48,
     "gust": 38,
     "pp": 20,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T23:00:00Z",
-    "temp": 53,
+    "temp": 56,
     "vis": 15.0,
-    "wind": 13
+    "wind": 16
    },
    {
-    "code": 51,
-    "feel": 45,
+    "code": 53,
+    "feel": 46,
     "gust": 40,
     "pp": 18,
-    "rain": 0.004,
+    "rain": 0.028,
     "snow": 0.0,
     "t": "2027-01-04T00:00:00Z",
-    "temp": 53,
+    "temp": 55,
     "vis": 15.0,
-    "wind": 14
+    "wind": 16
    }
   ],
   "kind": "fc"
@@ -3498,197 +3498,197 @@
   "kind": "fc"
  },
  "2026_17_IND_CLE": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 51,
-    "feel": 38,
+    "code": 3,
+    "feel": 43,
     "gust": 10,
     "pp": 11,
-    "rain": 0.008,
+    "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T17:00:00Z",
-    "temp": 44,
+    "temp": 48,
     "vis": 13.0,
-    "wind": 6
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 39,
+    "feel": 44,
     "gust": 9,
     "pp": 12,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T18:00:00Z",
-    "temp": 44,
+    "temp": 48,
     "vis": 15.0,
-    "wind": 6
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 40,
+    "feel": 44,
     "gust": 8,
     "pp": 12,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T19:00:00Z",
-    "temp": 45,
+    "temp": 49,
     "vis": 15.0,
-    "wind": 6
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 42,
+    "feel": 45,
     "gust": 9,
     "pp": 12,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 47,
+    "temp": 50,
     "vis": 15.0,
-    "wind": 5
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 43,
+    "feel": 46,
     "gust": 9,
     "pp": 12,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 48,
+    "temp": 50,
     "vis": 15.0,
-    "wind": 6
+    "wind": 8
    }
   ],
   "kind": "fc"
  },
  "2026_17_LA_TB": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 0,
-    "feel": 67,
+    "code": 2,
+    "feel": 66,
     "gust": 19,
     "pp": 6,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T17:00:00Z",
-    "temp": 73,
+    "temp": 71,
     "vis": 15.0,
-    "wind": 15
+    "wind": 13
    },
    {
-    "code": 0,
-    "feel": 69,
+    "code": 2,
+    "feel": 67,
     "gust": 17,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T18:00:00Z",
-    "temp": 74,
+    "temp": 73,
     "vis": 15.0,
-    "wind": 15
+    "wind": 14
    },
    {
-    "code": 1,
-    "feel": 71,
+    "code": 2,
+    "feel": 68,
     "gust": 15,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T19:00:00Z",
-    "temp": 76,
+    "temp": 73,
     "vis": 15.0,
-    "wind": 14
+    "wind": 13
    },
    {
-    "code": 1,
-    "feel": 71,
+    "code": 3,
+    "feel": 68,
     "gust": 14,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 76,
+    "temp": 73,
     "vis": 15.0,
-    "wind": 12
+    "wind": 13
    },
    {
-    "code": 2,
-    "feel": 72,
+    "code": 3,
+    "feel": 68,
     "gust": 15,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 76,
+    "temp": 72,
     "vis": 15.0,
-    "wind": 10
+    "wind": 13
    }
   ],
   "kind": "fc"
  },
  "2026_17_LV_ARI": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 0,
+    "code": 1,
     "feel": 49,
     "gust": 2,
     "pp": 15,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 53,
+    "temp": 55,
     "vis": 15.0,
-    "wind": 2
+    "wind": 4
    },
    {
-    "code": 0,
-    "feel": 49,
+    "code": 1,
+    "feel": 50,
     "gust": 2,
     "pp": 15,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 54,
+    "temp": 56,
     "vis": 15.0,
-    "wind": 2
+    "wind": 3
    },
    {
-    "code": 0,
-    "feel": 50,
+    "code": 1,
+    "feel": 51,
     "gust": 4,
     "pp": 15,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T22:00:00Z",
-    "temp": 55,
+    "temp": 56,
     "vis": 15.0,
     "wind": 2
    },
    {
-    "code": 0,
-    "feel": 50,
+    "code": 1,
+    "feel": 52,
     "gust": 5,
     "pp": 15,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T23:00:00Z",
-    "temp": 55,
+    "temp": 57,
     "vis": 15.0,
-    "wind": 3
+    "wind": 2
    },
    {
-    "code": 0,
-    "feel": 50,
+    "code": 1,
+    "feel": 51,
     "gust": 5,
     "pp": 13,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-04T00:00:00Z",
-    "temp": 56,
+    "temp": 57,
     "vis": 15.0,
     "wind": 3
    }
@@ -3696,77 +3696,77 @@
   "kind": "fc"
  },
  "2026_17_MIN_NYJ": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
-    "feel": 40,
+    "feel": 45,
     "gust": 17,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T17:00:00Z",
-    "temp": 47,
+    "temp": 50,
     "vis": 15.0,
-    "wind": 6
+    "wind": 4
    },
    {
     "code": 3,
-    "feel": 42,
+    "feel": 46,
     "gust": 18,
     "pp": 13,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T18:00:00Z",
-    "temp": 48,
+    "temp": 51,
     "vis": 15.0,
-    "wind": 7
+    "wind": 5
    },
    {
     "code": 3,
-    "feel": 42,
+    "feel": 47,
     "gust": 19,
     "pp": 13,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T19:00:00Z",
-    "temp": 48,
+    "temp": 52,
     "vis": 15.0,
-    "wind": 8
+    "wind": 4
    },
    {
     "code": 3,
-    "feel": 42,
+    "feel": 47,
     "gust": 19,
     "pp": 13,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 47,
+    "temp": 52,
     "vis": 15.0,
-    "wind": 7
+    "wind": 4
    },
    {
-    "code": 3,
-    "feel": 41,
+    "code": 2,
+    "feel": 47,
     "gust": 17,
     "pp": 13,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 47,
+    "temp": 51,
     "vis": 15.0,
-    "wind": 7
+    "wind": 3
    }
   ],
   "kind": "fc"
  },
  "2026_17_NO_ATL": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
-    "feel": 48,
+    "feel": 49,
     "gust": 17,
     "pp": 13,
     "rain": 0,
@@ -3774,23 +3774,23 @@
     "t": "2027-01-03T17:00:00Z",
     "temp": 54,
     "vis": 15.0,
-    "wind": 9
+    "wind": 7
    },
    {
     "code": 3,
-    "feel": 51,
+    "feel": 52,
     "gust": 17,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T18:00:00Z",
-    "temp": 56,
+    "temp": 57,
     "vis": 15.0,
-    "wind": 9
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 52,
+    "feel": 53,
     "gust": 18,
     "pp": 10,
     "rain": 0,
@@ -3798,41 +3798,41 @@
     "t": "2027-01-03T19:00:00Z",
     "temp": 58,
     "vis": 15.0,
-    "wind": 9
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 53,
+    "feel": 54,
     "gust": 19,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 58,
+    "temp": 59,
     "vis": 15.0,
-    "wind": 9
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 53,
+    "feel": 54,
     "gust": 20,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 58,
+    "temp": 59,
     "vis": 15.0,
-    "wind": 9
+    "wind": 8
    }
   ],
   "kind": "fc"
  },
  "2026_17_NYG_DAL": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 0,
-    "feel": 50,
+    "code": 1,
+    "feel": 49,
     "gust": 32,
     "pp": 8,
     "rain": 0,
@@ -3840,11 +3840,11 @@
     "t": "2027-01-03T17:00:00Z",
     "temp": 61,
     "vis": 15.0,
-    "wind": 16
+    "wind": 19
    },
    {
     "code": 0,
-    "feel": 51,
+    "feel": 50,
     "gust": 32,
     "pp": 6,
     "rain": 0,
@@ -3852,131 +3852,131 @@
     "t": "2027-01-03T18:00:00Z",
     "temp": 63,
     "vis": 15.0,
-    "wind": 17
+    "wind": 20
    },
    {
-    "code": 1,
+    "code": 0,
     "feel": 52,
     "gust": 31,
     "pp": 6,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T19:00:00Z",
-    "temp": 64,
+    "temp": 65,
     "vis": 15.0,
-    "wind": 17
+    "wind": 21
    },
    {
-    "code": 1,
+    "code": 0,
     "feel": 53,
     "gust": 30,
     "pp": 6,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 65,
+    "temp": 66,
     "vis": 15.0,
-    "wind": 17
+    "wind": 22
    },
    {
-    "code": 1,
+    "code": 0,
     "feel": 54,
     "gust": 28,
     "pp": 6,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 65,
+    "temp": 67,
     "vis": 15.0,
-    "wind": 16
+    "wind": 21
    }
   ],
   "kind": "fc"
  },
  "2026_17_PHI_SF": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 3,
-    "feel": 49,
+    "code": 81,
+    "feel": 54,
     "gust": 2,
     "pp": 38,
-    "rain": 0,
+    "rain": 0.125,
     "snow": 0.0,
     "t": "2027-01-04T00:00:00Z",
+    "temp": 56,
+    "vis": 15.0,
+    "wind": 9
+   },
+   {
+    "code": 81,
+    "feel": 54,
+    "gust": 2,
+    "pp": 38,
+    "rain": 0.125,
+    "snow": 0.0,
+    "t": "2027-01-04T01:00:00Z",
+    "temp": 55,
+    "vis": 15.0,
+    "wind": 6
+   },
+   {
+    "code": 81,
+    "feel": 54,
+    "gust": 3,
+    "pp": 38,
+    "rain": 0.125,
+    "snow": 0.0,
+    "t": "2027-01-04T02:00:00Z",
+    "temp": 54,
+    "vis": 15.0,
+    "wind": 2
+   },
+   {
+    "code": 51,
+    "feel": 52,
+    "gust": 6,
+    "pp": 41,
+    "rain": 0.016,
+    "snow": 0.0,
+    "t": "2027-01-04T03:00:00Z",
     "temp": 53,
     "vis": 15.0,
     "wind": 2
    },
    {
-    "code": 3,
-    "feel": 48,
-    "gust": 2,
-    "pp": 38,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2027-01-04T01:00:00Z",
-    "temp": 52,
-    "vis": 15.0,
-    "wind": 1
-   },
-   {
-    "code": 3,
-    "feel": 47,
-    "gust": 3,
-    "pp": 38,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2027-01-04T02:00:00Z",
-    "temp": 50,
-    "vis": 15.0,
-    "wind": 1
-   },
-   {
-    "code": 3,
-    "feel": 45,
-    "gust": 6,
-    "pp": 41,
-    "rain": 0,
-    "snow": 0.0,
-    "t": "2027-01-04T03:00:00Z",
-    "temp": 49,
-    "vis": 15.0,
-    "wind": 3
-   },
-   {
-    "code": 3,
-    "feel": 44,
+    "code": 51,
+    "feel": 52,
     "gust": 10,
     "pp": 43,
-    "rain": 0,
+    "rain": 0.016,
     "snow": 0.0,
     "t": "2027-01-04T04:00:00Z",
-    "temp": 48,
+    "temp": 52,
     "vis": 15.0,
-    "wind": 4
+    "wind": 3
    }
   ],
   "kind": "fc"
  },
  "2026_17_PIT_TEN": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
-    "code": 1,
-    "feel": 51,
+    "code": 0,
+    "feel": 50,
     "gust": 30,
     "pp": 13,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T17:00:00Z",
-    "temp": 58,
+    "temp": 57,
     "vis": 15.0,
-    "wind": 12
+    "wind": 10
    },
    {
     "code": 0,
-    "feel": 54,
+    "feel": 53,
     "gust": 30,
     "pp": 19,
     "rain": 0,
@@ -3984,11 +3984,11 @@
     "t": "2027-01-03T18:00:00Z",
     "temp": 60,
     "vis": 15.0,
-    "wind": 13
+    "wind": 12
    },
    {
-    "code": 0,
-    "feel": 55,
+    "code": 1,
+    "feel": 54,
     "gust": 30,
     "pp": 19,
     "rain": 0,
@@ -3996,23 +3996,23 @@
     "t": "2027-01-03T19:00:00Z",
     "temp": 61,
     "vis": 15.0,
-    "wind": 13
+    "wind": 12
    },
    {
-    "code": 0,
-    "feel": 55,
+    "code": 2,
+    "feel": 54,
     "gust": 30,
     "pp": 19,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 62,
+    "temp": 61,
     "vis": 15.0,
     "wind": 13
    },
    {
-    "code": 1,
-    "feel": 55,
+    "code": 2,
+    "feel": 54,
     "gust": 31,
     "pp": 19,
     "rain": 0,
@@ -4026,11 +4026,11 @@
   "kind": "fc"
  },
  "2026_17_SEA_CAR": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
-    "feel": 46,
+    "feel": 47,
     "gust": 12,
     "pp": 9,
     "rain": 0,
@@ -4038,7 +4038,7 @@
     "t": "2027-01-03T17:00:00Z",
     "temp": 52,
     "vis": 15.0,
-    "wind": 6
+    "wind": 3
    },
    {
     "code": 3,
@@ -4048,13 +4048,13 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T18:00:00Z",
-    "temp": 55,
+    "temp": 54,
     "vis": 15.0,
-    "wind": 6
+    "wind": 4
    },
    {
     "code": 3,
-    "feel": 51,
+    "feel": 50,
     "gust": 11,
     "pp": 12,
     "rain": 0,
@@ -4062,29 +4062,29 @@
     "t": "2027-01-03T19:00:00Z",
     "temp": 56,
     "vis": 15.0,
-    "wind": 6
+    "wind": 4
    },
    {
     "code": 3,
-    "feel": 52,
+    "feel": 50,
     "gust": 10,
     "pp": 12,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 57,
+    "temp": 56,
     "vis": 15.0,
-    "wind": 5
+    "wind": 4
    },
    {
     "code": 3,
-    "feel": 53,
+    "feel": 50,
     "gust": 8,
     "pp": 12,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 57,
+    "temp": 55,
     "vis": 15.0,
     "wind": 4
    }
@@ -4092,41 +4092,41 @@
   "kind": "fc"
  },
  "2026_17_WAS_JAX": {
-  "fetched_utc": "2026-12-24T09:31:01Z",
+  "fetched_utc": "2026-12-24T12:31:10Z",
   "hours": [
    {
     "code": 3,
-    "feel": 65,
+    "feel": 66,
     "gust": 13,
     "pp": 5,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T17:00:00Z",
-    "temp": 68,
+    "temp": 70,
     "vis": 15.0,
-    "wind": 7
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 66,
+    "feel": 67,
     "gust": 13,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T18:00:00Z",
-    "temp": 69,
+    "temp": 71,
     "vis": 15.0,
-    "wind": 9
+    "wind": 8
    },
    {
     "code": 3,
-    "feel": 66,
+    "feel": 67,
     "gust": 13,
     "pp": 10,
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T19:00:00Z",
-    "temp": 70,
+    "temp": 72,
     "vis": 15.0,
     "wind": 9
    },
@@ -4138,9 +4138,9 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T20:00:00Z",
-    "temp": 69,
+    "temp": 71,
     "vis": 15.0,
-    "wind": 8
+    "wind": 9
    },
    {
     "code": 3,
@@ -4150,9 +4150,9 @@
     "rain": 0,
     "snow": 0.0,
     "t": "2027-01-03T21:00:00Z",
-    "temp": 69,
+    "temp": 70,
     "vis": 15.0,
-    "wind": 7
+    "wind": 9
    }
   ],
   "kind": "fc"

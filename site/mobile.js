@@ -178,7 +178,7 @@
       <div class="mtabs">${ms.map((x) => `<button data-mid="${x.id}" class="${x.id === mid ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>
       ${typeof betBox === "function" ? betBox(pid, mid) : ""}
       ${typeof pickBoxSafe === "function" ? pickBoxSafe(pid, mid) : ""}
-      <div class="panel"><h3>${esc(mk.label)} by week${pg ? window.STIX_PACE.btn(pid, mid, pg) : ""}</h3><div class="chart">${chartSVG(rows, mid, { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true, pace: pg ? { pid, gid: pg } : null })}</div>
+      <div class="panel"><h3>${esc(mk.label)} by week${pg ? window.STIX_PACE.btn(pid, mid, pg) : ""}</h3><div class="chart">${chartSVG(rows, mid, { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true, thinWeeks: true, pace: pg ? { pid, gid: pg } : null })}</div>
         <div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Snapshot</span></div></div>`;
     // Line movement for this week's game
     if (m && (m.snaps || m.chk || m.lstat === "ok")) {

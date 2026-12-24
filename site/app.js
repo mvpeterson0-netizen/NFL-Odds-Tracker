@@ -486,7 +486,11 @@ function chartSVG(rows, mid, o = {}) {
     g += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/>
       <text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end" font-size="${fs}" fill="var(--muted)">${fmtTick(v)}</text>`;
   }
+  // o.thinWeeks (phone player page): once the season reaches W13 the axis is full, so label every other week (all weeks, early ones too),
+  // counting back from the upcoming week so it is always labeled
+  const next = pts.findIndex((p) => !p.r.final), anchor = next < 0 ? pts.length - 1 : next;
   pts.forEach((p, i) => {
+    if (o.thinWeeks && pts[anchor].wk >= 13 && (anchor - i) % 2) return;
     g += `<text x="${xs(i)}" y="${H - 8}" text-anchor="middle" font-size="${fs}" fill="var(--muted)">W${p.wk}</text>`;
   });
   // actual line (breaks at DNP / not played)
