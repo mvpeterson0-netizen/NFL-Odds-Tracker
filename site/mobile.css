@@ -179,3 +179,9 @@ body:not(.cfb-on) .mplayer .betbtn[data-bet="o"] { border-color: var(--over) !im
 body:not(.cfb-on) .mplayer .betbtn[data-bet="u"] { border-color: var(--under) !important; background: rgba(255,138,128,.12) !important; }
 body:not(.cfb-on) .mplayer .betsave { font-size: 12px !important; gap: 6px; margin-left: auto; }
 body:not(.cfb-on) .mplayer .betsave input { transform: scale(.72) !important; transform-origin: right center; margin-left: -8px; }
+
+/* College Results filters as on the NFL side (2026-12-24): label above, chips wrap instead of scrolling sideways. */
+body.cfb-on .crow { display: block; }
+body.cfb-on .crow-s { flex-wrap: wrap; overflow: visible; }
+/* College Signals: a tile alone on its row sits in the middle, like the NFL side's odd tile */
+body.cfb-on .sg-grid > .sg-cell:only-child { grid-column: 1 / -1; width: calc(50% - 4px); justify-self: center; }
