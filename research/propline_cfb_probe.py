@@ -68,6 +68,7 @@ for sk in cands[:3]:
 # ---- real-name matching test (2026-12-24): ESPN scoreboard games vs PropLine NCAAF events, using the new matcher ----
 print("\n== matching ESPN games to PropLine events")
 from datetime import datetime, timezone
+sys.path.insert(0, os.getcwd())
 from pipeline import cfb, cfb_odds, odds_propline as pl2
 from pipeline.common import parse_iso
 events, _h = pl2.fetch_ncaaf_events(KEY)
