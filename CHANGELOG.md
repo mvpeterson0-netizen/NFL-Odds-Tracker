@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-24: CFB Board is now game by game like the NFL Board (Yards and Rush yds tabs; no snaps, targets, spread or weather for college). Old list kept at #/cfb/list.
 - 2026-12-24: CFB team search now finds players in games not yet played (team taken from the rosters).
 - 2026-12-24: CFB search box keeps what you typed instead of going blank.
 - 2026-12-24 · PR: CFB look, stage 4 (Signals, Results, Picks) · CFB side, UI only (site/cfb.js, site/mobile.css, site/glass2.css): removed the repeated "College football · Power 4" heading (kept on the sign-in screen); Results has its own title, filter chips wrap with the label above on phones, and its summary boxes and week rows use the glass style in dark mode; a Signals tile alone on its row is centred. No data, pick or pipeline change. Not tested on a real iPhone. Undo: the PR's Revert button.
