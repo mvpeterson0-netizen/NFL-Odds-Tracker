@@ -33,11 +33,12 @@
     const el = document.querySelector(".mp-h .mp-info .muted, .ph .chip");
     const cfb = document.body.classList.contains("cfb-on");
     const team = cfb ? "" : el ? el.textContent.split("·")[0].trim() : boardTeam();
-    const key = T[team] ? team : "";
+    const col = cfb ? document.querySelector("#app [data-glow]") : null; // college player page: cfb.js puts the team color on the header
+    const key = col ? col.dataset.glow : T[team] ? team : "";
     if (key === last) return;
     last = key;
     const s = document.body.style;
-    if (key) { s.setProperty("--glow", T[key][0]); s.setProperty("--glow2", T[key][0]); } else { s.removeProperty("--glow"); s.removeProperty("--glow2"); }
+    if (key) { const c = col ? key : T[key][0]; s.setProperty("--glow", c); s.setProperty("--glow2", c); } else { s.removeProperty("--glow"); s.removeProperty("--glow2"); }
     document.body.classList.toggle("gl-player", !!key);
   }
   new MutationObserver(sync).observe(document.getElementById("app"), { childList: true, subtree: true });

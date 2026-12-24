@@ -894,3 +894,27 @@ details.psig:not([open]) > summary h3 { border-bottom: 0; margin-bottom: 0; }
 
 /* Defense tab: phone-only extras (opponent under team, short headers) stay hidden on desktop */
 .dtable .dopp, .dtable .hshort { display: none; }
+
+/* College player page header (cfb.js, 2026-12-24): the NFL player page's layout, at every width */
+.cplayer.mplayer { animation: none; }
+.cplayer .mp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cplayer .mback { font-size: 16px; padding: 4px 0; }
+.cplayer .mp-h { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; padding: 12px; border-radius: 20px; }
+.cplayer .mp-info { flex: 1; min-width: 0; }
+.cplayer .mp-h h2 { margin: 0; font-size: 20px; }
+.cplayer .hs { width: 72px; height: 72px; }
+.cplayer .cp-face { position: relative; flex: 0 0 72px; display: flex; }
+.cplayer .cp-face img.hs { position: absolute; inset: 0; }
+.cplayer .cp-face .ini { background: var(--chip); }
+.cplayer .hs.ini { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; }
+.cplayer .hs.ini[hidden] { visibility: hidden; display: inline-flex; }
+.cplayer .mtiles { display: flex; flex-direction: column; gap: 6px; flex: 0 0 96px; }
+.cplayer .mtiles > div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 5px 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.cplayer .mtiles > div > span:first-child { font-size: 10px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.cplayer .mtiles b { font-size: 16px; white-space: nowrap; }
+.cplayer .mtiles small { font-size: 10px; color: var(--muted); }
+.cplayer .cp-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cplayer .cp-sum > div { padding: 7px 4px; text-align: center; border-radius: 14px; }
+.cplayer .cp-sum i { font-style: normal; }
+.cplayer .cp-sum i.o { color: var(--over); }
+.cplayer .cp-sum i.u { color: var(--under); }
