@@ -14,9 +14,11 @@
     search: '<g fill="currentColor" stroke="none"><rect x="3" y="13" width="4.6" height="8" rx="1.5"/><rect x="9.7" y="8" width="4.6" height="13" rx="1.5"/><rect x="16.4" y="3" width="4.6" height="18" rx="1.5"/></g>',
     picks: '<path d="M4 20C2.5 11 11 2.5 20 4c1.5 9-7 17.5-16 16zM9 15l6-6M9.5 11.5l3 3M11.5 9.5l3 3"/>',
     arb: '<path d="M12 4v16M5 7h14M7 20h10M5 7l-3 6h6zM19 7l-3 6h6z"/>',
-    more: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>' };
+    more: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
+    results: '<path d="M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5l1.5 1.5 3-3M12 7h8M12 13h8M12 19h8"/>' };
   const svg = (k) => '<svg class="gl-ic" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
   document.querySelectorAll("#tabs a").forEach((a) => a.insertAdjacentHTML("afterbegin", svg(a.dataset.tab)));
+  document.querySelectorAll("#tabs-cfb a").forEach((a) => a.insertAdjacentHTML("afterbegin", svg(a.dataset.ctab === "signals" ? "search" : a.dataset.ctab)));
   const mb = document.getElementById("more-btn"); if (mb) { mb.innerHTML = svg("more") + '<span>More<span class="gl-plus">+</span></span>'; }
   let last = null;
   function sync() {
@@ -35,14 +37,19 @@
   window.addEventListener("scroll", scrolled, { passive: true });
   scrolled();
   // Phone tab bar: keep it out of the sticky header. A fixed bar nested inside a sticky, blurred header
-  // can drift up the screen while scrolling on iPhone, so on phones (NFL side) it lives directly under <body>.
+  // can drift up the screen while scrolling on iPhone, so on phones the bar in use (NFL or CFB) lives directly under <body>.
   const hdr = document.querySelector("header.top"), tabs = document.getElementById("tabs"), menu = document.getElementById("more-menu");
   const cfbNav = document.getElementById("tabs-cfb"), phone = window.matchMedia("(max-width: 760px)");
   function place() {
     if (!hdr || !tabs || !menu || !cfbNav) return;
-    const b = document.body, out = phone.matches && !b.classList.contains("cfb-on") && !b.classList.contains("duo-on");
-    if (out && tabs.parentNode !== b) { b.appendChild(tabs); b.appendChild(menu); }
-    else if (!out && tabs.parentNode !== hdr) { hdr.insertBefore(tabs, cfbNav); hdr.insertBefore(menu, cfbNav); }
+    const b = document.body, out = phone.matches && !b.classList.contains("duo-on"), cfb = b.classList.contains("cfb-on");
+    const status = document.getElementById("status");
+    if (out && !cfb) { if (cfbNav.parentNode !== hdr) hdr.insertBefore(cfbNav, status); if (tabs.parentNode !== b) { b.appendChild(tabs); b.appendChild(menu); } }
+    else {
+      if (tabs.parentNode !== hdr) { if (cfbNav.parentNode !== hdr) hdr.insertBefore(cfbNav, status); hdr.insertBefore(tabs, cfbNav); hdr.insertBefore(menu, cfbNav); }
+      if (out) { if (cfbNav.parentNode !== b) b.appendChild(cfbNav); }
+      else if (cfbNav.parentNode !== hdr) hdr.insertBefore(cfbNav, status);
+    }
   }
   new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   (phone.addEventListener ? phone.addEventListener("change", place) : phone.addListener(place));
@@ -57,7 +64,7 @@
     kbT = setTimeout(() => {
       if (isField(document.activeElement)) return;
       document.body.classList.remove("kb-open");
-      if (tabs) { tabs.style.display = "none"; void tabs.offsetHeight; tabs.style.display = ""; }
+      [tabs, cfbNav].forEach((n) => { if (n) { n.style.display = "none"; void n.offsetHeight; n.style.display = ""; } });
       const y = window.scrollY; window.scrollTo(0, y + 1); window.scrollTo(0, y);
     }, 250);
   });
