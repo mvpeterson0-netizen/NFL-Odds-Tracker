@@ -389,7 +389,7 @@
     const opt = (v, cur, l) => `<option value="${esc(v)}" ${String(v) === String(cur) ? "selected" : ""}>${esc(l)}</option>`;
     const chips = (key, cur, items) => items.map(([v, l]) => `<button class="gchip ${String(v) === String(cur) ? "on" : ""}" data-rf="${key}" data-v="${esc(v)}"><b>${esc(l)}</b></button>`).join("");
     const row = (label, key, cur, items) => `<div class="crow"><span class="small muted">${label}</span><div class="crow-s">${chips(key, cur, [["", "All"]].concat(items))}</div></div>`;
-    let h = row("Position", "pos", C.rPos, pos.map((p) => [p, p])) + row("Market", "mk", C.rMk, MK.map((m) => [m.id, m.short]));
+    let h = `<h2 class="gsec">Results</h2>` + row("Position", "pos", C.rPos, pos.map((p) => [p, p])) + row("Market", "mk", C.rMk, MK.map((m) => [m.id, m.short]));
     if (!base.length) return h + `<p class="muted pad">No graded lines for these filters yet.</p>` + foot;
     const n = base.length, o = base.filter((r) => r.outcome === "over").length, u = base.filter((r) => r.outcome === "under").length, p = n - o - u;
     const to = tally(bets(base, "over")), tu = tally(bets(base, "under"));
@@ -769,13 +769,13 @@
       return head + `<p class="callout">College football is for signed-in users 21 and over.</p>` + (g || "");
     }
     if (!C.games && !C.loading && !C.err) setTimeout(start, 0);
-    if (C.err) return head + `<p class="pad pk-err">${esc(C.err)} <button id="c-retry">Retry</button></p>`;
-    if (!C.games || C.wk == null) return head + (C.games && !C.games.length ? `<p class="muted pad">No college football games collected yet.</p>` : `<p class="muted pad">Loading college football…</p>`);
-    if (arg === "picks") return head + (PK() ? PK().view() : `<p class="pad">College picks didn't load. Try refreshing.</p>`);
+    if (C.err) return `<p class="pad pk-err">${esc(C.err)} <button id="c-retry">Retry</button></p>`;
+    if (!C.games || C.wk == null) return (C.games && !C.games.length ? `<p class="muted pad">No college football games collected yet.</p>` : `<p class="muted pad">Loading college football…</p>`);
+    if (arg === "picks") return (PK() ? PK().view() : `<p class="pad">College picks didn't load. Try refreshing.</p>`);
     const needAll = arg === "results" || arg === "signals" || arg.startsWith("player-");
-    if (!C.weekData[C.wk] || (needAll && !allLoaded())) { setTimeout(start, 0); return head + `<p class="muted pad">Loading…</p>`; }
+    if (!C.weekData[C.wk] || (needAll && !allLoaded())) { setTimeout(start, 0); return `<p class="muted pad">Loading…</p>`; }
     if (arg.startsWith("player-")) return playerCard(arg.slice(7).replace(/_/g, " "));
-    return head + (C.note && arg === "board" ? `<p class="callout">${esc(C.note)}</p>` : "") + (arg === "results" ? results() : arg === "signals" ? signals() : board());
+    return (C.note && arg === "board" ? `<p class="callout">${esc(C.note)}</p>` : "") + (arg === "results" ? results() : arg === "signals" ? signals() : board());
   }
   function bind() {
     const $ = (id) => document.getElementById(id);
