@@ -159,22 +159,24 @@
     return s + "</svg>";
   }
 
-  // Mini strip: actual (bar) against that week's line (dash) for the last five weeks, small so the outlier stays the focus.
-  function lineStrip(o) {
-    const cols = weeksOf(o), W = 358, cw = W / cols.length, base = 26;
-    const max = Math.max(...cols.flatMap((c) => [c.line, c.act]).filter((v) => v != null), 1), Y = (v) => base - ((base - 3) * Math.max(v, 0)) / max;
-    let over = 0, under = 0, svg = "";
+  // Small chart floating in the card's corner, no axes: actual as bars, the prop line as a line, ending at this week's line.
+  function miniChart(o) {
+    const cols = weeksOf(o).concat([{ now: true, line: o.now, act: null }]), W = 114, cw = W / cols.length, base = 48;
+    const max = Math.max(...cols.flatMap((c) => [c.line, c.act]).filter((v) => v != null), 1), Y = (v) => base - ((base - 9) * Math.max(v, 0)) / max;
+    let over = 0, under = 0, bars = "", pts = [];
     cols.forEach((c, i) => {
       const cx = i * cw + cw / 2, side = c.line == null || c.act == null || c.act === c.line ? "" : c.act > c.line ? "over" : "under";
       if (side === "over") over++; else if (side === "under") under++;
       const col = side ? `var(--${side})` : "var(--muted)";
-      if (c.act != null) svg += `<rect x="${cx - 11}" y="${Math.min(Y(c.act), base - 1.5)}" width="22" height="${Math.max(1.5, base - Y(c.act))}" rx="1.5" fill="${col}" opacity=".45"/>`;
-      if (c.line != null) svg += `<line x1="${cx - 17}" x2="${cx + 17}" y1="${Y(c.line)}" y2="${Y(c.line)}" class="ol-tick"/>`;
-      const act = c.act != null ? num(c.act) : c.bye ? "bye" : c.on ? MINUS : "out";
-      svg += `<text x="${cx}" y="${base + 11}" class="ol-ax"><tspan fill="${col}" font-weight="700">${act}</tspan>${c.line != null ? ` / ${num(c.line)}` : ""}</text>`;
+      if (c.act != null) bars += `<rect x="${cx - 6.5}" y="${Math.min(Y(c.act), base - 1.5)}" width="13" height="${Math.max(1.5, base - Y(c.act))}" rx="2" fill="${col}" opacity=".45"/><text x="${cx}" y="${base + 9}" fill="${col}">${num(c.act)}</text>`;
+      if (c.line != null) pts.push({ x: cx, y: Y(c.line), v: c.line, now: c.now });
     });
-    const rec = over + under ? `<b><i class="up">Over ${over}</i> · <i class="dn">Under ${under}</i></b>` : "";
-    return `<div class="ol-mini"><div class="ol-mt"><span>${SHORT[o.mid]} / line, last 5 weeks</span>${rec}</div><svg viewBox="0 0 ${W} ${base + 14}" role="img" aria-label="${MARKET[o.mid]} against the line, last five weeks">${svg}</svg></div>`;
+    if (!bars) return "";
+    const path = `<polyline points="${pts.map((p) => `${p.x},${p.y}`).join(" ")}"/>` +
+      pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${p.now ? 2.4 : 1.5}" fill="${p.now ? "var(--accent)" : "var(--ink)"}"/>`).join("");
+    const now = pts.find((p) => p.now);
+    return `<div class="ol-mini"><svg viewBox="0 0 ${W} ${base + 11}" role="img" aria-label="${MARKET[o.mid]} by week: actual as bars, line as a line. Over ${over}, under ${under}.">${bars}${path}${now ? `<text x="${now.x}" y="${now.y - 4}" fill="var(--accent)">${num(now.v)}</text>` : ""}</svg>` +
+      `<div>${SHORT[o.mid]} <i class="up">${over} over</i> <i class="dn">${under} under</i></div></div>`;
   }
 
   // DraftKings buttons. They reuse the player page's markup (data-bet), so "Save to My picks" behaves the same.
@@ -217,10 +219,9 @@
     el.className = "ol-back";
     el.innerHTML = `<div class="ol-sheet" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
-      `<div class="ol-chart"><div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em></div>` +
-      `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span><span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
+      `<div class="ol-chart${kind === "week" ? "" : " has-mini"}">${kind === "week" ? "" : miniChart(o)}<div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em> <span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
+      `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span></div>` +
       `${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">DraftKings, every line recorded this week</div>` : ""}</div>` +
-      (kind === "week" ? "" : lineStrip(o)) +
       buttons(o) +
       `<div class="ol-sec">What could explain it</div>` +
       (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
@@ -229,9 +230,9 @@
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest(".ol-x")) close(); });
     document.body.appendChild(el);
     document.body.classList.add("ol-open");
-    // The move stays on one line: shrink the change text if the numbers are long.
-    const hero = el.querySelector(".ol-hero"), d = el.querySelector(".ol-d");
-    for (let px = 17; px >= 12 && hero.scrollWidth > hero.clientWidth; px--) d.style.fontSize = px + "px";
+    // The move stays on one line and clear of the corner chart: shrink the big number if the figures are long.
+    const hero = el.querySelector(".ol-hero"), big = el.querySelector(".ol-to");
+    for (let px = parseFloat(getComputedStyle(big).fontSize); px > 24 && hero.scrollWidth > hero.clientWidth; px--) big.style.fontSize = px - 1 + "px";
     addEventListener("keydown", onKey); addEventListener("hashchange", close);
   }
 

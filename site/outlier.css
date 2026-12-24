@@ -14,7 +14,7 @@ body.ol-open { overflow: hidden; }
 .ol-to.up { font-size: 48px; } .ol-to.dn { font-size: 25px; }
 .ol-arrow { width: 26px; height: 26px; flex: none; align-self: center; fill: none; stroke: var(--push); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .ol-arrow.up { transform: rotate(-40deg); } .ol-arrow.dn { transform: rotate(40deg); }
-.ol-d { margin-left: auto; font-size: 18px; font-weight: 700; color: var(--push); }
+.ol-d { margin-left: 6px; font-size: 13px; color: var(--push); text-transform: none; }
 .ol-btns { display: flex; gap: 6px; padding: 0 24px; }
 a.ol-bet { flex: 1; display: flex; justify-content: center; align-items: baseline; gap: 5px; padding: 6px 0; border-radius: 9px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); text-decoration: none; }
 a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--muted); }
@@ -23,11 +23,15 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 .ol-chart { background: color-mix(in srgb, var(--ink) 4%, transparent); border-radius: 12px; padding: 6px 0; }
 .ol-ct { padding: 0 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
 .ol-ct em { font-style: normal; color: var(--push); }
-.ol-mini { margin-top: 6px; padding: 0 2px; }
-.ol-mt { display: flex; justify-content: space-between; padding: 0 8px; font-size: 10.5px; color: var(--muted); }
-.ol-mt i { font-style: normal; } .ol-mt .up { color: var(--over); } .ol-mt .dn { color: var(--under); }
-.ol-mini svg { display: block; width: 100%; height: auto; }
-.ol-tick { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 2; }
+.ol-chart { position: relative; }
+.ol-mini { position: absolute; top: 6px; right: 8px; width: 114px; text-align: center; font-size: 8.5px; color: var(--muted); pointer-events: none; }
+.ol-mini svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ol-mini text { font-size: 8px; font-weight: 700; text-anchor: middle; }
+.ol-mini polyline { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.ol-mini i { font-style: normal; font-weight: 700; } .ol-mini .up { color: var(--over); } .ol-mini .dn { color: var(--under); }
+.has-mini .ol-ct { padding-right: 126px; }
+.has-mini .ol-d { display: inline-block; white-space: nowrap; }
+.has-mini .ol-hero { padding-right: 126px; overflow: hidden; }
 .ol-chart > svg { display: block; width: 100%; height: auto; }
 .ol-grid { stroke: color-mix(in srgb, var(--ink) 12%, transparent); }
 .ol-link { stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.5; }
