@@ -260,7 +260,7 @@
           pick = weeks[weeks.indexOf(pick) - 1];
           await loadWeek(pick);
         }
-        C.wk = pick;
+        C.wk = pick; C.auto = pick;
       } else if (C.wk != null) await loadWeek(C.wk);
       if (/^#\/cfb\/(results|signals|player-)/.test(location.hash || "")) await loadAllWeeks();
     } catch (e) { C.err = `Couldn't load college football data: ${e.message}`; }
@@ -349,6 +349,193 @@
         ${anyFinal ? `<td class="num">${r.act == null ? '<span class="muted">–</span>' : `<b>${num(r.act)}</b>`}</td><td>${resCell(r)}</td>` : ""}</tr>`;
     }
     return h + `</tbody></table></div><p class="muted small">Tap a player for his card: every game, every book's line and odds.</p>` + foot;
+  }
+
+  // ---------- Game board (Michael 2026-12-24: the NFL side's board, gameboard.js, for college) ----------
+  // Every player with a line, game by game. Row 1: name, line move since first posted. Row 2: line and actual for the last 5 weeks
+  // plus this game, and catch share (QB: pass attempts; Rush tab: carries). College data has no snaps, targets, aDOT,
+  // reception lines, spread or weather, so those parts of the NFL board are not here. The old list is at #/cfb/list.
+  const GB = { tab: "yds", keepY: null, open: {}, busy: {} };
+  const GTABS = [{ id: "yds", label: "Yards" }, { id: "rush", label: "Rush yds" }];
+  const C1 = 216, C2 = 160, H = 50, MINUS = "\u2212";
+  const f1 = (v) => v.toFixed(1);
+  const whole = (v) => (v < 0 ? MINUS : "") + Math.abs(Math.round(v));
+  const lastName = (n) => {
+    const p = String(n || "").trim().split(/\s+/);
+    while (p.length > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(p[p.length - 1])) p.pop();
+    return p.length > 1 ? p.slice(1).join(" ") : p[0] || "";
+  };
+  // the board's week (set by start) and the five weeks before it
+  const boardWk = () => (C.auto != null ? C.auto : C.wk);
+  const pastWeeks = () => weeksList().filter((w) => w < boardWk()).slice(-5);
+
+  // first-posted lines of this week's games that already have their pre-game line (otherwise the line shown is the first one)
+  async function loadOpen(wk) {
+    if (GB.busy[wk] || !C.weekData[wk]) return;
+    const ids = [...new Set(rowsFor(wk).filter((r) => r.kind === "pregame").map((r) => r.g.game_id))];
+    const sig = ids.join(",");
+    if (GB.open[wk] && GB.open[wk].sig === sig) return;
+    GB.busy[wk] = true;
+    const map = new Map();
+    try {
+      const ls = ids.length ? await getAll(`/rest/v1/cfb_lines?select=game_id,market,player_name,book,line,captured_utc&pull_type=eq.first&book=in.(draftkings,fanduel)&game_id=in.${inList(ids)}&order=id.asc`) : [];
+      for (const l of ls) { const k = `${l.game_id}|${l.market}|${norm(l.player_name)}|${l.book}`; if (!map.has(k)) map.set(k, Number(l.line)); }
+    } catch { /* no move shown */ }
+    GB.open[wk] = { sig, map }; GB.busy[wk] = false;
+    if (ids.length) rerender();
+  }
+
+  // box scores of the loaded weeks: team|name -> week -> line, and team receptions per game (for catch share)
+  function boxIndex(weeks) {
+    const by = new Map(), rec = new Map();
+    for (const w of weeks) {
+      const d = C.weekData[w]; if (!d) continue;
+      for (const x of d.results) {
+        const k = `${x.team_name}|${norm(x.player_name)}`;
+        (by.get(k) || by.set(k, new Map()).get(k)).set(w, x);
+        const t = `${x.game_id}|${x.team_name}`; rec.set(t, (rec.get(t) || 0) + Number(x.rec || 0));
+      }
+    }
+    return { by, rec };
+  }
+
+  function info(r, box, lines, weeks) {
+    const side = r.side || r.rside, team = side ? r.g[side + "_team"] : "";
+    const games = box.by.get(`${team}|${r.key}`) || new Map();
+    const past = weeks.map((w) => {
+      const x = games.get(w), mm = lines.get(`${w}|${r.key}|${r.mk.id}`);
+      const tot = x ? box.rec.get(`${x.game_id}|${x.team_name}`) : 0;
+      return { line: mm != null ? mm : null, act: x ? Number(x[r.mk.stat] || 0) : null,
+        share: x && tot ? Number(x.rec || 0) / tot : null, att: x ? x.pass_att : null, car: x ? x.rush_att : null };
+    });
+    const latest = [...games.keys()].sort((a, b) => b - a).map((w) => games.get(w))[0];
+    const now = Number(r.main.line), first = GB.open[r.wk] && GB.open[r.wk].map.get(`${r.g.game_id}|${r.mk.id}|${r.key}|${r.main.book}`);
+    const prior = past.filter((w) => w.line != null);
+    return { r, key: r.key, name: r.name, team, side, pos: r.pos || (latest && latest.pos) || "", mk: r.mk, qb: r.mk.id === "player_pass_yds",
+      now, open: first != null && r.kind === "pregame" ? first : null, // null: only one capture so far, so no move to show
+      act: r.g.status === "final" ? r.act : null, weeks: past,
+      lastLine: prior.length ? prior[prior.length - 1].line : null };
+  }
+  const movedOpen = (o) => o.open != null && Math.abs(o.now - o.open) >= 3 && o.open > 0 && Math.abs(o.now - o.open) / o.open >= 0.1;
+  const movedWeek = (o) => o.lastLine > 0 && Math.abs(o.now - o.lastLine) >= 10 && Math.abs(o.now - o.lastLine) / o.lastLine >= 0.1;
+
+  function spark(o) {
+    if (o.open == null) return "";
+    const w = 40, h = 13, lo = Math.min(o.open, o.now), hi = Math.max(o.open, o.now), span = Math.max(hi - lo, o.open < 12 ? 1 : 4), mid = (hi + lo) / 2;
+    const Y = (v) => h / 2 - ((v - mid) / span) * (h - 5);
+    const c = o.now > o.open ? "var(--over)" : o.now < o.open ? "var(--under)" : "var(--muted)";
+    return `<svg width="${w}" height="${h}" aria-hidden="true"><path d="M2 ${f1(Y(o.open))}H${w / 2}V${f1(Y(o.now))}H${w - 2}" fill="none" stroke="${c}" stroke-width="1.6"/><circle cx="${w - 2}" cy="${f1(Y(o.now))}" r="2" fill="${c}"/></svg>`;
+  }
+  // same drawing as the NFL board's two charts
+  function weekChart(o) {
+    const step = C1 / 6, vals = o.weeks.map((w) => w.line).filter((v) => v != null).concat(o.now);
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    const ly = (v) => H - (21 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
+    let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
+    if (movedWeek(o)) s += `<rect class="gmb-box" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
+    const cols = o.weeks.concat([{ line: o.now, act: o.act }]), off = 6 - cols.length;
+    cols.forEach((c, i) => {
+      const cx = step * (i + off) + step / 2;
+      if (c.act == null) { if (i < cols.length - 1) s += `<text x="${cx}" y="${H - 4}" text-anchor="middle" font-size="10" fill="var(--muted)" opacity=".6">${MINUS}</text>`; return; }
+      let top = H - 15, col = "var(--muted)";
+      if (c.line > 0 && c.act !== c.line) {
+        const t = ly(c.line), over = c.act > c.line, h = H - (H - t) * (c.act / c.line);
+        top = over ? Math.max(14, Math.min(t - 4, h)) : Math.min(H - 14, Math.max(t + 4, h));
+        col = over ? "var(--over)" : "var(--under)";
+      }
+      s += `<rect x="${cx - 13}" y="${f1(top)}" width="26" height="${f1(H - top)}" rx="3" fill="${col}" opacity=".2"/><text x="${cx}" y="${H - 3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col}">${whole(c.act)}</text>`;
+    });
+    const seq = cols.map((c, i) => ({ i: i + off, v: c.line, now: i === cols.length - 1 })).filter((c) => c.v != null);
+    if (seq.length > 1) s += `<polyline fill="none" stroke="var(--ink)" stroke-width="1" opacity=".5" points="${seq.map((c) => `${f1(step * c.i + step / 2)},${f1(ly(c.v))}`).join(" ")}"/>`;
+    for (const c of seq) {
+      const cx = step * c.i + step / 2, col = c.now ? "var(--accent)" : "var(--ink)";
+      s += `<circle cx="${cx}" cy="${f1(ly(c.v))}" r="${c.now ? 2.8 : 1.8}" fill="${col}"/><text x="${cx}" y="${f1(ly(c.v) - 5)}" text-anchor="middle" font-size="${c.now ? 11.5 : 9.5}" font-weight="${c.now ? 750 : 500}" fill="${c.now ? "var(--accent)" : "var(--muted)"}">${num(c.v)}</text>`;
+    }
+    return s + "</svg>";
+  }
+  function volume(o) {
+    const rush = GB.tab === "rush", key = rush ? "car" : o.qb ? "att" : "share", isPct = key === "share";
+    const label = rush ? "Carries" : o.qb ? "Pass att" : "Catch %", step = C2 / 5, off = 5 - o.weeks.length;
+    const pts = o.weeks.map((w, i) => ({ i: i + off, v: w[key] == null ? null : Number(w[key]) })).filter((p) => p.v != null);
+    let s = `<svg viewBox="0 0 ${C2} ${H}" role="img" aria-label="${label} by week"><text class="gmb-lab" x="${C2 - 2}" y="7.5" text-anchor="end">${label}</text>`;
+    if (pts.length) {
+      const vals = pts.map((p) => p.v), lo = Math.min(...vals), hi = Math.max(...vals), span = Math.max(hi - lo, isPct ? 0.12 : 10), mid = (hi + lo) / 2;
+      const Y = (v) => 23 + (H - 29) * (0.5 - (v - mid) / span);
+      if (pts.length > 1) s += `<polyline fill="none" stroke="var(--push)" stroke-width="1.2" opacity=".55" points="${pts.map((p) => `${f1(step * p.i + step / 2)},${f1(Y(p.v))}`).join(" ")}"/>`;
+      for (const p of pts) {
+        const cx = step * p.i + step / 2;
+        s += `<circle cx="${cx}" cy="${f1(Y(p.v))}" r="2.2" fill="var(--push)"/><text x="${cx}" y="${f1(Y(p.v) - 5.5)}" text-anchor="middle" font-size="10" fill="var(--ink)">${isPct ? Math.round(p.v * 100) + "%" : whole(p.v)}</text>`;
+      }
+    }
+    return s + "</svg>";
+  }
+  function gbRow(o) {
+    const d = o.open == null ? null : o.now - o.open, id = api.athleteId({ key: o.key, team: o.team });
+    return `<a class="gmb-r${o.qb ? " qb" : ""}" data-q="${esc(norm(`${o.name} ${teamSchool(o.r)} ${teamAbbr(o.r)}`))}" href="#/cfb/player-${esc(o.key.replace(/ /g, "_"))}" data-gbm="${o.mk.id}"><div class="gmb-t">${face(id, o.name)}<span class="gmb-n">${esc(lastName(o.name))}</span><span class="gmb-pos">${esc(o.pos)}</span>` +
+      (d == null ? `<span class="gmb-mv"></span></div>` :
+      `<span class="gmb-mv${movedOpen(o) ? " gmb-hi" : ""}" title="Line since first posted">${spark(o)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : (d > 0 ? "+" : MINUS) + num(Math.round(Math.abs(d) * 10) / 10)}</b></span></div>`) +
+      `<div class="gmb-g">${weekChart(o)}${volume(o)}</div></a>`;
+  }
+  // The defense this team faces, ranked by position (1 = fewest allowed), using games before this one.
+  function gbTeamHead(g, side, ranks) {
+    const opp = side === "home" ? "away" : "home", dfn = g[opp + "_team"], table = ranks ? defTable(Date.parse(g.kickoff)) : {};
+    const chip = (pg, stat) => {
+      const v = (table[`${pg}|${stat}`] || {})[dfn]; if (!v) return "";
+      const cls = v.n < 3 ? "" : v.rk <= Math.round(v.of / 4) ? "tough" : v.rk > v.of - Math.round(v.of / 4) ? "easy" : "";
+      return `<span class="gmb-dp ${cls}"><i>${pg}</i> <b>${ordinal(v.rk)}</b></span>`;
+    };
+    const chips = GB.tab === "rush" ? chip("QB", "rush_yds") + chip("RB", "rush_yds") : chip("QB", "pass_yds") + ["WR", "TE", "RB"].map((p) => chip(p, "rec_yds")).join("");
+    return `<div class="gmb-th"><b>${esc(school(g, side))}</b><span class="gmb-def" title="${esc(school(g, opp))} defense rank against each position">${chips ? `<i>vs ${esc(abbr(g, opp))} D</i>` : ""}${chips}</span></div>`;
+  }
+  const inTab = (r) => (GB.tab === "rush" ? r.mk.id === "player_rush_yds" : r.mk.id !== "player_rush_yds");
+  function gameBoard() {
+    const wk = boardWk(), past = pastWeeks();
+    // draw at once; earlier weeks (the charts) and first-posted lines fill in as they arrive
+    const allIn = weeksList().every((w) => C.weekData[w]); // defense ranks need every week, so they wait for all of them
+    if (!allIn) loadWeeks(weeksList()).then(rerender, () => {});
+    loadOpen(wk);
+    const box = boxIndex(past), lines = new Map();
+    for (const w of past) for (const r of rowsFor(w)) lines.set(`${w}|${r.key}|${r.mk.id}`, Number(r.main.line));
+    const lined = new Set(rowsFor(wk).map((r) => r.g.game_id));
+    const games = C.games.filter((g) => g.week === wk && lined.has(g.game_id)).sort((a, b) => (a.status === "final" ? 1 : 0) - (b.status === "final" ? 1 : 0) || a.kickoff.localeCompare(b.kickoff));
+    if (C.game && !games.some((g) => g.game_id === C.game)) C.game = "";
+    const rows = rowsFor(wk).filter(inTab);
+    const short = (g) => new Date(g.kickoff).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+    const chip = (gid, label, sub) => `<button class="gchip ${C.game === gid ? "on" : ""}" data-cg="${esc(gid)}">${label}<span class="muted small">${sub}</span></button>`;
+    const bar = `<div class="gamebar" role="group" aria-label="Filter by game">${chip("", "All games", `${games.length} games`)}${games.map((g) => chip(g.game_id, `<b>${esc(matchup(g))}</b>`, g.status === "final" ? "Final" : esc(short(g)))).join("")}</div>`;
+    const tabs = `<div class="gmb-tabs" role="group" aria-label="Market">${GTABS.map((t) => `<button type="button" class="${t.id === GB.tab ? "on" : ""}" data-gbt="${t.id}" aria-pressed="${t.id === GB.tab}">${t.label}</button>`).join("")}</div>`;
+    const search = `<input type="search" id="cgmb-q" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" value="${esc(C.q)}">`;
+    let h = "";
+    for (const g of games) {
+      if (C.game && g.game_id !== C.game) continue;
+      const list = rows.filter((r) => r.g.game_id === g.game_id).map((r) => info(r, box, lines, past))
+        .sort((a, b) => (a.qb ? 0 : 1) - (b.qb ? 0 : 1) || b.now - a.now);
+      if (!list.length && !C.game) continue; // with all games shown, only those with lines
+      const teams = ["away", "home", ""].map((side) => {
+        const mine = list.filter((o) => (o.side || "") === side);
+        if (!mine.length) return "";
+        return `<div class="gmb-team">${side ? gbTeamHead(g, side, allIn) : `<div class="gmb-th"><b>Team not listed</b></div>`}${mine.map(gbRow).join("")}</div>`;
+      }).join("");
+      const sub = g.status === "final" ? `Final ${g.away_score}–${g.home_score}` : short(g);
+      h += `<section class="gmb-game"><div class="gmb-gh"><b>${esc(matchup(g))}</b><span>${esc(sub)}</span></div>${teams || `<p class="muted small gmb-none">No ${GB.tab === "rush" ? "rushing" : "passing or receiving"} lines posted yet.</p>`}</section>`;
+    }
+    return `<div class="gmb" id="cgmb">${bar}<div class="gmb-bar">${tabs}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No lines posted for ${wkName(wk).toLowerCase()} yet.</p>`}<p class="muted pad" id="cgmb-nomatch" hidden>No player or team with a line matches.</p></div>` + foot;
+  }
+  // Search hides the other players in place (no redraw, so the keyboard stays up).
+  function gbFilter(root) {
+    const q = norm(C.q);
+    root.querySelectorAll(".gmb-r").forEach((a) => { a.hidden = !!q && !a.dataset.q.includes(q); });
+    for (const sel of [".gmb-team", ".gmb-game"]) root.querySelectorAll(sel).forEach((el) => { el.hidden = !!q && !el.querySelector(".gmb-r:not([hidden])"); });
+    root.querySelector("#cgmb-nomatch").hidden = !q || !!root.querySelector(".gmb-r:not([hidden])");
+  }
+  function gbBind() {
+    const root = document.getElementById("cgmb"); if (!root) return;
+    root.querySelectorAll("[data-gbt]").forEach((b) => b.addEventListener("click", () => { if (GB.tab !== b.dataset.gbt) { GB.tab = b.dataset.gbt; rerender(); } }));
+    root.querySelector("#cgmb-q").addEventListener("input", (e) => { C.q = e.target.value; gbFilter(root); });
+    gbFilter(root);
+    // a tap opens the player on the market shown; coming back returns to the same spot
+    root.querySelectorAll("[data-gbm]").forEach((a) => a.addEventListener("click", () => { C.pMk = a.dataset.gbm; GB.keepY = window.scrollY; }));
+    if (GB.keepY != null) { const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0); }
   }
 
   // ---------- Results: modeled on the NFL side's Leads Analysis (record, hit rate, units, ROI) ----------
@@ -795,9 +982,10 @@
     const needAll = arg === "results" || arg === "signals" || arg.startsWith("player-");
     if (!C.weekData[C.wk] || (needAll && !allLoaded())) { setTimeout(start, 0); return `<p class="muted pad">Loading…</p>`; }
     if (arg.startsWith("player-")) return playerCard(arg.slice(7).replace(/_/g, " "));
-    return (C.note && arg === "board" ? `<p class="callout">${esc(C.note)}</p>` : "") + (arg === "results" ? results() : arg === "signals" ? signals() : board());
+    return (C.note && arg === "board" ? `<p class="callout">${esc(C.note)}</p>` : "") + (arg === "results" ? results() : arg === "signals" ? signals() : arg === "list" ? board() : gameBoard());
   }
   function bind() {
+    gbBind();
     const $ = (id) => document.getElementById(id);
     const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
     on("c-retry", "click", () => { C.err = ""; start(); rerender(); });
