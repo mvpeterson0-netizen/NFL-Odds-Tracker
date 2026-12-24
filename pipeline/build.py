@@ -196,6 +196,24 @@ def line_checks(by_cap, kickoff, shown, graded):
     return [x for x in pulls if x["cap"] in keep]
 
 
+def line_history(by_cap, kickoff, shown, graded):
+    """Every DraftKings line this week, oldest first, one [captured_utc, line] point per change, from the listed pulls,
+    the line checks and the graded pull. The Board's "since it opened" graph; display only."""
+    seen = {}
+    for cap, rows in (by_cap or {}).items():
+        dk = [r for r in rows if r.get("book") == "draftkings" and to_float(r.get("line")) is not None]
+        if cap < kickoff and dk:
+            seen[cap] = to_float(choose_main(dk)[0]["line"])
+    for x in shown + ([graded] if graded else []):
+        if x.get("book") == BOOK_NAMES.get("draftkings") and x.get("line") is not None:
+            seen[x["cap"]] = x["line"]
+    out = []
+    for cap in sorted(seen):
+        if not out or out[-1][1] != seen[cap]:
+            out.append([cap, seen[cap]])
+    return out
+
+
 def bet_links(name_index, games_by_id, now):
     """Bet-slip links for games that haven't kicked off: {player: {market id: {book: {o, u, point, cap, gid}}}}.
     One point per player/market/book (the one with both sides and prices closest to even money).
@@ -771,6 +789,10 @@ def build(log):
                                   m if m.get("lstat") == "ok" else None)
                 if chk:
                     m["chk"] = chk
+                hist = line_history(chk_all.get((gid, pid, okey)), g["kickoff_utc"], shown,
+                                    m if m.get("lstat") == "ok" else None)
+                if hist:
+                    m["hist"] = hist
                 if m.get("lstat") == "ok":
                     if played is True and m.get("act") is not None and m.get("line") is not None:
                         a, ln = m["act"], m["line"]
