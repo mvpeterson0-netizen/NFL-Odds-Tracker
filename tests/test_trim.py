@@ -17,7 +17,7 @@ def at(h, line, **kw):
 
 
 class Day(unittest.TestCase):
-    def test_keeps_first_last_and_furthest(self):
+    def test_keeps_first_last_high_and_low(self):
         rows = [at(12, 50.5), at(13, 51.5), at(14, 55.5), at(15, 52.5), at(16, 51.5)]
         self.assertEqual([r["line"] for r in trim.trim_day(rows, date(2026, 12, 22))], [50.5, 55.5, 51.5])
 
@@ -35,14 +35,15 @@ class Day(unittest.TestCase):
 
 
 class Week(unittest.TestCase):
-    def test_open_close_and_extreme_against_the_true_open(self):
-        rows = [at(12, 50.5), at(13, 45.5), at(14, 52.5), at(15, 49.5)]
-        kept = trim.trim_week(rows, {("g", "draftkings", "m", "A"): 47.5})
-        self.assertEqual([r["line"] for r in kept], [50.5, 52.5, 49.5])
+    def test_open_close_high_and_low(self):
+        rows = [at(12, 50.5), at(13, 45.5), at(14, 48.5), at(15, 52.5), at(16, 49.5)]
+        kept = trim.trim_week(rows)
+        self.assertEqual([r["line"] for r in kept], [50.5, 45.5, 52.5, 49.5])
+        self.assertEqual(trim.trim_week(kept), kept)
 
     def test_rows_after_kickoff_are_not_the_close(self):
         rows = [at(12, 50.5), at(13, 51.5), row("2026-12-27T19:00:00Z", 60.5)]
-        self.assertEqual([r["line"] for r in trim.trim_week(rows, {})], [50.5, 51.5])
+        self.assertEqual([r["line"] for r in trim.trim_week(rows)], [50.5, 51.5])
 
 
 class GameDay(unittest.TestCase):
