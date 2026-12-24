@@ -34,6 +34,11 @@ main { padding: 10px 12px 32px; }
 body:not(.duo-on):not(.cfb-on) .mcard { content-visibility: auto; contain-intrinsic-size: auto 190px; }
 /* With one game picked, draw all of its cards right away so names don't pop in late while scrolling (Michael 2026-12-13) */
 body:not(.duo-on):not(.cfb-on) .mgame.one .mcard { content-visibility: visible; }
+/* College Board cards (cfb.js): line on the right */
+.ccard-r { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+.ccard-line { font-size: 18px; }
+.ccard .mcard-h { margin-bottom: 0; }
+.ccard .mchev { margin-left: 0; }
 .mcard-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .mname { font-weight: 650; font-size: 16px; }
 .mchev { margin-left: auto; font-size: 24px; color: var(--muted); }
