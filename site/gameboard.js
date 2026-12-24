@@ -235,7 +235,7 @@
       h += `<section class="gmb-game">${gameHead(g)}${teams || `<p class="muted small gmb-none">No ${esc(tabDef().label.toLowerCase())} lines posted yet.</p>`}</section>`;
     }
     const intro = typeof introStrip === "function" ? introStrip() : "";
-    return `<div class="gmb" id="gmb">${intro}${gameBar(GB.wk)}<div class="gmb-bar">${tabs}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player with a line matches.</p></div>`;
+    return `<div class="gmb" id="gmb">${intro}${gameBar(GB.wk, { spread: true })}<div class="gmb-bar">${tabs}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player with a line matches.</p></div>`;
   }
 
   // Search hides the other players in place (no redraw, so the keyboard stays up).
