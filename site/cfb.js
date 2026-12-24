@@ -355,7 +355,7 @@
   // Every player with a line, game by game. Row 1: name, line move since first posted. Row 2: line and actual for the last 5 weeks
   // plus this game, and catch share (QB: pass attempts; Rush tab: carries). College data has no snaps, targets, aDOT,
   // reception lines, spread or weather, so those parts of the NFL board are not here. The old list is at #/cfb/list.
-  const GB = { tab: "yds", keepY: null, open: {}, busy: {} };
+  const GB = { tab: "yds", keepY: null, open: {}, busy: {}, shown: new Map(), pop: null };
   const GTABS = [{ id: "yds", label: "Yards" }, { id: "rush", label: "Rush yds" }];
   const C1 = 216, C2 = 160, H = 50, MINUS = "\u2212";
   const f1 = (v) => v.toFixed(1);
@@ -432,7 +432,7 @@
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const ly = (v) => H - (21 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
     let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
-    if (movedWeek(o)) s += `<rect class="gmb-box" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
+    if (movedWeek(o)) s += `<rect class="gmb-box" data-gbo="week" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
     const cols = o.weeks.concat([{ line: o.now, act: o.act }]), off = 6 - cols.length;
     cols.forEach((c, i) => {
       const cx = step * (i + off) + step / 2;
@@ -469,11 +469,13 @@
     }
     return s + "</svg>";
   }
+  const gbKey = (o) => `${o.r.g.game_id}|${o.mk.id}|${o.key}`;
   function gbRow(o) {
+    GB.shown.set(gbKey(o), o);
     const d = o.open == null ? null : o.now - o.open, id = api.athleteId({ key: o.key, team: o.team });
-    return `<a class="gmb-r${o.qb ? " qb" : ""}" data-q="${esc(norm(`${o.name} ${teamSchool(o.r)} ${teamAbbr(o.r)}`))}" href="#/cfb/player-${esc(o.key.replace(/ /g, "_"))}" data-gbm="${o.mk.id}"><div class="gmb-t">${face(id, o.name)}<span class="gmb-n">${esc(lastName(o.name))}</span><span class="gmb-pos">${esc(o.pos)}</span>` +
+    return `<a class="gmb-r${o.qb ? " qb" : ""}" data-q="${esc(norm(`${o.name} ${teamSchool(o.r)} ${teamAbbr(o.r)}`))}" href="#/cfb/player-${esc(o.key.replace(/ /g, "_"))}" data-gbm="${o.mk.id}" data-gbk="${esc(gbKey(o))}"><div class="gmb-t">${face(id, o.name)}<span class="gmb-n">${esc(lastName(o.name))}</span><span class="gmb-pos">${esc(o.pos)}</span>` +
       (d == null ? `<span class="gmb-mv"></span></div>` :
-      `<span class="gmb-mv${movedOpen(o) ? " gmb-hi" : ""}" title="Line since first posted">${spark(o)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : (d > 0 ? "+" : MINUS) + num(Math.round(Math.abs(d) * 10) / 10)}</b></span></div>`) +
+      `<span class="gmb-mv${movedOpen(o) ? " gmb-hi" : ""}"${movedOpen(o) ? ' data-gbo="open"' : ""} title="Line since first posted">${spark(o)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : (d > 0 ? "+" : MINUS) + num(Math.round(Math.abs(d) * 10) / 10)}</b></span></div>`) +
       `<div class="gmb-g">${weekChart(o)}${volume(o)}</div></a>`;
   }
   // The defense this team faces, ranked by position (1 = fewest allowed), using games before this one.
@@ -505,6 +507,7 @@
     const bar = `<div class="gamebar" role="group" aria-label="Filter by game">${chip("", "All games", `${games.length} games`)}${games.map((g) => chip(g.game_id, `<b>${esc(matchup(g))}</b>`, g.status === "final" ? "Final" : esc(short(g)))).join("")}</div>`;
     const tabs = `<div class="gmb-tabs" role="group" aria-label="Market">${GTABS.map((t) => `<button type="button" class="${t.id === GB.tab ? "on" : ""}" data-gbt="${t.id}" aria-pressed="${t.id === GB.tab}">${t.label}</button>`).join("")}</div>`;
     const search = `<input type="search" id="cgmb-q" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" value="${esc(C.q)}">`;
+    GB.shown = new Map();
     let h = "";
     for (const g of games) {
       if (C.game && g.game_id !== C.game) continue;
@@ -534,8 +537,106 @@
     root.querySelector("#cgmb-q").addEventListener("input", (e) => { C.q = e.target.value; gbFilter(root); });
     gbFilter(root);
     // a tap opens the player on the market shown; coming back returns to the same spot
-    root.querySelectorAll("[data-gbm]").forEach((a) => a.addEventListener("click", () => { C.pMk = a.dataset.gbm; GB.keepY = window.scrollY; }));
+    root.querySelectorAll("[data-gbm]").forEach((a) => a.addEventListener("click", (e) => {
+      const box = e.target.closest("[data-gbo]"), o = box && GB.shown.get(a.dataset.gbk);
+      if (o) { e.preventDefault(); popOpen(o, box.dataset.gbo); return; }
+      C.pMk = a.dataset.gbm; GB.keepY = window.scrollY;
+    }));
+    popRefresh();
     if (GB.keepY != null) { const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0); }
+  }
+
+  // ---------- amber-box pop-up (the NFL side's outlier.js, with the facts college data has; no verdict) ----------
+  const popMoveUnit = (from, d) => `${d > 0 ? "+" : d < 0 ? MINUS : ""}${num(Math.round(Math.abs(d) * 10) / 10)} yds${from > 0 ? ` (${d > 0 ? "+" : MINUS}${Math.abs(Math.round((100 * d) / from))}%)` : ""}`;
+  // Each fact: "fit" (points the same way as the move), "vs" (the other way) or "no" (does not explain it).
+  function popFacts(o, up) {
+    const out = [], g = o.r.g, add = (push, title, sub) => out.push({ tag: push == null ? "no" : push === up ? "fit" : "vs", title, sub });
+    const rush = o.mk.id === "player_rush_yds", pg = PGRP[o.pos];
+    const opp = o.side ? (o.side === "home" ? "away" : "home") : null;
+    const rk = opp && pg ? (defTable(Date.parse(g.kickoff))[`${pg}|${o.mk.stat}`] || {})[g[opp + "_team"]] : null;
+    if (rk && rk.n >= 3) {
+      const tough = rk.rk <= Math.round(rk.of / 4), easy = rk.rk > rk.of - Math.round(rk.of / 4);
+      add(tough ? false : easy ? true : null, `${school(g, opp)} ${tough ? "allows little" : easy ? "allows a lot" : "is mid-pack"} to ${pg}s`,
+        `${num(rk.avg)} ${o.mk.label.toLowerCase()} a game, ${ordinal(rk.rk)} of ${rk.of} (1st = fewest).`);
+    }
+    const key = rush ? "car" : o.qb ? "att" : "share", vals = o.weeks.map((w) => w[key]).filter((v) => v != null).map(Number);
+    if (vals.length >= 3) {
+      const last = vals[vals.length - 1], avg = vals.slice(0, -1).reduce((a, b) => a + b, 0) / (vals.length - 1), pct = key === "share";
+      const big = Math.abs(last - avg) >= (pct ? 0.05 : key === "att" ? 5 : 3), show = (v) => (pct ? `${Math.round(v * 100)}%` : num(Math.round(v * 10) / 10));
+      add(big ? last > avg : null, { car: "Carries", att: "Pass attempts", share: "Catch share" }[key] + (big ? (last > avg ? " up last game" : " down last game") : " steady"),
+        `${show(last)} last game, ${show(avg)} average in the ${vals.length - 1} before.`);
+    }
+    const played = o.weeks.filter((w) => w.act != null && w.line != null), lp = played[played.length - 1];
+    if (lp && lp.act !== lp.line) add(lp.act > lp.line, `${lp.act > lp.line ? "Went over" : "Stayed under"} last time`, `${num(lp.act)} on a line of ${num(lp.line)}.`);
+    const acts = o.weeks.filter((w) => w.act != null).map((w) => w.act);
+    if (acts.length >= 3) {
+      const avg = acts.reduce((a, b) => a + b, 0) / acts.length;
+      add(Math.abs(avg - o.now) < 8 ? null : avg > o.now, `Averaged ${num(Math.round(avg * 10) / 10)} lately`, `Last ${acts.length} games played, against this line of ${num(o.now)}.`);
+    }
+    const order = { fit: 0, vs: 1, no: 2 };
+    return out.sort((a, b) => order[a.tag] - order[b.tag]).slice(0, 4);
+  }
+  // weekly bars (actual) with the line on the same scale; "Now" is this game
+  function popChart(o) {
+    const wks = pastWeeks(), cols = o.weeks.map((w, i) => ({ ...w, lbl: wkShort(wks[i]) })).concat([{ lbl: "Now", line: o.now, act: o.act }]);
+    const W = 358, cw = W / cols.length, base = 150, H = base + 18;
+    const max = Math.max(...cols.flatMap((c) => [c.line, c.act]).filter((v) => v != null), 1), Y = (v) => base - ((base - 20) * Math.max(v, 0)) / max;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line and actual by week"><line x1="6" x2="${W - 6}" y1="${base}" y2="${base}" class="ol-grid"/>`;
+    cols.forEach((c, i) => {
+      const cx = i * cw + cw / 2, bw = Math.min(cw * 0.66, 40);
+      if (c.act != null) {
+        const col = c.line == null || c.act === c.line ? "var(--muted)" : c.act > c.line ? "var(--over)" : "var(--under)", h = Math.max(2, base - Y(c.act));
+        s += `<rect x="${cx - bw / 2}" y="${base - h}" width="${bw}" height="${h}" rx="${Math.min(5, h / 2)}" fill="${col}" opacity=".26"/><text x="${cx}" y="${base - 5}" class="ol-act" fill="${col}">${num(c.act)}</text>`;
+      } else if (c.lbl !== "Now") s += `<text x="${cx}" y="${base - 5}" class="ol-ax">${MINUS}</text>`;
+      s += `<text x="${cx}" y="${base + 13}" class="ol-ax">${esc(c.lbl)}</text>`;
+    });
+    const pts = cols.map((c, i) => ({ i, x: i * cw + cw / 2, v: c.line, now: i === cols.length - 1 })).filter((p) => p.v != null);
+    pts.slice(1).forEach((p, k) => { const a = pts[k]; s += `<line x1="${a.x}" y1="${Y(a.v)}" x2="${p.x}" y2="${Y(p.v)}" class="ol-link"${p.i - a.i > 1 ? ' stroke-dasharray="3 4"' : ""}/>`; });
+    for (const p of pts) {
+      const col = p.now ? "var(--accent)" : "var(--ink)";
+      s += `<circle cx="${p.x}" cy="${Y(p.v)}" r="3.2" fill="${col}"/><text x="${p.x}" y="${Y(p.v) - 7}" class="ol-ln" fill="${col}">${num(p.v)}</text>`;
+    }
+    return s + "</svg>";
+  }
+  function popClose() {
+    if (!GB.pop) return;
+    GB.pop.el.remove(); GB.pop = null; document.body.classList.remove("ol-open");
+    removeEventListener("keydown", popKey); removeEventListener("hashchange", popClose);
+  }
+  const popKey = (e) => { if (e.key === "Escape") popClose(); };
+  // the Over / Under boxes and FanDuel button are the player page's own (cfb-picks.js), so saving works the same way
+  function popRefresh() {
+    const at = GB.pop && GB.pop.el.querySelector(".ol-pick");
+    if (!at || !PK()) return;
+    at.innerHTML = PK().playerBox([GB.pop.o.r]);
+    PK().bind();
+  }
+  // kind: "open" (moved since first posted) or "week" (vs the last game with a line)
+  function popOpen(o, kind) {
+    popClose();
+    const from = kind === "open" ? o.open : o.lastLine, up = o.now > from, chip = kind === "open" ? "Since open" : "Vs last game";
+    const list = popFacts(o, up), TAG = { fit: "Fits", vs: "Against", no: "Doesn\u2019t explain" };
+    const tid = o.side ? o.r.g[o.side + "_id"] : "", glow = glowOf(tid);
+    const el = document.createElement("div");
+    el.className = "ol-back";
+    el.innerHTML = `<div class="ol-sheet" role="dialog" aria-modal="true" aria-label="${esc(o.name)}: ${chip}"${glow ? ` style="--team:${glow}"` : ""}>` +
+      `<div class="ol-head">${face(api.athleteId({ key: o.key, team: o.team }), o.name)}<div><div class="ol-name">${esc(o.name)}</div><div class="ol-sub">${[o.pos, matchup(o.r.g), o.r.g.status === "final" ? "Final" : fmtKo(o.r.g.kickoff)].filter(Boolean).map(esc).join(" · ")}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
+      `<div class="ol-chart"><div class="ol-ct">${esc(o.mk.label)} · <em>${chip}</em> <span class="ol-d">${popMoveUnit(from, o.now - from)}</span></div>` +
+      `<div class="ol-hero"><span class="ol-from">${num(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${num(o.now)}</span></div>` +
+      `${popChart(o)}</div><div class="ol-pick"></div>` +
+      `<div class="ol-sec">What could explain it</div>` +
+      (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app\u2019s data points the same way as this move.</p>`) +
+      list.map((f) => `<div class="ol-f"><span class="ol-tag ${f.tag}">${TAG[f.tag]}</span><div><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></div></div>`).join("") +
+      `<p class="small"><a href="#/cfb/player-${esc(o.key.replace(/ /g, "_"))}">Player page ›</a></p></div>`;
+    el.addEventListener("click", (e) => {
+      if (e.target === el || e.target.closest(".ol-x")) popClose();
+      else if (e.target.closest('a[href^="#/cfb/player-"]')) { C.pMk = o.mk.id; GB.keepY = window.scrollY; }
+    });
+    document.body.appendChild(el);
+    document.body.classList.add("ol-open");
+    GB.pop = { el, o };
+    popRefresh();
+    addEventListener("keydown", popKey); addEventListener("hashchange", popClose);
   }
 
   // ---------- Results: modeled on the NFL side's Leads Analysis (record, hit rate, units, ROI) ----------

@@ -48,3 +48,16 @@ body.duo-on .duo-l .gmb-games { grid-template-columns: minmax(0, 1fr); }
 .gmb-t .cp-face { position: relative; width: 24px; height: 24px; flex: none; display: inline-block; }
 .gmb-t .cp-face .hs { position: absolute; inset: 0; width: 24px; height: 24px; }
 .gmb-t > .hs.ini, .gmb-t .cp-face .hs.ini { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; background: var(--chip); color: var(--muted); }
+/* college pop-up: the photo wrapper and the pick box inside the sheet */
+.ol-head .cp-face { position: relative; width: 48px; height: 48px; flex: none; display: inline-block; }
+.ol-head .cp-face .hs, .ol-head > .hs { position: absolute; inset: 0; width: 48px; height: 48px; }
+.ol-head > .hs { position: static; }
+.ol-head .hs.ini { display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--chip); color: var(--muted); }
+.ol-pick .panel { margin: 8px 0 0; }
+.gmb [data-gbo] { cursor: pointer; }
+/* keep the pick box short: Over, Under and the FanDuel button only */
+.ol-pick .panel { border: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.ol-pick .panel > h3, .ol-pick .panel p.muted, .ol-pick .rl-pick, .ol-pick .cpk-game > .small { display: none; }
+.ol-pick .body { padding: 0; display: flex; flex-direction: column; }
+.ol-pick .cpk-game { order: -1; margin: 0; padding: 0; border: 0; }
+.ol-pick .cpk-slip { border: 0; background: none; box-shadow: none; backdrop-filter: none; padding: 6px 0 0; margin: 0; }
