@@ -32,7 +32,9 @@
   // Every stored line for this week from the same book as the current one, oldest first (the "since open" graph).
   function history(m, now) {
     const seen = new Map();
-    for (const x of [...(m.chk || []), ...(m.snaps || [])]) {
+    const full = now.book === "DraftKings" && m.hist; // every line change (pipeline/build.py); else the listed checks
+    for (const [cap, v] of full || []) seen.set(cap, v);
+    for (const x of full ? [] : [...(m.chk || []), ...(m.snaps || [])]) {
       if (x.line != null && x.cap && (!now.book || x.book === now.book)) seen.set(x.cap, x.line);
     }
     const out = [...seen].map(([cap, v]) => ({ t: Date.parse(cap), v })).filter((p) => !isNaN(p.t)).sort((a, b) => a.t - b.t);
