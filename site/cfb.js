@@ -490,11 +490,35 @@
     return `${mine > theirs ? "W" : mine < theirs ? "L" : "T"} ${mine}–${theirs}`;
   };
 
+  // ---------- team color and player photo (player page; Michael 2026-12-24) ----------
+  // ESPN team id : main, alternate. Copied once from ESPN's team list on 2026-12-24; school colors, not checked against brand guides.
+  const TC = "333:9e1b32,ffffff;12:cc0033,003366;9:ffc627,8c1d40;8:a32136,ffffff;2:002b5c,f26522;239:154734,ffb81c;103:8c2232,dbcca6;252:0047ba,002e5d;25:041e42,ffc72c;2132:000000,e00122;228:f56600,ffffff;38:cfb87c,000000;150:00539b,ffffff;57:0021a5,fa4616;52:782f40,ceb888;61:ba0c2f,2c2a29;59:b3a369,ffffff;248:c8102e,ffffff;356:ff5f05,13294b;84:970310,ffffff;2294:231f20,fcd116;66:ae192d,ffc72a;2305:0051ba,e8000d;2306:330a57,e2e3e4;96:0033a0,ffffff;97:c9001f,ffffff;99:461d76,fdd023;120:ce1126,ffffff;2390:f47423,035131;130:00274c,ffcb05;127:173f35,ffffff;135:5e0a2f,fab41c;344:5d1725,c1c6c8;142:f1b82d,000000;152:cc0000,ffffff;158:e31937,ffffff;153:7bafd4,13294b;77:492f92,ffffff;87:062340,c99700;194:ba0c2f,a8adb4;201:990000,ffffff;197:fe5c00,000000;145:13294b,cf142b;2483:00934b,fff41b;213:061440,ffffff;221:003594,ffb81c;2509:ceb888,000000;164:ce0e2d,ffffff;2567:a80000,0033a1;2579:73000a,000000;24:8c1515,ffffff;183:000e54,ff431b;2628:4d1979,ffffff;2633:ff8200,ffffff;251:af5c37,ffffff;245:500000,ffffff;2641:da291c,000000;2116:000000,b4a169;26:2774ae,f2a900;30:9d2235,ffc72c;254:be0000,ffffff;238:000000,cfae70;258:232d4b,f84c1e;259:6a2c3e,cf4520;154:ceb888,2c2a29;264:33006f,e8d3a2;277:eaaa00,002855;275:a00000,ffffff";
+  const TEAMC = new Map(TC.split(";").map((x) => { const [id, c] = x.split(":"); return [id, c.split(",")]; }));
+  function hsl(hex) {
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, l = (hi + lo) / 2;
+    const h = !d ? 0 : hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [Math.round(h * 60), d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
+  }
+  // the glow is one color: the main one, or the alternate when the main is too dark or gray to show, or else the main lightened
+  function glowOf(id) {
+    const c = TEAMC.get(String(id)); if (!c) return "";
+    const shows = (x) => { const [, s, l] = hsl(x); return s >= 0.3 && l >= 0.23 && l <= 0.75; };
+    const pick = c.find(shows); if (pick) return "#" + pick;
+    const [h, s] = hsl(c[0]); return s ? `hsl(${h}, ${Math.round(s * 100)}%, 36%)` : "";
+  }
+  // ESPN's photo by athlete id, loaded from ESPN; initials when there's no id or no photo
+  function face(id, name) {
+    const ini = esc(name.split(/\s+/).filter((w) => !/^(jr|sr|ii|iii|iv|v)\.?$/i.test(w)).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join("").toUpperCase());
+    const blank = `<span class="hs none ini" aria-hidden="true">${ini}</span>`;
+    if (!/^\d+$/.test(id || "")) return blank;
+    return `<span class="cp-face">${blank}<img class="hs" src="https://a.espncdn.com/combiner/i?img=/i/headshots/college-football/players/full/${id}.png&amp;w=216&amp;h=157" alt="" width="72" height="72" referrerpolicy="no-referrer" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span>`;
+  }
+
   // ---------- Player card ----------
   function playerCard(key) {
-    const back = `<p class="small"><a href="#/cfb/board">← Board</a> · <a href="#/cfb/results">Results</a></p>`;
+    const back = `<div class="mp-top"><a class="mback" href="#/cfb/board">‹ Board</a><a class="small" href="#/cfb/results">Results</a></div>`;
     const all = weeksList().flatMap((w) => rowsFor(w)).filter((r) => r.key === key);
-    if (!all.length) return back + `<p class="muted pad">No lines found for this player.</p>`;
+    if (!all.length) return `<div class="cplayer">${back}</div>` + `<p class="muted pad">No lines found for this player.</p>`;
     const mks = MK.filter((m) => all.some((r) => r.mk.id === m.id));
     const mid = mks.some((m) => m.id === C.pMk) ? C.pMk : mks[0].id;
     const rs = all.filter((r) => r.mk.id === mid).map((r) => ({ ...r })).sort((a, b) => a.g.kickoff.localeCompare(b.g.kickoff));
@@ -505,12 +529,20 @@
     const gr = rs.filter(graded), t = tally(gr);
     const mkObj = MK.find((m) => m.id === mid);
     const grA = gr.filter((r) => r.act != null), avgAct = grA.length ? grA.reduce((s, r) => s + r.act, 0) / grA.length : null, avgLine = rs.reduce((s, r) => s + Number(r.main.line), 0) / rs.length;
-    let h = back + `<div class="ph"><h2>${esc(latest.name)}</h2><span class="chip">${esc(teamSchool(latest) || "–")}${latest.pos ? ` · ${esc(latest.pos)}` : ""}</span></div>
+    // header like the NFL side's: photo, name, team, the next game (or the latest one), and two tiles for that game
+    const cur = rs.find((r) => r.g.status !== "final") || rs[rs.length - 1] || latest, done = cur.g.status === "final";
+    const tid = latest.side ? latest.g[latest.side + "_id"] : ptTeam ? latest.g[sideOf(latest.g, ptTeam) + "_id"] : "";
+    const glow = glowOf(tid), aid = api.athleteId({ key, team: ptTeam || "" });
+    const opp = cur.side ? (cur.side === "home" ? "vs " : "@ ") + esc(abbr(cur.g, cur.side === "home" ? "away" : "home")) : "–";
+    let h = `<div class="mplayer cplayer">${back}<div class="mp-h"${glow ? ` data-glow="${glow}"` : ""}>${face(aid, latest.name)}<div class="mp-info"><h2>${esc(latest.name)}</h2>
+        <div class="muted">${esc(teamSchool(latest) || ptTeam || "–")}${latest.pos ? ` · ${esc(latest.pos)}` : ""}</div>
+        <div class="small">${wkName(cur.wk)} · ${esc(matchup(cur.g))}</div><div class="small muted">${done ? `Final ${cur.g.away_score}–${cur.g.home_score}` : esc(fmtKo(cur.g.kickoff))}</div></div>
+      <div class="mtiles"><div><span>OPP</span><b>${opp}</b>${rankCell(oppRank(cur, pg), pg, cur.mk)}</div><div><span>LINE</span><b>${num(cur.main.line)}</b><small>${done ? resCell(cur) : cur.kind === "first" ? "first posted" : "pre-game"}</small></div></div></div>
       <div class="mtabs">${mks.map((m) => `<button data-pm="${m.id}" class="${m.id === mid ? "on" : ""}">${esc(m.label)}</button>`).join("")}</div>
-      <div class="c-sum"><div><b>${rs.length}</b><span>games with a line</span></div><div><b>${num(avgLine)}</b><span>avg line</span></div>${gr.length ? `<div><b>${num(avgAct)}</b><span>avg actual</span></div><div class="over"><b>${gr.filter((r) => r.outcome === "over").length}</b><span>Over</span></div><div class="under"><b>${gr.filter((r) => r.outcome === "under").length}</b><span>Under</span></div>` : ""}</div>`;
+      <div class="c-sum cp-sum"><div><b>${rs.length}</b><span>games</span></div><div><b>${num(avgLine)}</b><span>avg line</span></div><div><b>${grA.length ? num(avgAct) : "–"}</b><span>avg actual</span></div><div><b><i class="o">${gr.filter((r) => r.outcome === "over").length}</i>–<i class="u">${gr.filter((r) => r.outcome === "under").length}</i></b><span>Over–Under</span></div></div>`;
     const hasFirst = rs.some((r) => r.kind === "first" && r.g.status !== "final");
     if (PK()) h += PK().playerBox(rs);
-    h += `<div class="panel"><div class="chart">${chart(rs)}</div><div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Line (green = over hit, red = under)</span>${hasFirst ? `<span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>First-posted line (not graded yet)</span>` : ""}</div></div>`;
+    h += `<div class="panel"><h3>${esc(mkObj.label)} by week</h3><div class="chart">${chart(rs)}</div><div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Line (green = over hit, red = under)</span>${hasFirst ? `<span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>First-posted line (not graded yet)</span>` : ""}</div></div>`;
     h += `<div class="panel"><table class="ctable"><thead><tr><th>Wk</th><th>Opp</th><th class="num">Line</th><th class="num">Act</th><th>Result</th><th class="num">Score</th></tr></thead><tbody>` +
       rs.map((r) => `<tr><td>${wkShort(r.wk)}</td><td>${r.side ? (r.side === "home" ? "vs " : "@ ") + esc(abbr(r.g, r.side === "home" ? "away" : "home")) + rankCell(oppRank(r, pg), pg, r.mk) : esc(matchup(r.g))}</td>
         <td class="num"><b>${num(r.main.line)}</b>${r.kind === "first" ? ` <span class="chip snapchip" title="First-posted line; graded line not captured yet">1st</span>` : ""}</td>
@@ -521,7 +553,7 @@
       `<details ${i === 0 ? "open" : ""}><summary class="small"><b>${wkName(r.wk)}</b> ${esc(matchup(r.g))} <span class="muted">· ${r.kind === "first" ? "first-posted lines" : "~1 h before kickoff"}</span></summary>
       <table class="ctable inner"><thead><tr><th>Book</th><th class="num">Line</th><th class="num">Over</th><th class="num">Under</th></tr></thead><tbody>` +
       r.books.map((b) => `<tr><td>${esc(BOOK[b.book] || b.book)}</td><td class="num"><b>${num(b.line)}</b></td><td class="num">${odds(b.over_price)}</td><td class="num">${odds(b.under_price)}</td></tr>`).join("") + `</tbody></table></details>`).join("") + `</div></div>`;
-    return h + foot;
+    return h + foot + `</div>`;
   }
   // The NFL side's chart (chartSVG in app.js): actual line + dots with their numbers, the line as a bar colored by the result
   // with its number, and the first-posted line as a dashed bar until the graded line exists. Rows are reshaped to what it reads.
@@ -533,7 +565,7 @@
         snaps: ok ? [] : [{ label: "1st", line, book: bk, cap: r.main.captured_utc, op: r.main.over_price, up: r.main.under_price }] } } };
     });
     const phone = window.STIX_MOBILE && window.STIX_MOBILE.active && window.STIX_MOBILE.active();
-    return chartSVG(rows, "x", phone ? { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12 } : {}).replace(new RegExp(`>W${POST_WK}<`, "g"), ">Bowl<");
+    return chartSVG(rows, "x", phone ? { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true, thinWeeks: true } : {}).replace(new RegExp(`>W${POST_WK}<`, "g"), ">Bowl<");
   }
 
   // ---------- Signals (CFB side, Michael 2026-11-27): the "big game, line raised, now Under" variants and the QB passing line-move

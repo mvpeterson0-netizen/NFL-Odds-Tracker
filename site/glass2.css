@@ -47,6 +47,7 @@ body:not(.gl-off):not(.duo-on) :is(#tabs,#tabs-cfb) .on {color:#8fb6ff;font-weig
 :where(body:not(.gl-off)) .sharebtn {background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.25)!important}
 body:not(.gl-off) .mp-h {background:transparent;box-shadow:none;padding:8px 2px;border-radius:0}
 body:not(.gl-off) .mtiles>div {background:rgba(255,255,255,.085);background-image:none;box-shadow:none;border-radius:22px}
+body:not(.gl-off) .cplayer :is(.mtiles,.cp-sum)>div {background:rgba(255,255,255,.085);border-color:transparent;border-radius:22px}
 body:not(.gl-off) .mgame-h {background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:transparent;-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8)}
 :where(body:not(.gl-off)) #app .mcard,
 :where(body:not(.gl-off)) #app .card,

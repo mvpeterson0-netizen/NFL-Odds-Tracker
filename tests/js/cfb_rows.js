@@ -4,7 +4,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const input = JSON.parse(fs.readFileSync(0, "utf8"));
-global.window = {};
+global.window = { matchMedia: () => ({ matches: false }) };
 global.document = { addEventListener() {} };
 global.location = { hash: "" };
 global.render = () => {};
