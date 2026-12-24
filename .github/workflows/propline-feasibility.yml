@@ -31,7 +31,7 @@ jobs:
             echo "::error::Missing repository Actions secret PROPLINE_API_KEY."
             exit 1
           fi
-          python research/propline_feasibility.py
+          python research/propline_cfb_probe.py
 
       - name: Upload feasibility results
         if: always()
