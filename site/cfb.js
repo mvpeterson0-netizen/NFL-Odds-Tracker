@@ -274,7 +274,7 @@
   const pLink = (r) => `<a class="pname" href="#/cfb/player-${esc(r.key.replace(/ /g, "_"))}"><b>${esc(r.name)}</b></a>`;
   const mkTabs = (cur, attr, withAll) => `<span class="mtabs">${withAll ? `<button class="gchip ${cur === "" ? "on" : ""}" ${attr}=""><b>All</b></button>` : ""}${MK.map((m) => `<button class="gchip ${cur === m.id ? "on" : ""}" ${attr}="${m.id}"><b>${m.short}</b></button>`).join("")}</span>`;
   const foot = `<p class="muted small">Power 4 games (ACC, Big Ten, Big 12, SEC, Notre Dame). Lines: The Odds API, graded on the line captured about 1 hour before kickoff (DraftKings first, then FanDuel; every book is on the player's card). Results: ESPN box scores; a player in the box score with no entry for a stat counts as 0. Research tool only.</p>`;
-  const searchBox = `<input id="c-q" type="search" placeholder="Search player or team" value="${esc(C.q)}" autocomplete="off">`;
+  const searchBox = () => `<input id="c-q" type="search" placeholder="Search player or team" value="${esc(C.q)}" autocomplete="off">`;
 
   // ---------- Board ----------
   // The postseason spans a month, so its board shows either the games still to be played (soonest first) or the finished ones
@@ -309,7 +309,7 @@
       `<div class="gamebar" role="group" aria-label="Choose a game"><button class="gchip ${C.game ? "" : "on"}" data-cg=""><b>All games</b><span class="muted small">${gs.length} games</span></button>` +
       gs.map((g) => `<button class="gchip ${C.game === g.game_id ? "on" : ""}" data-cg="${esc(g.game_id)}"><b>${esc(matchup(g))}</b><span class="muted small">${state(g)}</span></button>`).join("") + `</div>` +
       `<div class="filters mfilters"><div class="flab">Week <div class="wkslider" role="tablist" aria-label="Week">${weeksList().map((w) => `<button type="button" class="wkchip ${w === C.wk ? "on" : ""}" data-cwk-pick="${w}">${w === POST_WK ? "Bowl" : `W${w}`}</button>`).join("")}</div></div>
-      <label>Player <span class="qw">${searchBox.replace("Search player or team", "Name or team")}<button type="button" class="qx" id="c-qx" aria-label="Clear search"${C.q ? "" : " hidden"}>×</button></span></label></div>`;
+      <label>Player <span class="qw">${searchBox().replace("Search player or team", "Name or team")}<button type="button" class="qx" id="c-qx" aria-label="Clear search"${C.q ? "" : " hidden"}>×</button></span></label></div>`;
     if (!rows.length) return h + `<p class="muted pad">No lines for this filter yet. Lines are collected starting midweek and again about 1 hour before kickoff.</p>` + foot;
     let last = "";
     for (const r of rows) {
@@ -328,7 +328,7 @@
     const rows = boardRows();
     if (PHONE.matches) return phoneBoard(gs, v, rows);
     const anyFinal = rows.some((r) => r.g.status === "final");
-    let h = `<div class="c-bar"><label class="small">Week <select id="c-wk">${weeksList().map((w) => `<option value="${w}" ${w === C.wk ? "selected" : ""}>${w === POST_WK ? "Postseason" : w}</option>`).join("")}</select></label>${mkTabs(C.mk, "data-cm")}${searchBox}</div>
+    let h = `<div class="c-bar"><label class="small">Week <select id="c-wk">${weeksList().map((w) => `<option value="${w}" ${w === C.wk ? "selected" : ""}>${w === POST_WK ? "Postseason" : w}</option>`).join("")}</select></label>${mkTabs(C.mk, "data-cm")}${searchBox()}</div>
       ${v ? `<div class="mtabs" role="group" aria-label="Postseason games">${[["up", "Upcoming", false], ["done", "Finished", true]].map(([k, l, d]) => `<button class="gchip ${v === k ? "on" : ""}" data-cpost="${k}" ${count(d) ? "" : "disabled"}><b>${l} (${count(d)})</b></button>`).join("")}</div>` : ""}
       <div class="gamebar" role="group" aria-label="Choose a game"><button class="gchip ${C.game ? "" : "on"}" data-cg=""><b>All</b><span class="muted small">${gs.length}</span></button>` +
       gs.map((g) => `<button class="gchip ${C.game === g.game_id ? "on" : ""}" data-cg="${esc(g.game_id)}"><b>${esc(matchup(g))}</b><span class="muted small">${g.status === "final" ? `Final ${g.away_score}–${g.home_score}` : esc(fmtKo(g.kickoff))}</span></button>`).join("") + `</div>`;
