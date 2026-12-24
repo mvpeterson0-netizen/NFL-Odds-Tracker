@@ -7,17 +7,19 @@
 // Numbers: frozen theses baseline (claude/frozen-theses.md), weeks 1–7, in-sample. To announce a future release: change
 // ITEMS — any content change shows the pop-up once more to everyone (see fingerprint below).
 (function () {
-  const RELEASE_ID = "2026-12-06-replay-glass-strongest";
+  const RELEASE_ID = "2026-12-24-board-feedback";
   const KEY = "stix_release";
   // 2026-12-06 (Michael): new release with two picture cards: Replay last game and the new Liquid Glass look. Screenshots in site/whatsnew/
   // come from the real built site.
   const ITEMS = [
-    { title: "Replay a player's last game", plain: true,
-      text: "On any player page, tap <b>▶ Replay last game</b>.",
-      imgs: [["whatsnew/replay.gif", 390, 0, "Looping replay of a player's last game"]] },
-    { title: "New Liquid Glass look", plain: true,
-      text: "Clear glass tabs, buttons and menus.",
-      imgs: [["whatsnew/glass.jpg", 390, 0, "The new Liquid Glass design on a player page"]] },
+    { title: "A lot just changed. I want to know what you like and what you want changed.", plain: true, noNum: true, text: "" },
+    { title: "New Board", plain: true,
+      text: "A broader snapshot of each game: more information, without overdoing it.",
+      imgs: [["whatsnew/board.jpg", 390, 0, "The new game-by-game Board"]] },
+    { title: "Spot the outliers", plain: true,
+      text: "Amber boxes flag what's unusual. Tap one to see the reasoning.",
+      imgs: [["whatsnew/outlier.jpg", 390, 0, "Pop-up explaining a line move"]] },
+    { title: "What do you like? What would you change?", plain: true, noNum: true, text: "", after2: true },
   ];
 
   // 2026-10-29 (Michael): the pop-up shows again automatically whenever its content changes. The saved value is a
@@ -50,11 +52,12 @@
     if (document.getElementById("wn-ov") || document.getElementById("su-ov")) return;
     const NUM = ITEMS.length > 1;
     const card = (it, i) => `<section class="wn-card${it.plain ? " wn-plain" : ""}">
-      <h3>${NUM ? `<span class="wn-num" aria-hidden="true">${i + 1}</span>` : ""}${it.title}</h3>${it.visual || ""}<p>${it.text}</p>
+      <h3>${NUM && !it.noNum ? `<span class="wn-num" aria-hidden="true">${i}</span>` : ""}${it.title}</h3>${it.visual || ""}${it.text ? `<p>${it.text}</p>` : ""}
       ${it.stat ? `<div class="wn-stat"><div class="wn-stat-r">${it.stat.rule}</div><div class="wn-stat-n">${it.stat.rec}</div><div class="small muted">Weeks 1–7, 1 unit per bet at the saved odds</div></div>` : ""}
       ${it.after ? `<p class="small muted">${it.after}</p>` : ""}
       ${(it.imgs || []).map(([src, w, h, alt]) => `<img src="${src}" width="${w}"${h ? ` height="${h}"` : ""} alt="${alt}" loading="lazy">`).join("")}
       ${it.go ? `<a class="wn-go wn-go-btn" href="${it.go[0]}">${it.go[1]} ›</a>` : ""}
+      ${it.after2 ? `<a class="wn-go wn-go-btn" href="https://x.com/StixNFL" target="_blank" rel="noopener">Tell me on X: @StixNFL ›</a><a class="wn-go wn-go-btn" href="mailto:privacy@sharpstix.com?subject=Stix%20feedback">Email your feedback ›</a>` : ""}
 </section>`;
     const ov = document.createElement("div");
     ov.id = "wn-ov"; ov.className = "share-ov";
