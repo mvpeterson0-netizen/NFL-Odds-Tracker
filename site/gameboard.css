@@ -22,7 +22,7 @@
 .gmb-dp { border-radius: 6px; padding: 1px 5px; background: var(--chip); }
 .gmb-dp.tough { background: rgba(255,100,90,.2); }
 .gmb-dp.easy { background: rgba(80,200,130,.22); }
-a.gmb-r, a.gmb-r:hover { display: block; height: 77px; overflow: hidden; padding-top: 2px; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink); text-decoration: none; }
+a.gmb-r, a.gmb-r:hover { display: block; height: 76px; overflow: hidden; padding-top: 2px; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink); text-decoration: none; }
 a.gmb-r.qb { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .gmb-t { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 2px; line-height: 1.15; }
 .gmb-t .hs { width: 24px; height: 24px; flex: none; border-radius: 50%; object-fit: cover; margin: 0; }
