@@ -8,21 +8,27 @@ body.ol-open { overflow: hidden; }
 .ol-name { font-size: 19px; font-weight: 700; }
 .ol-sub { font-size: 12px; color: var(--muted); }
 .ol-sheet .ol-x { margin: 0 0 0 auto; flex: none; width: 34px; height: 34px; min-height: 0; padding: 0; border-radius: 50%; border: 0; background: var(--chip); color: var(--ink); font-size: 20px; line-height: 1; }
+.ol-hero { display: flex; align-items: baseline; gap: 6px; min-height: 58px; margin: 0; padding: 0 10px; white-space: nowrap; }
+.ol-from { font-size: 33px; font-weight: 600; color: var(--muted); }
+.ol-to { font-weight: 800; }
+.ol-to.up { font-size: 48px; } .ol-to.dn { font-size: 25px; }
+.ol-arrow { width: 26px; height: 26px; flex: none; align-self: center; fill: none; stroke: var(--push); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ol-arrow.up { transform: rotate(-40deg); } .ol-arrow.dn { transform: rotate(40deg); }
+.ol-d { margin-left: auto; font-size: 18px; font-weight: 700; color: var(--push); }
 .ol-btns { display: flex; gap: 6px; padding: 0 24px; }
 a.ol-bet { flex: 1; display: flex; justify-content: center; align-items: baseline; gap: 5px; padding: 6px 0; border-radius: 9px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); text-decoration: none; }
 a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--muted); }
 .ol-bets.betbox { display: block; background: none; border: 0; padding: 0; margin: 8px 0 0; text-align: center; }
 .ol-book { font-size: 10px; color: var(--muted); margin-top: 3px; }
-.ol-chart { background: color-mix(in srgb, var(--ink) 4%, transparent); border-radius: 12px; padding: 6px 0 2px; margin-top: 8px; }
-.ol-ct { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 24px; gap: 2px 8px; padding: 0 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ol-chart { background: color-mix(in srgb, var(--ink) 4%, transparent); border-radius: 12px; padding: 6px 0; }
+.ol-ct { padding: 0 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
 .ol-ct em { font-style: normal; color: var(--push); }
-.ol-rec { font-size: 11px; text-transform: none; } .ol-rec i { font-style: normal; }
-.ol-rec .up { color: var(--over); } .ol-rec .dn { color: var(--under); }
-.ol-hero { display: flex; align-items: baseline; gap: 4px; margin-left: auto; white-space: nowrap; text-transform: none; }
-.ol-from, .ol-arr { font-size: 13px; color: var(--muted); }
-.ol-to { font-size: 19px; font-weight: 800; } .ol-to.up { color: var(--over); } .ol-to.dn { color: var(--under); }
-.ol-d { font-size: 12px; color: var(--push); margin-left: 4px; }
-.ol-chart svg { display: block; width: 100%; height: auto; }
+.ol-mini { margin-top: 6px; padding: 0 2px; }
+.ol-mt { display: flex; justify-content: space-between; padding: 0 8px; font-size: 10.5px; color: var(--muted); }
+.ol-mt i { font-style: normal; } .ol-mt .up { color: var(--over); } .ol-mt .dn { color: var(--under); }
+.ol-mini svg { display: block; width: 100%; height: auto; }
+.ol-tick { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 2; }
+.ol-chart > svg { display: block; width: 100%; height: auto; }
 .ol-grid { stroke: color-mix(in srgb, var(--ink) 12%, transparent); }
 .ol-link { stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.5; }
 .ol-ax { font-size: 10px; fill: var(--muted); text-anchor: middle; }
