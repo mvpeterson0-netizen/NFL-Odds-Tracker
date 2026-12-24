@@ -179,18 +179,24 @@
       `<div>${SHORT[o.mid]}</div></div>`;
   }
 
-  // DraftKings buttons. They reuse the player page's markup (data-bet), so "Save to My picks" behaves the same.
+  // Over / Under buttons. They reuse the player page's markup (data-bet), so "Save to My picks" behaves the same.
+  // DraftKings, the book the pop-up charts; FanDuel when DraftKings has no link for that side.
+  // With no link from either, a short notice takes the buttons' place, so the pop-up never just leaves them out.
   function buttons(o) {
-    const k = (((D.links || {})[o.pid] || {})[o.mid] || {}).draftkings, g = D.games[o.r.gid];
-    if (!k || k.gid !== o.r.gid || k.point == null || new Date(g.ko) <= new Date()) return "";
-    const a = (side, key) => {
-      const x = k[key];
-      return x && DK_SLIP.test(x.url || "") ? `<a class="ol-bet" href="${esc(x.url)}" target="_blank" rel="noopener" data-bet="${key}" data-book="draftkings" data-pid="${esc(o.pid)}" data-bmid="${esc(o.mid)}"><b>${side} ${num(k.point)}</b> <span>${x.price == null ? "" : odds(x.price)}</span></a>` : "";
+    const L = ((D.links || {})[o.pid] || {})[o.mid] || {}, g = D.games[o.r.gid];
+    if (new Date(g.ko) <= new Date()) return "";
+    const live = (k) => (k && k.gid === o.r.gid && k.point != null ? k : null), dk = live(L.draftkings), fd = live(L.fanduel);
+    const pick = (key) => {
+      const d = dk && dk[key] && DK_SLIP.test(dk[key].url || "") ? { book: "draftkings", ent: dk, x: dk[key] } : null;
+      const f = fd && fd[key] && FD_SLIP.test(fd[key].url || "") ? { book: "fanduel", ent: fd, x: fd[key] } : null;
+      return d || f;
     };
-    const html = a("Over", "o") + a("Under", "u");
-    if (!html) return "";
+    const over = pick("o"), under = pick("u");
+    if (!over && !under) return `<p class="ol-nobet">No DraftKings or FanDuel bet link for this right now, so there is nothing to put on a slip. The line may have been taken down.</p>`;
+    const mixed = over && under && over.book !== under.book, name = (c) => (c.book === "draftkings" ? "DraftKings" : "FanDuel");
+    const a = (side, key, c) => (c ? `<a class="ol-bet" href="${esc(c.x.url)}" target="_blank" rel="noopener" data-bet="${key}" data-book="${c.book}" data-pid="${esc(o.pid)}" data-bmid="${esc(o.mid)}"><b>${side} ${num(c.ent.point)}</b> <span>${c.x.price == null ? "" : odds(c.x.price)}${mixed ? ` ${c.book === "draftkings" ? "DK" : "FD"}` : ""}</span></a>` : "");
     const opt = window.STIX_PICKS && window.STIX_PICKS.fdOptions ? window.STIX_PICKS.fdOptions(o.pid, o.mid) : { label: "", note: "" };
-    return `<div class="betbox ol-bets"><div class="ol-btns">${html}</div><div class="ol-book">DraftKings ↗</div>${opt.label}${opt.note}</div>`;
+    return `<div class="betbox ol-bets"><div class="ol-btns">${a("Over", "o", over)}${a("Under", "u", under)}</div><div class="ol-book">${mixed ? "DraftKings and FanDuel" : name(over || under)} ↗</div>${opt.label}${opt.note}</div>`;
   }
 
   let el = null;
