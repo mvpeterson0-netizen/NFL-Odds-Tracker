@@ -74,7 +74,7 @@
     const gids = [...new Set(P.picks.map((p) => p.gid))];
     if (!gids.length) { P.games = {}; P.gamesAt = Date.now(); return; }
     const gs = await getAll(`/rest/v1/cfb_games?select=*&game_id=in.${inList(gids)}&order=kickoff.asc`);
-    P.games = {}; for (const g of gs) P.games[g.game_id] = g;
+    P.games = {}; for (const g of (CFB() ? CFB().tagPost(gs) : gs)) P.games[g.game_id] = g;
     P.gamesAt = Date.now();
     try { if (CFB() && CFB().rulings) await CFB().rulings.load(true); } catch { /* rulings are optional */ }
     if (P.admin === null) { try { const a = await ACC().db("/rest/v1/rpc/is_admin", { method: "POST", body: {} }); if (a.ok) P.admin = a.data === true; } catch { /* not an admin view */ } }
@@ -164,7 +164,7 @@
   // build the pick for a row the buttons were drawn for (r = a Board row from cfb.js) at the given line / odds / book
   function buildPick(r, side, line, odds, book, cap) {
     const g = r.g, aid = (CFB().api && CFB().api.athleteId ? CFB().api.athleteId(r) : null);
-    return { id: pickKey(g.game_id, r.name, r.mk.id), gid: g.game_id, wk: r.wk, aid, name: r.name, team: r.team || null, pos: r.pos || null, mk: r.mk.id,
+    return { id: pickKey(g.game_id, r.name, r.mk.id), gid: g.game_id, wk: g.dbWeek ?? r.wk, aid, name: r.name, team: r.team || null, pos: r.pos || null, mk: r.mk.id,
       side, line, odds, book, cap: cap || r.main.captured_utc, g };
   }
 
@@ -511,7 +511,7 @@
     const right = g.st === "open" ? `<button class="pk-del" data-cpk-del="${esc(p.id)}" aria-label="Remove pick" title="Remove" ${p.saving ? "disabled" : ""}>✕</button>` : chip || `<span class="muted small">${esc(g.why || "")}</span>`;
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/cfb/player-${esc(norm(p.name).replace(/ /g, "_"))}">${esc(p.name)}</a> · ${esc(mk.label)}
-      <span class="muted small">${gm ? `Wk ${esc(gm.week)} ${esc(matchupOf(gm))} · ${esc(fmtKo(gm.kickoff))}` : esc(p.gid)}</span>
+      <span class="muted small">${gm ? `${gm.week === 99 ? "Postseason" : `Wk ${esc(gm.week)}`} ${esc(matchupOf(gm))} · ${esc(fmtKo(gm.kickoff))}` : esc(p.gid)}</span>
       <div class="small">${g.st === "open" && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="cfb" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${sideWord(p.side)} ${num(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.book || "no book")})</span></span>${g.act != null ? ` · actual <b>${num(g.act)}</b>` : ""}${g.st === "void" ? ` · <span class="muted">${esc(g.why)}</span>` : ""}${g.dflt ? ` · <span class="muted">did not play, counted as 0</span>` : ""}${g.ruled ? ` · <span class="muted">ruled by admin</span>` : ""}${pl != null && ["hit", "miss"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : "pk-down"}">${unitsTxt(pl)}${logged() ? ` (${dollarTxt(pl * unitFor(p))})` : ""}</span>` : ""}${logged() ? ` <span class="muted">· $${unitFor(p).toFixed(2)} unit</span>` : ""}</div>${ruleBtns(p, g)}</div><div>${p.saving ? `<span class="muted small">Saving…</span>` : right}</div></div>`;
   }
   function view() {
