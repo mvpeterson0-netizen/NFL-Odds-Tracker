@@ -1,11 +1,10 @@
 """Keep stored line history small (Michael 2026-12-24). Applies to data/line_checks and data/other_books only;
 data/prop_captures.csv and data/pull_log.csv are never touched.
 
-Once a day (first run of a new Central day):
-  - finished day: per game, book, market and player keep at most 3 pulls of that day: the first, the last and the one
-    whose line was furthest from the first.
-  - finished week (every game kicked off at least a day ago): keep 3 pulls for the whole week: the open, the close (last
-    before kickoff) and the one whose line was furthest from the open (highest or lowest).
+Once a day (first run of a new Central day), per game, book, market and player:
+  - finished day: keep the first and last pull of that day, plus the highest and lowest line if neither of those has it.
+  - finished week (every game kicked off at least a day ago): the same for the whole week, so open, close (last before
+    kickoff), highest and lowest.
 Other books' pre-game rows are kept as they are (research/three_season/shop.py reads them). Kept rows are never edited."""
 from __future__ import annotations
 
@@ -14,9 +13,9 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 
 from .common import DATA, parse_iso, read_csv, read_json, to_float, utcnow, write_csv, write_json
-from .odds import CAPTURE_FIELDS, CAPTURES_PATH, CT, OTHER_DIR, TRACK_DIR
+from .odds import CAPTURE_FIELDS, CT, OTHER_DIR, TRACK_DIR
 
-FROM_WEEK = 17  # earlier weeks are left alone unless Michael says to trim them too
+FROM_WEEK = 1  # Michael 2026-12-24: trim the earlier weeks too
 STATE_PATH = DATA / "trim_state.json"
 WEEK_DONE_AFTER = timedelta(days=1)
 
@@ -34,16 +33,17 @@ def _line(rows):
     return to_float(min(real, key=gap)["line"]) if real else None
 
 
-def _pick(caps, by_cap, open_line=None):
-    """caps = capture times in order. Returns the ones to keep: first, last and furthest line from the open."""
-    real = [c for c in caps if _line(by_cap[c]) is not None]
+def _pick(caps, by_cap):
+    """caps = capture times in order. Returns the ones to keep: first, last, highest line and lowest line."""
+    lines = {c: _line(by_cap[c]) for c in caps}
+    real = [c for c in caps if lines[c] is not None]
     if not real:
         return {caps[-1]}
-    base = open_line if open_line is not None else _line(by_cap[real[0]])
     keep = {real[0], real[-1]}
-    far = max(real, key=lambda c: abs(_line(by_cap[c]) - base))
-    if _line(by_cap[far]) != base:
-        keep.add(far)
+    for extreme in (max, min):
+        value = extreme(lines[c] for c in real)
+        if value not in (lines[real[0]], lines[real[-1]]):
+            keep.add(next(c for c in real if lines[c] == value))
     return keep
 
 
@@ -55,7 +55,7 @@ def _groups(rows):
 
 
 def trim_day(rows, day):
-    """Rows of one week's files with the given finished Central day cut to 3 pulls per player-market. Each game's latest
+    """Rows of one week's files with the given finished Central day trimmed per player-market. Each game's latest
     full (non-poll) pull is left whole: the app builds current lines on top of it."""
     base = {}
     for r in rows:
@@ -77,20 +77,14 @@ def trim_day(rows, day):
     return [r for r in rows if id(r) not in drop]
 
 
-def trim_week(rows, opens):
-    """opens = {key: line} of the earliest graded-file capture, which may be older than anything in these files."""
+def trim_week(rows):
     scope = [r for r in rows if r.get("pull_type") != "pregame"
              and r.get("captured_utc", "") < r.get("kickoff_utc", "")]
     keep = {id(r) for r in rows if r.get("pull_type") == "pregame"}
-    for k, by_cap in _groups(scope).items():
-        for c in _pick(sorted(by_cap), by_cap, opens.get(k)):
+    for by_cap in _groups(scope).values():
+        for c in _pick(sorted(by_cap), by_cap):
             keep.update(id(r) for r in by_cap[c])
     return [r for r in rows if id(r) in keep]
-
-
-def _opens():
-    by = _groups(read_csv(CAPTURES_PATH))
-    return {k: _line(v[min(v)]) for k, v in by.items()}
 
 
 def _week_of(path):
@@ -106,7 +100,7 @@ def apply(games, now, from_week=FROM_WEEK, days=None, write=True):
         ko = parse_iso(g.get("kickoff_utc", ""))
         if ko and g.get("week"):
             kickoffs[int(g["week"])].append(ko)
-    opens, before, after = None, 0, 0
+    before, after = 0, 0
     for folder in (TRACK_DIR, OTHER_DIR):
         files = defaultdict(list)
         for p in sorted(folder.glob("week_*.csv")):
@@ -117,9 +111,7 @@ def apply(games, now, from_week=FROM_WEEK, days=None, write=True):
             data = {p: read_csv(p) for p in paths}
             rows = [r for p in paths for r in data[p]]
             if max(kickoffs[week]) + WEEK_DONE_AFTER <= now:
-                if opens is None:
-                    opens = _opens()
-                kept = trim_week(rows, opens)
+                kept = trim_week(rows)
             else:
                 kept = rows
                 for d in (days if days is not None else [today - timedelta(days=1)]):
