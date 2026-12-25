@@ -26,6 +26,7 @@ MATES = {"rec_yds": ("WR", "TE", "RB"), "rush_yds": ("RB",), "pass_yds": ()}
 MIN_LINE = 10      # smaller lines were not modelled
 SHOW_PCT = 2       # facts worth less than this are left out
 SPLIT, LEAD = .6, .6
+DOWN_SHARE = {"rec_yds": .10, "rush_yds": .15}  # a teammate's pulled line is mentioned from this share of targets / carries
 MATE_OUT = {"rec_yds": 18, "rush_yds": 48}  # usual % when a 15%+ teammate is out (rushing: split backfields only)
 
 
@@ -366,7 +367,7 @@ def not_counted(s, pid, mid, r, cur, gone, own, top, m):
         if mm != mid or q == pid or not ws or q not in s.byteam[team] or e[ws[-1]]["pos"] not in MATES[mid] or s.report(cur, team, q) in ("Out", "Doubtful"):
             continue
         share = _mean([e[x][SHARE[mid]] for x in ws[-3:]])
-        if share >= .15 and (best is None or share > best[0]):
+        if share >= DOWN_SHARE[mid] and (best is None or share > best[0]):
             best = (share, q, at)
     if best:
         share, q, at = best
@@ -380,7 +381,7 @@ def not_counted(s, pid, mid, r, cur, gone, own, top, m):
         rows = [[s.name(q), f"{100 * share:.0f}%", f"Of team {word}, last 3 games he played"], ["Gone from both books", at, "utc"]]
         if abs(moved) >= 3:
             rows.append(["His line at that check", f"{_num(before[-1])} to {_num(after[-1])}"])
-        if split:
+        if split and share >= .15:  # the usual move was only measured for teammates this involved
             rows.append(["Usual move if he is out", f"+{MATE_OUT[mid]}%", "Split backfields, 2024 to 2025" if mid == "rush_yds" else "Teammate with 15% or more of targets, 2023 to 2025"])
         return [[None, "down", f"{s.name(q)}’s line taken down", sub, rows]]
     x = s.wx.get(r["gid"], {})
