@@ -201,7 +201,7 @@
       // m.chk = line checks between scheduled pulls. All stored lines are kept in the data.
       // m.first = the very first pull when later fill-ins of the same type replaced it (pipeline/build.py); oldest first.
       const all = (m.first ? [m.first] : []).concat(m.snaps || [], m.chk || []).sort((a, b) => Date.parse(a.cap) - Date.parse(b.cap)).map((x) => ({ chip: snapChip(x), x }));
-      if (m.lstat === "ok") all.push({ chip: `<span class="chip" title="Graded pre-game line (${esc(m.book)}) · ${esc(fmtTime(m.cap))}">Pre-game</span>`, x: m });
+      if (m.lstat === "ok") all.push({ chip: `<span class="chip" title="${m.live ? "Current line, updating until kickoff" : "Graded line"} (${esc(m.book)}) · ${esc(fmtTime(m.cap))}">${{ Now: "Now", Close: "Close", Pre: "Pre-game" }[lineWord(m)]}</span>`, x: m });
       let picked = all;
       if (all.length > 3) {
         const ts = all.map((l) => Date.parse(l.x.cap));

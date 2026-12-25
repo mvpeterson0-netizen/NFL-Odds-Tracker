@@ -39,13 +39,9 @@
   }
 
   // This week's line: the graded pre-game line, or the latest snapshot until it arrives.
-  // Until kickoff a later DraftKings change replaces the graded line, so the Board, the pop-up and its bet buttons agree.
-  function nowLine(m, ko) {
+  function nowLine(m) {
     if (!m) return null;
-    if (m.lstat === "ok" && m.line != null) {
-      const h = m.book === "DraftKings" && m.hist && Date.parse(ko) > Date.now() ? m.hist[m.hist.length - 1] : null;
-      return { v: h && h[0] > m.cap ? h[1] : m.line, book: m.book };
-    }
+    if (m.lstat === "ok" && m.line != null) return { v: m.line, book: m.book };
     const sn = m.lstat === "pending" ? latestSnap(m) : null;
     return sn && sn.line != null ? { v: sn.line, book: sn.book } : null;
   }
@@ -63,7 +59,7 @@
   }
 
   function info(pid, team, slot, r, mid) {
-    const p = playerById[pid], m = r.m[mid], now = nowLine(m, r.ko);
+    const p = playerById[pid], m = r.m[mid], now = nowLine(m);
     if (!p || !now) return null;
     const rows = D.rows[pid] || [], wk = r.wk || GB.wk;
     const played = rows.filter((x) => x.wk < GB.wk && x.played === true && x.final).sort((a, b) => a.wk - b.wk);
