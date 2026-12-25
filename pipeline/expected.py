@@ -261,6 +261,13 @@ def compare(s, pid, pos, mid, team, w, a, back, lines):
         info["spread"] = {"title": "Spread", "sub": f"{team} {line(e0['fav'])} {was}, {line(e1['fav'])} now", "rows": [["Spread now", line(e1["fav"])], [f"Spread in W{w0}", line(e0["fav"])]]}
     if e1["tot"] is not None and e0["tot"] is not None:
         info["total"] = {"title": "Game total", "sub": f"{_num(e0['tot'])} {was}, {_num(e1['tot'])} now", "rows": [["Total now", _num(e1["tot"])], [f"Total in W{w0}", _num(e0["tot"])]]}
+    # With both known, spread and total read as one fact: the points each side is expected to score (Michael 2026-12-25).
+    score = "spread" in info and "total" in info
+    if score:
+        (us0, them0), (us1, them1) = (((e["tot"] + e["fav"]) / 2, (e["tot"] - e["fav"]) / 2) for e in (e0, e1))
+        them = f"{e1['opp']} {_num(them0)} {chr(0x2192)} {_num(them1)}" if e0["opp"] == e1["opp"] else f"Opponent: {e0['opp']} {_num(them0)} {chr(0x2192)} {e1['opp']} {_num(them1)}"
+        info["spread"] = {"title": "Expected score", "sub": f"{team} {_num(us0)} {chr(0x2192)} {_num(us1)}. {them}",
+                          "rows": info["spread"]["rows"] + info.pop("total")["rows"]}
     wx = lambda e: "Indoors" if e["dome"] else " · ".join(x for x in (f"{e['tempv']:.0f}°F" if e["tempv"] is not None else "", f"{e['windv']:.0f} mph" if e["windv"] is not None else "") if x) or "No reading"
     info["wx"] = {"title": "Wind and cold", "sub": f"{wx(e0)} {was}, {wx(e1)} now", "rows": [["This game", wx(e1)], [f"W{w0}", wx(e0)]]}
     place = lambda e: ("Neutral site" if e["home"] == 0 else "Home" if e["home"] > 0 else "Away") + (", indoors" if e["dome"] else "")
@@ -346,6 +353,10 @@ def build(d, players, rows_out, cur, now, log):
                 exp, lo, hi = predict(model, f, x0["line"])
                 facts, sizes = [], {}
                 for g, cols in GROUPS.items():
+                    if g == "spread" and info.get("spread", {}).get("title") == "Expected score":
+                        cols += GROUPS["total"]  # one row, so one size: both effects together
+                    elif g == "total" and g not in info:
+                        continue
                     raw = sum(model["coef"].get(c, 0.0) * f.get(c, 0.0) for c in cols)
                     v = _pct(raw)
                     if g in info:  # every size, small ones too, for the pop-up's other items

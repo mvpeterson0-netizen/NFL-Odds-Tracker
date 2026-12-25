@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-25 · PR: one Expected score row · NFL side, functional (pipeline/expected.py). Outlier popups show the points each team is expected to score in place of the separate Spread and Game total rows; its size is both effects together. Model unchanged. Undo = Revert.
 - 2026-12-25 · PR: units can be changed on anytime TD picks · NFL side, functional; needs supabase/025_td_units.sql · Hold a TD pick's price to edit price and units until kickoff; P/L, ROI, Live panel and share image use them.
 - 2026-12-25 · PR: iPhone status bar · both sides, UI only. The page now draws behind the clock, so the top strip cannot stay stuck on a team color.
 - 2026-12-25 · PR: this week's volume line on the Board · NFL side, UI only (site/gameboard.js). The right-hand graph gets a sixth, blue point: the pass attempts line for quarterbacks on the Yards and Rec tabs, and the carries line on the Rush tab. A minus sign means no line is posted. TD tab unchanged. Undo: Revert.
