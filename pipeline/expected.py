@@ -344,15 +344,18 @@ def build(d, players, rows_out, cur, now, log):
                 f, info, (own, top) = got
                 model = models[f"{model_key}|{back}"]
                 exp, lo, hi = predict(model, f, x0["line"])
-                facts = []
+                facts, sizes = [], {}
                 for g, cols in GROUPS.items():
-                    v = _pct(sum(model["coef"].get(c, 0.0) * f.get(c, 0.0) for c in cols))
+                    raw = sum(model["coef"].get(c, 0.0) * f.get(c, 0.0) for c in cols)
+                    v = _pct(raw)
+                    if g in info:  # every size, small ones too, for the pop-up's other items
+                        sizes[g] = round(100 * (math.exp(raw) - 1), 1)
                     if g in info and abs(v) >= SHOW_PCT:
                         facts.append([v, g, info[g]["title"], info[g]["sub"], info[g]["rows"]])
                 facts.sort(key=lambda x: -abs(x[0]))
                 skip = not_counted(s, pid, mid, r, cur, gone, own, top, m)
                 summary.setdefault(pid, {}).setdefault(mid, {})[str(back)] = [w0, x0["line"], round(exp, 1), round(lo, 1), round(hi, 1)]
-                detail.setdefault(pid, {}).setdefault(mid, {})[str(back)] = {"f": facts[:3] + skip if skip and skip[0][1] == "down" else (facts + skip)[:4], "n": model["n"], "y": [model["seasons"][0], model["seasons"][-1]]}
+                detail.setdefault(pid, {}).setdefault(mid, {})[str(back)] = {"f": facts[:3] + skip if skip and skip[0][1] == "down" else (facts + skip)[:4], "s": sizes, "n": model["n"], "y": [model["seasons"][0], model["seasons"][-1]]}
     write_json(OUT_PATH, {"wk": cur, "p": detail}, compact=True)
     log.append(f"expected lines: {sum(len(v) for v in summary.values())} for {len(summary)} players")
     return summary
