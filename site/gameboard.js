@@ -389,10 +389,9 @@
   }));
 
   // ---------- pinned bar (phones) ----------
-  // Once the tabs scroll away, a bar takes the header's place: the game being read, its two teams, the next game, the tabs and search.
+  // Once the tabs scroll away, a bar takes the header's place: the game being read, its two teams, the tabs and search.
   const phone = window.matchMedia("(max-width: 760px)");
   let pin = null, pinKey = "";
-  const games = () => gamesFor(GB.wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0));
   const topOf = (el) => el.getBoundingClientRect().top;
   const pinH = () => (pin && pin.offsetHeight) || 0;
   function pinned() {
@@ -405,10 +404,10 @@
     const edge = pinH() + 40, teams = [...root.querySelectorAll(".gmb-team:not([hidden])")];
     const secs = [...root.querySelectorAll(".gmb-game:not([hidden])")], sec = secs.filter((x) => topOf(x) <= edge).pop() || secs[0]; if (!sec) { pin.hidden = true; return; }
     const at = teams.filter((x) => sec.contains(x) && topOf(x) <= edge).pop() || teams.find((x) => sec.contains(x));
-    const gid = sec.dataset.gsec, g = D.games[gid], team = at ? at.dataset.t : "", all = games(), next = all[all.findIndex(([x]) => x === gid) + 1];
-    const key = [gid, team, GB.tab, S.q, next && next[0]].join("|"); if (key === pinKey) return; pinKey = key;
+    const gid = sec.dataset.gsec, g = D.games[gid], team = at ? at.dataset.t : "";
+    const key = [gid, team, GB.tab, S.q].join("|"); if (key === pinKey) return; pinKey = key;
     const tb = (t) => `<button type="button" class="gmb-pt${t === team ? " on" : ""}" data-pt="${esc(t)}" aria-label="Go to ${esc(TEAMN[t] || t)}">${esc(t)}</button>`;
-    pin.innerHTML = `<div class="gmb-pg">${tb(g.away)}<i>@</i>${tb(g.home)}${next ? `<button type="button" class="gmb-pn" data-pn="${esc(next[0])}">Next: ${esc(next[1].away)} @ ${esc(next[1].home)}</button>` : ""}</div>` +
+    pin.innerHTML = `<div class="gmb-pg">${tb(g.away)}<i>@</i>${tb(g.home)}</div>` +
       `<div class="gmb-bar">${tabBar()}<button type="button" class="gmb-ps">${S.q ? esc(S.q) : "Search"}</button></div>`;
     pin.dataset.g = gid;
   }
@@ -418,11 +417,7 @@
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.gbt) return setTab(b.dataset.gbt);
     if (b.dataset.pt) { const s = secOf(pin.dataset.g); goTo(s && s.querySelector(`[data-t="${b.dataset.pt}"]`)); }
-    else if (b.dataset.pn) {
-      const s = secOf(b.dataset.pn);
-      if (s && !s.hidden) goTo(s);
-      else { S.game = S.game ? b.dataset.pn : ""; S.q = ""; render(); goTo(secOf(b.dataset.pn)); } // one game picked, or a search hides it
-    } else { window.scrollTo(0, 0); const q = document.getElementById("gmb-q"); if (q) q.focus(); }
+    else { window.scrollTo(0, 0); const q = document.getElementById("gmb-q"); if (q) q.focus(); }
     pinned();
   }
   let tick = false;

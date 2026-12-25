@@ -113,9 +113,8 @@ body.gmb-pinned .top { visibility: hidden; }
 .gmb-pin .gmb-bar { margin: 0; }
 .gmb-pg { display: flex; align-items: center; height: 34px; padding: 0 6px; font-size: 16px; color: var(--muted); }
 .gmb-pg i { font-style: normal; font-size: 14px; }
-.gmb-pin .gmb-pt, .gmb-pin .gmb-pn { font: inherit; min-height: 0; height: 34px; margin: 0; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--muted); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.gmb-pin .gmb-pt { font: inherit; min-height: 0; height: 34px; margin: 0; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--muted); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .gmb-pin .gmb-pt.on { color: var(--ink); font-weight: 700; }
-.gmb-pin .gmb-pn { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--accent); }
 .gmb-pin .gmb-ps { flex: 1; min-width: 0; height: 36px; min-height: 0; margin: 0 0 0 auto; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--muted); font: inherit; font-size: 16px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (prefers-reduced-transparency: reduce) { .gmb-pin { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (max-width: 350px) { .gmb-ks { padding-left: 2px; } }
