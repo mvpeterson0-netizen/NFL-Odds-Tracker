@@ -1,0 +1,22 @@
+name: td-probe
+on:
+  push:
+    branches: [research/td-propline-probe]
+    paths: [research/td_probe/probe.py]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: python research/td_probe/probe.py
+      - run: |
+          git config user.name "prop-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/td_probe && git commit -q -m "probe result" && git push -q origin HEAD:research/td-propline-probe
