@@ -276,7 +276,7 @@
   // Team heading with the defense this team faces: the opponent's rank by position, the same number as on each player's page.
   function teamHead(team, opp, mine) {
     const td = tabDef();
-    if (td.id === "td") return `<div class="gmb-th"><b>${esc(team)}</b></div>`;
+    if (td.id === "td") return ""; // no team name: the jerseys say it
     const chip = (pos, mk) => {
       const own = mine.map((o) => (o.p.pos === pos ? o.r.m[mk] : null)).find((m) => m && m.drk != null);
       const t = (((D.defrank || {})[pos] || {})[mk] || {})[opp];
@@ -286,13 +286,14 @@
       return `<span class="gmb-dp ${cls}"><i>${pos}</i> <b>${ordinal(c[0])}</b></span>`;
     };
     const chips = td.id === "rush" ? chip("QB", "rush_yds") + chip("RB", "rush_yds") : chip("QB", td.qb) + ["WR", "TE", "RB"].map((p) => chip(p, p === "RB" && td.id === "yds" ? "rush_yds" : td.other)).join("");
-    return `<div class="gmb-th"><b>${esc(team)}</b><span class="gmb-def" title="${esc(opp)} defense rank against each position, 1 = fewest allowed">${chips ? `<i>vs ${esc(opp)} D</i>` : ""}${chips}</span></div>`;
+    return chips ? `<div class="gmb-th"><span class="gmb-def" title="${esc(opp)} defense rank against each position, 1 = fewest allowed"><i>vs ${esc(opp)} D</i>${chips}</span></div>` : "";
   }
 
   function gameHead(gid, g) {
     const live = started(g) && window.STIX_LIVE ? window.STIX_LIVE.score(gid) : "";
     const sp = g.spread, w = g.wx || {}, bits = [g.final ? "Final" : started(g) ? live || "In progress" : new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko))];
     if (sp != null && !started(g)) bits.push(sp === 0 ? "Pick'em" : `${sp > 0 ? g.home : g.away} ${MINUS}${Math.abs(sp)}`);
+    if (g.total != null && !started(g)) bits.push(`O/U ${g.total}`);
     if (w.roof === "dome") bits.push("Dome");
     else {
       const v = wxValues(w);
