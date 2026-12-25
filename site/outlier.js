@@ -221,16 +221,44 @@
   const WORD = { ok: "Supports", no: "Against" };
   // Impact = how far a fact like this usually moves a line (Michael 2026-12-24: words, not the %): 10%+ High, 5%+ Medium.
   const impact = (pct) => (Math.abs(pct) >= 10 ? "High" : Math.abs(pct) >= 5 ? "Medium" : "Low");
-  function factRows(x, d, now) {
-    return d.f.map((f) => {
-      const t = tagOf(f[0], now - x.base);
-      return `<div class="ol-xf ${t || "z"}"><span class="ol-xp">${t ? `<b>${impact(f[0])}</b><i>impact</i><em>${WORD[t]}</em>` : "<i>Not<br>counted</i>"}</span><span class="ol-xt"><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span></div>`;
-    }).join("") || `<p class="ol-none">Nothing we track should have moved this line much.</p>`;
+  // One list (Michael 2026-12-24): every item Supports, Against or Neutral. Impact where the model sizes it, "Not rated" where it
+  // cannot, "No change" where nothing differs from the game compared with.
+  const xrow = (t, left, title, sub) => `<div class="ol-xf ${t || "z"}"><span class="ol-xp">${left}</span><span class="ol-xt"><b>${esc(title)}</b><small>${esc(sub)}</small></span></div>`;
+  const rated = (t, pct) => `<b>${impact(pct)}</b><i>impact</i><em>${WORD[t]}</em>`;
+  const unrated = (t) => (t ? `<i>Not rated</i><em>${WORD[t]}</em>` : "<i>Neutral</i>");
+  // Ruled-out teammates who also missed the game compared with: that game's line was already set without them.
+  function oldAbsence(o, x) {
+    const group = o.p.pos === "RB" || o.mid === "rush_yds" && !o.qb ? ["RB"] : ["WR", "TE"];
+    const gone = ruledOut(o, group);
+    const all = gone.map((n) => D.players.find((p) => p.name === n && p.team === o.p.team) || D.players.find((p) => p.name === n));
+    return gone.length && all.every((p) => p && !(D.rows[p.id] || []).some((r) => r.wk === x.wk && r.played === true));
   }
-  // The plain-language items the facts above do not cover, with no impact label: nothing sizes them.
-  function alsoRows(o, kind, up, d) {
-    const list = reasons(o, kind, up, d.f.map((f) => f[1]));
-    return list.length ? `<div class="ol-sec">Also worth knowing</div>` + list.map((f) => `<div class="ol-f"><div><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></div></div>`).join("") : "";
+  function factList(x, d, o, kind, up) {
+    const moved = o.now - x.base, rain = d.f.find((f) => f[1] === "rain"), top = [], mid = [], low = [];
+    for (const f of d.f) {
+      if (f[1] === "rain") continue;
+      const t = tagOf(f[0], moved);
+      if (t) top.push({ pct: f[0], html: xrow(t, rated(t, f[0]), f[2], f[3]) });
+      else mid.push(xrow(null, "<i>Not rated</i>", f[2], f[3]));
+    }
+    // Rain: too few rain games to size. It can only point down, and only for passing and catching.
+    const items = reasons(o, kind, up, d.f.map((g) => g[1]));
+    if (rain) {
+      const t = o.mid === "rush_yds" || !moved ? null : moved < 0 ? "ok" : "no", w = items.find((f) => f.k === "wx");
+      const also = w ? w.sub.split(" · ").filter((p) => !p.startsWith("rain ")) : []; // wind or cold joins the rain row
+      mid.push(xrow(t, unrated(t), rain[2], [...also, rain[3]].join(" · ")));
+    }
+    for (const f of items) {
+      if (f.k === "wx" && rain) continue;
+      const size = f.k && d.s ? d.s[f.k] : undefined;
+      if (f.k === "out" && !size && oldAbsence(o, x)) { low.push(xrow(null, "<i>No change</i>", f.title, `Also out for the W${x.wk} game, so that line already counted it.`)); continue; }
+      if (size != null && Math.abs(size) < 1 && f.k !== "out") { low.push(xrow(null, "<i>No change</i>", f.title, f.sub)); continue; }
+      if (size && Math.abs(size) >= 1) { const t = tagOf(size, moved); top.push({ pct: size, html: xrow(t, rated(t, size), f.title, f.sub) }); continue; }
+      const t = { fit: "ok", vs: "no" }[f.tag];
+      mid.push(xrow(t, f.tag === "note" ? "<i>Note</i>" : unrated(t), f.title, f.sub));
+    }
+    top.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
+    return top.map((r) => r.html).concat(mid, low).join("") || `<p class="ol-none">Nothing we track should have moved this line much.</p>`;
   }
 
   let el = null;
@@ -291,7 +319,7 @@
       loadFacts().then((j) => {
         if (el !== me) return;
         const d = j.wk === o.wk && ((j.p[o.pid] || {})[o.mid] || {})[x.back];
-        box.innerHTML = d ? factRows(x, d, o.now) + alsoRows(o, kind, up, d) : `<p class="ol-none">The facts behind this are not available right now.</p>`;
+        box.innerHTML = d ? factList(x, d, o, kind, up) : `<p class="ol-none">The facts behind this are not available right now.</p>`;
         fit();
       }).catch(() => { if (el === me) box.innerHTML = `<p class="ol-none">The facts behind this could not be loaded.</p>`; });
     }
