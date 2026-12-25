@@ -119,10 +119,11 @@ TRACK_DIR = DATA / "line_checks"
 # in the same two folders (poll_path). Readers take "the latest row per player-market" as the current state (build.book_lines).
 POLL_INTERVAL = timedelta(minutes=15)
 POLL_SLACK = timedelta(minutes=3)  # runs start on a ~5 min grid; a poll is due once this much of the interval has passed
-# Game day (Michael 2026-12-24): a game kicking off today (Central) is polled every 5 minutes. The faster pulls save only
+# Game day: polled every 15 minutes like any other day (Michael 2026-12-25; it was 5). When any game is due, every upcoming
+# game is polled in that run, so they share one 15-minute clock (one request covers all of them). Polls save only
 # DraftKings/FanDuel; other books are saved by each game's first pull of every half hour (first_in_half_hour), Kalshi by the run
 # at the start of it (other_books_due).
-GAMEDAY_INTERVAL = timedelta(minutes=5)
+GAMEDAY_INTERVAL = timedelta(minutes=15)
 OTHER_EVERY_MIN, OTHER_GRACE_MIN = 30, 5
 PREGAME_RETRY = timedelta(minutes=30)  # empty/failed pre-game pulls wait this long, so MAX_ATTEMPTS still spans the window
 
@@ -421,13 +422,13 @@ def plan_tracking(games, now=None, skip=()):
 
 def plan_polls(games, now=None, skip=()):
     """15-minute polls (ODDS_PROVIDER=propline only): upcoming games whose last successful or empty pull of any type was at
-    least POLL_INTERVAL minus POLL_SLACK ago (games with no such pull yet are left to the other rules). Games in skip are pulled this run anyway. A game PropLine has
+    least POLL_INTERVAL minus POLL_SLACK ago; if any game is due, all of them are returned, so they stay on one clock (games with no such pull yet are left to the other rules). Games in skip are pulled this run anyway. A game PropLine has
     no event for is dropped silently when the events list arrives."""
     if not odds_propline.active():
         return []
     now = now or utcnow()
     last_by = last_pulls()
-    due = []
+    due, ready = False, []
     for g in games:
         ko = parse_iso(g.get("kickoff_utc", ""))
         if ko is None or ko <= now or ko < COLLECTION_START_UTC or g["game_id"] in skip or not g.get("week"):
@@ -435,9 +436,10 @@ def plan_polls(games, now=None, skip=()):
         last = last_by.get(g["game_id"])
         # A game with no successful pull yet is left to the Mon/Thu/Sun and pre-game rules (so a future week with no lines
         # never makes a run spend a request).
-        if last is not None and now - last >= poll_interval(ko, now) - POLL_SLACK:
-            due.append(g)
-    return due
+        if last is not None:
+            ready.append(g)
+            due = due or now - last >= poll_interval(ko, now) - POLL_SLACK
+    return ready if due else []
 
 
 def plan(games, now=None):

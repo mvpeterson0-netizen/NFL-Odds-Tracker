@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-25 · PR: game-day line polls every 15 minutes · NFL side, functional (pipeline/odds.py, tests/test_poll.py). Was every 5 minutes. When any game is due, all upcoming games are polled together. Pre-game and line-check pulls are unchanged. Undo: Revert.
 - 2026-12-25 · PR: no team name on the Board · NFL side, UI only (site/gameboard.js, gameboard.css). The team abbreviation is gone from the Board's team headings; the TD tab has no heading, only a line where the second team starts.
 - 2026-12-25 · PR: game total on the Board · NFL side, functional (pipeline/build.py, site/gameboard.js, gameboard.css). Each game's header strip shows the total (O/U, from the nflverse schedule file) after the spread until kickoff; header text is slightly smaller on phones to fit.
 - 2026-12-25 · PR: shorter player rows on the Board · NFL side, phones only, UI only (site/gameboard.js, gameboard.css). Each player is 114 px tall instead of 126: the name of the right-hand graph moved under it, and both charts moved up. Text sizes, chart scale, TD tab, welcome page and desktop unchanged. Undo: Revert.

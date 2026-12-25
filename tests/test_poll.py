@@ -126,9 +126,18 @@ class PlanPolls(unittest.TestCase):
             for ago, due in ((5, False), (11, False), (12, True), (16, True), (400, True)):
                 with patch.object(odds, "PULL_LOG_PATH", self.log(ago, pt="pregame")):
                     self.assertEqual(len(odds.plan_polls(tomorrow, NOW)), 1 if due else 0, ago)
-            for ago, due in ((1, False), (3, True), (5, True)):  # game day: every 5 minutes
+            for ago, due in ((5, False), (11, False), (12, True)):  # game day: every 15 minutes too
                 with patch.object(odds, "PULL_LOG_PATH", self.log(ago, pt="pregame")):
                     self.assertEqual(len(odds.plan_polls(self.games(), NOW)), 1 if due else 0, ago)
+
+    def test_one_due_game_brings_the_others_with_it(self):
+        other = GID + "_B"
+        games = self.games() + [{"game_id": other, "kickoff_utc": iso(KO), "week": 15}]
+        t = self.log(20)
+        append_csv(t, [{"game_id": other, "pull_type": "track", "status": "ok", "attempted_utc": iso(NOW - timedelta(minutes=2))}],
+                   odds.PULL_FIELDS)
+        with patch.dict(os.environ, {"ODDS_PROVIDER": "propline"}), patch.object(odds, "PULL_LOG_PATH", t):
+            self.assertEqual([g["game_id"] for g in odds.plan_polls(games, NOW)], [GID, other])
 
     def test_game_with_no_successful_pull_is_left_to_the_other_rules(self):
         with patch.dict(os.environ, {"ODDS_PROVIDER": "propline"}):
