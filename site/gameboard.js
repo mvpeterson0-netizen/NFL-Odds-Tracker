@@ -293,6 +293,7 @@
     const live = started(g) && window.STIX_LIVE ? window.STIX_LIVE.score(gid) : "";
     const sp = g.spread, w = g.wx || {}, bits = [g.final ? "Final" : started(g) ? live || "In progress" : new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko))];
     if (sp != null && !started(g)) bits.push(sp === 0 ? "Pick'em" : `${sp > 0 ? g.home : g.away} ${MINUS}${Math.abs(sp)}`);
+    if (g.total != null && !started(g)) bits.push(`O/U ${g.total}`);
     if (w.roof === "dome") bits.push("Dome");
     else {
       const v = wxValues(w);
