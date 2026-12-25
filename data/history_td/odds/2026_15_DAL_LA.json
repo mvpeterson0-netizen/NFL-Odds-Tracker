@@ -1,0 +1,1284 @@
+{
+ "downloaded_utc": "2026-12-25T04:18:42Z",
+ "event_id": "77396e9d565860fbfd05779028223a8a",
+ "game_id": "2026_15_DAL_LA",
+ "kickoff_utc": "2026-12-20T21:25:00Z",
+ "requested_snapshot": "2026-12-20T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Dallas Cowboys",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2026-12-20T21:09:51Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:10:15Z",
+       "outcomes": [
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -280
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -160
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 100
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 130
+        },
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 200
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 205
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 265
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 390
+        },
+        {
+         "description": "Los Angeles Rams D/ST",
+         "name": "Yes",
+         "price": 475
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Dallas Cowboys D/ST",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Jashaun Corbin",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1200
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "James Mitchell",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "Jack Stoll",
+         "name": "Yes",
+         "price": 3500
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2026-12-20T21:10:27Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:10:03Z",
+       "outcomes": [
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -270
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -165
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 130
+        },
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 200
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 220
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 250
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 380
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Los Angeles Rams Defense",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Dallas Cowboys Defense",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Jashaun Corbin",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1200
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "James Mitchell",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Jack Stoll",
+         "name": "Yes",
+         "price": 3000
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "novig",
+     "last_update": "2026-12-20T21:10:30Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:10:22Z",
+       "outcomes": [
+        {
+         "description": "Jack Stoll",
+         "name": "Yes",
+         "price": 3025
+        },
+        {
+         "description": "Jack Stoll",
+         "name": "No",
+         "price": -99900
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Yes",
+         "price": 100
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "No",
+         "price": -545
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 264
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "No",
+         "price": -285
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 1011
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "No",
+         "price": -1233
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 614
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "No",
+         "price": -669
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Max Klare",
+         "name": "No",
+         "price": -733
+        },
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 223
+        },
+        {
+         "description": "Konata Mumpfield",
+         "name": "No",
+         "price": -233
+        },
+        {
+         "description": "Camden Brown",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Camden Brown",
+         "name": "No",
+         "price": -6150
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 2841
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "No",
+         "price": -19900
+        },
+        {
+         "description": "James Mitchell",
+         "name": "Yes",
+         "price": 2400
+        },
+        {
+         "description": "James Mitchell",
+         "name": "No",
+         "price": -4248
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 669
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "No",
+         "price": -733
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1941
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "No",
+         "price": -6567
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 1718
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "No",
+         "price": -2028
+        },
+        {
+         "description": "Jashaun Corbin",
+         "name": "Yes",
+         "price": 1011
+        },
+        {
+         "description": "Jashaun Corbin",
+         "name": "No",
+         "price": -1076
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1567
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "No",
+         "price": -1718
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 233
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "No",
+         "price": -239
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 426
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "No",
+         "price": -441
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 733
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "No",
+         "price": -809
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Yes",
+         "price": 567
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "No",
+         "price": -590
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1438
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "No",
+         "price": -2339
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 147
+        },
+        {
+         "description": "George Pickens",
+         "name": "No",
+         "price": -150
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": 106
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "No",
+         "price": -108
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 115
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "No",
+         "price": -120
+        },
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -203
+        },
+        {
+         "description": "Blake Corum",
+         "name": "No",
+         "price": 199
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -133
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "No",
+         "price": 130
+        }
+       ]
+      }
+     ],
+     "title": "Novig"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2026-12-20T21:10:27Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:09:42Z",
+       "outcomes": [
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 143
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -155
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 225
+        },
+        {
+         "description": "James Mitchell",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 440
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1800
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 950
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -265
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 114
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Jack Stoll",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 130
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 175
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 475
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2026-12-20T21:10:28Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:10:08Z",
+       "outcomes": [
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 475
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -295
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 110
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Jack Stoll",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 125
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 140
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -167
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 220
+        },
+        {
+         "description": "James Mitchell",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 440
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1800
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 950
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -134
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2026-12-20T21:10:05Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:10:23Z",
+       "outcomes": [
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -250
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -165
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -115
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 120
+        },
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 185
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 200
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 235
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 335
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Yes",
+         "price": 455
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 545
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 575
+        },
+        {
+         "description": "Jashaun Corbin",
+         "name": "Yes",
+         "price": 795
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 995
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1065
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1505
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 1760
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1760
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 2330
+        },
+        {
+         "description": "James Mitchell",
+         "name": "Yes",
+         "price": 2470
+        },
+        {
+         "description": "Jack Stoll",
+         "name": "Yes",
+         "price": 3320
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2026-12-20T21:09:51Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:10:32Z",
+       "outcomes": [
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 210
+        },
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -225
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 260
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 230
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 110
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "Los Angeles Rams D/ST",
+         "name": "Yes",
+         "price": 575
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -105
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 140
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -145
+        },
+        {
+         "description": "Dallas Cowboys D/ST",
+         "name": "Yes",
+         "price": 825
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 390
+        },
+        {
+         "description": "Jashaun Corbin",
+         "name": "Yes",
+         "price": 1150
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2026-12-20T21:09:43Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:06:54Z",
+       "outcomes": [
+        {
+         "description": "Jack Stoll",
+         "name": "Yes",
+         "price": 4000
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -170
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 125
+        },
+        {
+         "description": "KaVontae Turpin",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Ronnie Rivers",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Ryan Flournoy",
+         "name": "Yes",
+         "price": 375
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "James Mitchell",
+         "name": "Yes",
+         "price": 4000
+        },
+        {
+         "description": "Jonathan Mingo",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "Brevyn Spann-Ford",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Colby Parkinson",
+         "name": "Yes",
+         "price": 260
+        },
+        {
+         "description": "Max Klare",
+         "name": "Yes",
+         "price": 575
+        },
+        {
+         "description": "Hunter Luepke",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Konata Mumpfield",
+         "name": "Yes",
+         "price": 200
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -110
+        },
+        {
+         "description": "Tutu Atwell",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -275
+        },
+        {
+         "description": "CJ Daniels",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 100
+        },
+        {
+         "description": "Luke Schoonmaker",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "Xavier Smith",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Tyler Higbee",
+         "name": "Yes",
+         "price": 220
+        },
+        {
+         "description": "Jashaun Corbin",
+         "name": "Yes",
+         "price": 900
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "pinnacle",
+     "last_update": "2026-12-20T21:10:26Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T21:09:56Z",
+       "outcomes": [
+        {
+         "description": "Blake Corum",
+         "name": "Yes",
+         "price": -223
+        },
+        {
+         "description": "Blake Corum",
+         "name": "No",
+         "price": 180
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Yes",
+         "price": -161
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "No",
+         "price": 132
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Yes",
+         "price": 104
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "No",
+         "price": -126
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Yes",
+         "price": -113
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "No",
+         "price": -107
+        },
+        {
+         "description": "George Pickens",
+         "name": "Yes",
+         "price": 135
+        },
+        {
+         "description": "George Pickens",
+         "name": "No",
+         "price": -164
+        }
+       ]
+      }
+     ],
+     "title": "Pinnacle"
+    }
+   ],
+   "commence_time": "2026-12-20T21:25:00Z",
+   "home_team": "Los Angeles Rams",
+   "id": "77396e9d565860fbfd05779028223a8a",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2026-12-20T21:15:36Z",
+  "previous_timestamp": "2026-12-20T21:05:36Z",
+  "timestamp": "2026-12-20T21:10:36Z"
+ }
+}

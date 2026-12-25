@@ -1,0 +1,1374 @@
+{
+ "downloaded_utc": "2026-12-25T04:18:14Z",
+ "event_id": "e9da808e36e1b7475698a57465ad4519",
+ "game_id": "2026_12_NYG_IND",
+ "kickoff_utc": "2026-11-29T18:00:00Z",
+ "requested_snapshot": "2026-11-29T17:50:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Giants",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2026-11-29T17:45:05Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:44:55Z",
+       "outcomes": [
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": -110
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 195
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 280
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 310
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "New York Giants D/ST",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Jameis Winston",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Indianapolis Colts D/ST",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Thomas Fidone",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "Quez Watkins",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Yes",
+         "price": 1800
+        },
+        {
+         "description": "Davon Booth",
+         "name": "Yes",
+         "price": 2000
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "Greg Desrosiers Jr.",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 2800
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 3000
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2026-11-29T17:45:34Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:45:33Z",
+       "outcomes": [
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": -120
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 200
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 250
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 310
+        },
+        {
+         "description": "Jameis Winston",
+         "name": "Yes",
+         "price": 470
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 480
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 480
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 490
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "New York Giants Defense",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Thomas Fidone",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Indianapolis Colts Defense",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1500
+        },
+        {
+         "description": "Quez Watkins",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Davon Booth",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Greg Desrosiers Jr.",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 3000
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2026-11-29T17:45:05Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:45:31Z",
+       "outcomes": [
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 133
+        },
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -155
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 440
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 510
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 300
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 250
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 340
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 400
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": -106
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 155
+        },
+        {
+         "description": "Greg Desrosiers Jr.",
+         "name": "Yes",
+         "price": 1100
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2026-11-29T17:44:37Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:44:37Z",
+       "outcomes": [
+        {
+         "description": "Greg Desrosiers Jr.",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 155
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": -107
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 400
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 295
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 510
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 340
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 245
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 440
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -157
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 132
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Theo Johnson",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1300
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "novig",
+     "last_update": "2026-11-29T17:45:11Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:45:30Z",
+       "outcomes": [
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 733
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "No",
+         "price": -852
+        },
+        {
+         "description": "Thomas Fidone",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Thomas Fidone",
+         "name": "No",
+         "price": -1329
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 2464
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "No",
+         "price": -3233
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 471
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "No",
+         "price": -488
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Yes",
+         "price": 1941
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "No",
+         "price": -2173
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 641
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "No",
+         "price": -669
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 2603
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "No",
+         "price": -3126
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 3126
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "No",
+         "price": -3900
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 614
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "No",
+         "price": -669
+        },
+        {
+         "description": "Gunner Olszewski",
+         "name": "Yes",
+         "price": 100
+        },
+        {
+         "description": "Greg Desrosiers Jr.",
+         "name": "Yes",
+         "price": 2173
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 2757
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "No",
+         "price": -3233
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 545
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "No",
+         "price": -614
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 344
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "No",
+         "price": -365
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1567
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "No",
+         "price": -1718
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "No",
+         "price": -1329
+        },
+        {
+         "description": "Quez Watkins",
+         "name": "Yes",
+         "price": 1718
+        },
+        {
+         "description": "Quez Watkins",
+         "name": "No",
+         "price": -2400
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 770
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "No",
+         "price": -809
+        },
+        {
+         "description": "Jameis Winston",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Jameis Winston",
+         "name": "No",
+         "price": -590
+        },
+        {
+         "description": "Davon Booth",
+         "name": "Yes",
+         "price": 2173
+        },
+        {
+         "description": "Davon Booth",
+         "name": "No",
+         "price": -99900
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 809
+        },
+        {
+         "description": "Deion Burks",
+         "name": "No",
+         "price": -900
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 203
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "No",
+         "price": -208
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Yes",
+         "price": 1983
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "No",
+         "price": -2281
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 264
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "No",
+         "price": -277
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": 104
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "No",
+         "price": -111
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "No",
+         "price": -178
+        },
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -122
+        },
+        {
+         "description": "Cam Skattebo",
+         "name": "No",
+         "price": 113
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 733
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "No",
+         "price": -770
+        }
+       ]
+      }
+     ],
+     "title": "Novig"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2026-11-29T17:45:07Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:45:38Z",
+       "outcomes": [
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -155
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": -110
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 140
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 240
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 310
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 370
+        },
+        {
+         "description": "Jameis Winston",
+         "name": "Yes",
+         "price": 460
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 485
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 490
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 510
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 535
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 610
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 670
+        },
+        {
+         "description": "Thomas Fidone",
+         "name": "Yes",
+         "price": 835
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 990
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1175
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Yes",
+         "price": 1395
+        },
+        {
+         "description": "Quez Watkins",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Yes",
+         "price": 1855
+        },
+        {
+         "description": "Greg Desrosiers Jr.",
+         "name": "Yes",
+         "price": 2225
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 2470
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 2570
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 2720
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2026-11-29T17:45:06Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:44:38Z",
+       "outcomes": [
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 290
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 2800
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 3300
+        },
+        {
+         "description": "Indianapolis Colts D/ST",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "New York Giants D/ST",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 250
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 575
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": -110
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "Quez Watkins",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 2800
+        },
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -150
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 165
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 380
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 200
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Thomas Fidone",
+         "name": "Yes",
+         "price": 775
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "pinnacle",
+     "last_update": "2026-11-29T17:45:33Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:44:42Z",
+       "outcomes": [
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -142
+        },
+        {
+         "description": "Cam Skattebo",
+         "name": "No",
+         "price": 117
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": 104
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "No",
+         "price": -126
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 155
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "No",
+         "price": -190
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 189
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "No",
+         "price": -235
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 253
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "No",
+         "price": -324
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 329
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "No",
+         "price": -439
+        }
+       ]
+      }
+     ],
+     "title": "Pinnacle"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2026-11-29T17:45:06Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-11-29T17:44:56Z",
+       "outcomes": [
+        {
+         "description": "Ashton Dulin",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Malik Nabers",
+         "name": "Yes",
+         "price": 160
+        },
+        {
+         "description": "Patrick Ricard",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Chris Manhertz",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "Jalin Hyatt",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Tyler Warren",
+         "name": "Yes",
+         "price": 300
+        },
+        {
+         "description": "Anthony Richardson",
+         "name": "Yes",
+         "price": 250
+        },
+        {
+         "description": "Isaiah Likely",
+         "name": "Yes",
+         "price": 190
+        },
+        {
+         "description": "Thomas Fidone",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Laquon Treadwell",
+         "name": "Yes",
+         "price": 475
+        },
+        {
+         "description": "Malachi Fields",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Cam Skattebo",
+         "name": "Yes",
+         "price": -135
+        },
+        {
+         "description": "Pharaoh Brown",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Darnell Mooney",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Quez Watkins",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "Deion Burks",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "J.J. McCarthy",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Greg Desrosiers Jr.",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Drew Ogletree",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "Anthony Gould",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Yes",
+         "price": -115
+        },
+        {
+         "description": "Nick Westbrook-Ikhine",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Xavier Gipson",
+         "name": "Yes",
+         "price": 1750
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Yes",
+         "price": 575
+        },
+        {
+         "description": "DJ Giddens",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Davon Booth",
+         "name": "Yes",
+         "price": 2250
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2026-11-29T18:00:00Z",
+   "home_team": "Indianapolis Colts",
+   "id": "e9da808e36e1b7475698a57465ad4519",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2026-11-29T17:50:36Z",
+  "previous_timestamp": "2026-11-29T17:40:36Z",
+  "timestamp": "2026-11-29T17:45:36Z"
+ }
+}

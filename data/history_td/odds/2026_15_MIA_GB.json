@@ -1,0 +1,1299 @@
+{
+ "downloaded_utc": "2026-12-25T04:18:41Z",
+ "event_id": "99719df35bc2efdcc72096f865ed8841",
+ "game_id": "2026_15_MIA_GB",
+ "kickoff_utc": "2026-12-20T18:00:00Z",
+ "requested_snapshot": "2026-12-20T17:50:00Z",
+ "response": {
+  "data": {
+   "away_team": "Miami Dolphins",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2026-12-20T17:45:23Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:44:53Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -195
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -140
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -135
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 250
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 295
+        },
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 320
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Green Bay Packers D/ST",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Miami Dolphins D/ST",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 1200
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "J. Michael Sturdivant",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Drake Dabney",
+         "name": "Yes",
+         "price": 2000
+        },
+        {
+         "description": "Carlos Washington Jr.",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 2500
+        },
+        {
+         "description": "DJ Herman",
+         "name": "Yes",
+         "price": 2800
+        },
+        {
+         "description": "Justin Joly",
+         "name": "Yes",
+         "price": 5000
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2026-12-20T17:45:34Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:44:51Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -195
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -135
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -135
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 240
+        },
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 370
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 380
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Miami Dolphins Defense",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Green Bay Packers Defense",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 950
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1500
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "J. Michael Sturdivant",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Carlos Washington Jr.",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Drake Dabney",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 2700
+        },
+        {
+         "description": "DJ Herman",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Justin Joly",
+         "name": "Yes",
+         "price": 5500
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "novig",
+     "last_update": "2026-12-20T17:45:26Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:20Z",
+       "outcomes": [
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 1438
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "No",
+         "price": -1567
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 355
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "No",
+         "price": -365
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 335
+        },
+        {
+         "description": "Savion Williams",
+         "name": "No",
+         "price": -344
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 456
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "No",
+         "price": -471
+        },
+        {
+         "description": "DJ Herman",
+         "name": "Yes",
+         "price": 3604
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 641
+        },
+        {
+         "description": "Chris Bell",
+         "name": "No",
+         "price": -669
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1567
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "No",
+         "price": -1718
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 3126
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "No",
+         "price": -3233
+        },
+        {
+         "description": "Justin Joly",
+         "name": "Yes",
+         "price": 4248
+        },
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 355
+        },
+        {
+         "description": "Malik Willis",
+         "name": "No",
+         "price": -400
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 953
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "No",
+         "price": -99900
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 1329
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "No",
+         "price": -2074
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 545
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "No",
+         "price": -614
+        },
+        {
+         "description": "J. Michael Sturdivant",
+         "name": "Yes",
+         "price": 1941
+        },
+        {
+         "description": "J. Michael Sturdivant",
+         "name": "No",
+         "price": -2339
+        },
+        {
+         "description": "Carlos Washington Jr.",
+         "name": "Yes",
+         "price": 3025
+        },
+        {
+         "description": "Carlos Washington Jr.",
+         "name": "No",
+         "price": -3471
+        },
+        {
+         "description": "Drake Dabney",
+         "name": "Yes",
+         "price": 2930
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 770
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "No",
+         "price": -900
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Mark Redman",
+         "name": "No",
+         "price": -1233
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 292
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "No",
+         "price": -308
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 376
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "No",
+         "price": -426
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -122
+        },
+        {
+         "description": "Christian Watson",
+         "name": "No",
+         "price": 115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -160
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "No",
+         "price": 156
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -125
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "No",
+         "price": 117
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 852
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "No",
+         "price": -900
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Bo Melton",
+         "name": "No",
+         "price": -1329
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 641
+        },
+        {
+         "description": "Jordan Love",
+         "name": "No",
+         "price": -770
+        }
+       ]
+      }
+     ],
+     "title": "Novig"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2026-12-20T17:45:22Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:44:46Z",
+       "outcomes": [
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 280
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -200
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -175
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 430
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -167
+        },
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 180
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 950
+        },
+        {
+         "description": "DJ Herman",
+         "name": "Yes",
+         "price": 1200
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 230
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 430
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 270
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2026-12-20T17:44:40Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:04Z",
+       "outcomes": [
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -167
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 950
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 180
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 230
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "DJ Herman",
+         "name": "Yes",
+         "price": 1200
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -200
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 280
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -175
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 430
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 430
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 270
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 700
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2026-12-20T17:45:35Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:44:56Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -185
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -135
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -135
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 260
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 275
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 310
+        },
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 330
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 375
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 465
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 510
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 560
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 725
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 795
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 830
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 835
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 935
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 1240
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1330
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 2165
+        },
+        {
+         "description": "J. Michael Sturdivant",
+         "name": "Yes",
+         "price": 2240
+        },
+        {
+         "description": "Carlos Washington Jr.",
+         "name": "Yes",
+         "price": 2330
+        },
+        {
+         "description": "DJ Herman",
+         "name": "Yes",
+         "price": 2845
+        },
+        {
+         "description": "Justin Joly",
+         "name": "Yes",
+         "price": 4285
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2026-12-20T17:44:49Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:02Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -190
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 310
+        },
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 425
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 775
+        },
+        {
+         "description": "Green Bay Packers D/ST",
+         "name": "Yes",
+         "price": 425
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 1500
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -130
+        },
+        {
+         "description": "Justin Joly",
+         "name": "Yes",
+         "price": 4500
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -118
+        },
+        {
+         "description": "Miami Dolphins D/ST",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1450
+        },
+        {
+         "description": "DJ Herman",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 310
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 425
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 775
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 775
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "J. Michael Sturdivant",
+         "name": "Yes",
+         "price": 2000
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 260
+        },
+        {
+         "description": "Carlos Washington Jr.",
+         "name": "Yes",
+         "price": 2200
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2026-12-20T17:45:21Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:07Z",
+       "outcomes": [
+        {
+         "description": "J. Michael Sturdivant",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Greg Dulcich",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "Chris Bell",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Skyy Moore",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Jonnu Smith",
+         "name": "Yes",
+         "price": 325
+        },
+        {
+         "description": "Mark Redman",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Kaleb Johnson",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Justin Joly",
+         "name": "Yes",
+         "price": 5000
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -140
+        },
+        {
+         "description": "Kevin Coleman Jr.",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Savion Williams",
+         "name": "Yes",
+         "price": 300
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -140
+        },
+        {
+         "description": "Jalen Reagor",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Will Kacmarek",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Malik Willis",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Bo Melton",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Chris Brooks",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Jalen Tolbert",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -200
+        },
+        {
+         "description": "Caleb Douglas",
+         "name": "Yes",
+         "price": 300
+        },
+        {
+         "description": "Jaylen Wright",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Kaytron Allen",
+         "name": "Yes",
+         "price": 240
+        },
+        {
+         "description": "Carlos Washington Jr.",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Drake Dabney",
+         "name": "Yes",
+         "price": 2250
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "pinnacle",
+     "last_update": "2026-12-20T17:45:35Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:23Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Yes",
+         "price": -175
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "No",
+         "price": 143
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "Yes",
+         "price": -134
+        },
+        {
+         "description": "Matthew Golden",
+         "name": "No",
+         "price": 110
+        },
+        {
+         "description": "Christian Watson",
+         "name": "Yes",
+         "price": -122
+        },
+        {
+         "description": "Christian Watson",
+         "name": "No",
+         "price": 101
+        }
+       ]
+      }
+     ],
+     "title": "Pinnacle"
+    }
+   ],
+   "commence_time": "2026-12-20T18:00:00Z",
+   "home_team": "Green Bay Packers",
+   "id": "99719df35bc2efdcc72096f865ed8841",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2026-12-20T17:50:36Z",
+  "previous_timestamp": "2026-12-20T17:40:36Z",
+  "timestamp": "2026-12-20T17:45:36Z"
+ }
+}

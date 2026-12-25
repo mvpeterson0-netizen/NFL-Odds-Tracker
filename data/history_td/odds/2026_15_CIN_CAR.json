@@ -1,0 +1,1394 @@
+{
+ "downloaded_utc": "2026-12-25T04:18:38Z",
+ "event_id": "000fc688beb4fc004ecdad115d9adb1c",
+ "game_id": "2026_15_CIN_CAR",
+ "kickoff_utc": "2026-12-20T18:00:00Z",
+ "requested_snapshot": "2026-12-20T17:50:00Z",
+ "response": {
+  "data": {
+   "away_team": "Cincinnati Bengals",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2026-12-20T17:45:23Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:15Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -250
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -175
+        },
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -160
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": 100
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 125
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 215
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 255
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 320
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 320
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 380
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 475
+        },
+        {
+         "description": "Cincinnati Bengals D/ST",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Carolina Panthers D/ST",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 1800
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 2800
+        },
+        {
+         "description": "David Moore",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 3500
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 5000
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2026-12-20T17:45:34Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:14Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -260
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -175
+        },
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -165
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": 100
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 125
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 220
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 270
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 280
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 340
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 370
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 550
+        },
+        {
+         "description": "Carolina Panthers Defense",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 850
+        },
+        {
+         "description": "Cincinnati Bengals Defense",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 1100
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 1200
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "David Moore",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 3300
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 4500
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "novig",
+     "last_update": "2026-12-20T17:45:26Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:20Z",
+       "outcomes": [
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -135
+        },
+        {
+         "description": "Chase Brown",
+         "name": "No",
+         "price": 133
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 3471
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 770
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "No",
+         "price": -1076
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 3233
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "No",
+         "price": -5782
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 317
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "No",
+         "price": -326
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "No",
+         "price": -1011
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 1567
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "No",
+         "price": -2678
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 2532
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "No",
+         "price": -3025
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 953
+        },
+        {
+         "description": "John Metchie III",
+         "name": "No",
+         "price": -1076
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 456
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "No",
+         "price": -506
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "No",
+         "price": -11011
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1438
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "No",
+         "price": -2074
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 567
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "No",
+         "price": -700
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 228
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "No",
+         "price": -233
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Colbie Young",
+         "name": "No",
+         "price": -1567
+        },
+        {
+         "description": "David Moore",
+         "name": "Yes",
+         "price": 2603
+        },
+        {
+         "description": "David Moore",
+         "name": "No",
+         "price": -3233
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 953
+        },
+        {
+         "description": "Bryce Young",
+         "name": "No",
+         "price": -1076
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -212
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "No",
+         "price": 208
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -138
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "No",
+         "price": 135
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 953
+        },
+        {
+         "description": "Drew Sample",
+         "name": "No",
+         "price": -1011
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 141
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "No",
+         "price": -144
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Jack Endries",
+         "name": "No",
+         "price": -545
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 285
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "No",
+         "price": -292
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 317
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "No",
+         "price": -355
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "No",
+         "price": -174
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": 111
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "No",
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Novig"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2026-12-20T17:45:22Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:44:45Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -265
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 340
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 210
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -152
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 400
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 133
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 160
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 370
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 120
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 430
+        },
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -235
+        },
+        {
+         "description": "Feleipe Franks",
+         "name": "Yes",
+         "price": 2000
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": 105
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 1050
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 750
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2026-12-20T17:44:40Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:04Z",
+       "outcomes": [
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -250
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": 100
+        },
+        {
+         "description": "Feleipe Franks",
+         "name": "Yes",
+         "price": 2000
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 1050
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 750
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 1300
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 1900
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -278
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1700
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 525
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 340
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 205
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -165
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 155
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 1400
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 128
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 400
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 115
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 370
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 430
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2026-12-20T17:45:35Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:14Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -255
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -170
+        },
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -170
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": -110
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 120
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 150
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 195
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 255
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 280
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 295
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 470
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 470
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 625
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 680
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 705
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 810
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 825
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1020
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 1135
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 1540
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 1600
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 2110
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 2330
+        },
+        {
+         "description": "David Moore",
+         "name": "Yes",
+         "price": 3175
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2026-12-20T17:44:49Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:44:44Z",
+       "outcomes": [
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 1150
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 225
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -155
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 333
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 400
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 275
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 775
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 170
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 135
+        },
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -155
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -235
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 1800
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 1050
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": 105
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 700
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1500
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 2200
+        },
+        {
+         "description": "Carolina Panthers D/ST",
+         "name": "Yes",
+         "price": 600
+        },
+        {
+         "description": "Cincinnati Bengals D/ST",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 3000
+        },
+        {
+         "description": "David Moore",
+         "name": "Yes",
+         "price": 1550
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2026-12-20T17:45:21Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:45:21Z",
+       "outcomes": [
+        {
+         "description": "Cam Grandy",
+         "name": "Yes",
+         "price": 4000
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": -105
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 165
+        },
+        {
+         "description": "Mitchell Evans",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Dohnte Meyers",
+         "name": "Yes",
+         "price": 800
+        },
+        {
+         "description": "Andrei Iosivas",
+         "name": "Yes",
+         "price": 650
+        },
+        {
+         "description": "Colbie Young",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Mike Gesicki",
+         "name": "Yes",
+         "price": 300
+        },
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -170
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Tahj Brooks",
+         "name": "Yes",
+         "price": 4000
+        },
+        {
+         "description": "Drew Sample",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Yes",
+         "price": 250
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 120
+        },
+        {
+         "description": "Jonathon Brooks",
+         "name": "Yes",
+         "price": 500
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -250
+        },
+        {
+         "description": "Tommy Tremble",
+         "name": "Yes",
+         "price": 220
+        },
+        {
+         "description": "Anthony Tyus III",
+         "name": "Yes",
+         "price": 7500
+        },
+        {
+         "description": "Jack Endries",
+         "name": "Yes",
+         "price": 450
+        },
+        {
+         "description": "John Metchie III",
+         "name": "Yes",
+         "price": 900
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Yes",
+         "price": 350
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -180
+        },
+        {
+         "description": "Trevor Etienne",
+         "name": "Yes",
+         "price": 4000
+        },
+        {
+         "description": "Brycen Tremayne",
+         "name": "Yes",
+         "price": 2250
+        },
+        {
+         "description": "Ja'Tavion Sanders",
+         "name": "Yes",
+         "price": 1000
+        },
+        {
+         "description": "David Moore",
+         "name": "Yes",
+         "price": 2500
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "pinnacle",
+     "last_update": "2026-12-20T17:45:35Z",
+     "markets": [
+      {
+       "key": "player_anytime_td",
+       "last_update": "2026-12-20T17:44:45Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Yes",
+         "price": -244
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "No",
+         "price": 195
+        },
+        {
+         "description": "Chase Brown",
+         "name": "Yes",
+         "price": -153
+        },
+        {
+         "description": "Chase Brown",
+         "name": "No",
+         "price": 126
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "Yes",
+         "price": -165
+        },
+        {
+         "description": "Ja'Marr Chase",
+         "name": "No",
+         "price": 136
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "Yes",
+         "price": 109
+        },
+        {
+         "description": "Tee Higgins",
+         "name": "No",
+         "price": -132
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "Yes",
+         "price": 129
+        },
+        {
+         "description": "Tetairoa McMillan",
+         "name": "No",
+         "price": -157
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "Yes",
+         "price": 155
+        },
+        {
+         "description": "Jalen Coker",
+         "name": "No",
+         "price": -190
+        }
+       ]
+      }
+     ],
+     "title": "Pinnacle"
+    }
+   ],
+   "commence_time": "2026-12-20T18:00:00Z",
+   "home_team": "Carolina Panthers",
+   "id": "000fc688beb4fc004ecdad115d9adb1c",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2026-12-20T17:50:36Z",
+  "previous_timestamp": "2026-12-20T17:40:36Z",
+  "timestamp": "2026-12-20T17:45:36Z"
+ }
+}
