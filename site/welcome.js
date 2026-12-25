@@ -143,7 +143,8 @@
     const all = (sel) => [...box.querySelectorAll(sel)];
     const bars = all(".b").map((g) => ({ g, r: g.firstChild, t: g.lastChild, v: g.lastChild.firstChild })), segs = all(".s"), dots = all(".d"), wks = all(".w"), nowG = box.querySelector(".now"), hlR = box.querySelector(".hl");
     const playS = box.querySelector(".wp-play"), clip = box.querySelector("#wp-clip rect"), cs = all(".c"), ys = all(".y"), num = q(".wp-num"), cap = q(".wp-cap");
-    const numV = num.firstChild.appendChild(document.createTextNode("")), numL = num.lastChild.appendChild(document.createTextNode("")), capA = cap.firstChild.appendChild(document.createTextNode("")), capB = cap.lastChild.appendChild(document.createTextNode(""));
+    const slot = (el) => { const n = document.createTextNode(""); el.replaceChildren(n); return n; }; // setup can run again on the same page (late replay file, Replay, a turned phone)
+    const numV = slot(num.firstChild), numL = slot(num.lastChild), capA = slot(cap.firstChild), capB = slot(cap.lastChild);
     const put = (node, v) => { if (node.data !== v) node.data = v; };
     const move = now != null && s.now.book === s.last.book ? Math.round((now - s.last.line) * 10) / 10 : null; // a change is only stated within one sportsbook
     const nowCap = now == null ? ["This week's line isn't posted yet.", ""] : ["This week's line.", move == null ? "See it against his last games." : move ? `${move > 0 ? "Up" : "Down"} ${n1(Math.abs(move))} from last game.` : "Same as last game."];
