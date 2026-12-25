@@ -1072,6 +1072,12 @@ def build(log):
     out['challenger_diagnostics'] = build_diagnostics(out, frozen_records, challenger_records)
     from .challenger_theses import weekly_rollup
     out['research_theses'] = weekly_rollup(diagnostics=out['challenger_diagnostics'])
+    try:  # expected line for the outlier pop-up; the pop-up falls back to its older list without it
+        from . import expected
+        out["expected"] = expected.build(d, players, rows_out, cur, now, log)
+    except Exception as ex:
+        out["expected"] = {}
+        log.append(f"expected lines: skipped ({type(ex).__name__}: {str(ex)[:80]})")
     write_json(OUT_PATH, out, compact=True)
     # tiny "data changed" stamp: the app checks this every 5 minutes and downloads data.json only when it differs
     (OUT_PATH.parent / "stamp.txt").write_text(out["generated_utc"] + "\n", encoding="utf-8")

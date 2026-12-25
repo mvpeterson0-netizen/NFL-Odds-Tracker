@@ -39,9 +39,13 @@
   }
 
   // This week's line: the graded pre-game line, or the latest snapshot until it arrives.
-  function nowLine(m) {
+  // Until kickoff a later DraftKings change replaces the graded line, so the Board, the pop-up and its bet buttons agree.
+  function nowLine(m, ko) {
     if (!m) return null;
-    if (m.lstat === "ok" && m.line != null) return { v: m.line, book: m.book };
+    if (m.lstat === "ok" && m.line != null) {
+      const h = m.book === "DraftKings" && m.hist && Date.parse(ko) > Date.now() ? m.hist[m.hist.length - 1] : null;
+      return { v: h && h[0] > m.cap ? h[1] : m.line, book: m.book };
+    }
     const sn = m.lstat === "pending" ? latestSnap(m) : null;
     return sn && sn.line != null ? { v: sn.line, book: sn.book } : null;
   }
@@ -59,7 +63,7 @@
   }
 
   function info(pid, team, slot, r, mid) {
-    const p = playerById[pid], m = r.m[mid], now = nowLine(m);
+    const p = playerById[pid], m = r.m[mid], now = nowLine(m, r.ko);
     if (!p || !now) return null;
     const rows = D.rows[pid] || [], wk = r.wk || GB.wk;
     const played = rows.filter((x) => x.wk < GB.wk && x.played === true && x.final).sort((a, b) => a.wk - b.wk);
@@ -121,7 +125,7 @@
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const ly = (v) => H - (21 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
     let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
-    const hit = thr && (movedWeek(o) || !!o.lineTr);
+    const hit = thr && (movedWeek(o) || !!o.lineTr || !!(window.STIX_OUTLIER && window.STIX_OUTLIER.stuck(o)));
     if (hit) s += `<rect class="gmb-box" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
     const cols = o.weeks.concat([{ line: o.now, act: o.act }]), off = 6 - cols.length;
     cols.forEach((c, i) => {

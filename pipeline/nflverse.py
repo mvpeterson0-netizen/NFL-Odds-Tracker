@@ -39,6 +39,11 @@ SCHEDULE_FIELDS = ["game_id", "season", "game_type", "week", "gameday", "gametim
                    "away_qb_id", "home_qb_id", "away_qb_name", "home_qb_name"]  # starting QBs (nflverse game file; a post-game record)
 
 
+# Total, roof and rest per game, for the expected line (pipeline/expected.py); schedule.csv keeps its own columns unchanged.
+FACTS_PATH = DATA / "game_facts.csv"
+FACTS_FIELDS = ["game_id", "total_line", "roof", "away_rest", "home_rest"]
+
+
 def remote_timestamp(name: str) -> str | None:
     tag = DATASETS[name][0]
     try:
@@ -113,7 +118,7 @@ def refresh_schedule(force: bool = False) -> bool:
     # A schedule file saved before a column was added (e.g. spread_line) is refreshed once even if nflverse hasn't changed.
     has_all = SCHEDULE_PATH.exists() and all(f in (SCHEDULE_PATH.read_text(encoding="utf-8").split("\n", 1)[0].strip().split(","))
                                              for f in SCHEDULE_FIELDS)
-    if not force and has_all and PRIOR_STARTS_PATH.exists() and ts and src.get("schedule", {}).get("last_updated") == ts:
+    if not force and has_all and PRIOR_STARTS_PATH.exists() and FACTS_PATH.exists() and ts and src.get("schedule", {}).get("last_updated") == ts:
         return False
     rows = download("schedule")
     refresh_prior_starts(rows)
@@ -128,9 +133,12 @@ def refresh_schedule(force: bool = False) -> bool:
     out.sort(key=lambda r: (r["kickoff_utc"], r["game_id"]))
     old = read_csv(SCHEDULE_PATH)
     write_csv(SCHEDULE_PATH, out, SCHEDULE_FIELDS)
+    old_facts = read_csv(FACTS_PATH)
+    facts = [{k: r.get(k) or "" for k in FACTS_FIELDS} for r in out]
+    write_csv(FACTS_PATH, facts, FACTS_FIELDS)
     slim_old = [{k: o.get(k, "") for k in SCHEDULE_FIELDS} for o in old]
     slim_new = [{k: o.get(k, "") for k in SCHEDULE_FIELDS} for o in out]
-    return slim_old != slim_new
+    return slim_old != slim_new or old_facts != facts
 
 
 def schedule() -> list[dict]:
