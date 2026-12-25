@@ -45,6 +45,19 @@ class Pace(unittest.TestCase):
                 play(G2, 1, 3000, receiver_player_id="WR", complete_pass=0)]
         self.assertNotIn("WR", pace.compute(rows))
 
+    def test_previous_game_kept_only_for_the_welcome_player(self):
+        pid = pace.KEEP_PREV[0]
+        rows = [play(g, 1, 3500 - i * 100, receiver_player_id=who, complete_pass=1, receiving_yards=10 + i)
+                for i, g in enumerate((G1, G2)) for who in (pid, "WR")]
+        got = pace.compute(rows)
+        self.assertEqual(got[pid], {"g": G2, "rec": [[200, 11]], "prev": {"g": G1, "rec": [[100, 10]]}})
+        self.assertEqual(got["WR"], {"g": G2, "rec": [[200, 11]]})
+
+    def test_previous_game_kept_when_the_newest_has_no_catch(self):
+        pid = pace.KEEP_PREV[0]
+        rows = [play(G1, 1, 3500, receiver_player_id=pid, complete_pass=1, receiving_yards=10), play(G2, 1, 3500, receiver_player_id=pid, complete_pass=0)]
+        self.assertEqual(pace.compute(rows)[pid], {"g": G2, "prev": {"g": G1, "rec": [[100, 10]]}})
+
 
 if __name__ == "__main__":
     unittest.main()
