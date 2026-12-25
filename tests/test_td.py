@@ -90,6 +90,19 @@ class Capture(unittest.TestCase):
         self.assertEqual({m["key"] for b in ev["bookmakers"] for m in b["markets"]}, {"player_reception_yds"})
 
 
+class OtherBooks(unittest.TestCase):
+    def test_polls_that_never_land_near_the_half_hour_still_save_other_books(self):
+        t = Capture()
+        tmp = Path(tempfile.mkdtemp())
+        t.seed(tmp)
+        for i, price in enumerate((-145, -146, -147, -148)):  # polls at :10, :25, :40 and :55
+            ev = event()
+            ev["bookmakers"][1]["markets"][0]["outcomes"][0]["price"] = price
+            t.run_once(tmp, ev, NOW + timedelta(minutes=10 + 15 * i))
+        got = [r["over_price"] for r in t.rows(tmp) if r["book"] == "hardrockbet"]
+        self.assertEqual(got, ["-145", "-147"])  # the first poll of each half hour
+
+
 class Trim(unittest.TestCase):
     def test_first_last_highest_and_lowest_price(self):
         rows = [{"game_id": "g", "book": "draftkings", "market": odds_td.MARKET, "player_book_name": "A", "pull_type": "poll",
