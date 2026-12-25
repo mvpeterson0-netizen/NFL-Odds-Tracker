@@ -10,6 +10,9 @@ Derived data only: it can be rebuilt from nflverse at any time. Rewritten whenev
 its timestamp.json). Failures are logged and never stop a run (the previous file is kept). Nothing is guessed: a game that
 nflverse has not published yet has no entry, and lateral plays are not counted, so the last point can differ from the app's
 total by a few yards in rare games; the app's own number is always the one shown.
+
+KEEP_PREV players also keep the game before it, under "prev" (same shape): the welcome page shows a player's last full week until
+the Board moves on (Tuesday), so his newer game must not replace it before then.
 """
 from __future__ import annotations
 
@@ -22,7 +25,8 @@ from .common import NFLVERSE, SEASON, SITE, http_get, iso, read_json, utcnow, wr
 
 PATH = SITE / "data" / "pace.json"
 TAG = "pbp"
-VERSION = 1
+VERSION = 2  # 2: "prev" for KEEP_PREV
+KEEP_PREV = ("00-0038543",)  # Jaxon Smith-Njigba, the welcome page player (site/welcome.js)
 OT_SECONDS = 600  # regular-season overtime length
 
 
@@ -78,11 +82,11 @@ def compute(rows) -> dict:
         wk = int(gid.split("_")[1])
         if pid not in latest or wk > latest[pid][0]:
             latest[pid] = (wk, gid)
-    out: dict = {}
-    for pid, (_, gid) in latest.items():
+
+    def entry_for(pid, gid):
         e = ev.get((pid, gid))
         if not e:
-            continue
+            return None
         entry = {"g": gid}
         for mk, plays in e.items():
             total, series = 0, []
@@ -90,7 +94,18 @@ def compute(rows) -> dict:
                 total += y
                 series.append([t, int(total) if float(total).is_integer() else total])
             entry[mk] = series
-        out[pid] = entry
+        return entry
+
+    out: dict = {}
+    for pid, (wk, gid) in latest.items():
+        entry = entry_for(pid, gid)
+        before = [g for (p, g) in seen if p == pid and int(g.split("_")[1]) < wk] if pid in KEEP_PREV else []
+        prev = entry_for(pid, max(before, key=lambda g: int(g.split("_")[1]))) if before else None
+        if prev:
+            entry = entry or {"g": gid}  # no catches in the newest game: still keep the one before it
+            entry["prev"] = prev
+        if entry:
+            out[pid] = entry
     return out
 
 
