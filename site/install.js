@@ -185,7 +185,7 @@
       setTimeout(openSheet, 400);
       return;
     }
-    if (!isIOS) return;
+    if (!isIOS || (window.STIX_WELCOME && window.STIX_WELCOME.firstVisit())) return; // not on a first visit: the welcome page is enough
     if (!hidden() && xCount() >= MAX_X) setX(0); // the 3 hours are over: start counting ✕ again
     if (hidden()) return;
     // Visible seconds on a non-Welcome page; wait out any open pop-up.

@@ -45,12 +45,12 @@ body:not(.duo-on):not(.cfb-on) .mgame.one .mcard { content-visibility: visible; 
 .mrow { display: grid; grid-template-columns: 1.25fr 1.15fr 0.7fr 0.6fr 0.95fr; gap: 6px; align-items: center;
   padding: 5px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; font-size: 14px; }
 .mrow > span:nth-child(n+2) { text-align: right; }
-.mrow.mhead { border-top: 0; padding: 0 0 2px; font-size: 10px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.mrow.mhead { border-top: 0; padding: 0 0 2px; font-size: 11px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .mlab { color: var(--muted); font-size: 13px; }
-.mrow .chip { font-size: 10px; padding: 0 5px; }
+.mrow .chip { font-size: 11px; padding: 0 5px; }
 .mtrend { font-weight: 700; }
 .mtrend.up { color: var(--over); } .mtrend.down { color: var(--under); } .mtrend.flat { color: var(--muted); }
-.musage { display: block; font-size: 10px; color: var(--muted); }
+.musage { display: block; font-size: 11px; color: var(--muted); }
 .musage.mixed { color: var(--warn-ink); }
 
 /* player page */
@@ -66,23 +66,23 @@ body:not(.duo-on):not(.cfb-on) .mgame.one .mcard { content-visibility: visible; 
 .mtiles { display: flex; flex-direction: column; gap: 6px; flex: 0 0 96px; }
 .mtiles > div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 5px 4px;
   text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
-.mtiles > div > span:first-child { font-size: 10px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.mtiles > div > span:first-child { font-size: 11px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .mtiles b { font-size: 18px; }
-.mtiles small { font-size: 10px; color: var(--muted); }
-.mtiles .chip { font-size: 10px; }
+.mtiles small { font-size: 11px; color: var(--muted); }
+.mtiles .chip { font-size: 11px; }
 .mlist > div { padding: 4px 0; }
 .mlog { font-size: 13px; }
 .mlog-r { display: grid; grid-template-columns: 0.4fr 2.2fr 1.1fr 0.7fr 0.7fr; gap: 6px; padding: 7px 12px;
   border-top: 1px solid var(--line); align-items: center; font-variant-numeric: tabular-nums; }
 .mlog-r > span:nth-child(n+3) { text-align: right; }
-.mlog-r.mhead { border-top: 0; font-size: 10px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
-.mlog-r .chip { font-size: 10px; padding: 0 5px; }
+.mlog-r.mhead { border-top: 0; font-size: 11px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.mlog-r .chip { font-size: 11px; padding: 0 5px; }
 .chart { padding: 6px 4px 2px; }
 .legend { flex-wrap: wrap; gap: 6px 12px; }
 .wxline { max-width: none; }
 .mlog-r.t { grid-template-columns: 0.35fr 1.75fr 1.05fr 0.6fr 1.05fr 0.6fr; }
 .mlog-r.t > span:nth-child(5) { white-space: nowrap; }
-.mlog-r .tsh { color: var(--muted); font-size: 10px; }
+.mlog-r .tsh { color: var(--muted); font-size: 11px; }
 .mtgt { font-size: 12px; color: var(--ink); margin-top: 2px; }
 .mtgt b { font-weight: 650; }
 .mtgt-big { font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: -4px 0 12px; }
@@ -185,3 +185,47 @@ body.cfb-on .crow { display: block; }
 body.cfb-on .crow-s { flex-wrap: wrap; overflow: visible; }
 /* College Signals: a tile alone on its row sits in the middle, like the NFL side's odd tile */
 body.cfb-on .sg-grid > .sg-cell:only-child { grid-column: 1 / -1; width: calc(50% - 4px); justify-self: center; }
+
+/* Phone sizes (2026-12-24) */
+.betbtn { min-height: 44px; font-size: 15px; } .betbox.bk2 .betbtn { padding: 4px 5px; gap: 3px; }
+.sport a { min-height: 36px; display: inline-flex; align-items: center; }
+
+/* Player page, tighter (2026-12-24) */
+.mpc .mp-top { margin: -4px 0 4px; }
+.mpc .mp-h { flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px !important; border-radius: 22px !important; margin-bottom: 6px; }
+.mpc .mp-h > .hs { width: 60px; height: 60px; }
+.mpc .mp-h h2 { font-size: 19px; line-height: 1.15; } .mpc .mp-info { line-height: 1.3; } .mpc .mp-info > .muted { display: inline; font-size: 13px; } .mpc .mp-info > .muted + .small { display: inline; margin-left: 6px; }
+.mpc .mtiles { flex: 1 0 100%; flex-direction: row; gap: 8px; }
+.mpc .mtiles > div { flex: 1; flex-direction: row; justify-content: center; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 14px !important; }
+.mpc .mtiles b, .mpc .mtiles .drk, .mpc .mtiles .mtrend { font-size: 15px; }
+.mpc .mtabs { margin: 2px 0 4px; } .mpc .mtabs button { padding: 7px 14px; min-height: 36px; }
+.mpc .betbox { margin: 4px 0 8px; padding: 8px 10px; gap: 6px 8px; }
+.mpc .panel { margin-bottom: 8px; margin-top: 8px; } .mpc .panel > h3 { padding-top: 9px; padding-bottom: 8px; }
+.mpc .legend { padding-top: 0; padding-bottom: 8px; } .mpc .lmgrid { padding-top: 6px; padding-bottom: 6px; } .mpc .lmgrid > .lmrow { padding: 1px 6px; }
+/* Game log table */
+.lt { font-size: 13.5px; font-variant-numeric: tabular-nums; padding-bottom: 2px; }
+.lt-r { display: grid; grid-template-columns: 26px 1.6fr 1fr 1fr 1fr; align-items: center; height: 30px; padding: 0 10px 0 8px; }
+.lt.t .lt-r { grid-template-columns: 20px minmax(0, 1fr) 35px 38px 50px 37px 30px 35px; padding: 0 7px 0 5px; font-size: 13px; }
+.lt-r:nth-child(odd) { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.lt-r > span { white-space: nowrap; text-align: center; } .lt-r > span:nth-child(1) { color: var(--muted); } .lt-r > span:nth-child(2) { text-align: left; padding-left: 4px; }
+.lt-h { height: 26px; background: color-mix(in srgb, var(--ink) 9%, transparent) !important; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.lt .drk, .lt small, .lt .na { font-size: 11px; } .lt small { color: var(--muted); } .lt i { font-style: normal; font-size: 11px; margin-left: -1px; } .lt.t .lt-h { font-size: 11px; letter-spacing: -.1px; } .lt.t em { margin-left: 0; font-size: 9px; } .lt .scrlink { text-decoration: none; }
+.lt-a { display: inline-block; min-width: 32px; padding: 2px 4px; border-radius: 5px; text-align: center; font-weight: 700; box-sizing: border-box; }
+.lt-a.o { color: var(--over); background: color-mix(in srgb, var(--over) 17%, transparent); } .lt-a.u { color: var(--under); background: color-mix(in srgb, var(--under) 16%, transparent); }
+.lt-r.up > span:nth-child(3) { color: var(--accent); font-weight: 700; } .lt-r.dnp { color: var(--muted); } .lt-r.dnp .lt-a { font-size: 11px; font-weight: 600; padding: 2px 0; }
+.lt em, .lt-k em { font-style: normal; font-size: 11px; margin-left: 2px; } em.led { color: var(--over); } em.trl { color: var(--under); }
+.lt-k { font-size: 11.5px; color: var(--muted); padding: 5px 12px 8px; } .lt-k em + em, .lt-k .trl { margin-left: 10px; }
+.mpc .mtiles > div { white-space: nowrap; } .mpc .mtiles > div > * { white-space: nowrap; }
+@media (max-width: 760px) { .mpc .mtabs { flex-wrap: nowrap; } .mpc .mtabs button { padding: 7px 11px; } .mpc .mtabs:has(button:nth-child(-n+3):last-child) button { padding: 7px 15px; } }
+/* Signals tile and pop-up */
+.mpc .mtiles .sigt { appearance: none; font: inherit; color: var(--ink); cursor: pointer; margin: 0; min-height: 0; } .mpc .mtiles > .sigt { flex: 1; display: flex; justify-content: center; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 14px !important; background: var(--panel); border: 1px solid var(--line); }
+.mpc .mtiles .sigt > span:first-child { font-size: 11px; letter-spacing: .06em; color: var(--muted); font-weight: 600; } .mpc .mtiles .sigt b { color: var(--accent); } .mpc .mtiles .sigt i { font-style: normal; color: var(--accent); font-size: 15px; } .mpc .mtiles .none { font-size: 14px; color: var(--muted); }
+.sig-box { padding: 14px 16px 18px; border-radius: 22px; } .sig-box .sig-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; } .sig-box h2 { margin: 0; font-size: 19px; } .sig-box .sig-h small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.sig-box .psig-bet { padding: 12px 0; border-top: 1px solid var(--line); } .sig-box .psig-bet:last-child { padding-bottom: 0; } .sig-box .psig-chip { min-height: 44px; }
+.sig-box .nw-x { width: 44px; height: 44px; margin: -6px -8px 0 0; padding: 0; border: 0; border-radius: 50%; background: var(--chip); }
+body:not(.gl-off) .mpc .mtiles > .sigt { background: rgba(255,255,255,.085); border-color: transparent; box-shadow: none; }
+/* Anytime TD page */
+.mpc .mtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .mpc .mtabs::-webkit-scrollbar { display: none; } .mpc .mtabs button { flex: none; }
+.td-bet .bethead .muted { font-size: 13px; } .td-bet .betbtn { font-weight: 700; } .td-bet span.betbtn { cursor: default; } body .mpc .td-bet .betbtn { border: 1.5px solid var(--line) !important; background: transparent !important; color: var(--ink); } body .mpc .td-bet .betbtn.td-best { border-color: var(--over) !important; background: color-mix(in srgb, var(--over) 12%, transparent) !important; }
+.td-leg .td-k { width: 12px; height: 12px; border: 0 !important; border-radius: 3px; background: var(--over); opacity: .75; } .td-leg b { color: var(--push); margin-right: 6px; }
+.lt.td .lt-r { grid-template-columns: 26px 1.3fr 1.1fr 1fr 1fr 1fr; }

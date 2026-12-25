@@ -59,6 +59,8 @@
   // (and saved) instead, so the pick matches what he'd bet there (Michael, 2026-11-05). Needs both FanDuel prices; otherwise
   // the usual line. Only the player page uses this; the Review queue still saves lineNow().
   function offerNow(pid, mid, r) {
+    const own = window.STIX_MYBOOKS ? window.STIX_MYBOOKS.offer(pid, mid, r) : undefined;
+    if (own !== undefined) return own; // My books is on: that book's line, or none
     const ln = lineNow(r.m[mid]);
     if (!ln) return ln;
     const e = ((((D.links || {})[pid] || {})[mid]) || {}).fanduel;

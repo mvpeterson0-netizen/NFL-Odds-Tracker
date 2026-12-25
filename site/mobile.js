@@ -152,12 +152,34 @@
     return h + `</div></div>`;
   }
 
+  // Player page game log (2026-12-24 preview): one line per game, table style. The review queue keeps gameLog above.
+  function logTable(pid, mid, rows) {
+    const p = playerById[pid], showT = TGT_POS.includes(p.pos) && TGT_MARKETS.includes(mid), R = window.STIX_RESEARCH;
+    const nxt = Math.min(...rows.filter((r) => !r.final).map((r) => r.wk), 99);
+    const pg = window.STIX_PACE ? window.STIX_PACE.gid(pid, rows, mid) : "";
+    let mark = false;
+    const body = [...rows].reverse().filter((r) => r.wk <= nxt).map((r) => {
+      const mm = r.m[mid] || {}, g = D.games[r.gid] || {}, w = g.wx ? wxSummary(g.wx) : null, up = !r.final;
+      const em = g.wx && g.wx.roof === "dome" ? "🏟️" : w ? (w.label.match(/\p{Extended_Pictographic}/u) || [""])[0] : "";
+      const name = `${r.ha === "home" ? "vs" : "@"} ${esc(r.opp)}`, b = R ? R.badge(r.gid, r.team, p.pos, pid) : "";
+      const big = /Led big/.test(b) ? "▲" : /Trailed big/.test(b) ? "▼" : ""; if (big) mark = true;
+      const sn = mm.lstat === "ok" ? mm.line : (latestSnap(mm) || {}).line;
+      const dnp = r.played === false && mm.act == null, pr = pg && r.gid === pg;
+      const act = up ? "" : dnp ? "DNP" : mm.act == null ? "−" : num(mm.act);
+      const cls = mm.act != null && mm.lstat === "ok" ? (mm.act > mm.line ? "o" : mm.act < mm.line ? "u" : "") : "";
+      const ad = r.tgt && r.ay != null ? (r.ay / r.tgt).toFixed(1).replace("-", "−") : "";
+      return `<div class="lt-r${up ? " up" : ""}${dnp ? " dnp" : ""}"${pr ? ` ${window.STIX_PACE.rowTag(pid, mid, pg)}` : ""}><span>${r.wk}</span><span>${R ? R.oppLink(r.gid, r.team, p.pos, pid, name) : name} ${oppHtml(mm)}${em ? ` <i>${em}</i>` : ""}${big ? `<em class="${big === "▲" ? "led" : "trl"}">${big}</em>` : ""}</span><span>${sn == null ? "−" : num(sn)}</span><span><b class="lt-a ${cls}">${act}</b></span>` +
+        (showT ? `<span>${r.tgt == null ? "" : num(r.tgt, 0) + `<small>${pctS(r.tshare)}</small>`}</span><span>${ad}</span><span>${r.yac == null || !r.tgt ? "" : num(r.yac, 0)}</span>` : "") + `<span>${snapCell(r)}</span></div>`;
+    }).join("");
+    return `<div class="panel"><h3>Game log</h3><div class="lt${showT ? " t" : ""}"><div class="lt-r lt-h"><span>Wk</span><span>Opp</span><span>Line</span><span>Act</span>${showT ? "<span>Tgt</span><span>aDOT</span><span>YAC</span>" : ""}<span>Snap</span></div>${body}</div>${mark ? `<div class="lt-k"><em class="led">▲</em> led big <em class="trl">▼</em> trailed big</div>` : ""}</div>`;
+  }
+
   // ---------- Player page ----------
   function player(pid) {
     const p = playerById[pid];
     if (!p) return `<p>Player not found. <a href="#/board">Back</a></p>`;
-    const rows = D.rows[pid] || [];
-    const ms = marketsFor(p.pos);
+    const rows = window.STIX_MYBOOKS ? window.STIX_MYBOOKS.rows(pid) : D.rows[pid] || [];
+    const ms = marketsFor(p.pos), T = window.STIX_TD, td = !!T && S.market[pid] === "td";
     const mid = S.market[pid] && ms.some((m) => m.id === S.market[pid]) ? S.market[pid] : ms[0].id;
     const mk = mkt[mid];
     // His next game that isn't finished (so a finished game's lines and line movement give way to next week's);
@@ -166,19 +188,20 @@
     const m = cur ? cur.m[mid] : null;
     const pg = window.STIX_PACE ? window.STIX_PACE.gid(pid, rows, mid) : ""; // latest finished game's replay for this market, or ""
     const f = cur ? form(pid, mid, p.pos, cur.wk) : { n: 0, avg: null, trend: null };
-    let h = `<div class="mplayer">
+    let h = `<div class="mplayer mpc">
       <div class="mp-top"><a href="#/board" class="mback" id="m-back">‹ Board</a><button class="sharebtn" data-share="${esc(pid)}" title="Share as image" aria-label="Share as image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>
       <div class="mp-h">${headshot(pid, 72)}<div class="mp-info"><h2>${esc(p.name)} ${window.STIX_NEWS ? window.STIX_NEWS.icon(pid) : ""}</h2><div class="muted">${esc(p.team)} · ${esc(cur && cur.slot ? cur.slot : p.pos)}</div>
-        ${cur ? `<div class="small">W${cur.wk} · ${esc(rowGame(cur))} · ${fmtTime(cur.ko)}</div><div class="small">${wxShort(cur.gid)}</div>` : ""}</div>
+        ${cur ? `<div class="small">W${cur.wk} · ${esc(rowGame(cur))} · ${new Date(cur.ko).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}</div><div class="small">${wxShort(cur.gid)}${(() => { const w = (D.games[cur.gid] || {}).wx || {}, v = w.roof === "dome" ? null : wxValues(w); return v && v.pp != null ? `<span class="muted">, ${v.pp}% rain</span>` : ""; })()}</div>` : ""}</div>
         <div class="mtiles">
-          <div><span>OPP</span>${oppHtml(m)}${m && m.dav != null ? `<small>${num(m.dav)}/g allowed</small>` : ""}</div>
-          <div><span>TREND</span>${trendHtml(f, true)}</div>
+          <div><span>OPP</span>${td ? T.opp(p, cur) : oppHtml(m) + (m && m.dav != null ? `<small>${num(m.dav)}/g</small>` : "")}</div>
+          ${window.STIX_RESEARCH ? window.STIX_RESEARCH.signalsTile(pid) : ""}
         </div></div>
-      ${window.STIX_RESEARCH ? window.STIX_RESEARCH.playerSignals(pid) : ""}
-      <div class="mtabs">${ms.map((x) => `<button data-mid="${x.id}" class="${x.id === mid ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>
+      <div class="mtabs">${T ? `<button data-mid="td" class="${td ? "on" : ""}">Anytime TD</button>` : ""}${ms.map((x) => `<button data-mid="${x.id}" class="${!td && x.id === mid ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>`;
+    if (td) return h + T.page(pid, D.rows[pid] || []) + "</div>";
+    h += `
       ${typeof betBox === "function" ? betBox(pid, mid) : ""}
       ${typeof pickBoxSafe === "function" ? pickBoxSafe(pid, mid) : ""}
-      <div class="panel"><h3>${esc(mk.label)} by week${pg ? window.STIX_PACE.btn(pid, mid, pg) : ""}</h3><div class="chart">${chartSVG(rows, mid, { W: 400, H: 230, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true, thinWeeks: true, pace: pg ? { pid, gid: pg } : null })}</div>
+      <div class="panel"><h3>${esc(mk.label)} by week${pg ? window.STIX_PACE.btn(pid, mid, pg) : ""}</h3><div class="chart">${chartSVG(rows, mid, { W: 400, H: 188, L: 30, R: 26, T: 26, B: 24, fs: 12, edgeAbove: true, thinWeeks: true, pace: pg ? { pid, gid: pg } : null })}</div>
         <div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Snapshot</span></div></div>`;
     // Line movement for this week's game
     if (m && (m.snaps || m.chk || m.lstat === "ok")) {
@@ -187,7 +210,7 @@
       // hover a cell for the time. Snapshots carry the second book in x.alt.
       const dc = (v) => (v > 0 ? 1 + v / 100 : 1 + 100 / Math.abs(v));
       const best = (x, side) => {
-        const bs = [x].concat(x.alt || []).filter((y) => y.line != null && y[side] != null);
+        const bs = [x].concat(x.alt || []).filter((y) => y.line != null && (m.mine || y[side] != null));
         if (!bs.length) return null;
         const sgn = side === "op" ? 1 : -1; // Over wants the lowest line, Under the highest
         return bs.sort((p, q) => sgn * (p.line - q.line) || dc(q[side]) - dc(p[side]))[0];
@@ -219,11 +242,9 @@
       h += `</div></div>`;
     }
     // Game log
-    h += gameLog(pid, mid, rows, Infinity, true);
-    // Context: weather only
-    h += `<div class="panel"><h3>Matchup &amp; context</h3><div class="body mlist">
-      ${cur ? `<div>Weather: ${wxCell(cur.gid)}</div>` : ""}
-    </div></div>${window.STIX_BOOKS ? window.STIX_BOOKS.box(pid, mid) : ""}</div>`; // other books: very bottom (Michael)
+    h += logTable(pid, mid, rows);
+    // Weather sits in the header now; other books stay at the very bottom.
+    h += `${window.STIX_BOOKS ? window.STIX_BOOKS.box(pid, mid) : ""}</div>`; // other books: very bottom (Michael)
     return h;
   }
 

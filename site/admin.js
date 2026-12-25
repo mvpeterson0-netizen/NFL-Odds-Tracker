@@ -6,7 +6,7 @@
   const ACC = () => window.STIX_ACCOUNT;
   const inclKey = "stix_admin_include_me";
   const getIncl = () => { try { return localStorage.getItem(inclKey) === "1"; } catch { return false; } };
-  const AD = { incl: getIncl(), days: 7, traffic: null, history: null, users: null, err: "", denied: false, loading: false, loadedFor: null, loadedAt: 0, sel: null, activity: null, actErr: "", tab: (() => { try { return localStorage.getItem("stix_admin_tab") === "tweets" ? "tweets" : "traffic"; } catch { return "traffic"; } })() };
+  const AD = { incl: getIncl(), days: 7, traffic: null, history: null, users: null, err: "", denied: false, loading: false, loadedFor: null, loadedAt: 0, sel: null, activity: null, actErr: "", tab: (() => { try { const t = localStorage.getItem("stix_admin_tab"); return t === "tweets" || t === "logs" ? t : "traffic"; } catch { return "traffic"; } })() };
   // Read-only admin requests: give up on a hung connection after 12 s and retry once (safe to repeat). Writes never retry.
   const RD = { timeoutMs: 12000, retries: 1 };
   const STALE_MS = 120000; // coming back to the app within 2 minutes does not reload anything
@@ -234,7 +234,7 @@
   }
 
   // ---------- Tweet plan tab ----------
-  const tabsBar = () => `<div class="ad-tabs"><button class="gchip ${AD.tab === "traffic" ? "on" : ""}" data-adtab="traffic">Traffic &amp; users</button><button class="gchip ${AD.tab === "tweets" ? "on" : ""}" data-adtab="tweets">Tweet plan</button></div>`;
+  const tabsBar = () => `<div class="ad-tabs"><button class="gchip ${AD.tab === "traffic" ? "on" : ""}" data-adtab="traffic">Traffic &amp; users</button><button class="gchip ${AD.tab === "tweets" ? "on" : ""}" data-adtab="tweets">Tweet plan</button><button class="gchip ${AD.tab === "logs" ? "on" : ""}" data-adtab="logs">Pulls &amp; runs</button></div>`;
   async function loadTweets(keep) {
     if (!ACC() || !ACC().signedIn() || TP.loading) return;
     TP.loading = true; TP.err = ""; if (!keep) rerender();
@@ -407,7 +407,7 @@
     if ((AD.loading && !AD.traffic) || AD.loadedFor !== key) return `<p class="muted pad">Loading admin data…</p>`;
     if (AD.denied) return `<div class="panel ac"><h3>Stix admin</h3><div class="body"><p class="small">This page is only for Stix admins. You're signed in as <b>${esc(ACC().user().email)}</b>.</p></div></div>`;
     if (AD.err) return `<div class="panel ac"><h3>Stix admin</h3><div class="body"><p class="small pk-err">${esc(AD.err)}</p><button id="ad-refresh">Try again</button></div></div>`;
-    return AD.tab === "tweets" ? tweetsPage() : dashboard();
+    return AD.tab === "tweets" ? tweetsPage() : AD.tab === "logs" ? `${tabsBar()}${viewLog(LIVE)}` : dashboard();
   }
   function bind() {
     document.querySelectorAll("[data-adtab]").forEach((b) => b.addEventListener("click", () => { AD.tab = b.dataset.adtab; try { localStorage.setItem("stix_admin_tab", AD.tab); } catch { /* ignore */ } rerender(); }));
