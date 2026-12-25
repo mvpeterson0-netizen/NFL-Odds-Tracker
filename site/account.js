@@ -207,6 +207,7 @@
     const r = await db(`/rest/v1/profiles?select=unit_size,age_confirmed_at&id=eq.${encodeURIComponent(user().id)}`);
     if (r.ok && Array.isArray(r.data)) A.profile = r.data[0] || { unit_size: 10, age_confirmed_at: null };
     else if (signedIn()) A.err = `Couldn't load your account: ${r.error}`;
+    if ((location.hash || "").startsWith("#/cfb")) changed(); // college pages only need the 21+ check: start them before the unit log arrives
     await loadChanges();
     changed();
   }
