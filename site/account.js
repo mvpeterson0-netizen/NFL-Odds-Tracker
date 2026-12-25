@@ -263,7 +263,7 @@
     changed();
   }
   function unitBox() {
-    const note_ = `<p class="small muted">Every pick counts as 1 unit. Dollars = units × your unit size.</p>`;
+    const note_ = `<p class="small muted">Every pick counts as 1 unit, unless you change the units on an anytime TD bet. Dollars = units × your unit size.</p>`;
     if (!A.log) return `<form id="ac-unit" class="ac-form"><label class="small">Unit size ($ per pick) <input id="ac-unit-in" type="number" inputmode="decimal" min="0.01" step="0.01" value="${unitSize()}"></label>
         <button type="submit">Save</button></form>${note_}`;
     const nice = (d) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });

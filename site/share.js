@@ -324,7 +324,7 @@
       const big = p.mid === "td" ? "Anytime TD" : `${p.side === "o" ? "Over" : "Under"} ${n1(p.line)}`;
       ctx.font = f(42, 800); const bw = ctx.measureText(big).width;
       text(ctx, big, right, y + 52, f(42, 800), sideCol, "right");
-      const sub = [oddsT(p.odds), p.src, p.book].filter(Boolean).join(" · ");
+      const sub = [oddsT(p.odds), p.mid === "td" && Number(p.units) > 0 && Number(p.units) !== 1 ? `${Number(p.units)} u` : "", p.src, p.book].filter(Boolean).join(" · ");
       text(ctx, sub, right, y + 90, f(24), C.muted, "right");
       const leftW = right - Math.max(bw, 260) - PAD - 30;
       text(ctx, fit(ctx, `${p.name}${p.locked ? "  🔒" : ""}`, f(36, 700), leftW), PAD, y + 50, f(36, 700), C.ink);

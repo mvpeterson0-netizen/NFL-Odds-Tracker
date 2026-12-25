@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-25 · PR: units can be changed on anytime TD picks · NFL side, functional; needs supabase/025_td_units.sql · Hold a TD pick's price to edit price and units until kickoff; P/L, ROI, Live panel and share image use them.
 - 2026-12-25 · PR: iPhone status bar · both sides, UI only. The page now draws behind the clock, so the top strip cannot stay stuck on a team color.
 - 2026-12-25 · PR: this week's volume line on the Board · NFL side, UI only (site/gameboard.js). The right-hand graph gets a sixth, blue point: the pass attempts line for quarterbacks on the Yards and Rec tabs, and the carries line on the Rush tab. A minus sign means no line is posted. TD tab unchanged. Undo: Revert.
 - 2026-12-25 · PR: anytime TD bet-slip taps save to My picks · NFL side, functional (site/td.js, picks.js, live.js, app.js, share.js, pickedit.js). Saved as Over 0.5 touchdowns with the book and price; graded from published play-by-play; no database change.
