@@ -238,6 +238,23 @@
     return `<div class="gmb" id="gmb">${intro}${gameBar(GB.wk, { spread: true })}<div class="gmb-bar">${tabs}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player with a line matches.</p></div>`;
   }
 
+  // One player's game on the yards tab, his team first (welcome page). If he has no game this week: the week's first game.
+  function game(pid) {
+    const tab = GB.tab;
+    GB.tab = "yds"; GB.wk = boardWeek();
+    try {
+      const r = rowFor(pid, GB.wk), gs = gamesFor(GB.wk), hit = gs.find(([gid]) => r && gid === r.gid) || gs[0];
+      if (!hit) return "";
+      const [gid, g] = hit, list = players(gid), times = list.flatMap((o) => o.hist.map((p) => p.t)).filter((t) => t > 0);
+      const t0 = times.length ? Math.min(...times) : 0, t1 = times.length ? Math.max(...times) : 0;
+      const his = list.find((o) => o.pid === pid), order = his && his.team === g.home ? [g.home, g.away] : [g.away, g.home];
+      return `<section class="gmb-game">${gameHead(g)}${order.map((t) => {
+        const mine = list.filter((o) => o.team === t);
+        return mine.length ? `<div class="gmb-team" data-t="${esc(t)}">${teamHead(t, t === g.home ? g.away : g.home, mine)}${mine.map((o) => row(o, t0, t1)).join("")}</div>` : "";
+      }).join("") || '<p class="muted small gmb-none">No lines posted yet.</p>'}</section>`;
+    } finally { GB.tab = tab; }
+  }
+
   // Search hides the other players in place (no redraw, so the keyboard stays up).
   function filter(root) {
     const q = S.q.trim().toLowerCase();
@@ -264,5 +281,5 @@
     if (GB.keepY != null) { const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0); }
   }
 
-  window.STIX_BOARD = { view, bind };
+  window.STIX_BOARD = { view, bind, game, week: boardWeek, line: nowLine }; // game, week, line: welcome.js
 })();
