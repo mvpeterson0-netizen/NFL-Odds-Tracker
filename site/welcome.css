@@ -1,11 +1,15 @@
-/* Welcome page (#/welcome, welcome.js): scroll story over one real player, then his game on the Board. */
+/* Welcome page (#/welcome, welcome.js): a short self-playing story over one real player, then his game on the Board. */
 .wp { max-width: 420px; margin: 0 auto; font-variant-numeric: tabular-nums; }
 .wp h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; font-weight: 800; margin: 0 0 14px; }
 .wp h2 { font-size: 24px; line-height: 1.15; letter-spacing: -.015em; font-weight: 800; margin: 0 0 14px; }
 .wp .wp-solo { margin: 28px 0 24px; }
-/* The scroll length sets the speed: 360vh of scrolling plays the whole story. */
-.wp-stage { height: calc(100vh + 360vh); height: calc(100svh + 360vh); }
-.wp-pin { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; overflow: hidden; }
+/* The story is exactly one screen; the Board part comes in when it ends. */
+.wp-pin { position: relative; height: 100vh; height: 100svh; min-height: 540px; box-sizing: border-box; overflow: hidden; }
+.wp.on-board .wp-stage { display: none; }
+/* Kept in place but unseen during the story: the page glow (glass.js) reads the team headings' positions. */
+.wp.on-story .wp-board { position: fixed; top: 60px; left: 0; right: 0; visibility: hidden; pointer-events: none; }
+.wp.on-board .wp-board { animation: wp-in .6s cubic-bezier(.22, 1, .36, 1); }
+@keyframes wp-in { from { opacity: 0; transform: translateY(28px); } }
 .wp-who { display: flex; align-items: center; gap: 12px; height: 68px; }
 .wp-who .hs { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; margin: 0; flex: none; }
 .wp-id { flex: 1; min-width: 0; }
@@ -18,13 +22,15 @@
 .wp-cap b { display: block; font-size: 18px; line-height: 1.25; font-weight: 600; }
 .wp-cap span { display: block; font-size: 15px; line-height: 1.35; color: var(--muted); }
 .wp-charts svg { display: block; overflow: visible; }
-.wp-cue { position: absolute; left: 0; right: 0; bottom: calc(100px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 14px; color: var(--muted); }
 .wp-tight h1 { font-size: 25px; margin-bottom: 6px; }
 .wp-tight .wp-who { height: 56px; }
 .wp-tight .wp-who .hs { width: 44px; height: 44px; }
 .wp-tight .wp-num b { font-size: 38px; }
 .wp-tight .wp-cap { margin: 4px 0 2px; height: 44px; }
-.wp-board { padding: 22px 0 130px; }
+.wp-board { padding: 12px 0 130px; }
+.wp-bh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.wp .wp-bh h2 { font-size: 22px; }
+.wp-again { flex: none; font-size: 14px; white-space: nowrap; text-decoration: none; color: var(--accent); }
 .wp-board .gmb { margin: 0 -6px; }
 .wp .wp-board .gmb-game { margin: 0 auto; border: 0; padding: 0; }
 .wp-me { position: relative; }

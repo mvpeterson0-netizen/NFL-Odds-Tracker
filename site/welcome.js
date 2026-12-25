@@ -1,7 +1,7 @@
 "use strict";
-// Welcome page (#/welcome; replaces the tap-through tour of 2026-10-27; Michael, 2026-12-24). One real player explains the app as you
-// scroll: his past lines and results fill in left to right, his last game plays catch by catch while that week's bar is outlined,
-// the outline moves to this week's line, then his game on the real Board with his row bordered.
+// Welcome page (#/welcome; replaces the tap-through tour of 2026-10-27; Michael, 2026-12-24). One real player explains the app in a
+// short story that plays by itself on one screen (Michael, 2026-12-24: auto play, not scrolling): his past lines and results fill in left to right, his last game plays catch by catch while that week's bar is outlined,
+// the outline moves to this week's line, then his game on the real Board with his row bordered comes in on its own.
 // Everything is drawn from the data the app already loads, so it stays current: it moves on when the Board changes week (midnight
 // Central going into Tuesday), not when his game ends. The play-by-play comes from data/pace.json (pace.js); if his last game isn't in
 // it, the bar fills without the replay. Missing lines say so; nothing is filled in.
@@ -28,6 +28,10 @@
   const out = (t) => 1 - (1 - t) ** 3, smooth = (t) => t * t * (3 - 2 * t);
   const oppOf = (r) => `${r.ha === "home" ? "vs" : "@"} ${r.opp}`;
   let PACE = null; // data/pace.json players, once loaded
+  // The clock survives redraws (a data refresh, a turned phone); leaving the page resets it.
+  const START = 600, RUN = 10800, HOLD = 1000, WAIT = 2500; // ms: before it starts, the story, on this week's line, longest wait for the play-by-play
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let clock = 0, waited = 0, scene = "story"; // "story", then "board"
 
   // ---------- his data ----------
   function story() {
@@ -48,18 +52,19 @@
     const s = story();
     const fine = '<p class="wp-fine">For adults 21+. A research tool, not predictions.<br><a href="about.html">About</a><a href="privacy.html">Privacy</a></p>';
     const cta = '<div class="wp-fix"><a class="wl-cta wp-cta" href="#/board">Open the Board</a></div>';
-    const board = `<section class="wp-board"><h2>Now read the whole game</h2><div class="gmb">${window.STIX_BOARD ? window.STIX_BOARD.game(PID) : ""}</div>${fine}</section>`;
+    const again = s && !still.matches ? '<button type="button" class="linkbtn wp-again">↻ Replay</button>' : "";
+    const board = `<section class="wp-board"><div class="wp-bh"><h2>Now read the whole game</h2>${again}</div><div class="gmb">${window.STIX_BOARD ? window.STIX_BOARD.game(PID) : ""}</div>${fine}</section>`;
     Promise.resolve().then(setup); // after the page is in place, before it is painted
     if (!s) return `<div class="wl-pg wp"><h1 class="wp-solo">Every prop line, next to what happened.</h1>${board}${cta}</div>`;
-    return `<div class="wl-pg wp"><section class="wp-stage"><div class="wp-pin">
+    return `<div class="wl-pg wp ${still.matches ? "wp-still" : "on-" + scene}"><section class="wp-stage"><div class="wp-pin">
       <h1>Learn Stix in one player.</h1>
       <div class="wp-who">${headshot(PID, 52)}<div class="wp-id"><b>${esc(s.p.name)}</b><span>Receiving yards</span></div>
         <div class="wp-num"><b></b><span></span></div></div>
       <div class="wp-cap"><b></b><span></span></div>
-      <div class="wp-charts"></div><div class="wp-cue" aria-hidden="true">Scroll<svg width="18" height="10" viewBox="0 0 18 10"><path d="M2 2l7 6 7-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section>${board}${cta}</div>`;
+      <div class="wp-charts"></div></div></section>${board}${cta}</div>`;
   }
 
-  // ---------- drawing: every shape is made once, then only attributes change while scrolling ----------
+  // ---------- drawing: every shape is made once, then only attributes change while it plays ----------
   let P = null; // the page being shown: { stage, pin, draw }
   const text = (x, y, size, fill, str, more) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${more || ""}>${esc(str)}</text>`;
   const HALO = 'stroke="var(--bg)" stroke-width="3" paint-order="stroke"';
@@ -90,17 +95,18 @@
     const mine = root.querySelector(`.wp-board [data-gbp="${PID}"]`);
     if (mine) mine.classList.add("wp-me");
     const s = stage && story();
-    if (!s) return;
+    if (!s || (scene === "board" && !still.matches)) return;
     const pin = stage.querySelector(".wp-pin"), box = stage.querySelector(".wp-charts"), q = (sel) => stage.querySelector(sel);
-    // The stage starts at the top of the page, under the pinned top bar.
+    // The stage is exactly one screen: it starts at the top of the page, under the top bar (and the stale-data notice when it shows).
     stage.style.marginTop = "0px";
-    const head = document.querySelector("header.top").getBoundingClientRect().height;
-    stage.style.marginTop = `${-Math.round(stage.getBoundingClientRect().top + window.scrollY)}px`;
+    const natural = stage.getBoundingClientRect().top + window.scrollY, app = document.getElementById("app");
+    const head = natural - parseFloat(getComputedStyle(app).paddingTop);
+    stage.style.marginTop = `${-Math.round(natural)}px`;
     pin.style.paddingTop = `${Math.round(head) + (pin.clientHeight < 640 ? 8 : 16)}px`;
     pin.classList.toggle("wp-tight", pin.clientHeight < 640);
     // Charts take whatever height this phone has left above the button.
     const W = box.clientWidth, btn = root.querySelector(".wp-fix").getBoundingClientRect(), gap = 10;
-    const room = btn.top - (box.getBoundingClientRect().top - pin.getBoundingClientRect().top) - 14 - (btn.bottom > window.innerHeight ? btn.bottom - window.innerHeight : 0);
+    const room = Math.max(btn.top, pin.clientHeight - 90) - (box.getBoundingClientRect().top - pin.getBoundingClientRect().top) - 14 - (btn.bottom > window.innerHeight ? btn.bottom - window.innerHeight : 0);
     const plays = s.plays, H = Math.round(Math.max(110, Math.min(plays ? 246 : 320, (room - (plays ? gap : 0)) * (plays ? 0.54 : 1)))), RH = plays ? Math.round(Math.max(96, Math.min(214, room - gap - H))) : 0;
     const G = s.games, N = G.length, cols = N + 1, st = W / cols, bw = Math.min(46, st * 0.75), base = H - 20;
     const now = s.now ? s.now.v : null, mx = Math.max(...G.map((g) => Math.max(g.act, g.line)), now || 0, 1), Y = (v) => base - ((base - 20) * Math.max(0, v)) / mx;
@@ -141,7 +147,7 @@
     const put = (node, v) => { if (node.data !== v) node.data = v; };
     const move = now != null && s.now.book === s.last.book ? Math.round((now - s.last.line) * 10) / 10 : null; // a change is only stated within one sportsbook
     const nowCap = now == null ? ["This week's line isn't posted yet.", ""] : ["This week's line.", move == null ? "See it against his last games." : move ? `${move > 0 ? "Up" : "Down"} ${n1(Math.abs(move))} from last game.` : "Same as last game."];
-    // Timeline, as shares of the scroll. A week takes DUR; the next one starts 54% of the way through it.
+    // Timeline, as shares of the story. A week takes DUR; the next one starts 54% of the way through it.
     const DUR = 0.13, STEP = 0.07, L0 = 0.005 + (N - 1) * STEP, P0 = L0 + 0.05, P1 = 0.8;
     const draw = (p) => {
       const t = end * rg(p, P0, P1), playing = p > P0, over = t >= end;
@@ -172,29 +178,49 @@
       const k = p < L0 + 0.02 ? ["Every past line, next to what he did.", "See how his line shifts week to week."] : !up ? [plays ? "His last game, catch by catch." : "His last game.", ""] : nowCap;
       put(capA, k[0]); put(capB, k[1]);
     };
-    P = { stage, pin, draw, cue: q(".wp-cue"), w: window.innerWidth, h: pin.clientHeight };
-    sync();
+    P = { stage, pin, draw, w: window.innerWidth, h: pin.clientHeight, ready: !!plays };
+    if (still.matches) draw(1); else { show(); play(); }
   }
 
-  let raf = 0;
-  function sync() {
+  let raf = 0, prev = 0;
+  // The first week is already there at the start, so the page never opens on an empty chart.
+  function show() { P.draw(0.07 + 0.93 * clamp((clock - START) / RUN)); }
+  function play() { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(step); } }
+  function step(t) {
     raf = 0;
-    if (!P || !P.stage.isConnected) return;
-    const r = P.stage.getBoundingClientRect(), len = r.height - P.pin.clientHeight;
-    const p = clamp(-r.top / Math.max(1, len));
-    P.draw(0.07 + 0.93 * p); // the first week is already there at the top, so the page never opens on an empty chart
-    P.cue.style.opacity = 1 - rg(p, 0.01, 0.05);
+    if (!P || !P.stage.isConnected || scene !== "story") return;
+    const dt = Math.min(100, Math.max(0, t - prev)); // a hidden tab pauses the story instead of skipping it
+    prev = t;
+    if (!P.ready && !PACE && waited < WAIT) waited += dt; // hold for the play-by-play file, but not forever
+    else clock += dt;
+    show();
+    if (clock >= START + RUN + HOLD) return toBoard();
+    raf = requestAnimationFrame(step);
   }
-  window.addEventListener("scroll", () => { if (P && !raf) raf = requestAnimationFrame(sync); }, { passive: true });
+  function toBoard() {
+    scene = "board"; P = null;
+    const root = document.querySelector(".wp");
+    if (!root) return;
+    root.classList.replace("on-story", "on-board");
+    window.scrollTo(0, 0);
+  }
+  function reset() { clock = 0; waited = 0; scene = "story"; }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest || !e.target.closest(".wp-again")) return;
+    reset();
+    document.querySelector(".wp").classList.replace("on-board", "on-story");
+    window.scrollTo(0, 0);
+    setup();
+  });
   window.addEventListener("resize", () => { if (P && (window.innerWidth !== P.w || Math.abs(P.pin.clientHeight - P.h) > 2)) setup(); });
 
   // The play-by-play file loads after the first screen; the replay joins when it arrives.
   function loadPlays() {
     if (PACE || !window.STIX_PACE || !window.STIX_PACE.load) return;
-    window.STIX_PACE.load().then((x) => { if (x) { PACE = x; if (document.querySelector(".wp-stage")) setup(); } });
+    window.STIX_PACE.load().then((x) => { if (x) { PACE = x; if (document.querySelector(".wp-stage")) setup(); } else waited = WAIT; });
   }
   const onPage = () => { if (/^#\/welcome/.test(location.hash)) loadPlays(); };
-  window.addEventListener("hashchange", () => { onPage(); if (/^#\/welcome/.test(location.hash)) window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", () => { onPage(); if (/^#\/welcome/.test(location.hash)) window.scrollTo(0, 0); else reset(); });
   window.addEventListener("load", onPage);
 
   window.STIX_WELCOME = { view, firstVisit: () => firstVisit };
