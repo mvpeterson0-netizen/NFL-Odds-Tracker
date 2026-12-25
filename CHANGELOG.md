@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-24 · PR: welcome page text no longer doubles · NFL side, UI only (site/welcome.js). When the replay file loaded after the page, or after Replay, the number and captions were drawn twice. Undo: Revert.
 - 2026-12-24 · PR: welcome page plays by itself · NFL side, UI only (site/welcome.js, welcome.css). The story runs on its own on one screen (about 12 seconds), then the Board part comes in with a Replay button; scrolling no longer drives it. With reduced motion on, the finished charts show without playing. Undo: Revert.
 - 2026-12-24 · PR: college pages start right after the 21+ check · shared sign-in file, CFB pages only (site/account.js): they no longer wait for the unit change log to load first. The check itself and NFL pages are unchanged. Undo: Revert.
 - 2026-12-24 · PR: faster college Board · CFB side, loading only (site/cfb.js): player photo ids come from one lookup instead of a season search per player, bowl rosters load side by side, two status tables are read once instead of once per week, and the Board redraws once when the season arrives. Screens, data, picks and grading unchanged. Undo: Revert.
