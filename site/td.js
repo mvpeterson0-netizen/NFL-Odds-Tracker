@@ -12,7 +12,7 @@
     if (stamp === D.generated_utc) return;
     stamp = D.generated_utc;
     fetch("data/td.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
-      .then((j) => { const first = !T; T = j; T.set = new Set(j.games); failed = false; if (first) redraw(); })
+      .then((j) => { const first = !T; T = j; T.set = new Set(j.games); failed = false; if (first) redraw(); window.dispatchEvent(new CustomEvent("stix:td-loaded")); })
       .catch((e) => { console.warn("touchdown data not loaded", e); stamp = null; if (!T && !failed) { failed = true; redraw(); } });
   }
   function redraw() {
@@ -39,6 +39,22 @@
     return v == null ? null : [v, null];
   }
   const gidOf = (r) => r.gid;
+  // Touchdowns for grading a saved pick: published play-by-play only (never the live box score); null until then.
+  function official(pid, r) {
+    load();
+    return T && r && r.final && r.played === true && T.set.has(r.gid) ? ((T.players[pid] && (T.players[pid].w || {})[r.wk]) || [0, 0])[0] : null;
+  }
+  // Tapping a bet-slip button also saves the pick (picks.js), unless "Save to My picks" is unticked.
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest && ev.target.closest("[data-tdbet]");
+    if (!b || !window.STIX_PICKS) return;
+    const cb = b.closest(".betbox").querySelector("#fd-save");
+    if (cb && !cb.checked) return;
+    try {
+      const dk = b.dataset.tdbet === "draftkings";
+      window.STIX_PICKS.recordBet(b.dataset.pid, "td", "o", { line: 0.5, odds: Number(b.dataset.odds), gid: b.dataset.gid, book: dk ? "DraftKings" : "FanDuel", src: dk ? "Bet on DK" : "Bet on FD" });
+    } catch (err) { console.error("pick from TD bet link failed", err); }
+  });
 
   // ---------- player page ----------
   const cur = (rows) => rows.find((r) => !r.final) || rows[rows.length - 1];
@@ -69,14 +85,15 @@
     load();
     if (!T) return wait();
     const c = cur(rows), open = c && !c.final && Date.parse(c.ko) > Date.now(), o = c ? at(pid, c.wk) : {}, L = (T.players[pid] || {}).l || {};
+    const opt = open && window.STIX_PICKS && window.STIX_PICKS.fdOptions ? window.STIX_PICKS.fdOptions(pid, "td") : { label: "", note: "" };
     const have = books().filter((b) => o[b[0]] != null).sort((a, b) => prob(o[a[0]]) - prob(o[b[0]])), best = have[0] && prob(o[have[0][0]]);
     let h = "";
     if (open && have.length) {
       const fast = have.filter((b) => b[3] && LINK[b[3]].test(L[b[3]] || "")), pills = fast.length ? fast : have.slice(0, 2), p0 = o[pills.map((b) => b[0]).sort((a, b) => prob(o[a]) - prob(o[b]))[0]];
-      h += `<div class="betbox td-bet"><div class="bethead"><span class="betlbl">To score</span><span class="muted">needs ${Math.round(prob(p0) * 100)}% to break even</span></div>${pills.map((b) => {
+      h += `<div class="betbox td-bet"><div class="bethead"><span class="betlbl">To score</span><span class="muted">needs ${Math.round(prob(p0) * 100)}% to break even</span>${fast.length ? opt.label : ""}</div>${pills.map((b) => {
         const in_ = `${fmt(o[b[0]])} <span class="bk-tag">${esc(b[2] || b[1])}${fast.length ? " ↗" : ""}</span>`, cls = `betbtn${o[b[0]] === p0 ? " td-best" : ""}`;
-        return fast.length ? `<a class="${cls}" href="${esc(L[b[3]])}" target="_blank" rel="noopener" title="Opens ${b[1]} with this bet on the slip">${in_}</a>` : `<span class="${cls}">${in_}</span>`;
-      }).join("")}</div>`;
+        return fast.length ? `<a class="${cls}" href="${esc(L[b[3]])}" data-tdbet="${b[0]}" data-pid="${esc(pid)}" data-gid="${esc(c.gid)}" data-odds="${o[b[0]]}" target="_blank" rel="noopener" title="Opens ${b[1]} with this bet on the slip">${in_}</a>` : `<span class="${cls}">${in_}</span>`;
+      }).join("")}${opt.note}</div>`;
     } else if (open) h += `<p class="muted small gmb-none">No touchdown price ${window.STIX_MYBOOKS && window.STIX_MYBOOKS.on() ? "at your books" : "posted"} yet.</p>`;
     h += `<div class="panel"><h3>Touchdowns by week</h3><div class="chart">${chart(rows.filter((r) => r.wk <= (c ? c.wk : 99) && (r.final || got(pid, r))), pid)}</div>
       <div class="legend td-leg"><span><i class="td-k"></i>Touchdown</span><span><b>7</b>RZ carries + tgts</span></div></div>`;
@@ -90,5 +107,5 @@
     return h;
   }
 
-  window.STIX_TD = { load, wait, ready: () => !!T, price, got, prob, fmt, opp, page };
+  window.STIX_TD = { load, official, wait, ready: () => !!T, price, got, prob, fmt, opp, page };
 })();

@@ -1352,6 +1352,8 @@ function index() {
   for (const k in playerById) delete playerById[k];
   D.players.forEach((p) => (playerById[p.id] = p));
   D.markets.forEach((m) => (mkt[m.id] = m));
+  // Anytime-TD picks (td.js): stored as an Over 0.5 on touchdowns. Not in D.markets, so no tab or filter changes.
+  mkt.td = { id: "td", label: "Anytime TD", stat: "tds" };
 }
 
 // Triple-tap the Signals tab (three taps within about 0.8 s) to open the Indicator page (#/search/indicators). Hidden on purpose: no link anywhere.
