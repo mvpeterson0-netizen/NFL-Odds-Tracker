@@ -121,5 +121,17 @@ body.gmb-pinned .top { visibility: hidden; }
 @media (prefers-reduced-transparency: reduce) { .gmb-pin { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (max-width: 350px) { .gmb-ks { padding-left: 2px; } }
 .gmb-vl { margin-left: auto; align-self: center; font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* One-time TD tab note (tdtip.js). The box sits at the middle of the TD button. */
+.tdn { position: fixed; z-index: 60; width: 0; height: 0; }
+.tdn[hidden] { display: none; }
+.tdn svg { position: absolute; left: -32px; top: -26px; width: 66px; height: 52px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; overflow: visible; pointer-events: none; }
+.tdn svg { transform: rotate(-4deg); }
+.tdn path { stroke-dasharray: 1; animation: tdn-draw .8s .2s ease-out both; }
+.tdn-c { position: absolute; left: -130px; top: 34px; width: 232px; box-sizing: border-box; padding: 9px 30px 10px 12px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--card, var(--bg)); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 13px; line-height: 1.35; }
+.tdn-c b { display: block; font-size: 14px; }
+.tdn-c button { position: absolute; top: 0; right: 0; width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 18px; }
+@keyframes tdn-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdn path { animation: none; } }
+
 /* The game header with the total in it stays on one line on phones. */
 @media (max-width: 480px) { :where(body:not(.cfb-on)) .gmb-gh { column-gap: 5px; font-size: 11px; letter-spacing: -.25px; } :where(body:not(.cfb-on)) .gmb-gh b { font-size: 15px; } }
