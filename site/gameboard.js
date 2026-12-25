@@ -121,7 +121,7 @@
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const ly = (v) => H - (21 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
     let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
-    const hit = thr && (movedWeek(o) || !!o.lineTr);
+    const hit = thr && (movedWeek(o) || !!o.lineTr || !!(window.STIX_OUTLIER && window.STIX_OUTLIER.stuck(o)));
     if (hit) s += `<rect class="gmb-box" x="${5 * step + 1}" y="1" width="${step - 2}" height="${H - 3}" rx="6"/>`;
     const cols = o.weeks.concat([{ line: o.now, act: o.act }]), off = 6 - cols.length;
     cols.forEach((c, i) => {

@@ -1,6 +1,6 @@
 "use strict";
-// Outlier pop-up (Board, NFL side): tapping an amber box shows the move, its chart, Over/Under buttons and the facts in the
-// app's own data that fit or go against it. UI only: reads loaded data, changes nothing. Reasons are fixed rules, no verdict.
+// Outlier pop-up (Board, NFL side): tapping an amber box shows the move, its chart, Over/Under buttons and the expected
+// line with the facts behind it (yardage lines), else the facts that fit or go against the move. UI only: reads data, changes nothing.
 (function () {
   const MINUS = "\u2212";
   const MARKET = { rec_yds: "Receiving yards", rush_yds: "Rushing yards", pass_yds: "Passing yards", rec: "Receptions", pass_cmp: "Completions" };
@@ -199,6 +199,73 @@
     return `<div class="betbox ol-bets"><div class="ol-btns">${a("Over", "o", over)}${a("Under", "u", under)}</div><div class="ol-book">${mixed ? "DraftKings and FanDuel" : name(over || under)} ↗</div>${opt.label}${opt.note}</div>`;
   }
 
+  // Expected line (pipeline/expected.py): what the known facts usually do to a line since his last lined game (back 1) or three
+  // lined games ago (back 3). It explains a line; it is not a pick. Rows: [base week, base line, expected, low, high].
+  const expRow = (o, back) => { const e = ((D.expected || {})[o.pid] || {})[o.mid]; return o.wk === D.current_week && e && e[back] ? { back, wk: e[back][0], base: e[back][1], exp: e[back][2], lo: e[back][3], hi: e[back][4] } : null; };
+  // Stuck (Michael 2026-12-24): the facts called for 10%+ and 3+ yards, the line moved less than half of that, and it is still
+  // 5+ yards and 15%+ away from the expected line.
+  function stuck(o) {
+    if (o.now == null) return null;
+    return ["1", "3"].map((b) => expRow(o, b)).find((x) => {
+      if (!x) return false;
+      const want = x.exp - x.base, off = Math.abs(o.now - x.exp);
+      return Math.abs(want) >= 3 && Math.abs(want) / x.base >= 0.1 && Math.abs(o.now - x.base) < Math.abs(want) / 2 && off >= 5 && off / x.exp >= 0.15;
+    }) || null;
+  }
+  let LOADING = null, STAMP = "";
+  const loadFacts = () => (LOADING && STAMP === D.generated_utc) ? LOADING : (STAMP = D.generated_utc, LOADING = fetch("data/expected.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))).catch((e) => { LOADING = null; throw e; }));
+
+  function rangeBox(x, now) {
+    const W = 334, a = Math.min(x.lo, now), b = Math.max(x.hi, now), pad = (b - a) * 0.09, X = (v) => (14 + ((W - 28) * (v - a + pad)) / (b - a + 2 * pad)).toFixed(1);
+    const odd = now < x.lo || now > x.hi, col = odd ? "var(--push)" : "var(--accent)", word = odd ? (now > x.hi ? "Above normal range" : "Below normal range") : "In normal range";
+    return `<div class="ol-xl"><div class="ol-xh">Expected <b>${Math.round(x.exp)}</b><i${odd ? ' class="odd"' : ""}>${word}</i></div>` +
+      `<svg viewBox="0 0 ${W} 56" role="img" aria-label="Line ${num(now)}, expected ${Math.round(x.exp)}, normal range ${Math.round(x.lo)} to ${Math.round(x.hi)}"><rect x="${X(x.lo)}" y="24" width="${(X(x.hi) - X(x.lo)).toFixed(1)}" height="8" rx="4" fill="var(--ink)" opacity=".16"/>` +
+      `<text x="${X(x.lo)}" y="49">${Math.round(x.lo)}</text><text x="${X(x.hi)}" y="49">${Math.round(x.hi)}</text><line x1="${X(x.exp)}" x2="${X(x.exp)}" y1="18" y2="38" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>` +
+      `<circle cx="${X(now)}" cy="28" r="6.5" fill="${col}"/><text x="${X(now)}" y="13" class="now" style="fill:${col}">${num(now)}</text></svg></div>`;
+  }
+  // Expected = points the way the line moved since the base week. A line that has not moved went along with nothing.
+  const tagOf = (pct, moved) => (pct == null ? null : moved && pct > 0 === moved > 0 ? "ok" : "no");
+  const WORD = { ok: "Expected", no: "Against" }, pctText = (v) => `${v > 0 ? "+" : MINUS}${Math.abs(v)}%`;
+  function factRows(x, d, now) {
+    return d.f.map((f, i) => {
+      const t = tagOf(f[0], now - x.base);
+      return `<button type="button" class="ol-f ol-xf" data-fact="${i}"><span class="ol-xp ${t || "z"}">${t ? `${pctText(f[0])}<em>${WORD[t]}</em>` : "Not<br>counted"}</span><span class="ol-xt"><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span><i>›</i></button>`;
+    }).join("") || `<p class="ol-none">Nothing we track should have moved this line much.</p>`;
+  }
+  const HOW = {
+    usual: "Lines tend to drift back toward a player’s own average.",
+    form: "Lines usually follow only part of a run of results.",
+    def: "Yards allowed to his position, this opponent against that one. Early-season numbers are pulled toward average.",
+    qb: "A change of starting quarterback since then.",
+    out: "Teammates who played then and are out now leave work behind.",
+    ret: "Teammates who missed that game and are active now take work back.",
+    health: "His own injury tag and any games missed since then.",
+    spread: "How much more or less his team is favored.",
+    total: "A higher total usually means more yards for everyone.",
+    wx: "Wind of 15 mph or more, or 32°F or colder, in one game and not the other.",
+    place: "Home or away, indoors or out, and days of rest.",
+    role: "How much of the team’s running back work is his.",
+    down: "Not in the expected line, because a line coming down does not say why.",
+    rain: "Not in the expected line: there are too few rain games on record to size it.",
+  };
+  const SRC = { usual: "DraftKings and FanDuel pre-game lines.", form: "Results, snaps and usage: nflverse. Lines: pre-game.", spread: "nflverse schedule. Not a sportsbook feed.", total: "nflverse schedule. Not a sportsbook feed.", wx: "Open-Meteo forecast.", rain: "Open-Meteo forecast.", down: "DraftKings and FanDuel line checks; usage from nflverse.", out: "Injury report, rosters and usage: nflverse.", ret: "Injury report, rosters and usage: nflverse.", health: "Injury report: nflverse." };
+  let sub = null;
+  const closeFact = () => { if (sub) { sub.remove(); sub = null; } };
+  function openFact(x, d, f, now) {
+    closeFact();
+    const t = tagOf(f[0], now - x.base), years = d.y[0] === d.y[1] ? `${d.y[0]}` : `${d.y[0]} to ${d.y[1]}`;
+    const at = (iso) => new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(iso));
+    const size = f[0] == null ? "" : ` Across ${d.n.toLocaleString("en-US")} past ${x.back === "1" ? "game-to-game" : "three-game"} line changes (${years}), a change like this goes with a line about ${Math.abs(f[0])}% ${f[0] > 0 ? "higher" : "lower"}.`;
+    sub = document.createElement("div");
+    sub.className = "ol-back ol-sub2";
+    sub.innerHTML = `<div class="ol-xd" role="dialog" aria-modal="true" aria-label="${esc(f[2])}"><div class="ol-xdh">${esc(f[2])}${t ? `<span class="${t}">${pctText(f[0])} ${WORD[t]}</span>` : `<span>Not counted</span>`}</div>` +
+      `<table>${f[4].map((r) => `<tr><td>${esc(r[0])}${r[2] && r[2] !== "utc" ? `<small>${esc(r[2])}</small>` : ""}</td><td>${esc(r[2] === "utc" ? at(r[1]) : r[1])}</td></tr>`).join("")}</table>` +
+      `<h4>How it’s computed</h4><p>${HOW[f[1]] || ""}${size}</p><h4>Source</h4><p>${SRC[f[1]] || "nflverse, games before this week."}</p><button type="button" class="ol-xc">Close</button></div>`;
+    sub.addEventListener("click", (e) => { if (e.target === sub || e.target.closest(".ol-xc")) closeFact(); });
+    document.body.appendChild(sub);
+    sub.querySelector(".ol-xc").focus({ preventScroll: true });
+  }
+
   let el = null;
   // Close the outline along the bottom only when everything shows without scrolling.
   function fit() {
@@ -209,10 +276,11 @@
   }
   function close() {
     if (!el) return;
+    closeFact();
     el.remove(); el = null; document.body.classList.remove("ol-open");
     removeEventListener("keydown", onKey); removeEventListener("hashchange", close); removeEventListener("resize", fit);
   }
-  const onKey = (e) => { if (e.key === "Escape") close(); };
+  const onKey = (e) => { if (e.key === "Escape") { if (sub) closeFact(); else close(); } };
 
   // o = the Board's player object; kind = "open" (moved since open), "week" (vs last game) or "snap". A "week" or "snap"
   // box can also be there for a recent trend only; then the header and figures describe the trend.
@@ -222,23 +290,27 @@
     const single = snap ? o.snapAvg != null && o.snap1 != null && Math.abs(o.snap1 - o.snapAvg) >= 15
       : kind !== "week" || (o.lastLine > 0 && Math.abs(o.now - o.lastLine) >= 10 && Math.abs(o.now - o.lastLine) / o.lastLine >= 0.1);
     const trend = single ? null : snap ? o.snapTr : o.lineTr;
-    const from = trend ? trend.from : kind === "open" ? o.open : kind === "week" ? o.lastLine : o.snapAvg, to = trend ? trend.to : snap ? o.snap1 : o.now, up = to > from;
+    const stk = kind === "week" && !single && !trend ? stuck(o) : null;
+    // The expected line needs a yardage line and an earlier game to compare with; otherwise the pop-up keeps the older list.
+    const x = snap ? null : stk || expRow(o, trend ? "3" : "1") || expRow(o, "1");
+    const from = stk ? stk.base : trend ? trend.from : kind === "open" ? o.open : kind === "week" ? o.lastLine : o.snapAvg, to = trend ? trend.to : snap ? o.snap1 : o.now, flat = to === from, up = to > from;
     const show = (v) => (snap ? Math.round(v) + "%" : num(v));
-    const chip = trend ? (snap ? "3-game trend" : "3-week trend") : { open: "Since open", week: "Vs last game", snap: "Vs season" }[kind];
+    const chip = stk ? "Stuck" : trend ? (snap ? "3-game trend" : "3-week trend") : { open: "Since open", week: "Vs last game", snap: "Vs season" }[kind];
     const g = D.games[o.r.gid], when = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko));
-    const list = reasons(o, kind, up), TAG = { fit: "Fits", vs: "Against", no: "Doesn’t explain", note: "Note" };
+    const list = x ? [] : reasons(o, kind, up), TAG = { fit: "Fits", vs: "Against", no: "Doesn’t explain", note: "Note" };
     const color = ((window.STIX_TEAM_COLORS || {})[o.team === "LAR" ? "LA" : o.team] || [])[0];
+    const oldList = () => `<div class="ol-sec">What could explain it</div>` +
+      (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
+      list.map((f) => `<div class="ol-f"><span class="ol-tag ${f.tag}">${TAG[f.tag]}</span><div><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></div></div>`).join("");
     el = document.createElement("div");
     el.className = "ol-back";
     el.innerHTML = `<div class="ol-sheet ol-tall" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
       `<div class="ol-chart${kind === "week" ? "" : " has-mini"}">${kind === "week" ? "" : miniChart(o)}<div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em> <span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
-      `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up ? "up" : "dn"}">${show(to)}</span></div>` +
+      `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${flat ? "" : up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${flat ? "still" : up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up || flat ? "up" : "dn"}">${show(to)}</span></div>` +
       `${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">DraftKings, every line recorded this week</div>` : ""}</div>` +
       buttons(o) +
-      `<div class="ol-sec">What could explain it</div>` +
-      (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
-      list.map((f) => `<div class="ol-f"><span class="ol-tag ${f.tag}">${TAG[f.tag]}</span><div><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></div></div>`).join("") +
+      (x ? `${rangeBox(x, o.now)}<div class="ol-sec">What should have moved it since W${x.wk}</div><div class="ol-xfs"><p class="ol-none">Loading…</p></div>` : oldList()) +
       `</div>`;
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest(".ol-x")) close(); });
     document.body.appendChild(el);
@@ -248,7 +320,17 @@
     for (let px = parseFloat(getComputedStyle(big).fontSize); px > 24 && hero.scrollWidth > hero.clientWidth; px--) big.style.fontSize = px - 1 + "px";
     fit(); addEventListener("resize", fit);
     addEventListener("keydown", onKey); addEventListener("hashchange", close);
+    if (x) {
+      const me = el, box = el.querySelector(".ol-xfs");
+      loadFacts().then((j) => {
+        if (el !== me) return;
+        const d = j.wk === o.wk && ((j.p[o.pid] || {})[o.mid] || {})[x.back];
+        box.innerHTML = d ? factRows(x, d, o.now) : `<p class="ol-none">The facts behind this are not available right now.</p>`;
+        box.addEventListener("click", (e) => { const b = d && e.target.closest("[data-fact]"); if (b) openFact(x, d, d.f[+b.dataset.fact], o.now); });
+        fit();
+      }).catch(() => { if (el === me) box.innerHTML = `<p class="ol-none">The facts behind this could not be loaded.</p>`; });
+    }
   }
 
-  window.STIX_OUTLIER = { open, close };
+  window.STIX_OUTLIER = { open, close, stuck };
 })();
