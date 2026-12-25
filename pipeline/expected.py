@@ -26,6 +26,7 @@ MATES = {"rec_yds": ("WR", "TE", "RB"), "rush_yds": ("RB",), "pass_yds": ()}
 MIN_LINE = 10      # smaller lines were not modelled
 SHOW_PCT = 2       # facts worth less than this are left out
 SPLIT, LEAD = .6, .6
+MATE_OUT = {"rec_yds": 18, "rush_yds": 48}  # usual % when a 15%+ teammate is out (rushing: split backfields only)
 
 
 def _mean(a):
@@ -375,12 +376,13 @@ def not_counted(s, pid, mid, r, cur, gone, own, top, m):
         moved = after[-1] - before[-1] if before and after else 0
         split = mid != "rush_yds" or (own is not None and own < LEAD and top < SPLIT)
         word = "carries" if mid == "rush_yds" else "targets"
-        sub = f"{_sg(moved)} yds at the same check. " if abs(moved) >= 3 else ""
+        sub = f"{_sg(moved)} yds at the same check" if abs(moved) >= 3 else f"{100 * share:.0f}% of team {word}"
+        rows = [[s.name(q), f"{100 * share:.0f}%", f"Of team {word}, last 3 games he played"], ["Gone from both books", at, "utc"]]
+        if abs(moved) >= 3:
+            rows.append(["His line at that check", f"{_num(before[-1])} to {_num(after[-1])}"])
         if split:
-            sub += "An RB out of a split backfield is usually +48%." if mid == "rush_yds" else "A teammate this involved being out is usually +18%."
-        return [[None, "down", f"{s.name(q)}’s line taken down", sub or f"{100 * share:.0f}% of {word}",
-                 [[s.name(q), f"{100 * share:.0f}%", f"Of team {word}, last 3 games he played"], ["Gone from both books", at, "utc"]]
-                 + ([["His line at that check", f"{_num(before[-1])} to {_num(after[-1])}"]] if abs(moved) >= 3 else [])]]
+            rows.append(["Usual move if he is out", f"+{MATE_OUT[mid]}%", "Split backfields, 2024 to 2025" if mid == "rush_yds" else "Teammate with 15% or more of targets, 2023 to 2025"])
+        return [[None, "down", f"{s.name(q)}’s line taken down", sub, rows]]
     x = s.wx.get(r["gid"], {})
     pp = to_float(x.get("fc_precip_prob"))
     if x.get("roof") == "open" and pp is not None and pp >= 60:

@@ -64,8 +64,8 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 .ol-xh b { font-size: 20px; } .ol-xh i { font-style: normal; margin-left: auto; font-size: 11.5px; color: var(--muted); } .ol-xh i.odd { color: var(--push); }
 .ol-xl svg { display: block; width: 100%; height: auto; margin-top: 2px; }
 .ol-xl text { font-size: 11px; text-anchor: middle; fill: var(--muted); } .ol-xl text.now { font-size: 12.5px; font-weight: 700; }
-.ol-sheet button.ol-xf { width: 100%; min-height: 0; gap: 12px; padding: 6px 0; margin: 0; align-items: flex-start; text-align: left; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font: inherit; box-shadow: none; }
-.ol-sheet button.ol-xf:last-child { border-bottom: 0; }
+.ol-sheet button.ol-xf { width: 100%; min-height: 0; gap: 12px; padding: 6px 0; margin: 0; align-items: flex-start; text-align: left; color: var(--ink); background: none !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0; font: inherit; box-shadow: none; }
+.ol-sheet button.ol-xf:last-child { border-bottom: 0 !important; }
 .ol-xt { flex: 1; min-width: 0; } .ol-xf > i { align-self: center; font-style: normal; font-size: 17px; line-height: 1; color: var(--muted); }
 .ol-xp { flex: 0 0 54px; text-align: right; font-size: 14px; font-weight: 700; line-height: 1.25; }
 .ol-xp em { display: block; font-style: normal; font-size: 10px; line-height: 1.4; } .ol-xp.z { font-size: 11px; font-weight: 600; line-height: 1.5; color: var(--muted); }
