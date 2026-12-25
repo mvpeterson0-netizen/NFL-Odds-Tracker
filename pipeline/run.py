@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import kalshi, cfb, context_log, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, trim, weather
+from . import kalshi, cfb, context_log, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, td, trim, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -125,6 +125,11 @@ def main() -> int:
             pace.refresh(log)
         except Exception as ex:
             log.append(f"pace: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+
+        try:  # optional source: touchdowns and red-zone chances for the TD tab (data/td_results.json)
+            td.refresh(log)
+        except Exception as ex:
+            log.append(f"touchdowns: skipped ({type(ex).__name__}: {str(ex)[:80]})")
 
         changed = nflverse.changed_datasets()
         if changed:
