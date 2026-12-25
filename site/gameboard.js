@@ -18,7 +18,10 @@
   const isYds = (mid) => /_yds$/.test(mid), isRush = (o) => o.mid === "rush_yds";
   // The line a player opens on in this tab. On Yards a running back opens on rushing yards when he has that line.
   const leadOf = (p, r) => (GB.tab === "td" ? "td" : p.pos === "QB" ? tabDef().qb : GB.tab === "yds" && p.pos === "RB" && nowLine(r.m.rush_yds) ? "rush_yds" : tabDef().other);
-  const C1 = 216, C2 = 160, H = 60;
+  const C1 = 216, C2 = 160;
+  // On phones the right-hand graph's name sits under it, beside the other lines, so both charts are 12 shorter (Michael 2026-12-25).
+  const tight = (o) => !!o.strip && phone.matches && window.innerWidth > 370, // narrow phones have no room for the name there
+    chartH = (o) => (tight(o) ? 48 : 60);
   const TEAMN = { ARI: "Arizona Cardinals", ATL: "Atlanta Falcons", BAL: "Baltimore Ravens", BUF: "Buffalo Bills", CAR: "Carolina Panthers", CHI: "Chicago Bears", CIN: "Cincinnati Bengals", CLE: "Cleveland Browns", DAL: "Dallas Cowboys", DEN: "Denver Broncos", DET: "Detroit Lions", GB: "Green Bay Packers", HOU: "Houston Texans", IND: "Indianapolis Colts", JAX: "Jacksonville Jaguars", KC: "Kansas City Chiefs", LAC: "Los Angeles Chargers", LAR: "Los Angeles Rams", LA: "Los Angeles Rams", LV: "Las Vegas Raiders", MIA: "Miami Dolphins", MIN: "Minnesota Vikings", NE: "New England Patriots", NO: "New Orleans Saints", NYG: "New York Giants", NYJ: "New York Jets", PHI: "Philadelphia Eagles", PIT: "Pittsburgh Steelers", SEA: "Seattle Seahawks", SF: "San Francisco 49ers", TB: "Tampa Bay Buccaneers", TEN: "Tennessee Titans", WAS: "Washington Commanders" };
   const started = (g) => !g.final && Date.parse(g.ko) <= Date.now();
   // Ruled out: the injury report, or a newer ESPN / roster note this week (the same test the outlier pop-up uses).
@@ -134,7 +137,7 @@
   }
 
   function chart(o, thr) {
-    const step = C1 / 6, vals = o.weeks.map((w) => w.line).filter((v) => v != null).concat(o.now);
+    const H = chartH(o), step = C1 / 6, vals = o.weeks.map((w) => w.line).filter((v) => v != null).concat(o.now);
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const ly = (v) => H - (23 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
     let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
@@ -148,7 +151,7 @@
       let top = H - 16, col = "var(--muted)";
       if (c.line > 0 && c.act !== c.line) {
         const t = ly(c.line), over = c.act > c.line, h = H - (H - t) * (c.act / c.line);
-        top = over ? Math.max(14, Math.min(t - 4, h)) : Math.min(H - 14, Math.max(t + 4, h));
+        top = over ? Math.max(H - 46, Math.min(t - 4, h)) : Math.min(H - 14, Math.max(t + 4, h));
         col = over ? "var(--over)" : "var(--under)";
       }
       if (o.live != null && i === cols.length - 1) col = c.act > c.line ? "var(--over)" : "var(--accent)";
@@ -167,15 +170,16 @@
 
   // Second chart: target share; pass attempts for a QB; carries with rushing yards. For QBs, and with rushing yards, a sixth, blue
   // point is this week's line for that stat (Michael 2026-12-25); a minus sign there means no line is posted.
+  const volLabel = (o) => (isRush(o) ? "Carries" : o.qb ? "Pass att" : "Target %");
   function volume(o) {
-    const rush = isRush(o), key = rush ? "car" : o.qb ? "att" : "share", pct = key === "share";
-    const label = rush ? "Carries" : o.qb ? "Pass att" : "Target %", next = rush || o.qb, step = C2 / (next ? 6 : 5), off = 5 - o.weeks.length;
+    const H = chartH(o), rush = isRush(o), key = rush ? "car" : o.qb ? "att" : "share", pct = key === "share";
+    const label = volLabel(o), next = rush || o.qb, step = C2 / (next ? 6 : 5), off = 5 - o.weeks.length;
     const pts = o.weeks.map((w, i) => ({ i: i + off, v: w[key] })).filter((p) => p.v != null);
-    let s = `<svg viewBox="0 0 ${C2} ${H}" role="img" aria-label="${label} by week${next ? ", then this week's line" : ""}"><text class="gmb-lab" x="${C2 - 2}" y="9.5" text-anchor="end">${label}</text>`;
+    let s = `<svg viewBox="0 0 ${C2} ${H}" role="img" aria-label="${label} by week${next ? ", then this week's line" : ""}">${tight(o) ? "" : `<text class="gmb-lab" x="${C2 - 2}" y="9.5" text-anchor="end">${label}</text>`}`;
     const line = next ? o.volNow : null, nx = step * 5.5;
     if (next && line == null) s += `<text x="${f1(nx)}" y="${H - 4}" text-anchor="middle" font-size="11" fill="var(--muted)" opacity=".6">${MINUS}</text>`;
     if (pts.length || line != null) {
-      const Y = scale(pts.map((p) => p.v).concat(line == null ? [] : line), H, 27, 6, pct ? 0.12 : 10);
+      const Y = scale(pts.map((p) => p.v).concat(line == null ? [] : line), H, H - 33, 6, pct ? 0.12 : 10);
       if (pts.length > 1) s += `<polyline fill="none" stroke="var(--push)" stroke-width="1.2" opacity=".55" points="${pts.map((p) => `${f1(step * p.i + step / 2)},${f1(Y(p.v))}`).join(" ")}"/>`;
       for (const p of pts) {
         const cx = step * p.i + step / 2;
@@ -195,7 +199,7 @@
       if (mid !== "td") { const n = nowLine(M[mid]); v = n ? num(n.v) : null; }
       else if (TX().ready()) { const n = TX().price(o.pid, GB.wk); v = n == null ? null : TX().fmt(n); }
       return v == null ? "" : `<span role="button" tabindex="0" data-gbk="${mid}" aria-label="Show ${label}, ${v}">${label} <b>${v}</b></span>`;
-    }).join("");
+    }).join("") + (o.mid !== "td" && tight(o) ? `<em class="gmb-vl">${volLabel(o)}</em>` : "");
   }
   const strips = (o) => (o.strip ? `<div class="gmb-ks">${strip(o)}</div>` : "");
 
