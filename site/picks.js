@@ -4,7 +4,7 @@
 //  • Account (default going forward): signed in with email (account.js). Picks are stored in the Stix database;
 //    the database itself refuses changes after kickoff, so the phone's clock doesn't matter.
 //  • GitHub (the original way, kept until old picks are imported): a private repo + key saved in this browser.
-// Picks are graded against the line saved when the pick was made. Every pick is 1 unit; dollars = units × the unit size in effect the day it was placed.
+// Picks are graded against the line saved when the pick was made. Every pick is 1 unit, except an anytime-TD pick whose units the user changed; dollars = units × the unit size in effect the day it was placed.
 (function () {
   // false = the Picks tab stays hidden for visitors who aren't signed in (open it with the 3-tap logo or #/picks).
   // Flip to true when sign-up is open to everyone.
@@ -48,6 +48,9 @@
   const sideWord = (s) => (s === "o" ? "Over" : "Under");
   const lineNum = (v) => (v == null ? "" : Number.isInteger(v) ? String(v) : v.toFixed(1));
   const oddsTxt = (v) => (v == null ? "" : v > 0 ? `+${v}` : String(v));
+  // Units on the pick: 1, except anytime-TD picks, where the user can change it (hold the price).
+  const stake = (p) => (p && p.mid === "td" && Number(p.units) > 0 ? Number(p.units) : 1);
+  const stakeTxt = (p) => (stake(p) === 1 ? "" : `${stake(p)} u`);
   // What the pick is, in words. An anytime-TD pick is stored as Over 0.5 touchdowns and reads "Yes".
   const betTxt = (p) => (p.mid === "td" ? "Yes" : `${sideWord(p.side)} ${lineNum(p.line)}`);
   function lineNow(m) {
@@ -111,10 +114,11 @@
     const g = D && D.games[r.game_id];
     return { id: r.pick_key, pid: r.player_id, name: r.player_name, pos: r.pos, gid: r.game_id, wk: r.week, mid: r.market, side: r.side,
       line: r.line == null ? null : Number(r.line), odds: r.odds, book: r.book || "", src: r.line_label || (r.source === "Bet on DK" ? "Bet on DK" : r.source),
-      cap: r.line_captured_at, ko: g ? g.ko : null, picked_utc: r.picked_at, updated_utc: r.updated_at };
+      cap: r.line_captured_at, units: r.units == null ? 1 : Number(r.units), ko: g ? g.ko : null, picked_utc: r.picked_at, updated_utc: r.updated_at };
   }
   function toRow(p, source) {
-    return { pick_key: p.id, game_id: p.gid, week: p.wk, player_id: p.pid, player_name: p.name, pos: p.pos || null, market: p.mid,
+    // units is only sent for anytime-TD picks that carry one; otherwise the database keeps its own value (default 1).
+    return { ...(p.mid === "td" && p.units != null ? { units: p.units } : {}), pick_key: p.id, game_id: p.gid, week: p.wk, player_id: p.pid, player_name: p.name, pos: p.pos || null, market: p.mid,
       side: p.side, line: p.line, odds: p.odds == null ? null : Math.round(p.odds), book: p.book || null, source,
       line_label: p.src || null, line_captured_at: p.cap || null };
   }
@@ -306,7 +310,8 @@
     const id = `${r.wk}|${pid}|${mid}`;
     const t = new Date().toISOString();
     const p = playerById[pid];
-    return { id, pid, name: p.name, pos: p.pos, gid: r.gid, wk: r.wk, mid, side, line: bet.line, odds: bet.odds,
+    const old = mid === "td" ? live().find((x) => x.id === id) : null; // tapping the price again keeps the units already set
+    return { ...(old && old.units != null ? { units: old.units } : {}), id, pid, name: p.name, pos: p.pos, gid: r.gid, wk: r.wk, mid, side, line: bet.line, odds: bet.odds,
       book: bet.book || "DraftKings", src: bet.src || "Bet on DK", cap: bet.cap, ko: r.ko, picked_utc: t, updated_utc: t };
   }
   function recordBet(pid, mid, side, bet) {
@@ -351,12 +356,14 @@
     if (!old || old.saving || started(old.ko)) return null;
     const mk = mkt[old.mid];
     const td = old.mid === "td";
-    return { title: `${old.name} · ${mk ? mk.label : old.mid}`, priceOnly: td, sub: (td ? `Currently ${oddsTxt(old.odds)}` : `${sideWord(old.side)} · currently ${lineNum(old.line)} ${oddsTxt(old.odds)}`).trim(), line: old.line, odds: old.odds,
-      save(line, odds) {
+    return { title: `${old.name} · ${mk ? mk.label : old.mid}`, priceOnly: td, units: td ? stake(old) : null, sub: (td ? `Currently ${oddsTxt(old.odds)} · ${stake(old)} u` : `${sideWord(old.side)} · currently ${lineNum(old.line)} ${oddsTxt(old.odds)}`).trim(), line: old.line, odds: old.odds,
+      save(line, odds, u) {
         const cur = acct ? AC.picks.find((x) => x.id === id) : ST.picks.find((x) => x.id === id && !x.deleted);
         if (!cur || started(cur.ko)) return;
-        const t = new Date().toISOString(), next = Object.assign({}, cur, { line, odds, src: "Edited", cap: null, updated_utc: t });
-        if (acct) { acSave(next, "manual"); return; }
+        const t = new Date().toISOString(), repriced = line !== Number(cur.line) || odds !== (cur.odds == null ? null : Number(cur.odds));
+        // A units-only change keeps the pick's label, capture time and source.
+        const next = Object.assign({}, cur, { line, odds, updated_utc: t }, repriced ? { src: "Edited", cap: null } : {}, u != null ? { units: u } : {});
+        if (acct) { acSave(next, !repriced && (cur.src === "Bet on DK" || cur.src === "Bet on FD") ? cur.src : "manual"); return; }
         ST.picks = ST.picks.filter((x) => x.id !== id).concat(next);
         ST.dirty = true; saveCache(); rerender(); ghSync();
       } };
@@ -455,10 +462,10 @@
   function profit(p, g) {
     if (g.st === "push" || g.st === "void") return 0;
     if (g.st !== "hit" && g.st !== "miss") return null;
-    if (g.st === "miss") return -1;
+    if (g.st === "miss") return -stake(p);
     const o = Number(p.odds);
     if (!p.odds || !isFinite(o) || o === 0) return null;
-    return o > 0 ? o / 100 : 100 / -o;
+    return stake(p) * (o > 0 ? o / 100 : 100 / -o);
   }
   const units = (v) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)} u`);
   const dollarTxt = (d) => `${d > 0 ? "+" : d < 0 ? "−" : ""}$${Math.abs(d).toFixed(2)}`;
@@ -496,15 +503,15 @@
     const right = g.st === "open" && !readOnly ? `<button class="pk-del" data-del="${esc(p.id)}" aria-label="Remove pick" title="Remove" ${p.saving ? "disabled" : ""}>✕</button>` : chip || `<span class="muted small">${esc(g.why || (g.st === "open" ? "open" : ""))}</span>`;
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/player/${esc(p.pid)}">${esc(p.name)}</a> · ${esc(mk ? mk.label : p.mid)} <span class="muted small">W${p.wk} ${esc(vs)} · ${fmtTime(p.ko)}</span>
-      <div class="small">${g.st === "open" && !readOnly && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="nfl" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${betTxt(p)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span></span>${g.act != null ? ` · ${p.mid === "td" ? "TDs" : "actual"} <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${g.dflt ? ` <span class="muted">· did not play, counted as 0</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl, unitFor(p))}</span>` : ""}${logged() ? ` <span class="muted">· $${unitFor(p).toFixed(2)} unit</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
+      <div class="small">${g.st === "open" && !readOnly && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="nfl" role="button" tabindex="0" aria-label="Hold to edit ${p.mid === "td" ? "price and units" : "line and price"}" title="Hold to edit ${p.mid === "td" ? "price and units" : "line and price"}">` : "<span>"}<b>${betTxt(p)}</b> ${oddsTxt(p.odds)}${stakeTxt(p) ? ` · <b>${stakeTxt(p)}</b>` : ""} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span></span>${g.act != null ? ` · ${p.mid === "td" ? "TDs" : "actual"} <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${g.dflt ? ` <span class="muted">· did not play, counted as 0</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl, unitFor(p))}</span>` : ""}${logged() ? ` <span class="muted">· $${unitFor(p).toFixed(2)} unit</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
   }
   function rec(list) {
     const c = { hit: 0, miss: 0, push: 0 };
     for (const x of list) if (c[x.g.st] != null) c[x.g.st]++;
     const n = c.hit + c.miss;
-    let pl = 0, noOdds = 0, usd = 0;
-    for (const x of list) { const v = profit(x.p, x.g); if (v == null) { if (x.g.st === "hit") noOdds++; } else { pl += v; usd += v * unitFor(x.p); } }
-    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", n: c.hit + c.miss + c.push, pl, usd, noOdds, bets: list.length, stk: c.hit + c.miss - noOdds };
+    let pl = 0, noOdds = 0, usd = 0, stk = 0;
+    for (const x of list) { const v = profit(x.p, x.g); if (v == null) { if (x.g.st === "hit") noOdds++; } else { pl += v; usd += v * unitFor(x.p); if (x.g.st === "hit" || x.g.st === "miss") stk += stake(x.p); } }
+    return { txt: `${c.hit}–${c.miss}–${c.push}`, pct: n ? `${Math.round((c.hit / n) * 100)}%` : "—", n: c.hit + c.miss + c.push, pl, usd, noOdds, bets: list.length, stk };
   }
   function picksView(list, statusTxt, lockNote) {
     const full = list.map((p) => ({ p, g: grade(p) })).sort((a, b) => (a.p.ko || "").localeCompare(b.p.ko || "") || a.p.name.localeCompare(b.p.name));
@@ -526,7 +533,7 @@
     let AR = null; if (mode() === "acct" && window.STIX_ARBS) { try { AR = window.STIX_ARBS.summary(TD.on, TD.on ? isToday : null); } catch (e) { console.error("arb totals failed", e); } }
     const arbIn = !!(AR && AR.counted);
     const plU = (R.bets ? R.pl : 0) + (arbIn ? AR.units : 0), any = !!R.bets || arbIn;
-    // ROI = profit / units staked (1 u per won or lost pick with saved odds, plus the stake on arbs that have a result).
+    // ROI = profit / units staked (the pick's units per won or lost pick with saved odds, plus the stake on arbs that have a result).
     const stkU = (R.stk || 0) + (arbIn ? AR.stakeU : 0), roi = stkU > 0 ? (plU / stkU) * 100 : null;
     const pctTxt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`, upDn = (v) => (v > 0 ? "pk-up" : v < 0 ? "pk-down" : "");
     const plSub = arbIn ? dollarTxt((R.bets ? R.usd : 0) + AR.dollars) : R.bets ? `${dollarTxt(R.usd)} ${logged() ? "at each pick's unit size" : `at $${unit().toFixed(2)}/unit`}` : "";
@@ -540,7 +547,7 @@
     if (mode() === "acct" && window.STIX_LIVE) { try { h += window.STIX_LIVE.panel(); } catch (e) { console.error("live panel failed", e); } }
     const nShare = full.filter((x) => x.g.st === "open").length + lockedOf(full).length + inLive.size; // sharing is not affected by the Today filter
     if (nShare && window.STIX_SHARE && window.STIX_SHARE.openPicks) h += `<p class="pk-sharerow"><button id="pk-share" class="sh-main" type="button">Share this week's picks (${nShare})</button></p>`;
-    const editHint = `<p class="muted small pk-edit-hint">Got a better number at another book? Hold a pick's line to edit the line and price.</p>`;
+    const editHint = `<p class="muted small pk-edit-hint">Got a better number at another book? Hold a pick's line to edit the line and price. On anytime TD bets you can change the units too.</p>`;
     h += sec("Open · you can change these until kickoff", open, "No open picks. Open a player page and tap Over or Under.", editHint);
     h += sec("Locked · game started", locked, "Picks move here at kickoff. They can't be changed or removed after that.");
     h += `<details class="panel pk-graded" ${ST.gradedOpen ? "open" : ""}><summary><b>Graded (${graded.length})</b> <span class="muted small">· tap to show${nHeld ? ` · ${nHeld} from this week move here Tuesday` : ""}</span></summary><div class="body">${graded.length ? graded.map((x) => row(x.p, x.g)).join("") : `<p class="muted small">Graded picks appear here once the game's stats are published.</p>`}</div></details>`;
@@ -684,7 +691,7 @@
   const pickFor = (key) => (mode() === "acct" ? AC.picks.find((p) => p.id === key) || null : null);
   const acctReady = () => mode() === "acct" && AC.loaded;
   window.addEventListener("stix:td-loaded", () => { if (live().some((p) => p.mid === "td")) rerender(); }); // grades saved TD picks
-  window.STIX_PICKS = { _t: { AC, ruleKey }, ruleBtns, list: live, held, grade, todayOnly: () => TD.on, isToday, enabled, box, view: viewOuter, bind: bindOuter, sync, recordBet, recordBets, fdOptions, offer, wantedLabel, clearWanted, savePick, pickFor, acctReady, lineNow, nextRow };
+  window.STIX_PICKS = { stake, _t: { AC, ruleKey }, ruleBtns, list: live, held, grade, todayOnly: () => TD.on, isToday, enabled, box, view: viewOuter, bind: bindOuter, sync, recordBet, recordBets, fdOptions, offer, wantedLabel, clearWanted, savePick, pickFor, acctReady, lineNow, nextRow };
   // Account changes (signed in / out, 21+ confirmed, unit size): reload picks and redraw.
   if (ACC()) ACC().onChange(() => {
     if (!ACC().signedIn()) { AC.picks = []; AC.loaded = false; AC.uid = null; }

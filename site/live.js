@@ -116,7 +116,7 @@
         if (!g || !koPast(g.ko) || (g.final && !(P.held && P.held(p)))) continue; // finished games only while the pick is held (this week, until Tuesday)
         const r = (D.rows[p.pid] || []).find((x) => x.gid === p.gid) || {};
         out.set(key(p), { pid: p.pid, name: p.name, pos: p.pos, team: r.team || (playerById[p.pid] || {}).team, opp: r.opp, ha: r.ha, gid: p.gid, mid: p.mid, side: p.side,
-          line: p.line, odds: p.odds == null ? null : Number(p.odds), pickId: p.id, codes: [], gr: P.grade ? P.grade(p) : null });
+          line: p.line, odds: p.odds == null ? null : Number(p.odds), pickId: p.id, stake: P.stake ? P.stake(p) : 1, codes: [], gr: P.grade ? P.grade(p) : null });
       }
     }
     // Signals are only tagged onto picks the user saved; a signal they did not save is never listed here.
@@ -163,8 +163,15 @@
     return zl >= 0 ? CR_MAX * w * sCurve(zl / CR_Z) : -sCurve(-zl / DB_Z);
   }
 
-  // One play → what to show. status: ok / risk / dead / hit / push / wait
+  // Units on the pick (anytime-TD picks can be more or less than 1) scale the shown profit or loss.
   function evalPlay(x) {
+    const r = evalOne(x), s = x.stake || 1;
+    if (s === 1 || r.units == null) return r;
+    const units = r.units * s;
+    return { ...r, units, unitsTxt: r.unitsTxt ? uTxt(units) + r.unitsTxt.slice(uTxt(r.units).length) : "" };
+  }
+  // One play → what to show. status: ok / risk / dead / hit / push / wait
+  function evalOne(x) {
     const ev = FEED.ev[x.gid], bx = FEED.box[x.gid], f = frac(ev);
     const over = x.side === "o", line = x.line, stat = mkt[x.mid].stat, td = x.mid === "td";
     const base = { x, ev, f, clock: clockTxt(ev), word: UNIT[x.mid] || "", cur: null, status: "wait", chip: "No stats yet", room: "", units: null, unitsTxt: "", locked: false, tgt: null, tgtShare: null, pct: 0, pace: null };
@@ -232,7 +239,7 @@
     const tgt = r.tgt != null ? ` · Targets ${fmt(r.tgt)}${r.tgtShare != null ? ` (${r.tgtShare}%)` : ""}` : "";
     const now = r.cur == null ? `<span class="muted">Waiting for live stats</span> · ` : ""; // the number itself is on the bar
     return `<div class="lv-row"><div class="lv-top"><div class="lv-who">${tag}${sg}<a class="pname" href="#/player/${esc(x.pid)}">${esc(x.name)}</a> <span class="muted small">${esc(x.pos || "")} · ${esc(x.team || "")}</span></div><span class="lv-chip lv-${r.status === "open" ? "wait" : r.status}">${esc(r.chip)}</span></div>
-      <div class="lv-l2 small muted"><span>${td ? "Anytime TD" : `${x.side === "o" ? "Over" : "Under"} ${fmt(x.line)} ${esc(mkt[x.mid].label.toLowerCase())}`}${codes}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
+      <div class="lv-l2 small muted"><span>${td ? `Anytime TD${x.stake && x.stake !== 1 ? ` · ${x.stake} u` : ""}` : `${x.side === "o" ? "Over" : "Under"} ${fmt(x.line)} ${esc(mkt[x.mid].label.toLowerCase())}`}${codes}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
       <div class="lv-l2 small muted"><span>${now}${esc(vs)} ${esc(r.clock)}${tgt}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div>${window.STIX_PICKS && window.STIX_PICKS.ruleBtns ? window.STIX_PICKS.ruleBtns(x, x.gr) : ""}</div>`;
   }
   function panel() {
@@ -263,10 +270,10 @@
   // Same decided plays and locked units as the Settled line in the Live panel.
   function settled() {
     const rows = plays().filter((x) => x.pickId).map(evalPlay).filter((r) => r.locked);
-    let w = 0, l = 0, ps = 0, pl = 0, noOdds = 0;
-    rows.forEach((r) => { if (r.status === "hit") { w++; if (r.units == null) noOdds++; } else if (r.status === "dead") l++; else if (r.status === "push") ps++; pl += r.units || 0; });
+    let w = 0, l = 0, ps = 0, pl = 0, noOdds = 0, stk = 0;
+    rows.forEach((r) => { if (r.status === "hit") { w++; if (r.units == null) noOdds++; } else if (r.status === "dead") l++; else if (r.status === "push") ps++; pl += r.units || 0; if (r.units != null && (r.status === "hit" || r.status === "dead")) stk += r.x.stake || 1; });
     const n = w + l;
-    return { txt: `${w}–${l}–${ps}`, pct: n ? `${Math.round((w / n) * 100)}%` : "—", pl, noOdds, bets: rows.length, stk: n - noOdds, each: rows.map((r) => ({ id: r.x.pickId, units: r.units || 0 })) };
+    return { txt: `${w}–${l}–${ps}`, pct: n ? `${Math.round((w / n) * 100)}%` : "—", pl, noOdds, bets: rows.length, stk, each: rows.map((r) => ({ id: r.x.pickId, units: r.units || 0 })) };
   }
   const pickIds = () => { try { return new Set(plays(true).filter((x) => x.pickId).map((x) => x.pickId)); } catch (e) { return new Set(); } };
   function redraw() {

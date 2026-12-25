@@ -3,6 +3,7 @@
 // number at another book. Shared by the NFL Picks tab (picks.js) and the CFB Picks tab (cfb-picks.js).
 //  • A pick row marks the line with data-pkedit="<pick id>" data-pkedit-side="nfl|cfb". Holding it for ~0.5 s opens a small pop-up.
 //  • Each side registers a lookup: STIX_PICKEDIT.register(side, (id) => null | { title, sub, line, odds, save(line, odds) }).
+//    units (a number) adds a Units field and is passed to save as a third value; leave it null for no field.
 //    Returning null (pick locked, saving, gone) means nothing opens. The database still refuses changes after kickoff.
 //  • This file only draws the pop-up and checks the numbers; saving is done by the side that registered.
 (function () {
@@ -28,6 +29,14 @@
     return sign === "+" ? v : -v;
   }
 
+  // Units on a bet: more than 0, up to 99.99, at most 2 decimals.
+  function parseUnits(s) {
+    const t = String(s ?? "").trim();
+    if (!/^(\d{1,2})?(\.\d{1,2})?$/.test(t)) return null;
+    const v = Number(t);
+    return v > 0 ? v : null;
+  }
+
   function close() {
     const ov = document.getElementById("pke-ov");
     if (ov) ov.remove();
@@ -40,13 +49,14 @@
     const ov = document.createElement("div");
     ov.id = "pke-ov"; ov.className = "share-ov";
     ov.innerHTML = `<div class="share-box wn-box pke-box" role="dialog" aria-modal="true" aria-labelledby="pke-t">
-      <div class="wn-h"><b id="pke-t">${info.priceOnly ? "Edit price" : "Edit line and price"}</b><button type="button" class="nw-x wn-x" aria-label="Close">✕</button></div>
+      <div class="wn-h"><b id="pke-t">${info.units != null ? "Edit price and units" : info.priceOnly ? "Edit price" : "Edit line and price"}</b><button type="button" class="nw-x wn-x" aria-label="Close">✕</button></div>
       <p class="pke-who"><b>${esc(info.title)}</b>${info.sub ? `<span class="muted small">${esc(info.sub)}</span>` : ""}</p>
       <form id="pke-form" autocomplete="off" novalidate>
         <label class="pke-f"${info.priceOnly ? ' style="display:none"' : ""}><span>Line</span><input id="pke-line" type="text" inputmode="decimal" value="${esc(lineTxt(info.line))}" autocomplete="off"></label>
         <div class="pke-f"><span>Price (American odds)</span>
           <div class="pke-price"><div class="pke-sign" role="group" aria-label="Plus or minus"><button type="button" data-sign="-" class="${sign === "-" ? "on" : ""}" aria-pressed="${sign === "-"}">−</button><button type="button" data-sign="+" class="${sign === "+" ? "on" : ""}" aria-pressed="${sign === "+"}">+</button></div>
           <input id="pke-odds" type="text" inputmode="numeric" placeholder="110" value="${od == null ? "" : Math.abs(od)}" aria-label="Price number" autocomplete="off"></div></div>
+        ${info.units != null ? `<label class="pke-f"><span>Units</span><input id="pke-units" type="text" inputmode="decimal" value="${esc(info.units)}" autocomplete="off"></label>` : ""}
         <p class="small pk-err" id="pke-msg" role="alert"></p>
         <div class="pke-btns"><button type="button" class="pke-cancel">Cancel</button><button type="submit" class="wn-ok pke-save">Save</button></div>
       </form></div>`;
@@ -71,9 +81,11 @@
         odds = parsePrice(typed, raw);
         if (odds == null) { msg.textContent = "Price must be American odds, like −110 or +105 (at least 100)."; return; }
       }
+      let units = null;
+      if (info.units != null) { units = parseUnits($("pke-units").value); if (units == null) { msg.textContent = "Units must be above 0 and no more than 99.99, like 0.5 or 2."; return; } }
       close();
-      if (line === Number(info.line) && odds === od) return; // nothing changed
-      try { info.save(line, odds); } catch (err) { console.error("pick edit failed", err); }
+      if (line === Number(info.line) && odds === od && (units == null || units === Number(info.units))) return; // nothing changed
+      try { info.save(line, odds, units); } catch (err) { console.error("pick edit failed", err); }
     });
     setTimeout(() => { const l = $("pke-line"); if (l) { l.focus(); l.select(); } }, 50);
   }
@@ -116,5 +128,5 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("pke-ov")) close(); });
 
-  window.STIX_PICKEDIT = { register: (side, fn) => { reg[side] = fn; }, open, close, parseLine, parsePrice };
+  window.STIX_PICKEDIT = { register: (side, fn) => { reg[side] = fn; }, open, close, parseLine, parsePrice, parseUnits };
 })();
