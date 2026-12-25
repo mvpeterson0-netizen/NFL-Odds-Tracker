@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-24 · PR: What's new pop-up removed · both sides (the pop-up was shared), UI only (site/whatsnew-release.js deleted, its line in index.html). The welcome page that plays by itself on a first visit is unchanged, and so is the sign-in pop-up. Undo: Revert.
 - 2026-12-24 · PR: welcome page text no longer doubles · NFL side, UI only (site/welcome.js). When the replay file loaded after the page, or after Replay, the number and captions were drawn twice. Undo: Revert.
 - 2026-12-24 · PR: welcome page plays by itself · NFL side, UI only (site/welcome.js, welcome.css). The story runs on its own on one screen (about 12 seconds), then the Board part comes in with a Replay button; scrolling no longer drives it. With reduced motion on, the finished charts show without playing. Undo: Revert.
 - 2026-12-24 · PR: college pages start right after the 21+ check · shared sign-in file, CFB pages only (site/account.js): they no longer wait for the unit change log to load first. The check itself and NFL pages are unchanged. Undo: Revert.
