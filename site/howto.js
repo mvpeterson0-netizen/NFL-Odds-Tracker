@@ -1,12 +1,12 @@
 "use strict";
 // "How to read a player" (Michael 2026-12-24): one card that explains a Board row, drawn from a real player on the Board right now.
-// It opens by itself once, for someone who has used Stix before and never saw the welcome page: a first visit gets the welcome page instead, and it never shares a visit with What's new or the sign-in pop-up.
+// It opens by itself once, for someone who has used Stix before and never saw the welcome page: a first visit gets the welcome page instead, and it never shares a visit with the sign-in pop-up.
 (function () {
   const KEY = "stix_howto";
   const seen = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return true; } };
   const mark = () => { try { localStorage.setItem(KEY, "1"); } catch (e) { /* storage blocked: never opens by itself */ } };
   const first = () => !!(window.STIX_WELCOME && window.STIX_WELCOME.firstVisit());
-  let busy = first() || !!document.getElementById("wn-ov"); // another first-open screen showed on this visit
+  let busy = first(); // another first-open screen showed on this visit
   if (first()) mark();
 
   function close() { const o = document.getElementById("ht-ov"); if (o) o.remove(); document.body.classList.remove("wn-lock"); }
@@ -29,7 +29,7 @@
 
   let tries = 0;
   const t = setInterval(() => {
-    if (document.querySelector("#wn-ov, #su-ov")) busy = true;
+    if (document.querySelector("#su-ov")) busy = true;
     if (busy || seen() || ++tries > 40) return clearInterval(t);
     if (tries > 5 && window.matchMedia("(max-width: 760px)").matches && document.querySelector("#gmb .gmb-r") && !document.querySelector(".share-ov, .ol-back, #ig-ov") && window.scrollY < 40) { clearInterval(t); open(); }
   }, 400);
