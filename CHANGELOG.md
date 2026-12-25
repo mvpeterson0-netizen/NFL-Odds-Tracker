@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-25 · PR: every line under each player, and a bar that stays while scrolling · NFL side, UI only (site/gameboard.js, gameboard.css). Each Board player shows his other lines under the charts; tapping one swaps it in. On the Yards tab running backs open on rushing yards, and the RB defense rank there is against rushing. On phones the game, its teams, the tabs and search stay on screen. Undo: Revert.
 - 2026-12-25 · PR: popup rows say which way · NFL side, UI only (site/outlier.js). Every outlier popup row reads Higher or Lower; amber marks the ones pointing the way the line moved (stuck: should have). One list style, plain section titles. Undo = Revert.
 - 2026-12-25 · PR: one Expected score row · NFL side, functional (pipeline/expected.py). Outlier popups show the points each team is expected to score in place of the separate Spread and Game total rows; its size is both effects together. Model unchanged. Undo = Revert.
 - 2026-12-25 · PR: units can be changed on anytime TD picks · NFL side, functional; needs supabase/025_td_units.sql · Hold a TD pick's price to edit price and units until kickoff; P/L, ROI, Live panel and share image use them.
