@@ -150,10 +150,10 @@
       const lit = rg(p, L0 + 0.02, P0), nx = smooth(rg(p, 0.84, 0.91)), dim = 1 - 0.5 * lit * (1 - nx);
       const c = y > s.last.line ? "var(--over)" : over && y < s.last.line ? "var(--under)" : "var(--ink)";
       G.forEach((g, i) => {
-        const last = i === N - 1, a = 0.005 + i * STEP, on = rg(p, a, a + DUR * 0.18), v = last ? y : g.act * out(rg(p, a + DUR * 0.15, a + DUR));
-        const bh = Math.max(0, base - Y(v)), b = bars[i], show = last ? playing : bh > 22 || p >= a + DUR;
+        const last = i === N - 1, a = 0.005 + i * STEP, on = i ? rg(p, a, a + DUR * 0.18) : 1, k = i ? out(rg(p, a + DUR * 0.15, a + DUR)) : 1, v = last ? y : g.act * k;
+        const bh = Math.max(0, base - Y(v)), b = bars[i], show = last ? playing : k > 0.6; // a past week only ever shows its real total, never a number on the way up
         b.r.setAttribute("y", base - bh); b.r.setAttribute("height", bh); b.r.setAttribute("opacity", last ? 0.34 : 0.28 * dim);
-        b.t.setAttribute("opacity", show ? (last ? 1 : dim) : 0); put(b.v, n1(Math.round(v)));
+        b.t.setAttribute("opacity", show ? (last ? 1 : dim) : 0); put(b.v, n1(last ? y : g.act));
         if (last) { b.r.setAttribute("fill", c); b.t.setAttribute("fill", c); }
         if (i) segs[i - 1].setAttribute("opacity", on * 0.55 * (last ? 1 : dim));
         dots[i].setAttribute("opacity", on * (last ? 1 : dim)); wks[i].setAttribute("opacity", on);
@@ -182,7 +182,7 @@
     if (!P || !P.stage.isConnected) return;
     const r = P.stage.getBoundingClientRect(), len = r.height - P.pin.clientHeight;
     const p = clamp(-r.top / Math.max(1, len));
-    P.draw(0.06 + 0.94 * p); // the first week is already drawing at the top, so the page never opens on an empty chart
+    P.draw(0.07 + 0.93 * p); // the first week is already there at the top, so the page never opens on an empty chart
     P.cue.style.opacity = 1 - rg(p, 0.01, 0.05);
   }
   window.addEventListener("scroll", () => { if (P && !raf) raf = requestAnimationFrame(sync); }, { passive: true });
