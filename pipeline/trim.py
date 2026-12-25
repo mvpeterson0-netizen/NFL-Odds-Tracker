@@ -1,4 +1,4 @@
-"""Keep stored line history small (Michael 2026-12-24). Applies to data/line_checks and data/other_books only;
+"""Keep stored line history small (Michael 2026-12-24). Applies to data/line_checks, data/other_books and data/td_odds only;
 data/prop_captures.csv and data/pull_log.csv are never touched.
 
 Once a day (first run of a new Central day), per game, book, market and player:
@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 
 from .common import DATA, parse_iso, read_csv, read_json, to_float, utcnow, write_csv, write_json
 from .odds import CAPTURE_FIELDS, CT, OTHER_DIR, TRACK_DIR
+from .odds_td import DIR as TD_DIR, MARKET as TD_MARKET
 
 FROM_WEEK = 1  # Michael 2026-12-24: trim the earlier weeks too
 STATE_PATH = DATA / "trim_state.json"
@@ -25,7 +26,10 @@ def _key(r):
 
 
 def _line(rows):
-    """The main line of one pull: the two-sided rung priced closest to even. None for a 'line removed' marker."""
+    """The main line of one pull: the two-sided rung priced closest to even. None for a 'line removed' marker.
+    Anytime touchdowns have no line, so their price is what moves."""
+    if rows[0].get("market") == TD_MARKET:
+        return to_float(rows[0].get("over_price"))
     def gap(r):
         o, u = to_float(r.get("over_price")), to_float(r.get("under_price"))
         return abs(o - u) if o is not None and u is not None else float("inf")
@@ -101,7 +105,7 @@ def apply(games, now, from_week=FROM_WEEK, days=None, write=True):
         if ko and g.get("week"):
             kickoffs[int(g["week"])].append(ko)
     before, after = 0, 0
-    for folder in (TRACK_DIR, OTHER_DIR):
+    for folder in (TRACK_DIR, OTHER_DIR, TD_DIR):
         files = defaultdict(list)
         for p in sorted(folder.glob("week_*.csv")):
             files[_week_of(p)].append(p)

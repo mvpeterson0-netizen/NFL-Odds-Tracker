@@ -40,7 +40,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import kalshi, odds_propline
+from . import kalshi, odds_propline, odds_td
 from .credit_policy import floor_for, pick_live
 from .common import (DATA, TEAM_NAME_TO_ABBR, append_csv, http_get, iso, norm_name, parse_iso, read_csv,
                      redact, to_float, utcnow, write_csv, write_json, COLLECTION_START_UTC)
@@ -496,6 +496,8 @@ def _main_line_rows(event, game_id, pull_type, captured, ko, mins, in_window, na
     rows = []
     for bk in event.get("bookmakers", []):
         for m in bk.get("markets", []):
+            if m.get("key") == odds_td.MARKET:
+                continue  # touchdown prices have their own files (odds_td.py)
             grouped = defaultdict(dict)
             for o in m.get("outcomes", []):
                 player = o.get("description", "")
@@ -781,6 +783,8 @@ def run(keys, games, name_index_for_game, log):
                 wrote = True
                 continue
 
+        if len(markets) > len(CORE):
+            markets.append(odds_td.MARKET)  # never at the cost of a core market
         tried = []
         while True:
             ki, count = pick_live(left, keys, len(markets), len(CORE), skip=tried)
@@ -876,6 +880,13 @@ def run(keys, games, name_index_for_game, log):
                 other_note = "; other books: " + ", ".join(f"{b} {n}" for b, n in sorted(cnt.items()))
             except Exception as ex:
                 log.append(f"odds: other books save skipped ({type(ex).__name__}: {str(ex)[:80]})")
+        try:  # anytime-touchdown prices: own files, and a problem here never costs the other lines
+            td_note = odds_td.save(event, g, pt, captured, ko, mins, in_window, name_index_for_game(g),
+                                   odds_propline.SOURCE if odds_propline.active() else "The Odds API",
+                                   pt != "poll" or other_books_due(captured))
+        except Exception as ex:
+            td_note = ""
+            log.append(f"odds: anytime TD save skipped ({type(ex).__name__}: {str(ex)[:80]})")
         if not caps:
             append_csv(PULL_LOG_PATH, [{**row, "status": "empty", "outcomes": 0,
                                         "note": ("no DraftKings/FanDuel player prop outcomes returned" + other_note + (
@@ -910,7 +921,7 @@ def run(keys, games, name_index_for_game, log):
                 log.append(f"odds: link save skipped ({type(ex).__name__}: {str(ex)[:80]})")
         books = sorted({c["book"] for c in caps})
         unmatched = sorted({c["player_book_name"] for c in caps if not c["gsis_id"]})
-        note = f"books: {','.join(books)}{other_note}{poll_note}; {keynote}"
+        note = f"books: {','.join(books)}{other_note}{poll_note}{td_note}; {keynote}"
         if pt == "pregame" and g["game_id"] in sweep_note and g["game_id"] not in due_ids:
             note = sweep_note[g["game_id"]] + "; " + note
         if unmatched:
