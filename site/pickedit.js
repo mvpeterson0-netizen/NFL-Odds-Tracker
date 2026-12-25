@@ -40,10 +40,10 @@
     const ov = document.createElement("div");
     ov.id = "pke-ov"; ov.className = "share-ov";
     ov.innerHTML = `<div class="share-box wn-box pke-box" role="dialog" aria-modal="true" aria-labelledby="pke-t">
-      <div class="wn-h"><b id="pke-t">Edit line and price</b><button type="button" class="nw-x wn-x" aria-label="Close">✕</button></div>
+      <div class="wn-h"><b id="pke-t">${info.priceOnly ? "Edit price" : "Edit line and price"}</b><button type="button" class="nw-x wn-x" aria-label="Close">✕</button></div>
       <p class="pke-who"><b>${esc(info.title)}</b>${info.sub ? `<span class="muted small">${esc(info.sub)}</span>` : ""}</p>
       <form id="pke-form" autocomplete="off" novalidate>
-        <label class="pke-f"><span>Line</span><input id="pke-line" type="text" inputmode="decimal" value="${esc(lineTxt(info.line))}" autocomplete="off"></label>
+        <label class="pke-f"${info.priceOnly ? ' style="display:none"' : ""}><span>Line</span><input id="pke-line" type="text" inputmode="decimal" value="${esc(lineTxt(info.line))}" autocomplete="off"></label>
         <div class="pke-f"><span>Price (American odds)</span>
           <div class="pke-price"><div class="pke-sign" role="group" aria-label="Plus or minus"><button type="button" data-sign="-" class="${sign === "-" ? "on" : ""}" aria-pressed="${sign === "-"}">−</button><button type="button" data-sign="+" class="${sign === "+" ? "on" : ""}" aria-pressed="${sign === "+"}">+</button></div>
           <input id="pke-odds" type="text" inputmode="numeric" placeholder="110" value="${od == null ? "" : Math.abs(od)}" aria-label="Price number" autocomplete="off"></div></div>

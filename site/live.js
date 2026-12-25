@@ -166,14 +166,14 @@
   // One play → what to show. status: ok / risk / dead / hit / push / wait
   function evalPlay(x) {
     const ev = FEED.ev[x.gid], bx = FEED.box[x.gid], f = frac(ev);
-    const over = x.side === "o", line = x.line, stat = D.markets.find((m) => m.id === x.mid).stat;
+    const over = x.side === "o", line = x.line, stat = mkt[x.mid].stat, td = x.mid === "td";
     const base = { x, ev, f, clock: clockTxt(ev), word: UNIT[x.mid] || "", cur: null, status: "wait", chip: "No stats yet", room: "", units: null, unitsTxt: "", locked: false, tgt: null, tgtShare: null, pct: 0, pace: null };
     // Official grade (nflverse stats) wins once it exists: settled this-week picks held out of Graded until Tuesday
     const gr = x.gr;
     if (gr && (gr.st === "hit" || gr.st === "miss" || gr.st === "push" || gr.st === "void")) {
       const win_ = gr.st === "hit", st = gr.st === "miss" ? "dead" : gr.st === "hit" ? "hit" : gr.st, cur = gr.act != null ? gr.act : gr.dflt ? 0 : null, odds = x.odds;
       const units = st === "push" || st === "void" ? 0 : odds != null && isFinite(odds) && odds !== 0 ? (win_ ? win(odds) : -1) : null;
-      const room = gr.ruled ? "Ruled by admin" : gr.dflt ? "Did not play: counted as 0" : st === "void" ? "Did not play" : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${fmt(cur - line)}` : `Short by ${fmt(line - cur)}`) : (win_ ? `Under by ${fmt(line - cur)}` : `Over by ${fmt(cur - line)}`);
+      const room = gr.ruled ? "Ruled by admin" : gr.dflt ? "Did not play: counted as 0" : st === "void" ? "Did not play" : td ? (win_ ? "Scored" : "No TD") : st === "push" ? "Exactly on the line" : over ? (win_ ? `Cleared by ${fmt(cur - line)}` : `Short by ${fmt(line - cur)}`) : (win_ ? `Under by ${fmt(line - cur)}` : `Over by ${fmt(cur - line)}`);
       const pl0 = bx && bx.idx[`${x.team}|${normName(x.name)}`], pl1 = pl0 ? bx.players[pl0] : null;
       let tg = null, share = null;
       if (pl1 && (stat === "receptions" || stat === "receiving_yards") && pl1.s.targets != null) { tg = pl1.s.targets; share = bx.tt[x.team] ? Math.round((100 * tg) / bx.tt[x.team]) : null; }
@@ -207,6 +207,8 @@
       status = p >= 0.5 || (noStats && fr < NOSTAT_GRACE) ? "ok" : "risk"; // a player with no stats yet is On track only for the first part of the game; after that the normal estimate decides (an Over still at 0 is At risk)
       zLean = (over ? exp - line : line - exp) / sd; // >0 = on track for this side, <0 = off track (in standard deviations of the rest-of-game spread)
     }
+    // Anytime TD not scored yet: no on-track guess and no estimated units, since there is no line to pace against
+    if (td && !locked) return { ...out, status: "open", chip: "No TD yet", room: "", units: null, unitsTxt: "" };
     const odds = x.odds;
     let units = null;
     if (status === "push") units = 0;
@@ -214,7 +216,7 @@
     else if (odds != null && isFinite(odds) && odds !== 0) units = p * win(odds) - (1 - p);
     const chips = { ok: "On track", risk: "At risk", dead: over && final ? "Miss" : "Dead", hit: "Hit", push: "Push" };
     const unitWord = out.word;
-    const room = status === "dead" && !final ? `Over by ${fmt(cur - line)}` : status === "dead" ? (over ? `Short by ${fmt(line - cur)}` : `Over by ${fmt(cur - line)}`)
+    const room = td ? (status === "hit" ? "Scored" : "No TD") : status === "dead" && !final ? `Over by ${fmt(cur - line)}` : status === "dead" ? (over ? `Short by ${fmt(line - cur)}` : `Over by ${fmt(cur - line)}`)
       : status === "hit" ? (over ? `Cleared by ${fmt(cur - line)}` : `Under by ${fmt(line - cur)}`) : status === "push" ? "Exactly on the line"
       : over ? `${fmt(line - cur)} ${unitWord} to go` : `${fmt(line - cur)} ${unitWord} of room`;
     return { ...out, status, chip: chips[status], room, units, locked, p, unitsTxt: units == null ? "no odds saved" : uTxt(units) + (locked ? " locked" : " est.") };
@@ -226,11 +228,11 @@
     const codes = x.codes.length ? ` · <b>${x.codes.map(esc).join(", ")}</b>` : "";
     const g = D.games[x.gid];
     const vs = g ? `${g.away} @ ${g.home}` : x.gid;
-    const bar = r.cur == null ? `<div class="lv-bar"></div>` : `<div class="lv-wrap" style="--p:${r.pct.toFixed(1)}%"><div class="lv-bar"><div class="lv-fill lv-f-${r.status}" style="width:${r.pct.toFixed(1)}%"></div>${r.pace != null && r.status !== "hit" && r.status !== "dead" ? `<div class="lv-pace" style="left:${r.pace.toFixed(1)}%" title="Even pace"></div>` : ""}<div class="lv-line" title="Prop line"></div></div><span class="lv-num lv-f-${r.status}">${fmt(r.cur)}</span><span class="lv-ln">${fmt(x.line)}</span></div>`;
+    const td = x.mid === "td", bar = td ? "" : r.cur == null ? `<div class="lv-bar"></div>` : `<div class="lv-wrap" style="--p:${r.pct.toFixed(1)}%"><div class="lv-bar"><div class="lv-fill lv-f-${r.status}" style="width:${r.pct.toFixed(1)}%"></div>${r.pace != null && r.status !== "hit" && r.status !== "dead" ? `<div class="lv-pace" style="left:${r.pace.toFixed(1)}%" title="Even pace"></div>` : ""}<div class="lv-line" title="Prop line"></div></div><span class="lv-num lv-f-${r.status}">${fmt(r.cur)}</span><span class="lv-ln">${fmt(x.line)}</span></div>`;
     const tgt = r.tgt != null ? ` · Targets ${fmt(r.tgt)}${r.tgtShare != null ? ` (${r.tgtShare}%)` : ""}` : "";
     const now = r.cur == null ? `<span class="muted">Waiting for live stats</span> · ` : ""; // the number itself is on the bar
-    return `<div class="lv-row"><div class="lv-top"><div class="lv-who">${tag}${sg}<a class="pname" href="#/player/${esc(x.pid)}">${esc(x.name)}</a> <span class="muted small">${esc(x.pos || "")} · ${esc(x.team || "")}</span></div><span class="lv-chip lv-${r.status}">${esc(r.chip)}</span></div>
-      <div class="lv-l2 small muted"><span>${x.side === "o" ? "Over" : "Under"} ${fmt(x.line)} ${esc(mkt[x.mid].label.toLowerCase())}${codes}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
+    return `<div class="lv-row"><div class="lv-top"><div class="lv-who">${tag}${sg}<a class="pname" href="#/player/${esc(x.pid)}">${esc(x.name)}</a> <span class="muted small">${esc(x.pos || "")} · ${esc(x.team || "")}</span></div><span class="lv-chip lv-${r.status === "open" ? "wait" : r.status}">${esc(r.chip)}</span></div>
+      <div class="lv-l2 small muted"><span>${td ? "Anytime TD" : `${x.side === "o" ? "Over" : "Under"} ${fmt(x.line)} ${esc(mkt[x.mid].label.toLowerCase())}`}${codes}</span><span class="lv-room lv-t-${r.status}">${esc(r.room)}</span></div>${bar}
       <div class="lv-l2 small muted"><span>${now}${esc(vs)} ${esc(r.clock)}${tgt}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div>${window.STIX_PICKS && window.STIX_PICKS.ruleBtns ? window.STIX_PICKS.ruleBtns(x, x.gr) : ""}</div>`;
   }
   function panel() {
@@ -241,18 +243,18 @@
     const alive = rows.filter((r) => r.status === "ok" || r.status === "risk"), done = rows.filter((r) => r.locked), wait = rows.filter((r) => r.status === "wait");
     const game = (r) => `${(D.games[r.x.gid] || {}).ko || "9999"} ${r.x.gid}`; // kickoff order; the id keeps same-time games apart
     const by = (a, b) => game(a).localeCompare(game(b)) || room(a) - room(b) || a.x.name.localeCompare(b.x.name);
-    const secs = [["Needs attention", alive.filter((r) => r.status === "risk").sort(by)], ["On track", alive.filter((r) => r.status === "ok").sort(by)],
+    const secs = [["Needs attention", alive.filter((r) => r.status === "risk").sort(by)], ["On track", alive.filter((r) => r.status === "ok").sort(by)], ["Waiting on a TD", rows.filter((r) => r.status === "open").sort(by)],
       ["Settled", done.sort((a, b) => (a.status === "dead") - (b.status === "dead") || by(a, b))], ["No live stats yet", wait.sort(by)]];
     const sum = (list) => list.reduce((s, r) => s + (r.units || 0), 0), pk = rows.filter((r) => r.x.pickId); // totals count every play saved to My picks (a saved signal counts); unsaved signals stay listed but are not counted
     // W/L: settled = decided plays (pushes counted apart); on pace = settled + live plays counted by current lean (On track = W, At risk = L)
     const wl = (list, pace) => { let w = 0, l = 0, ps = 0; list.forEach((r) => { if (r.status === "hit" || (pace && r.status === "ok")) w++; else if (r.status === "dead" || (pace && r.status === "risk")) l++; else if (r.status === "push") ps++; }); const n = w + l;
       return { w, l, ps, n, txt: n ? `${w}–${l}${ps ? `–${ps}` : ""} (${Math.round((100 * w) / n)}%)` : "—" }; };
     const sAll = wl(pk, false), pAll = wl(pk, true);
-    const noOdds = rows.filter((r) => r.units == null && r.status !== "wait").length;
+    const noOdds = rows.filter((r) => r.units == null && r.status !== "wait" && r.status !== "open").length;
     const age = FEED.at ? Math.max(0, Math.round((Date.now() - FEED.at) / 1000)) : null;
     const stale = FEED.err || (age != null && age > 120);
     const h = secs.filter((s) => s[1].length).map(([t, l]) => `<h4 class="lv-h">${t} <span class="muted small">(${l.length})</span></h4>${l.map(rowHtml).join("")}`).join("");
-    return `<div class="panel lv" id="lv-panel"><h3><span class="lv-dot${stale ? " stale" : ""}"></span>${alive.length || wait.length ? "Live" : "Current week"} <span class="muted small">(${rows.length}) · ${FEED.err ? esc(FEED.err) : age == null ? (!alive.length && !wait.length ? "No games in-progress" : "loading…") : `<span id="lv-age">updated ${age}s ago</span>`}</span></h3><div class="body">
+    return `<div class="panel lv" id="lv-panel"><h3><span class="lv-dot${stale ? " stale" : ""}"></span>${alive.length || wait.length || rows.some((r) => r.status === "open") ? "Live" : "Current week"} <span class="muted small">(${rows.length}) · ${FEED.err ? esc(FEED.err) : age == null ? (!alive.length && !wait.length && !rows.some((r) => r.status === "open") ? "No games in-progress" : "loading…") : `<span id="lv-age">updated ${age}s ago</span>`}</span></h3><div class="body">
       ${pk.length ? `<div class="lv-sum"><span>Est. net <b>${uTxt(sum(pk))}</b></span></div>
       <div class="lv-sum lv-wl"><span>Settled <b>${sAll.txt}</b></span><span>On pace <b>${pAll.txt}</b></span></div>` : ""}${h}
       <details class="lv-how small muted"><summary>How to read this</summary><p>Bar = stat so far against the line (white mark); grey tick = where an even pace would be. Live numbers come from ESPN and are provisional until the game is final. Units are a rough estimate (not validated): chance of winning from the stat so far and time left, at the odds saved with the pick. Decided plays show the real result. Est. net, Settled and On pace count every play you saved to My picks, whether or not it is also a signal; signals you have not saved are not shown. Settled = plays already won or lost (a push is listed last); On pace also counts live plays by their current lean (On track as a win, At risk as a loss).${noOdds ? ` ${noOdds} play${noOdds === 1 ? "" : "s"} without saved odds show no units.` : ""}</p></details></div></div>`;

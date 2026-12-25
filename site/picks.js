@@ -48,6 +48,8 @@
   const sideWord = (s) => (s === "o" ? "Over" : "Under");
   const lineNum = (v) => (v == null ? "" : Number.isInteger(v) ? String(v) : v.toFixed(1));
   const oddsTxt = (v) => (v == null ? "" : v > 0 ? `+${v}` : String(v));
+  // What the pick is, in words. An anytime-TD pick is stored as Over 0.5 touchdowns and reads "Yes".
+  const betTxt = (p) => (p.mid === "td" ? "Yes" : `${sideWord(p.side)} ${lineNum(p.line)}`);
   function lineNow(m) {
     if (!m) return null;
     if (m.lstat === "ok" && m.line != null) return { line: m.line, op: m.op, up: m.up, book: m.book, src: "Pre-game", cap: m.cap };
@@ -80,7 +82,7 @@
     if (!started(p.ko)) return { st: "open" };
     const r = (D.rows[p.pid] || []).find((x) => x.gid === p.gid);
     const m = r ? r.m[p.mid] : null;
-    const act = m ? m.act : null;
+    const act = p.mid === "td" ? (window.STIX_TD ? window.STIX_TD.official(p.pid, r) : null) : m ? m.act : null;
     if (act != null) {
       if (act === p.line) return { st: "push", act };
       const over = act > p.line;
@@ -154,13 +156,13 @@
     const w = wantedPick();
     if (!w) return "";
     const p = playerById[w.pid], mk = mkt[w.mid];
-    return `${p ? p.name : ""} ${sideWord(w.side)} ${lineNum(w.line)} ${mk ? mk.label : ""}`.replace(/\s+/g, " ").trim();
+    return `${p ? p.name : ""} ${w.mid === "td" ? "" : `${sideWord(w.side)} ${lineNum(w.line)}`} ${mk ? mk.label : ""}`.replace(/\s+/g, " ").trim();
   }
-  function askSignIn(pid, mid, side) {
+  function askSignIn(pid, mid, side, bet) { // bet: an anytime-TD tap, which carries its own price
     const r = nextRow(pid);
-    const ln = r ? offerNow(pid, mid, r) : null;
+    const ln = !r ? null : mid === "td" ? bet : offerNow(pid, mid, r);
     if (!r || !ln || started(r.ko)) return;
-    lsSet(LS_WANT, { pid, mid, side, gid: r.gid, line: ln.line, back: location.hash || "#/board", at: Date.now() });
+    lsSet(LS_WANT, { pid, mid, side, gid: r.gid, line: ln.line, bet: mid === "td" ? bet : undefined, back: location.hash || "#/board", at: Date.now() });
     if (ACC().signedIn()) { location.hash = "#/picks"; return; } // signed in: the 21+ step comes next on the Picks tab
     if (window.STIX_WHATSNEW && window.STIX_WHATSNEW.open) window.STIX_WHATSNEW.open({ pick: wantedLabel() });
     else location.hash = "#/picks";
@@ -174,12 +176,13 @@
     clearWanted();
     if (!w) return;
     const r = nextRow(w.pid);
-    const ln = r && r.gid === w.gid ? lineNow(r.m[w.mid]) : null;
+    const ln = r && r.gid === w.gid ? (w.mid === "td" ? w.bet : lineNow(r.m[w.mid])) : null;
     if (!ln || started(r.ko)) { AC.err = "Your pick wasn't saved: the game has started or the line is no longer posted."; rerender(); }
     else {
       const id = `${r.wk}|${w.pid}|${w.mid}`;
       const old = AC.picks.find((x) => x.id === id);
-      if (!old || old.side !== w.side) setPick(w.pid, w.mid, w.side, true);
+      if (w.mid === "td") { const pk = betPick(w.pid, "td", "o", w.bet); if (!old && pk) acSave(pk, pk.src); }
+      else if (!old || old.side !== w.side) setPick(w.pid, w.mid, w.side, true);
     }
     if ((location.hash || "").startsWith("#/picks") && w.back && !w.back.startsWith("#/picks")) location.hash = w.back;
   }
@@ -307,7 +310,7 @@
       book: bet.book || "DraftKings", src: bet.src || "Bet on DK", cap: bet.cap, ko: r.ko, picked_utc: t, updated_utc: t };
   }
   function recordBet(pid, mid, side, bet) {
-    if (!enabled()) { if (offer()) askSignIn(pid, mid, side); return; }
+    if (!enabled()) { if (offer()) askSignIn(pid, mid, side, bet); return; }
     const pick = betPick(pid, mid, side, bet);
     if (!pick) return;
     if (mode() === "acct") { acSave(pick, pick.src); return; }
@@ -347,7 +350,8 @@
     const old = acct ? AC.picks.find((x) => x.id === id) : ST.picks.find((x) => x.id === id && !x.deleted);
     if (!old || old.saving || started(old.ko)) return null;
     const mk = mkt[old.mid];
-    return { title: `${old.name} · ${mk ? mk.label : old.mid}`, sub: `${sideWord(old.side)} · currently ${lineNum(old.line)} ${oddsTxt(old.odds)}`.trim(), line: old.line, odds: old.odds,
+    const td = old.mid === "td";
+    return { title: `${old.name} · ${mk ? mk.label : old.mid}`, priceOnly: td, sub: (td ? `Currently ${oddsTxt(old.odds)}` : `${sideWord(old.side)} · currently ${lineNum(old.line)} ${oddsTxt(old.odds)}`).trim(), line: old.line, odds: old.odds,
       save(line, odds) {
         const cur = acct ? AC.picks.find((x) => x.id === id) : ST.picks.find((x) => x.id === id && !x.deleted);
         if (!cur || started(cur.ko)) return;
@@ -419,7 +423,7 @@
     const id = r ? `${r.wk}|${pid}|${mid}` : null;
     const mine = id ? live().find((p) => p.id === id) : null;
     let on = true; try { on = localStorage.getItem("stix_fd_save") !== "0"; } catch (e) { /* default on */ }
-    const note = mine ? `<div class="betnote small">Saved: <b>${sideWord(mine.side)} ${lineNum(mine.line)}</b> ${oddsTxt(mine.odds)} (${esc(mine.src)}, ${esc(mine.book)}) <button class="betrm" data-del="${esc(id)}" ${mine.saving ? "disabled" : ""}>Remove</button> ${saveBadge()}</div>` : "";
+    const note = mine ? `<div class="betnote small">Saved: <b>${betTxt(mine)}</b> ${oddsTxt(mine.odds)} (${esc(mine.src)}, ${esc(mine.book)}) <button class="betrm" data-del="${esc(id)}" ${mine.saving ? "disabled" : ""}>Remove</button> ${saveBadge()}</div>` : "";
     return { label: `<label class="betsave"><input type="checkbox" id="fd-save" ${on ? "checked" : ""}> Save to My picks</label>`, note };
   }
   function saveBadge() {
@@ -492,7 +496,7 @@
     const right = g.st === "open" && !readOnly ? `<button class="pk-del" data-del="${esc(p.id)}" aria-label="Remove pick" title="Remove" ${p.saving ? "disabled" : ""}>✕</button>` : chip || `<span class="muted small">${esc(g.why || (g.st === "open" ? "open" : ""))}</span>`;
     const pl = profit(p, g);
     return `<div class="pk-row"><div><a class="pname" href="#/player/${esc(p.pid)}">${esc(p.name)}</a> · ${esc(mk ? mk.label : p.mid)} <span class="muted small">W${p.wk} ${esc(vs)} · ${fmtTime(p.ko)}</span>
-      <div class="small">${g.st === "open" && !readOnly && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="nfl" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${sideWord(p.side)} ${lineNum(p.line)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span></span>${g.act != null ? ` · actual <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${g.dflt ? ` <span class="muted">· did not play, counted as 0</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl, unitFor(p))}</span>` : ""}${logged() ? ` <span class="muted">· $${unitFor(p).toFixed(2)} unit</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
+      <div class="small">${g.st === "open" && !readOnly && !p.saving ? `<span class="pk-edit" data-pkedit="${esc(p.id)}" data-pkedit-side="nfl" role="button" tabindex="0" aria-label="Hold to edit line and price" title="Hold to edit line and price">` : "<span>"}<b>${betTxt(p)}</b> ${oddsTxt(p.odds)} <span class="muted">(${esc(p.src)}, ${esc(p.book)})</span></span>${g.act != null ? ` · ${p.mid === "td" ? "TDs" : "actual"} <b>${lineNum(g.act)}</b>` : ""}${g.st === "void" ? ` <span class="muted">· ${esc(g.why)}</span>` : ""}${g.ruled ? ` <span class="muted">· ruled by admin</span>` : ""}${g.dflt ? ` <span class="muted">· did not play, counted as 0</span>` : ""}${["hit", "miss", "push", "void"].includes(g.st) ? ` · <span class="${pl > 0 ? "pk-up" : pl < 0 ? "pk-down" : "muted"}">${pl == null ? "P/L n/a (no odds saved)" : both(pl, unitFor(p))}</span>` : ""}${logged() ? ` <span class="muted">· $${unitFor(p).toFixed(2)} unit</span>` : ""}${p.saving ? ` <span class="muted">· saving…</span>` : ""}</div>${ruleBtns(p, g)}</div>${right}</div>`;
   }
   function rec(list) {
     const c = { hit: 0, miss: 0, push: 0 };
@@ -679,6 +683,7 @@
   }
   const pickFor = (key) => (mode() === "acct" ? AC.picks.find((p) => p.id === key) || null : null);
   const acctReady = () => mode() === "acct" && AC.loaded;
+  window.addEventListener("stix:td-loaded", () => { if (live().some((p) => p.mid === "td")) rerender(); }); // grades saved TD picks
   window.STIX_PICKS = { _t: { AC, ruleKey }, ruleBtns, list: live, held, grade, todayOnly: () => TD.on, isToday, enabled, box, view: viewOuter, bind: bindOuter, sync, recordBet, recordBets, fdOptions, offer, wantedLabel, clearWanted, savePick, pickFor, acctReady, lineNow, nextRow };
   // Account changes (signed in / out, 21+ confirmed, unit size): reload picks and redraw.
   if (ACC()) ACC().onChange(() => {

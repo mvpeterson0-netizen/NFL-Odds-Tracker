@@ -321,7 +321,7 @@
       const right = W - PAD;
       // right side: side + line, then odds · book
       const sideCol = p.side === "o" ? C.over : C.under;
-      const big = `${p.side === "o" ? "Over" : "Under"} ${n1(p.line)}`;
+      const big = p.mid === "td" ? "Anytime TD" : `${p.side === "o" ? "Over" : "Under"} ${n1(p.line)}`;
       ctx.font = f(42, 800); const bw = ctx.measureText(big).width;
       text(ctx, big, right, y + 52, f(42, 800), sideCol, "right");
       const sub = [oddsT(p.odds), p.src, p.book].filter(Boolean).join(" · ");
@@ -329,7 +329,7 @@
       const leftW = right - Math.max(bw, 260) - PAD - 30;
       text(ctx, fit(ctx, `${p.name}${p.locked ? "  🔒" : ""}`, f(36, 700), leftW), PAD, y + 50, f(36, 700), C.ink);
       const gm = g ? `${g.away} @ ${g.home}` : "";
-      const meta = [pl ? `${pl.team} ${p.pos || pl.pos}` : p.pos, mk ? mk.label : p.mid, gm, p.ko ? koText(p.ko) : ""].filter(Boolean).join(" · ");
+      const meta = [pl ? `${pl.team} ${p.pos || pl.pos}` : p.pos, p.mid === "td" ? "" : mk ? mk.label : p.mid, gm, p.ko ? koText(p.ko) : ""].filter(Boolean).join(" · ");
       text(ctx, fit(ctx, meta, f(24), leftW), PAD, y + 90, f(24), C.muted);
       y += RH;
     });
