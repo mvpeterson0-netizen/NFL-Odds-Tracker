@@ -105,11 +105,11 @@
   async function loadMarks() {
     try {
       const [b, r] = await Promise.all([getAll("/rest/v1/cfb_board_state?select=game_id,built_utc&order=game_id.asc"),
-        getAll("/rest/v1/cfb_pull_state?select=game_id,results_fetched_utc&order=game_id.asc")]);
+        getAll("/rest/v1/cfb_pull_state?select=game_id,results_fetched_utc,first_ok_utc&order=game_id.asc")]);
       const m = {};
       for (const x of b) (m[x.game_id] = m[x.game_id] || ["", ""])[0] = x.built_utc || "";
       for (const x of r) (m[x.game_id] = m[x.game_id] || ["", ""])[1] = x.results_fetched_utc || "";
-      C.marks = m;
+      C.marks = m; C.built = b; C.posted = r.filter((x) => x.first_ok_utc); C.marksAt = Date.now();
     } catch { C.marks = null; }
   }
   const weekSig = (wk) => (C.marks ? JSON.stringify(C.games.filter((g) => g.week === wk).map((g) => [g.game_id, ...(C.marks[g.game_id] || ["", ""])])) : "");
@@ -137,14 +137,15 @@
       const ids = C.games.filter((g) => g.week === wk).map((g) => g.game_id), d = { board: [], lines: [], results: [], players: [] };
       if (ids.length) {
         const inIds = inList(ids);
+        const fresh = C.marks && Date.now() - C.marksAt < 60e3; // the two status tables were just read by loadMarks: don't ask again per week
         // rosters of the teams still to play: their players have no box score yet, so this is where team search gets their team
         const tids = [...new Set(C.games.filter((g) => g.week === wk && g.status !== "final").flatMap((g) => [g.home_id, g.away_id]).filter(Boolean))];
         const [board, built, posted, results, players] = await Promise.all([
           getAll(`/rest/v1/cfb_board?select=game_id,market,player_key,player_name,kind,books&game_id=in.${inIds}&order=game_id.asc,market.asc,player_key.asc`),
-          getAll(`/rest/v1/cfb_board_state?select=game_id&game_id=in.${inIds}&order=game_id.asc`),
-          getAll(`/rest/v1/cfb_pull_state?select=game_id&first_ok_utc=not.is.null&game_id=in.${inIds}&order=game_id.asc`),
+          fresh ? C.built.filter((x) => ids.includes(x.game_id)) : getAll(`/rest/v1/cfb_board_state?select=game_id&game_id=in.${inIds}&order=game_id.asc`),
+          fresh ? C.posted.filter((x) => ids.includes(x.game_id)) : getAll(`/rest/v1/cfb_pull_state?select=game_id&first_ok_utc=not.is.null&game_id=in.${inIds}&order=game_id.asc`),
           getAll(`/rest/v1/cfb_results_pos?select=game_id,athlete_id,player_name,team_name,pass_att,pass_yds,rush_att,rush_yds,rec,rec_yds,pos&game_id=in.${inIds}&order=game_id.asc,athlete_id.asc`),
-          tids.length ? getAll(`/rest/v1/cfb_players?select=name,team_name&team_id=in.${inList(tids)}&order=athlete_id.asc`).catch(() => null) : []]);
+          tids.length ? Promise.all(Array.from({ length: Math.ceil(tids.length / 9) }, (_, i) => getAll(`/rest/v1/cfb_players?select=name,team_name&team_id=in.${inList(tids.slice(i * 9, i * 9 + 9))}&order=athlete_id.asc`))).then((a) => a.flat()).catch(() => null) : []]);
         d.players = players || [];
         d.noRoster = !players; // not kept on the device, so the next visit asks again
         const have = new Set(built.map((b) => b.game_id)), missing = posted.map((p) => p.game_id).filter((g) => !have.has(g));
@@ -494,7 +495,7 @@
     const wk = boardWk(), past = pastWeeks();
     // draw at once; earlier weeks (the charts) and first-posted lines fill in as they arrive
     const allIn = weeksList().every((w) => C.weekData[w]); // defense ranks need every week, so they wait for all of them
-    if (!allIn) loadWeeks(weeksList()).then(rerender, () => {});
+    if (!allIn && !GB.season) { GB.season = true; loadWeeks(weeksList()).then(() => { GB.season = false; rerender(); }, () => { GB.season = false; }); }
     loadOpen(wk);
     const box = boxIndex(past), lines = new Map();
     for (const w of past) for (const r of rowsFor(w)) lines.set(`${w}|${r.key}|${r.mk.id}`, Number(r.main.line));
@@ -1119,15 +1120,20 @@
   });
   try { if (ACC() && !ACC().signedIn()) WC.wipe(); } catch { /* ignore */ } // opened signed out: no CFB copy stays on this device
   // what cfb-picks.js needs to turn a tapped bet button back into its Board row (never changes any data here)
+  const AID = { ds: [], map: null };
   const api = {
     findRow: (gid, mk, key) => { const g = C.games && C.games.find((x) => x.game_id === gid); return g ? rowsFor(g.week).find((r) => r.g.game_id === gid && r.mk.id === mk && r.key === key) || null : null; },
-    athleteId: (r) => { // ESPN athlete id from the saved box scores, matched on name and team; null when not known
-      for (const w of weeksList().slice().reverse()) {
-        const d = C.weekData[w]; if (!d) continue;
-        const x = d.results.find((q) => norm(q.player_name) === r.key && (!r.team || q.team_name === r.team));
-        if (x) return x.athlete_id;
+    athleteId: (r) => { // ESPN athlete id from the saved box scores, matched on name and team (latest week wins); null when not known. Indexed once per data load.
+      const ws = weeksList(), ds = ws.map((w) => C.weekData[w]);
+      if (!AID.map || ds.length !== AID.ds.length || ds.some((d, i) => d !== AID.ds[i])) {
+        AID.ds = ds; AID.map = new Map();
+        for (const d of ds.slice().reverse()) if (d) for (const q of d.results) {
+          const n = norm(q.player_name), k = `${n}|${q.team_name}`;
+          if (!AID.map.has(k)) AID.map.set(k, q.athlete_id);
+          if (!AID.map.has(n)) AID.map.set(n, q.athlete_id);
+        }
       }
-      return null;
+      const v = AID.map.get(r.team ? `${r.key}|${r.team}` : r.key); return v === undefined ? null : v;
     },
   };
   window.STIX_CFB = { view, bind, norm, rowsFor, tagPost, wkName, api, _state: C, rulings: { key: ruleKey, get: (gid, key, mk) => C.rulings[ruleKey(gid, key, mk)] || null, load: loadRulings, set: setRuling } };
