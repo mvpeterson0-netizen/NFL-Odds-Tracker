@@ -1,14 +1,13 @@
 "use strict";
-// "Welcome to Stix" page (#/welcome; Michael, 2026-10-27): a short tour (4 pages since 2026-11-16: Board, Player pages, Signal players, My picks), with real
-// screenshots of the built site (site/welcome/). Board and Player pages images retaken 11/11 from Week 10 data; Signals is two steps since 11/12 (signed-in tiles; a picked signal's players with the FanDuel slip button), real signed-in screenshots;
-// copy trimmed the same day (Michael: let the pictures carry it, make the tour fast).
+// Welcome page (#/welcome; replaces the tap-through tour of 2026-10-27; Michael, 2026-12-24). One real player explains the app as you
+// scroll: his past lines and results fill in left to right, his last game plays catch by catch while that week's bar is outlined,
+// the outline moves to this week's line, then his game on the real Board with his row bordered.
+// Everything is drawn from the data the app already loads, so it stays current: it moves on when the Board changes week (midnight
+// Central going into Tuesday), not when his game ends. The play-by-play comes from data/pace.json (pace.js); if his last game isn't in
+// it, the bar fills without the replay. Missing lines say so; nothing is filled in.
 // Shown automatically only on a browser's first-ever visit: no Stix setting saved in this browser yet, nobody signed
 // in, and the visit opens on the Board (a shared player link or a sign-in link opens as usual). Returning browsers
-// never see it again unless they open #/welcome themselves (link in the Guide footer).
-// The My picks screenshots are the one labeled exception to "real data only" (Michael, 2026-10-27): 25 example picks
-// made up from real Week 7 pre-game lines, odds and results, graded by the app itself, shown with an "Example" badge.
-// Player photos are not in the screenshots (the capture computer can't reach NFL's image server); the real photo is
-// placed over the photo spot when the page loads, the same image the app shows.
+// never see it again unless they open #/welcome themselves (link in the footer).
 (function () {
   // ---------- first visit: decide before the rest of the app starts (this file loads first) ----------
   let firstVisit = false;
@@ -22,72 +21,181 @@
   } catch (e) { firstVisit = false; } // storage blocked: never force the page, since we couldn't remember it was seen
   if (firstVisit) history.replaceState(null, "", location.pathname + location.search + "#/welcome");
 
+  const PID = "00-0038543", MID = "rec_yds"; // Jaxon Smith-Njigba, receiving yards (Michael's pick)
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  // Photo spots in the screenshots (CSS px in a 390-wide frame of height h, from the capture).
-  const FACES = {
-    board: [{ pid: "00-0034857", x: 25, y: 230.5, s: 40, h: 620 }, { pid: "00-0037248", x: 25, y: 472.6, s: 40, h: 620 }],
-    player: [{ pid: "00-0038543", x: 12, y: 81.1, s: 56, h: 614 }],
-  };
-  function faces(key) {
-    let players = [];
-    try { players = (typeof D !== "undefined" && D && D.players) || []; } catch (e) { return ""; }
-    return (FACES[key] || []).map((f) => {
-      const p = players.find((x) => x.id === f.pid);
-      if (!p || !p.img) return "";
-      return `<img class="wl-face" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()"
-        style="left:${(f.x / 390) * 100}%;top:${(f.y / f.h) * 100}%;width:${(f.s / 390) * 100}%">`;
-    }).join("");
+  const n1 = (v) => (Number.isInteger(v) ? String(v) : (Math.round(v * 10) / 10).toString());
+  const clamp = (v) => Math.min(1, Math.max(0, v)), rg = (v, a, b) => clamp((v - a) / (b - a));
+  const out = (t) => 1 - (1 - t) ** 3, smooth = (t) => t * t * (3 - 2 * t);
+  const oppOf = (r) => `${r.ha === "home" ? "vs" : "@"} ${r.opp}`;
+  let PACE = null; // data/pace.json players, once loaded
+
+  // ---------- his data ----------
+  function story() {
+    const B = window.STIX_BOARD, p = playerById[PID];
+    if (!B || !p) return null;
+    const wk = B.week(), rows = D.rows[PID] || [];
+    const line = (r) => (((r.m || {})[MID] || {}).lstat === "ok" ? r.m[MID].line : null);
+    const games = rows.filter((r) => r.wk < wk && r.played === true && r.final && line(r) != null && r.m[MID].act != null)
+      .sort((a, b) => a.wk - b.wk).slice(-5).map((r) => ({ wk: r.wk, gid: r.gid, opp: oppOf(r), line: line(r), act: r.m[MID].act, book: r.m[MID].book }));
+    if (games.length < 2) return null;
+    const last = games[games.length - 1], r = rows.find((x) => x.wk === wk), now = r ? B.line((r.m || {})[MID]) : null;
+    const e = PACE && PACE[PID], hit = e ? [e, e.prev].find((x) => x && x.g === last.gid && x.rec && x.rec.length) : null;
+    return { p, wk, games, last, now, opp: r ? oppOf(r) : "", plays: hit ? hit.rec : null };
   }
-  const shot = (file, alt, key, cls) => `<div class="wl-shot ${cls || ""}"><img src="welcome/${file}" alt="${esc(alt)}">${key ? faces(key) : ""}</div>`;
 
-  // Tap-through tour (Michael, 2026-11-11): one page at a time; tap Next to move on. The first page is Board with the welcome heading on top.
-  const SECTIONS = [
-    { id: "board", r: .629, title: "The Board", text: "This week's lines for every starter.",
-      img: () => shot("board-w10.jpg", "The Board on a phone: Josh Allen and James Cook III with their Week 10 lines", "board") },
-    { id: "player", r: .635, title: "Player pages", text: "Every week's line next to the actual result.",
-      img: () => shot("player-w10.jpg", "Jaxon Smith-Njigba's player page: FanDuel odds and a chart of his receptions against the line, weeks 1 to 9", "player") },
-    { id: "signals2", r: .528, title: "Signal players", text: "Tap a signal to see this week's players. Add them to your FanDuel slip in one tap.",
-      img: () => shot("signals-pick.jpg", "A selected signal, SC1, with its three players this week checked and an Add 3 checked Unders to FanDuel slip button") },
-    { id: "picks", r: .70, title: "My picks", text: "Tap Over or Under to save a pick. It's graded for you. Free sign-in.",
-      img: () => `<div class="wl-ex"><span class="wl-badge">Example</span>${shot("picks-record.jpg", "Example record: 16–9, 64% hit rate, +5.69 units")}${shot("picks-list.jpg", "Example graded picks with Hit and Miss labels")}</div>`,
-      cap: '<p class="small muted wl-excap">Example picks to show how tracking works, not real results.</p>' },
-  ];
-  let page = 1; // 1..N = SECTIONS[page - 1]; page 1 also carries the welcome heading
-
+  // ---------- page ----------
   function view() {
-    const n = SECTIONS.length, last = page === n;
-    const s = SECTIONS[page - 1];
-    return `<div class="wl wl-pg">
-      ${page === 1 ? '<h1 class="wl-h1">Welcome to Stix</h1>' : ""}
-      <div class="wl-top"><span class="wl-n">${page}</span><h2>${esc(s.title)}</h2>${last ? "" : '<a class="wl-skip" href="#/board">Skip</a>'}</div>
-      <p class="wl-line">${esc(s.text)}</p>
-      <div class="wl-pic"><div class="wl-fit" style="--r:${s.r};--off:${(page === 1 ? 335 : 265) + (s.text.length > 46 ? 30 : 0) + (s.cap ? 55 : 0) + (last ? 70 : 0)}px"${s.id === "script" ? ' data-pop' : ""}>${s.img()}</div>${s.cap || ""}</div>
-      ${last ? "" : `<div class="wl-zonewrap"><div class="wl-zone" data-wl-go="${page + 1}" role="button" aria-label="Next page"><i class="wl-chev">›</i></div></div>`}
-      <div class="wl-nav">
-        ${last ? '<p class="small muted wl-fine">For adults 21+. A research tool, not predictions. <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p>' : ""}
-        <div class="wl-row${last ? " wl-lastrow" : ""}">
-          <button class="wl-back" data-wl-go="${page - 1}" aria-label="Back"${page === 1 ? ' style="visibility:hidden"' : ""}>‹ Back</button>
-          <span class="wl-dots">${SECTIONS.map((_, i) => `<i class="${i + 1 === page ? "on" : ""}"></i>`).join("")}</span>
-          ${last ? '<a class="wl-cta" href="#/board">Get started</a>' : '<span class="wl-gap"></span>'}
-        </div>
-      </div>
-    </div>`;
+    const s = story();
+    const fine = '<p class="wp-fine">For adults 21+. A research tool, not predictions.<br><a href="about.html">About</a><a href="privacy.html">Privacy</a></p>';
+    const cta = '<div class="wp-fix"><a class="wl-cta wp-cta" href="#/board">Open the Board</a></div>';
+    const board = `<section class="wp-board"><h2>Now read the whole game</h2><div class="gmb">${window.STIX_BOARD ? window.STIX_BOARD.game(PID) : ""}</div>${fine}</section>`;
+    Promise.resolve().then(setup); // after the page is in place, before it is painted
+    if (!s) return `<div class="wl-pg wp"><h1 class="wp-solo">Every prop line, next to what happened.</h1>${board}${cta}</div>`;
+    return `<div class="wl-pg wp"><section class="wp-stage"><div class="wp-pin">
+      <h1>Learn Stix in one player.</h1>
+      <div class="wp-who">${headshot(PID, 52)}<div class="wp-id"><b>${esc(s.p.name)}</b><span>Receiving yards</span></div>
+        <div class="wp-num"><b></b><span></span></div></div>
+      <div class="wp-cap"><b></b><span></span></div>
+      <div class="wp-charts"></div><div class="wp-cue" aria-hidden="true">Scroll<svg width="18" height="10" viewBox="0 0 18 10"><path d="M2 2l7 6 7-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section>${board}${cta}</div>`;
   }
-  // Taps move between pages in place (the address stays #/welcome).
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("[data-wl-go]"); if (!a) return;
-    const to = a.dataset.wlGo; if (to === "") return;
-    e.preventDefault();
-    const el = document.querySelector(".wl"); if (!el) return;
-    page = Math.max(1, Math.min(SECTIONS.length, Number(to)));
-    el.outerHTML = view(); window.scrollTo(0, 0);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (!document.querySelector(".wl-pg") || e.metaKey || e.ctrlKey || e.altKey) return;
-    const k = e.key === "ArrowRight" ? page + 1 : e.key === "ArrowLeft" ? page - 1 : 0;
-    if (k >= 1 && k <= SECTIONS.length && k !== page) { page = k; document.querySelector(".wl").outerHTML = view(); window.scrollTo(0, 0); }
-  });
-  window.addEventListener("hashchange", () => { if (!/^#\/welcome/.test(location.hash)) page = 1; });
+
+  // ---------- drawing: every shape is made once, then only attributes change while scrolling ----------
+  let P = null; // the page being shown: { stage, pin, draw }
+  const text = (x, y, size, fill, str, more) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${more || ""}>${esc(str)}</text>`;
+  const HALO = 'stroke="var(--bg)" stroke-width="3" paint-order="stroke"';
+
+  // Yards label for each catch: above the dot if it is free, else the nearest free spot.
+  function labels(pts, W) {
+    const boxes = pts.map((q) => [q.x - 8, q.y - 8, q.x + 8, q.y + 8]), done = [];
+    const cross = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    return pts.map((q, i) => {
+      const w = q.t.length * 7 + 2, at = [[q.x - w / 2, q.y - 24], [q.x + 21, q.y - 6], [q.x - w - 11, q.y - 7], [q.x - w - 4, q.y - 24], [q.x + 11, q.y + 5], [q.x - w / 2, q.y - 38], [q.x - w - 12, q.y - 36]];
+      let best = null;
+      at.forEach(([x, y], k) => {
+        x = Math.min(W - w, Math.max(0, x));
+        const b = [x, y, x + w, y + 13];
+        const cost = k * 0.1 + done.filter((d) => cross(b, d)).length * 4 + boxes.filter((d, j) => j !== i && cross(b, d)).length * 3 + (y < 0 ? 5 : 0) +
+          (pts[i + 1] && b[2] > pts[i + 1].x - 1 && b[0] < pts[i + 1].x + 1 && b[1] < q.y && b[3] > pts[i + 1].y ? 1 : 0);
+        if (!best || cost < best.cost) best = { cost, b };
+      });
+      done.push(best.b);
+      return { x: (best.b[0] + best.b[2]) / 2, y: best.b[1] + 11 };
+    });
+  }
+
+  function setup() {
+    const root = document.querySelector(".wp"), stage = root && root.querySelector(".wp-stage");
+    P = null;
+    if (!root) return;
+    const mine = root.querySelector(`.wp-board [data-gbp="${PID}"]`);
+    if (mine) mine.classList.add("wp-me");
+    const s = stage && story();
+    if (!s) return;
+    const pin = stage.querySelector(".wp-pin"), box = stage.querySelector(".wp-charts"), q = (sel) => stage.querySelector(sel);
+    // The stage starts at the top of the page, under the pinned top bar.
+    stage.style.marginTop = "0px";
+    const head = document.querySelector("header.top").getBoundingClientRect().height;
+    stage.style.marginTop = `${-Math.round(stage.getBoundingClientRect().top + window.scrollY)}px`;
+    pin.style.paddingTop = `${Math.round(head) + (pin.clientHeight < 640 ? 8 : 16)}px`;
+    pin.classList.toggle("wp-tight", pin.clientHeight < 640);
+    // Charts take whatever height this phone has left above the button.
+    const W = box.clientWidth, btn = root.querySelector(".wp-fix").getBoundingClientRect(), gap = 10;
+    const room = btn.top - (box.getBoundingClientRect().top - pin.getBoundingClientRect().top) - 14 - (btn.bottom > window.innerHeight ? btn.bottom - window.innerHeight : 0);
+    const plays = s.plays, H = Math.round(Math.max(110, Math.min(plays ? 246 : 320, (room - (plays ? gap : 0)) * (plays ? 0.54 : 1)))), RH = plays ? Math.round(Math.max(96, Math.min(214, room - gap - H))) : 0;
+    const G = s.games, N = G.length, cols = N + 1, st = W / cols, bw = Math.min(46, st * 0.75), base = H - 20;
+    const now = s.now ? s.now.v : null, mx = Math.max(...G.map((g) => Math.max(g.act, g.line)), now || 0, 1), Y = (v) => base - ((base - 20) * Math.max(0, v)) / mx;
+    const X = (i) => st * i + st / 2, color = (g) => (g.act > g.line ? "var(--over)" : g.act < g.line ? "var(--under)" : "var(--push)");
+
+    let h = `<svg class="wp-bars" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`${s.p.name}, receiving yards against his line: ` + G.map((g) => `week ${g.wk}, line ${n1(g.line)}, ${n1(g.act)} yards`).join("; ") + (now != null ? `; week ${s.wk}, line ${n1(now)}` : ""))}"><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    G.forEach((g, i) => { h += `<g class="b"><rect x="${X(i) - bw / 2}" width="${bw}" y="${base}" height="0" rx="5" fill="${color(g)}"/>${text(X(i), base - 7, 16, color(g), "0", 'font-weight="800"')}</g>`; });
+    G.forEach((g, i) => { if (i) h += `<line class="s" x1="${X(i - 1)}" y1="${Y(G[i - 1].line)}" x2="${X(i)}" y2="${Y(g.line)}" stroke="var(--ink)" stroke-width="1.5"/>`; });
+    G.forEach((g, i) => { h += `<g class="d"><circle cx="${X(i)}" cy="${Y(g.line)}" r="3.6" fill="var(--ink)"/>${text(X(i), Y(g.line) - 9, 13.5, "var(--ink)", n1(g.line), `font-weight="650" ${HALO}`)}</g>${text(X(i), H - 4, 12, "var(--muted)", "W" + g.wk, 'class="w"')}`; });
+    h += `<g class="now">` + (now != null ? `<line x1="${X(N - 1)}" y1="${Y(s.last.line)}" x2="${X(N)}" y2="${Y(now)}" stroke="var(--ink)" stroke-width="1.5" opacity=".55"/><circle cx="${X(N)}" cy="${Y(now)}" r="5.5" fill="var(--accent)"/>${text(X(N), Y(now) - 12, Math.min(18, st * 0.3), "var(--accent)", n1(now), `font-weight="800" ${HALO}`)}`
+      : text(X(N), base - 24, 12, "var(--muted)", "No line") + text(X(N), base - 9, 12, "var(--muted)", "yet")) + `${text(X(N), H - 4, 12, "var(--ink)", "W" + s.wk, 'font-weight="700"')}</g>`;
+    h += `<rect class="hl" y="2" width="${st - 4}" height="${H - 3}" rx="9" fill="none" stroke-width="2"/></svg>`;
+
+    let pts = [], end = 3600;
+    if (plays) {
+      end = plays.some((e) => e[0] > 3600) ? 4200 : 3600;
+      const T = 22, B = 18, top = Math.max(s.last.line, s.last.act, plays[plays.length - 1][1]) * 1.05, ry = (v) => RH - B - ((RH - T - B) * Math.max(0, v)) / top, xs = (t) => 1 + ((W - 2) * Math.min(t, end)) / end;
+      let y = 0, path = `M${xs(0)},${ry(0)}`;
+      pts = plays.map((e) => { const o = { at: e[0], x: xs(e[0]), y: ry(e[1]), t: `${e[1] - y} yds` }; path += ` L${o.x},${ry(y)} L${o.x},${o.y}`; y = e[1]; return o; });
+      path += ` L${xs(end)},${ry(y)}`;
+      const lab = labels(pts, W), many = pts.length > 9;
+      h += `<svg class="wp-play" style="margin-top:${gap}px" viewBox="0 0 ${W} ${RH}" width="${W}" height="${RH}" role="img" aria-label="${esc(`Week ${s.last.wk}, catch by catch: ` + pts.map((o) => o.t).join(", "))}"><defs><clipPath id="wp-clip"><rect x="0" y="0" width="0" height="${RH}"/></clipPath></defs><line x1="0" x2="${W}" y1="${ry(0)}" y2="${ry(0)}" stroke="var(--line)"/>`;
+      (end > 3600 ? ["Q1", "Q2", "Q3", "Q4", "OT"] : ["Q1", "Q2", "Q3", "Q4"]).forEach((k, i) => {
+        const a = i * 900, b = i === 4 ? end : a + 900;
+        h += (i ? `<line x1="${xs(a)}" x2="${xs(a)}" y1="${T}" y2="${ry(0)}" stroke="var(--line)"/>` : "") + text((xs(a) + xs(b)) / 2, RH - 4, 11.5, "var(--muted)", k);
+      });
+      h += `<line x1="0" x2="${W}" y1="${ry(s.last.line)}" y2="${ry(s.last.line)}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".8"/><text x="1" y="${ry(s.last.line) - 7}" font-size="13" font-weight="700" fill="var(--ink)">Line ${n1(s.last.line)}</text>` +
+        `<path clip-path="url(#wp-clip)" d="${path}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>` +
+        pts.map((o, i) => `<g class="c" opacity="0"><circle cx="${o.x}" cy="${o.y}" r="${many ? 7 : 8}" fill="currentColor"/>${text(o.x, o.y + 4, many ? 10 : 11, "var(--bg)", i + 1, 'font-weight="800"')}</g>`).join("") +
+        pts.map((o, i) => text(lab[i].x, lab[i].y, many ? 12 : 13, "var(--ink)", o.t, `class="y" opacity="0" font-weight="700" ${HALO}`)).join("") + "</svg>";
+    }
+    box.innerHTML = h;
+
+    const all = (sel) => [...box.querySelectorAll(sel)];
+    const bars = all(".b").map((g) => ({ g, r: g.firstChild, t: g.lastChild, v: g.lastChild.firstChild })), segs = all(".s"), dots = all(".d"), wks = all(".w"), nowG = box.querySelector(".now"), hlR = box.querySelector(".hl");
+    const playS = box.querySelector(".wp-play"), clip = box.querySelector("#wp-clip rect"), cs = all(".c"), ys = all(".y"), num = q(".wp-num"), cap = q(".wp-cap");
+    const numV = num.firstChild.appendChild(document.createTextNode("")), numL = num.lastChild.appendChild(document.createTextNode("")), capA = cap.firstChild.appendChild(document.createTextNode("")), capB = cap.lastChild.appendChild(document.createTextNode(""));
+    const put = (node, v) => { if (node.data !== v) node.data = v; };
+    const move = now != null && s.now.book === s.last.book ? Math.round((now - s.last.line) * 10) / 10 : null; // a change is only stated within one sportsbook
+    const nowCap = now == null ? ["This week's line isn't posted yet.", ""] : ["This week's line.", move == null ? "See it against his last games." : move ? `${move > 0 ? "Up" : "Down"} ${n1(Math.abs(move))} from last game.` : "Same as last game."];
+    // Timeline, as shares of the scroll. A week takes DUR; the next one starts 54% of the way through it.
+    const DUR = 0.13, STEP = 0.07, L0 = 0.005 + (N - 1) * STEP, P0 = L0 + 0.05, P1 = 0.8;
+    const draw = (p) => {
+      const t = end * rg(p, P0, P1), playing = p > P0, over = t >= end;
+      let y = 0;
+      if (playing) { if (over) y = s.last.act; else if (plays) { for (const e of plays) if (e[0] <= t) y = e[1]; } else y = Math.round(s.last.act * out(rg(p, P0, P1))); }
+      const lit = rg(p, L0 + 0.02, P0), nx = smooth(rg(p, 0.84, 0.91)), dim = 1 - 0.5 * lit * (1 - nx);
+      const c = y > s.last.line ? "var(--over)" : over && y < s.last.line ? "var(--under)" : "var(--ink)";
+      G.forEach((g, i) => {
+        const last = i === N - 1, a = 0.005 + i * STEP, on = rg(p, a, a + DUR * 0.18), v = last ? y : g.act * out(rg(p, a + DUR * 0.15, a + DUR));
+        const bh = Math.max(0, base - Y(v)), b = bars[i], show = last ? playing : bh > 22 || p >= a + DUR;
+        b.r.setAttribute("y", base - bh); b.r.setAttribute("height", bh); b.r.setAttribute("opacity", last ? 0.34 : 0.28 * dim);
+        b.t.setAttribute("opacity", show ? (last ? 1 : dim) : 0); put(b.v, n1(Math.round(v)));
+        if (last) { b.r.setAttribute("fill", c); b.t.setAttribute("fill", c); }
+        if (i) segs[i - 1].setAttribute("opacity", on * 0.55 * (last ? 1 : dim));
+        dots[i].setAttribute("opacity", on * (last ? 1 : dim)); wks[i].setAttribute("opacity", on);
+        if (last) { const f = lit > 0.5 && nx < 0.5; wks[i].setAttribute("fill", f ? "var(--ink)" : "var(--muted)"); wks[i].setAttribute("font-weight", f ? 700 : 400); }
+      });
+      nowG.setAttribute("opacity", nx);
+      const up = nx > 0.5;
+      hlR.setAttribute("x", st * (N - 1 + nx) + 2); hlR.setAttribute("opacity", lit); hlR.setAttribute("stroke", up ? "var(--accent)" : "var(--ink)");
+      if (playS) {
+        playS.style.opacity = rg(p, L0, P0) * (1 - 0.55 * nx); playS.style.color = c;
+        clip.setAttribute("width", playing ? 2.5 + ((W - 2) * t) / end : 0);
+        pts.forEach((o, i) => { const v = playing && o.at <= t ? 1 : 0; cs[i].setAttribute("opacity", v); ys[i].setAttribute("opacity", v); });
+      }
+      num.style.opacity = up && now == null ? 0 : lit; num.firstChild.style.color = up ? "var(--accent)" : c;
+      put(numV, up ? (now == null ? "" : n1(now)) : n1(y)); put(numL, up ? `Week ${s.wk} ${s.opp}` : `Week ${s.last.wk} ${s.last.opp}`);
+      const k = p < L0 + 0.02 ? ["Every past line, next to what he did.", "See how his line shifts week to week."] : !up ? [plays ? "His last game, catch by catch." : "His last game.", ""] : nowCap;
+      put(capA, k[0]); put(capB, k[1]);
+    };
+    P = { stage, pin, draw, cue: q(".wp-cue"), w: window.innerWidth, h: pin.clientHeight };
+    sync();
+  }
+
+  let raf = 0;
+  function sync() {
+    raf = 0;
+    if (!P || !P.stage.isConnected) return;
+    const r = P.stage.getBoundingClientRect(), len = r.height - P.pin.clientHeight;
+    const p = clamp(-r.top / Math.max(1, len));
+    P.draw(0.06 + 0.94 * p); // the first week is already drawing at the top, so the page never opens on an empty chart
+    P.cue.style.opacity = 1 - rg(p, 0.01, 0.05);
+  }
+  window.addEventListener("scroll", () => { if (P && !raf) raf = requestAnimationFrame(sync); }, { passive: true });
+  window.addEventListener("resize", () => { if (P && (window.innerWidth !== P.w || Math.abs(P.pin.clientHeight - P.h) > 2)) setup(); });
+
+  // The play-by-play file loads after the first screen; the replay joins when it arrives.
+  function loadPlays() {
+    if (PACE || !window.STIX_PACE || !window.STIX_PACE.load) return;
+    window.STIX_PACE.load().then((x) => { if (x) { PACE = x; if (document.querySelector(".wp-stage")) setup(); } });
+  }
+  const onPage = () => { if (/^#\/welcome/.test(location.hash)) loadPlays(); };
+  window.addEventListener("hashchange", () => { onPage(); if (/^#\/welcome/.test(location.hash)) window.scrollTo(0, 0); });
+  window.addEventListener("load", onPage);
 
   window.STIX_WELCOME = { view, firstVisit: () => firstVisit };
 })();

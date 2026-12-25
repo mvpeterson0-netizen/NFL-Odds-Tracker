@@ -211,5 +211,5 @@
     open(el.dataset.pacePid, el.dataset.paceMid, el.dataset.paceGid);
   });
 
-  window.STIX_PACE = { gid, btn, rowTag, rowBtn, chartMark, open, close, sync };
+  window.STIX_PACE = { load, gid, btn, rowTag, rowBtn, chartMark, open, close, sync };
 })();
