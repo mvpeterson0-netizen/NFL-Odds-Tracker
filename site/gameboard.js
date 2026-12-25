@@ -83,7 +83,7 @@
     const hist = history(m, now), prior = weeks.filter((w) => w.line != null), live = liveStat(r, team, p, mid);
     const snap1 = snaps.length ? snaps[snaps.length - 1] : null, prev = snaps.slice(0, -1);
     return { pid, p, team, slot, r, wk, mid, qb: p.pos === "QB", now: now.v, book: now.book, live, act: r.final && m.act != null ? m.act : live, hist, open: hist[0].v,
-      weeks, lastLine: prior.length ? prior[prior.length - 1].line : null, snap1,
+      weeks, lastLine: prior.length ? prior[prior.length - 1].line : null, snap1, volNow: (nowLine(r.m[p.pos === "QB" && GB.tab !== "rush" ? "pass_att" : "rush_att"]) || {}).v ?? null,
       snapAvg: prev.length ? prev.reduce((s, v) => s + v, 0) / prev.length : null,
       snapTr: p.pos === "QB" ? null : snapTrend(played.filter((x) => x.snap != null), GB.wk), lineTr: lineTrend(prior.map((w) => w.line), now.v),
       adot: p.pos === "QB" || !tg ? null : l3.reduce((s, x) => s + (x.ay || 0), 0) / tg };
@@ -160,19 +160,23 @@
     return s + "</svg>";
   }
 
-  // Second chart: target share; pass attempts for a QB; carries on the Rush tab.
+  // Second chart: target share; pass attempts for a QB; carries on the Rush tab. For QBs, and on the Rush tab, a sixth, blue
+  // point is this week's line for that stat (Michael 2026-12-25); a minus sign there means no line is posted.
   function volume(o) {
     const rush = GB.tab === "rush", key = rush ? "car" : o.qb ? "att" : "share", pct = key === "share";
-    const label = rush ? "Carries" : o.qb ? "Pass att" : "Target %", step = C2 / 5, off = 5 - o.weeks.length;
+    const label = rush ? "Carries" : o.qb ? "Pass att" : "Target %", next = rush || o.qb, step = C2 / (next ? 6 : 5), off = 5 - o.weeks.length;
     const pts = o.weeks.map((w, i) => ({ i: i + off, v: w[key] })).filter((p) => p.v != null);
-    let s = `<svg viewBox="0 0 ${C2} ${H}" role="img" aria-label="${label} by week"><text class="gmb-lab" x="${C2 - 2}" y="9.5" text-anchor="end">${label}</text>`;
-    if (pts.length) {
-      const Y = scale(pts.map((p) => p.v), H, 27, 6, pct ? 0.12 : 10);
+    let s = `<svg viewBox="0 0 ${C2} ${H}" role="img" aria-label="${label} by week${next ? ", then this week's line" : ""}"><text class="gmb-lab" x="${C2 - 2}" y="9.5" text-anchor="end">${label}</text>`;
+    const line = next ? o.volNow : null, nx = step * 5.5;
+    if (next && line == null) s += `<text x="${f1(nx)}" y="${H - 4}" text-anchor="middle" font-size="11" fill="var(--muted)" opacity=".6">${MINUS}</text>`;
+    if (pts.length || line != null) {
+      const Y = scale(pts.map((p) => p.v).concat(line == null ? [] : line), H, 27, 6, pct ? 0.12 : 10);
       if (pts.length > 1) s += `<polyline fill="none" stroke="var(--push)" stroke-width="1.2" opacity=".55" points="${pts.map((p) => `${f1(step * p.i + step / 2)},${f1(Y(p.v))}`).join(" ")}"/>`;
       for (const p of pts) {
         const cx = step * p.i + step / 2;
         s += `<circle cx="${cx}" cy="${f1(Y(p.v))}" r="2.2" fill="var(--push)"/><text x="${cx}" y="${f1(Y(p.v) - 5.5)}" text-anchor="middle" font-size="11" fill="var(--ink)">${pct ? Math.round(p.v * 100) + "%" : whole(p.v)}</text>`;
       }
+      if (line != null) s += `<circle cx="${f1(nx)}" cy="${f1(Y(line))}" r="2.8" fill="var(--accent)"/><text x="${f1(nx)}" y="${f1(Y(line) - 5.5)}" text-anchor="middle" font-size="12" font-weight="750" fill="var(--accent)">${num(line)}</text>`;
     }
     return s + "</svg>";
   }

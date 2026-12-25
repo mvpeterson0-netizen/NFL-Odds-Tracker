@@ -20,6 +20,11 @@ a:hover { text-decoration: underline; }
 .pad { padding: 16px; }
 .top { display: flex; align-items: center; gap: 24px; padding: 10px 20px; background: var(--panel);
   border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+/* The page draws behind the iPhone clock (viewport-fit=cover, 2026-12-25), so the strip there is the live page, not a color iOS remembers. */
+.top { padding-top: max(10px, env(safe-area-inset-top)); }
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+/* The clock text is white, so light mode keeps a dark strip behind it (zero height where there is no inset). */
+@media (prefers-color-scheme: light) { html::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #141517; z-index: 2000; pointer-events: none; } }
 .brand { font-weight: 650; font-size: 16px; }
 #tabs { display: flex; gap: 4px; }
 #tabs a { padding: 6px 12px; border-radius: 6px; color: var(--ink); }
