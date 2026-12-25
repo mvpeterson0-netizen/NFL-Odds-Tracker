@@ -62,6 +62,8 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 .ol-xf { display: flex; gap: 12px; align-items: center; margin: 0 0 6px; padding: 6px 8px 6px 0; border-radius: 10px; }
 .ol-sec + .ol-xfs { margin-top: 6px; }
 .ol-xf.ok { background: color-mix(in srgb, var(--over) 17%, transparent); } .ol-xf.no { background: color-mix(in srgb, var(--under) 17%, transparent); }
+.ol-xf.st { background: color-mix(in srgb, var(--push) 17%, transparent); } .ol-xf.st .ol-xp { color: var(--push); }
+.ol-why { margin: 4px 0 0; padding: 0 10px; font-size: 13px; line-height: 1.35; }
 .ol-xf.z { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .ol-xp { flex: 0 0 66px; text-align: center; line-height: 1.25; color: var(--muted); }
 .ol-xp b { display: block; font-size: 13px; font-weight: 700; } .ol-xp i { display: block; font-style: normal; font-size: 10px; font-weight: 700; }
