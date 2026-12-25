@@ -160,11 +160,11 @@
     return s + "</svg>";
   }
 
-  // Second chart: target share; pass attempts for a QB; carries on the Rush tab. On the Rec (QB) and Rush tabs a sixth, blue
+  // Second chart: target share; pass attempts for a QB; carries on the Rush tab. For QBs, and on the Rush tab, a sixth, blue
   // point is this week's line for that stat (Michael 2026-12-25); a minus sign there means no line is posted.
   function volume(o) {
     const rush = GB.tab === "rush", key = rush ? "car" : o.qb ? "att" : "share", pct = key === "share";
-    const label = rush ? "Carries" : o.qb ? "Pass att" : "Target %", next = rush || (GB.tab === "rec" && o.qb), step = C2 / (next ? 6 : 5), off = 5 - o.weeks.length;
+    const label = rush ? "Carries" : o.qb ? "Pass att" : "Target %", next = rush || o.qb, step = C2 / (next ? 6 : 5), off = 5 - o.weeks.length;
     const pts = o.weeks.map((w, i) => ({ i: i + off, v: w[key] })).filter((p) => p.v != null);
     let s = `<svg viewBox="0 0 ${C2} ${H}" role="img" aria-label="${label} by week${next ? ", then this week's line" : ""}"><text class="gmb-lab" x="${C2 - 2}" y="9.5" text-anchor="end">${label}</text>`;
     const line = next ? o.volNow : null, nx = step * 5.5;
