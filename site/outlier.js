@@ -14,7 +14,7 @@
 
   function weeksOf(o) {
     return D.weeks.filter((w) => w < o.wk).slice(-5).map((w) => {
-      const x = rowFor(o.pid, w) || {}, m = (x.m || {})[o.mid] || {}, on = x.played === true;
+      const x = (window.STIX_MYBOOKS ? window.STIX_MYBOOKS.row(o.pid, w) : rowFor(o.pid, w)) || {}, m = (x.m || {})[o.mid] || {}, on = x.played === true;
       return { wk: w, opp: x.opp || "", on, bye: x.wk == null, line: m.lstat === "ok" ? m.line : null, act: on && m.act != null ? m.act : null, snap: on ? x.snap : null };
     });
   }
@@ -149,7 +149,7 @@
     for (const p of h.slice(1)) d += `H${X(p.t).toFixed(1)}V${Y(p.v).toFixed(1)}`;
     d += `H${W - R}`;
     const day = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/Chicago" });
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="DraftKings line since first capture">`, seen = day.format(t0), lastX = X(t0);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.book || "DraftKings")} line since first capture">`, seen = day.format(t0), lastX = X(t0);
     s += `<text x="${L}" y="${H - 5}" class="ol-ax ol-start">${seen}</text>`;
     for (let t = t0; t <= t1; t += 36e5) {
       const n = day.format(t);
@@ -186,13 +186,14 @@
   function buttons(o) {
     const L = ((D.links || {})[o.pid] || {})[o.mid] || {}, g = D.games[o.r.gid];
     if (new Date(g.ko) <= new Date()) return "";
-    const live = (k) => (k && k.gid === o.r.gid && k.point != null ? k : null), dk = live(L.draftkings), fd = live(L.fanduel);
+    const live = (k) => (k && k.gid === o.r.gid && k.point != null ? k : null), MB = window.STIX_MYBOOKS, dk = !MB || MB.has("draftkings") ? live(L.draftkings) : null, fd = !MB || MB.has("fanduel") ? live(L.fanduel) : null;
     const pick = (key) => {
       const d = dk && dk[key] && DK_SLIP.test(dk[key].url || "") ? { book: "draftkings", ent: dk, x: dk[key] } : null;
       const f = fd && fd[key] && FD_SLIP.test(fd[key].url || "") ? { book: "fanduel", ent: fd, x: fd[key] } : null;
       return d || f;
     };
     const over = pick("o"), under = pick("u");
+    if (!over && !under && MB && MB.on()) return `<p class="ol-nobet">No bet link from your books. Links come from DraftKings and FanDuel only.</p>`;
     if (!over && !under) return `<p class="ol-nobet">No DraftKings or FanDuel bet link for this right now, so there is nothing to put on a slip. The line may have been taken down.</p>`;
     const mixed = over && under && over.book !== under.book, name = (c) => (c.book === "draftkings" ? "DraftKings" : "FanDuel");
     const a = (side, key, c) => (c ? `<a class="ol-bet" href="${esc(c.x.url)}" target="_blank" rel="noopener" data-bet="${key}" data-book="${c.book}" data-pid="${esc(o.pid)}" data-bmid="${esc(o.mid)}"><b>${side} ${num(c.ent.point)}</b> <span>${c.x.price == null ? "" : odds(c.x.price)}${mixed ? ` ${c.book === "draftkings" ? "DK" : "FD"}` : ""}</span></a>` : "");
@@ -206,7 +207,7 @@
   // Stuck (Michael 2026-12-24): the facts called for 10%+ and 3+ yards, the line moved less than half of that, and it is still
   // 5+ yards and 15%+ away from the expected line.
   function stuck(o) {
-    if (o.now == null) return null;
+    if (o.now == null || (o.book && o.book !== "DraftKings" && window.STIX_MYBOOKS && window.STIX_MYBOOKS.on())) return null; // the expected line is worked out from the app's own lines
     return ["1", "3"].map((b) => expRow(o, b)).find((x) => {
       if (!x) return false;
       const want = x.exp - x.base, off = Math.abs(o.now - x.exp);
@@ -302,7 +303,7 @@
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
       `<div class="ol-chart${kind === "week" ? "" : " has-mini"}">${kind === "week" ? "" : miniChart(o)}<div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em> <span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
       `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${flat ? "" : up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${flat ? "still" : up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up || flat ? "up" : "dn"}">${show(to)}</span></div>` +
-      `${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">DraftKings, every line recorded this week</div>` : ""}</div>` +
+      `${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">${esc(o.book || "DraftKings")}, every line recorded this week</div>` : ""}</div>` +
       buttons(o) +
       (x ? `<div class="ol-sec">What should have moved it since W${x.wk}</div><div class="ol-xfs"><p class="ol-none">Loading…</p></div>` : oldList()) +
       `</div>`;

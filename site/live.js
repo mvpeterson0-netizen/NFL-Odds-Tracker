@@ -52,12 +52,14 @@
           if (cat.name === "passing") {
             const ca = String(v["completions/passingAttempts"] || "");
             if (ca.includes("/")) { const [c, at] = ca.split("/"); p.s.completions = numOf(c); p.s.attempts = numOf(at); }
-            p.s.passing_yards = numOf(v.passingYards);
+            p.s.passing_yards = numOf(v.passingYards); p.s.tds = p.s.tds || 0; // his own touchdowns: a passing one counts for the receiver
           } else if (cat.name === "rushing") {
-            p.s.carries = numOf(v.rushingAttempts); p.s.rushing_yards = numOf(v.rushingYards);
+            p.s.carries = numOf(v.rushingAttempts); p.s.rushing_yards = numOf(v.rushingYards); p.s.tds = (p.s.tds || 0) + (numOf(v.rushingTouchdowns) || 0);
           } else if (cat.name === "receiving") {
             p.s.receptions = numOf(v.receptions); p.s.receiving_yards = numOf(v.receivingYards); p.s.targets = numOf(v.receivingTargets);
-            tt[team] = (tt[team] || 0) + (p.s.targets || 0);
+            tt[team] = (tt[team] || 0) + (p.s.targets || 0); p.s.tds = (p.s.tds || 0) + (numOf(v.receivingTouchdowns) || 0);
+          } else if (cat.name === "kickReturns" || cat.name === "puntReturns") {
+            p.s.tds = (p.s.tds || 0) + (numOf(v[cat.name === "kickReturns" ? "kickReturnTouchdowns" : "puntReturnTouchdowns"]) || 0);
           }
         }
       }
@@ -276,6 +278,51 @@
     el.replaceWith(n);
   }
 
+  // ---------- the Board (2026-12-24) ----------
+  // Same feed, only while the Board is open and a game is being played: one scoreboard request a minute for every score, and the
+  // box score (every 30 s) only for games on screen, so a busy Sunday does not download every game.
+  const onBoard = () => /^(#\/?|#\/board.*)?$/.test(location.hash || "") && !!window.STIX_BOARD;
+  function boardGames() {
+    if (typeof D === "undefined" || !D || !D.games || !onBoard()) return [];
+    const wk = window.STIX_BOARD.week();
+    return Object.keys(D.games).filter((g) => { const x = D.games[g]; return x.wk === wk && !x.final && koPast(x.ko) && Date.now() - Date.parse(x.ko) < 8 * 3600e3; });
+  }
+  const onScreen = (gid) => { const el = document.querySelector(`[data-gsec="${gid}"]`); if (!el) return false; const r = el.getBoundingClientRect(); return r.bottom > -200 && r.top < window.innerHeight + 200; };
+  let boardBusy = false;
+  async function boardTick(newOnly) {
+    if (boardBusy || document.visibilityState !== "visible") return;
+    const gids = boardGames(); if (!gids.length) return;
+    const want = () => gids.filter((g) => onScreen(g) && FEED.ev[g] && FEED.ev[g].state !== "pre" && !(FEED.box[g] && (newOnly || FEED.box[g].final || Date.now() - FEED.box[g].at < POLL_MS - 2000)));
+    if (newOnly && !want().length) return;
+    boardBusy = true;
+    try {
+      if (Date.now() - FEED.mapAt >= MAP_MS || gids.some((g) => !FEED.ev[g])) await loadMap(gids);
+      await Promise.all(want().map(async (g) => {
+        const doc = await getJson(SUM + FEED.ev[g].id), st = parseStatus(doc);
+        Object.assign(FEED.ev[g], st);
+        FEED.box[g] = { ...parseBox(doc), final: st.state === "post", at: Date.now() };
+      }));
+    } catch (e) { console.warn("live scores not updated", e); } // the last numbers stay
+    finally { boardBusy = false; if (onBoard()) window.STIX_BOARD.live(gids); }
+  }
+  setInterval(() => boardTick(), POLL_MS);
+  document.addEventListener("visibilitychange", () => boardTick());
+  window.addEventListener("hashchange", () => setTimeout(boardTick, 300));
+  let still = 0;
+  window.addEventListener("scroll", () => { clearTimeout(still); still = setTimeout(() => boardTick(true), 700); }, { passive: true });
+  const firstData = setInterval(() => { if (typeof D !== "undefined" && D) { clearInterval(firstData); boardTick(); } }, 500);
+  // "10–10, 4th 14:12" (away–home), "20–17, Final", or "" when nothing is known.
+  function score(gid) {
+    const e = FEED.ev[gid]; if (!e || !e.state || e.state === "pre" || e.as == null || e.hs == null) return "";
+    const t = e.state === "post" ? "Final" : e.period === 2 && e.clock === "0:00" ? "Half" : e.period >= 5 ? `OT ${e.clock}` : `${["1st", "2nd", "3rd", "4th"][e.period - 1] || ""} ${e.clock}`;
+    return `${e.as}\u2013${e.hs}, ${t}`;
+  }
+  // A player's number so far, or null when he is not in the box score (never assumed to be 0).
+  function stat(gid, team, name, key) {
+    const b = FEED.box[gid], id = b && b.idx[`${team}|${normName(name)}`]; if (!id) return null;
+    const v = b.players[id].s[key]; return v == null ? 0 : v;
+  }
+
   // ---------- polling ----------
   async function tick() {
     if (FEED.busy || typeof D === "undefined" || !D) return;
@@ -318,5 +365,5 @@
   setInterval(() => { const a = document.getElementById("lv-age"); if (a && active() && FEED.at && !FEED.err) a.textContent = `updated ${Math.max(0, Math.round((Date.now() - FEED.at) / 1000))}s ago`; }, 5000);
   // locks.js hands over the legs it wants polled (plays shaped like plays(), or just { gid } for a spread / total leg) and refreshes now.
   const watch = (list) => { EXTRA = Array.isArray(list) ? list : []; return tick(); };
-  window.STIX_LIVE = { panel, bind, pickIds, settled, watch, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf, clockTxt } };
+  window.STIX_LIVE = { score, stat, panel, bind, pickIds, settled, watch, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf, clockTxt } };
 })();

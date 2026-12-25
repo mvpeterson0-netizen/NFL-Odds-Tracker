@@ -70,3 +70,6 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 .ol-xt { flex: 1; min-width: 0; }
 .ol-xt b { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; }
 .ol-xt small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+/* --- Phone sizes, NFL side only (2026-12-24): 11 pt floor, 44 pt bet buttons --- */
+@media (max-width: 760px) { :where(body:not(.cfb-on)) .ol-xp i, :where(body:not(.cfb-on)) .ol-xp em, :where(body:not(.cfb-on)) .ol-book, :where(body:not(.cfb-on)) .ol-leg, :where(body:not(.cfb-on)) .ol-mini { font-size: 11px !important; } :where(body:not(.cfb-on)) .ol-ax { font-size: 12.5px !important; } :where(body:not(.cfb-on)) .ol-mini { width: 132px !important; right: 4px; } :where(body:not(.cfb-on)) .ol-mini .ol-mln { display: none; } :where(body:not(.cfb-on)) .ol-mini text { font-size: 9.6px !important; } :where(body:not(.cfb-on)) .ol-from { font-size: 27px; } :where(body:not(.cfb-on)) .ol-to.up { font-size: 36px; } :where(body:not(.cfb-on)) .ol-btns { padding: 0; gap: 8px; } :where(body:not(.cfb-on)) .ol-btns .ol-bet { min-height: 44px !important; height: 44px; padding: 0 !important; font-size: 16px; display: flex !important; align-items: center; justify-content: center; align-content: center; line-height: 1; } }

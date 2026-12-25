@@ -62,3 +62,42 @@ body.duo-on .duo-l .gmb-games { grid-template-columns: minmax(0, 1fr); }
 .ol-pick .body { padding: 0; display: flex; flex-direction: column; }
 .ol-pick .cpk-game { order: -1; margin: 0; padding: 0; border: 0; }
 .ol-pick .cpk-slip { border: 0; background: none; box-shadow: none; backdrop-filter: none; padding: 6px 0 0; margin: 0; }
+
+/* --- Phone sizes, NFL side only (2026-12-24): 11 pt floor, larger controls, OUT and live states --- */
+@media (max-width: 760px) {
+:where(body:not(.cfb-on)) .gmb-tabs { gap: 2px; } :where(body:not(.cfb-on)) .gmb-tabs button { font-size: 15px; height: 36px; padding: 0 11px; position: relative; } :where(body:not(.cfb-on)) .gmb-tabs button::after { content: ""; position: absolute; inset: -4px 0; }
+:where(body:not(.cfb-on)) .gmb-bar { margin: 2px 0 8px; gap: 6px; } :where(body:not(.cfb-on)) .gmb-bar input { height: 36px; padding: 0 12px; }
+:where(body:not(.cfb-on)) .gmb .gchip .small { font-size: 11px; } :where(body:not(.cfb-on)) .gmb .gchip { font-size: 13px; }
+:where(body:not(.cfb-on)) .gmb-gh { font-size: 12px; } :where(body:not(.cfb-on)) .gmb-gh b { font-size: 17px; }
+:where(body:not(.cfb-on)) .gmb-th { height: 28px; } :where(body:not(.cfb-on)) .gmb-th > b { font-size: 14px; } :where(body:not(.cfb-on)) .gmb-def { font-size: 11px; gap: 3px; } :where(body:not(.cfb-on)) .gmb-dp { padding: 2px 5px; }
+:where(body:not(.cfb-on)) a.gmb-r, :where(body:not(.cfb-on)) a.gmb-r:hover { min-height: 92px; padding-top: 3px; }
+:where(body:not(.cfb-on)) .gmb-t { height: 30px; gap: 5px; } :where(body:not(.cfb-on)) .gmb-t .hs { width: 26px; height: 26px; }
+:where(body:not(.cfb-on)) .gmb-n { font-size: 15px; } :where(body:not(.cfb-on)) .gmb-pos { font-size: 11px; }
+:where(body:not(.cfb-on)) .gmb-mv { width: auto; min-width: 70px; height: 26px; padding: 0 6px; position: relative; } :where(body:not(.cfb-on)) .gmb-mv b { font-size: 12px; }
+:where(body:not(.cfb-on)) .gmb-m { width: auto; min-width: 62px; height: 26px; line-height: 26px; padding: 0 5px; font-size: 12px; position: relative; } :where(body:not(.cfb-on)) .gmb-m i { font-size: 11px; }
+:where(body:not(.cfb-on)) .gmb-m.ad { width: auto; min-width: 60px; padding-right: 0; }
+:where(body:not(.cfb-on)) .gmb-hi::after { content: ""; position: absolute; inset: -9px -3px; }
+:where(body:not(.cfb-on)) .gmb-lab { font-size: 11px; opacity: .7; font-weight: 600; }
+}
+.gmb-live { color: var(--under); font-weight: 700; }
+.gmb-inj.out { color: var(--under); font-size: 12px; }
+a.gmb-r.isout { opacity: .45; }
+/* TD tab */
+.gmb-td { flex: none; font-size: 13px; color: var(--muted); white-space: nowrap; } .gmb-td b { color: var(--ink); } .gmb-td.nd { min-width: 82px; text-align: right; }
+.gmb-lab.rz { opacity: .5; font-weight: 500; }
+/* My books line above the Board, book tag beside a player */
+.mb-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 4px; font-size: 14px; } .mb-bar a { padding: 8px 0 8px 16px; }
+.mb-tag { font-style: normal; color: var(--accent); font-weight: 600; }
+@media (max-width: 760px) { .gmb > .intro { display: none; } }
+/* How to read a player */
+.ht-ov { align-items: flex-end; padding: 12px 10px calc(12px + env(safe-area-inset-bottom)); }
+@media (min-width: 761px) { .ht-ov { align-items: center; } }
+.ht { max-width: 420px; padding: 18px 16px 16px; border-radius: 26px; }
+.ht h2 { margin: 0 0 10px; font-size: 21px; }
+.ht-row { border-radius: 14px; background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 4px 6px 6px; margin-bottom: 8px; } .ht-row .gmb-r { border: 0; } .ht .ht-row img.hs { width: 26px; height: 26px; min-height: 0; border: 0; border-radius: 50%; background: none; }
+.ht-l { display: grid; grid-template-columns: 66px 1fr; gap: 14px; align-items: center; min-height: 42px; font-size: 15px; line-height: 1.3; }
+.ht-l > span:first-child { text-align: center; font-weight: 700; font-size: 16px; padding: 4px 0; border-radius: 8px; }
+.ht-now { color: var(--accent); font-size: 18px !important; } .ht-past { color: var(--muted); font-weight: 500 !important; } .ht-sh { color: var(--push); }
+.ht-act.o { color: var(--over); background: color-mix(in srgb, var(--over) 20%, transparent); } .ht-act.u { color: var(--under); background: color-mix(in srgb, var(--under) 20%, transparent); }
+.ht-mv.am { border: 1.5px solid var(--push); }
+.ht-ok { width: 100%; min-height: 50px; margin-top: 10px; border: 0; border-radius: 25px; background: #2f62c4; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }

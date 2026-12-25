@@ -15,12 +15,12 @@ button.wxp-g1[aria-expanded="true"] { background: var(--chip); }
 .wxp button.wxp-g1:active { transform: none; }
 .wxp-g1 > span { display: block; min-width: 0; }
 .wxp-g1 b { display: block; font-size: 12px; white-space: nowrap; }
-.wxp-g1 small { display: block; font-size: 10px; line-height: 1.25; color: var(--muted); }
+.wxp-g1 small { display: block; font-size: 11px; line-height: 1.25; color: var(--muted); }
 .wxp-g1 small.v { font-size: 11px; text-align: center; color: var(--ink); }
 .wxp-g1 .hot, .wxp-g1 small.v.hot { color: var(--wx-hot); font-weight: 700; }
 .wxp-temp { text-align: right; }
 .wxp-temp em { display: block; font-style: normal; font-size: 14px; font-weight: 650; }
-.wxp-th { font-size: 10px; color: var(--muted); background: var(--chip); text-align: center; }
+.wxp-th { font-size: 11px; color: var(--muted); background: var(--chip); text-align: center; }
 .wxp-th > span:first-child { text-align: left; }
 .wxp-none { grid-template-columns: 80px 1fr; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .wxp-none b { color: var(--ink); }
@@ -54,5 +54,5 @@ button.wxp-g1[aria-expanded="true"] { background: var(--chip); }
 .wxp-row { border-top: 1px solid var(--line); font-size: 12px; }
 .wxp-row > div { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 30px; line-height: 1.2; }
 .wxp-row > div.wxp-lab { align-items: flex-start; font-weight: 400; color: var(--muted); }
-.wxp-row.sky > div:not(.wxp-lab) { font-size: 10px; min-height: 34px; }
+.wxp-row.sky > div:not(.wxp-lab) { font-size: 11px; min-height: 34px; }
 .wxp-feel { color: var(--muted); font-size: 11px; }

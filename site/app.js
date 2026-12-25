@@ -221,7 +221,7 @@ function wxCell(gid) {
 function headshot(pid, size) {
   const p = playerById[pid];
   if (!p || !p.img) return `<span class="hs none" style="width:${size}px;height:${size}px"></span>`;
-  return `<img class="hs" src="${esc(p.img)}" alt="" width="${size}" height="${size}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hs none',style:'width:${size}px;height:${size}px'}))">`;
+  return `<img class="hs" src="${esc(p.img.replace("/upload/f_auto,q_auto/", `/upload/w_${size * 3},h_${size * 3},c_fill,f_auto,q_auto/`))}" alt="" width="${size}" height="${size}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hs none',style:'width:${size}px;height:${size}px'}))">`;
 }
 // Target share shown in parentheses after any target count, e.g. "7 tgt (24%)". Blank when nflverse has no share.
 function tshareTxt(v) { return v == null ? "" : ` (${Math.round(v * 100)}%)`; }
@@ -685,7 +685,7 @@ const FD_SLIP = /^https:\/\/sportsbook\.fanduel\.com\/addToBetslip\?/;
 // line and may not work once DK moves it; FanDuel's links follow moves.
 const DK_SLIP = /^https:\/\/sportsbook\.draftkings\.com\/\?outcomes=[^&#]+$/;
 function betBox(pid, mid) {
-  const L = (((D.links || {})[pid] || {})[mid]) || {}, e = L.fanduel, k = L.draftkings;
+  const L = (((D.links || {})[pid] || {})[mid]) || {}, MB = window.STIX_MYBOOKS, e = !MB || MB.has("fanduel") ? L.fanduel : null, k = !MB || MB.has("draftkings") ? L.draftkings : null;
   const gid = (e && e.gid) || (k && k.gid), g = gid && D.games[gid];
   if (!g || new Date(g.ko) <= new Date()) return "";
   const dkOk = k && k.gid === gid;
@@ -851,19 +851,22 @@ function weekPullsPanel() {
   }
   return h + `</div></div>`;
 }
-function viewLog(live) {
+function dataSources() {
   const src = D.sources || {};
-  let h = `<div class="grid2"><div class="panel"><h3>Data sources</h3><div class="body"><table class="wrap"><thead><tr><th>Dataset</th><th>Source last updated</th><th>Fetched</th></tr></thead><tbody>`;
+  let h = `<div class="panel"><h3>Data sources</h3><div class="body"><table class="wrap"><thead><tr><th>Dataset</th><th>Source last updated</th><th>Fetched</th></tr></thead><tbody>`;
   for (const [k, v] of Object.entries(src)) h += `<tr><td><a href="${esc(v.url)}">${esc(v.label)}</a></td><td class="small">${esc(v.last_updated)}</td><td class="small">${fmtTime(v.fetched_utc)}</td></tr>`;
-  h += `</tbody></table></div></div>
-    <div class="panel"><h3>Prop collection</h3><div class="body kv">
+  return h + `</tbody></table></div></div>`;
+}
+// Pulls and runs: on the admin page since 2026-12-24 (it made up most of the Guide).
+function viewLog(live) {
+  let h = `<div class="panel"><h3>Prop collection</h3><div class="body kv">
       <div>Collection started</div><div>${fmtTime(D.collection_start_utc)}</div>
       <div>Games with a pre-game line</div><div>${D.odds.games_captured}</div>
       <div>Stored lines (pre-game / snapshots)</div><div>${D.odds.captures} / ${D.odds.snapshot_captures ?? 0}</div>
       <div>Last capture</div><div>${D.odds.last_capture_utc ? fmtTime(D.odds.last_capture_utc) : NA("none yet")}</div>
       <div>API credits remaining</div><div>${D.odds.credits_remaining || NA("unknown until first pull")}</div>
       <div>Site data built</div><div>${fmtTime(D.generated_utc)}</div>
-    </div></div></div>`;
+    </div></div>`;
   h += weekPullsPanel();
   if (live && live.length) {
     h += `<div class="panel scroll"><h3>Recent scheduled runs (live from GitHub)</h3><table><thead><tr><th>Started</th><th>Trigger</th><th>Result</th><th>Link</th></tr></thead><tbody>`;
@@ -947,14 +950,14 @@ function viewAccount() {
   // Account info (signed-in users only); it used to sit at the top of the Guide page.
   let acct = "";
   try { const A = window.STIX_ACCOUNT; if (A && A.signedIn()) acct = A.accountBox(); } catch (e) { console.error("account box failed", e); }
-  return `${acct}${window.alertsPanel ? window.alertsPanel() : ""}`;
+  return `${acct && window.STIX_MYBOOKS ? window.STIX_MYBOOKS.panel() : ""}${acct}${window.alertsPanel ? window.alertsPanel() : ""}`;
 }
 function viewSlotsPage() {
   return `${weekLinesPanel()}<section id="g-slots"><h2 class="gsec">Slots</h2>${viewSlots()}</section>`;
 }
 function viewGuide() {
   return `<section id="g-guide"><h2 class="gsec">Guide</h2>${guideBody()}</section>
-    <section id="g-log"><h2 class="gsec">Log &amp; sources</h2>${viewLog(LIVE)}</section>`;
+    <section id="g-log"><h2 class="gsec">Data sources</h2>${dataSources()}</section>`;
 }
 function guideBody() {
   const R = WX_RULES;
@@ -972,18 +975,6 @@ function guideBody() {
     ${row("Dome", "dome", "Fixed-roof stadium. Weather does not apply.")}
     </tbody></table>
     <p class="muted small">These thresholds are this app's own rules of thumb for flagging games worth a closer look. They are not an official standard and not a prediction of how weather affects any stat. Weather data: Open-Meteo, at the stadium: temperature and wind at the kickoff hour, precipitation summed over the kickoff hour + next 3 hours.</p>
-  </div></div>
-  <div class="panel"><h3>Season average and trend (phone player cards)</h3><div class="body">
-    <table class="wrap"><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody>
-    <tr><td><b>Starts</b></td><td class="wrapcell">A game counts as a start when the player's pre-game slot was a starting spot: <b>${STARTER_SLOTS.join(", ")}</b> (slots come from the depth chart and recent snap share; see the Slots section at the top of this page), and he played. Our data sources have no official "started" field, so this is the app's definition.</td></tr>
-    <tr><td><b>AVG</b> (season average)</td><td class="wrapcell">Average of the stat over every <b>start</b> this season before the upcoming game. Games he didn't start or didn't play are left out. Shows "—" with no starts yet.</td></tr>
-    <tr><td><b>↑ Rising</b></td><td class="wrapcell">Average of his last <b>${TREND_RULES.lastN} starts</b> is <b>${TREND_RULES.pct}% or more above</b> his season average.</td></tr>
-    <tr><td><b>↓ Falling</b></td><td class="wrapcell">Average of his last ${TREND_RULES.lastN} starts is <b>${TREND_RULES.pct}% or more below</b> his season average.</td></tr>
-    <tr><td><b>→ Steady</b></td><td class="wrapcell">Within ±${TREND_RULES.pct}% of his season average.</td></tr>
-    <tr><td><b>—</b></td><td class="wrapcell">Fewer than <b>${TREND_RULES.minGames} starts</b>: not enough to call a trend.</td></tr>
-    <tr><td><b>usage ↑ / usage ↓</b></td><td class="wrapcell">Shown next to Rising or Falling when his usage over the same last ${TREND_RULES.lastN} starts moved <b>${TREND_RULES.usagePct}% or more</b> the same way vs. his season average: <b>target share</b> for WR/TE, <b>snap share</b> for RB (not used for QB). <b>mixed</b> means usage moved the opposite way.</td></tr>
-    </tbody></table>
-    <p class="muted small">Rules of thumb for spotting a player whose recent production differs from his season, not predictions.</p>
   </div></div>
   <div class="panel"><h3>Other symbols</h3><div class="body"><table class="wrap"><tbody>
     <tr><td><span class="chip snapchip">Mon</span> <span class="chip snapchip">Thu</span> <span class="chip snapchip">Sun AM</span> <span class="chip snapchip">Check</span></td><td class="wrapcell">Line-movement snapshots (Monday 8 AM, Thursday 2 PM, Sunday 8 AM Central) and the latest line check (2 PM Central before game day; more often on game day). Shown until the pre-game line arrives; never graded.</td></tr>
@@ -1274,8 +1265,8 @@ function loadExtra() { // fills D's extra parts (device copy if it matches, else
       for (const k of EXTRA_KEYS) if (k in x) D[k] = x[k];
       for (const k of EXTRA_KEYS) if (!(k in D)) D[k] = k === "analysis" ? {} : k === "week_pulls" ? null : [];
       const [, tab] = (location.hash || "").split("/");
-      if (["guide", "log", "slots"].includes(tab) || (tab === "player" && S.showAn)) render();
-    } catch (e) { EXTRA_ERR = e.message || "error"; const [, tab] = (location.hash || "").split("/"); if (["guide", "log", "slots", "player"].includes(tab)) render(); }
+      if (["admin", "slots"].includes(tab) || (tab === "player" && S.showAn)) render();
+    } catch (e) { EXTRA_ERR = e.message || "error"; const [, tab] = (location.hash || "").split("/"); if (["admin", "slots", "player"].includes(tab)) render(); }
     finally { extraLoading = null; }
   })();
   return extraLoading;

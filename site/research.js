@@ -3,7 +3,7 @@
 // Uses only data already in data.json (players' per-game rows, lines, usage; game script minutes from play-by-play).
 // Original leads 1–8 plus append-only forward candidates 9–12. Candidates, not proven edges.
 (function () {
-  const RL = { tab: "t1", mk: "", gid: "" };
+  const RL = { tab: "t1", mk: "", gid: "", fwd: true };
   // Game script (nflverse play-by-play, built into games[gid].scr as minutes leading "l<m>" / trailing "t<m>" by each
   // margin m): a team "led big" when ahead by MARGIN+ points for at least MINUTES of the game, "trailed big" likewise.
   // Default 13+ for 30 minutes (Michael's choice); each viewer can change both on the Guide tab (saved in this browser).
@@ -1305,14 +1305,14 @@
     });
     if (!pts.some((q) => q.n)) return `<div class="sg-nospark muted small">no graded bets</div>`;
     const wd = sgWide(), k = wd ? 1.5 : 1; // k scales the label spacing: on desktop the chart is drawn at its real pixel size
-    const w = wd ? sgChartW() : 170, h = wd ? 160 : hOverride || 70, l = wd ? 40 : 30, r = wd ? 14 : 11, tp = wd ? 8 : 6, bt = wd ? 20 : 13, n = pts.length, base = h - bt;
+    const w = wd ? sgChartW() : 170, h = wd ? 160 : hOverride || 84, l = wd ? 40 : 40, r = wd ? 14 : 11, tp = wd ? 8 : 6, bt = wd ? 20 : 17, n = pts.length, base = h - bt;
     const vals = pts.flatMap((q) => [q.roi, q.cum]).filter((v) => v != null).concat(0, band ? [band.lo, band.hi] : []);
     let mn = Math.min(...vals), mx = Math.max(...vals); if (mx - mn < 20) { mx += 10; mn -= 10; }
     const rg = mx - mn, X = (i) => (n < 2 ? (l + w - r) / 2 : l + (i * (w - l - r)) / (n - 1)), Y = (v) => tp + ((mx - v) / rg) * (base - tp);
     const fmt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}%`;
     const ticks = []; let prevY = -99;
-    for (const v of [...new Set([mx, 0, mn])].sort((a, b) => b - a)) { if (Y(v) - prevY >= 11 * k) { ticks.push(v); prevY = Y(v); } }
-    const every = wd && w < 230 && n > 8 ? 3 : n > 9 ? 2 : 1, cp = pts.map((q, i) => [i, q]).filter(([, q]) => q.cum != null);
+    for (const v of [...new Set([mx, 0, mn])].sort((a, b) => b - a)) { if (Y(v) - prevY >= (wd ? 11 * k : 14)) { ticks.push(v); prevY = Y(v); } }
+    const every = wd ? (w < 230 && n > 8 ? 3 : n > 9 ? 2 : 1) : n > 9 ? 5 : n > 3 ? 2 : 1, cp = pts.map((q, i) => [i, q]).filter(([, q]) => q.cum != null);
     const last = cp.length ? cp[cp.length - 1][1].cum : 0, col = last >= 0 ? "--over" : "--under";
     return `<svg class="sg-spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Weekly ROI and running ROI by week, now ${fmt(last)}${band ? `. Shaded band: 95% ROI interval ${fmt(band.lo)} to ${fmt(band.hi)}` : ""}">
       <g class="sg-ax"><line x1="${l}" x2="${l}" y1="${tp}" y2="${base}"/><line x1="${l}" x2="${w - r}" y1="${base}" y2="${base}"/>
@@ -1362,7 +1362,7 @@
     const tg = t.opts ? `<span class="sg-tg" role="group" aria-label="${esc(ttl)} threshold">${t.opts.map((v) => `<button type="button" class="${(anyTog(t.id) ? RL.any[t.id].includes(v) : RL.opt[t.id] === v) ? "on" : ""}" data-sgopt="${t.id}:${v}" ${locked ? "tabindex=\"-1\"" : ""}>${(t.optTile || t.optFmt)(v)} <span class="sg-n">${optN(v)}</span></button>`).join("")}</span>` : "";
     return `<div class="sg-cell${t.opts ? " sg-cell3" : t.front ? " sg-cell3 sg-ntg" : ""}${locked ? " sg-locked" : ""}"${locked ? ' aria-hidden="true"' : ""}><button type="button" class="sg-tile ${on ? "on" : ""}${anyTog(t.id) ? " any" : ""}${(() => { const f = flagOf(t); return f ? " sg-flag-" + f : ""; })()}" data-sig="${t.id}" aria-pressed="${on}" ${locked ? "tabindex=\"-1\"" : ""}>
       <div class="sg-hd"><b class="sg-ttl2" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}">${esc(ttl)}</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}" ${locked ? "tabindex=\"-1\"" : ""}>i</span>${t3 ? roiSpan : ""}</div>
-      <div class="sg-r2">${t3 ? "" : roiSpan}<span class="small sg-st">${s.n ? recTxt(s) : `<span class="muted">no bets</span>`}<br><span class="sg-wk"><b>${cnt}</b> ${tnfOn() ? "today" : (sgView() === "last" ? "last" : sgView() === "next" ? "next" : "this") + " wk"}</span></span></div>
+      <div class="sg-r2">${t3 ? "" : roiSpan}<span class="small sg-st">${s.n ? `${recTxt(s)} <span class="muted sg-nb">${s.n} bets</span>` : `<span class="muted">no bets</span>`}<br><span class="sg-wk"><b>${cnt}</b> ${tnfOn() ? "today" : (sgView() === "last" ? "last" : sgView() === "next" ? "next" : "this") + " wk"}</span></span></div>
       ${st.by ? spark(st.by, RL.fwd ? null : roiBand(t), t.front && !t.opts ? 86 : 0) : ""}</button>${tg}</div>`;
   }
   const sideTxt = (t) => (t.side === "over" ? "Over" : t.side === "under" ? "Under" : "Over / Under");
@@ -1540,7 +1540,7 @@
     if (tnfSun()) return `<span style="position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:5px">${slotsToday().map(([k, l]) => { const on = tnfOn() && RL.tslot === k; return `<button type="button" class="sg-tnf ${on ? "on" : ""}" data-sgtnf="${k}" aria-pressed="${on}" style="position:static;transform:none;${TNF_STY}">${l}</button>`; }).join("")}</span>`;
     return `<button type="button" class="sg-tnf ${tnfOn() ? "on" : ""}" data-sgtnf="" aria-pressed="${tnfOn()}" style="position:absolute;right:0;top:50%;transform:translateY(-50%);${TNF_STY}">Today</button>`;
   };
-  const gsecRow = (t) => `<div class="sg-ttl" style="position:relative"><h2 class="gsec" data-sgfwd style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y">${t}${RL.fwd && SGPAGE !== "ps" ? ` <span class="muted small" style="font-weight:600">· since freeze</span>` : ""}</h2>${tnfBtn()}</div>`;
+  const gsecRow = (t) => `<div class="sg-ttl" style="position:relative"><h2 class="gsec" data-sgfwd style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y">${t}</h2>${tnfBtn()}</div>`;
   function sgToggleHtml() {
     const v = sgView(); if (v == null) return "";
     return `<div class="sgview" role="tablist" aria-label="Week"><button type="button" role="tab" aria-selected="${v === "last"}" class="${v === "last" ? "on" : ""}" data-sgview="last">Last week · W${curWk() - 1}</button><button type="button" role="tab" aria-selected="${v === "next"}" class="${v === "next" ? "on" : ""}" data-sgview="next">Upcoming · W${curWk()}</button></div>`;
@@ -1720,8 +1720,8 @@
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
-    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Five tiles live on Signals: Low YPC, QB Rush, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Claude's Fable 5.2 highest ROI Signals</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
-    const fwdNote = RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
+    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Five tiles live on Signals: Low YPC, QB Rush, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : `${gsecRow("Signals")}<div class="sg-tagrow"><p class="muted small sg-tag">Tracked in public, wins and losses</p><a class="ps-link" href="#/search/players">Player signals ›</a></div>`;
+    const fwdNote = SGPAGE === "main" ? `<div class="sgview sg-seg" role="tablist" aria-label="Record shown"><button type="button" role="tab" aria-selected="${!!RL.fwd}" class="${RL.fwd ? "on" : ""}" data-sgrec="1">Forward Record</button><button type="button" role="tab" aria-selected="${!RL.fwd}" class="${RL.fwd ? "" : "on"}" data-sgrec="0">All 2026</button></div><p class="muted small sg-fwdnote">${RL.fwd ? "Only bets made after each signal was locked." : "Includes the weeks used to find each signal."}</p>` : RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
     SG_DRAWN = sgShape();
     return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : sgCols() === 5 ? " sg-five" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
   }
@@ -1763,6 +1763,7 @@
     if (e.target.closest && e.target.closest("[data-sgclear]")) { RL.sigs = []; RL.any = {}; redraw(); return; }
     const tb = e.target.closest && e.target.closest("[data-sgtnf]");
     if (tb) { const k = tb.dataset.sgtnf; if (k) { const same = tnfOn() && RL.tslot === k; RL.tnf = !same; RL.tslot = same ? null : k; } else { RL.tnf = !tnfOn(); RL.tslot = null; } if (RL.tnf && sgToggleOn()) RL.sgView = todayWk() === curWk() ? "next" : "last"; redraw(); return; }
+    const rc = e.target.closest && e.target.closest("[data-sgrec]"); if (rc) { RL.fwd = rc.dataset.sgrec === "1"; redraw(); return; }
     const sv = e.target.closest && e.target.closest("[data-sgview]"); if (sv) { RL.sgView = sv.dataset.sgview; if (RL.tnf && todayWk() !== (RL.sgView === "last" ? curWk() - 1 : curWk())) RL.tnf = false; redraw(); return; }
     const sc = e.target.closest && e.target.closest("[data-rscope]"); if (sc) { RL.scope = sc.dataset.rscope; redraw(); return; }
     const gb = e.target.closest && e.target.closest("[data-sggrp]"); if (gb) { const k = gb.dataset.sggrp; RL.grpOpen = RL.grpOpen || {}; RL.grpOpen[k] = !RL.grpOpen[k]; redraw(); return; }
@@ -2764,16 +2765,37 @@
     if (d.open) PSIG_OPEN.add(d.dataset.psbox); else PSIG_OPEN.delete(d.dataset.psbox);
   }, true);
   window.addEventListener("hashchange", () => PSIG_OPEN.clear());
+  function playerBets(pid) {
+    const bets = [...((qualifying().get(pid)) || new Map()).values()];
+    return bets.sort((a, b) => koMs(a.c) - koMs(b.c) || b.sigs.length - a.sigs.length || a.c.mid.localeCompare(b.c.mid));
+  }
+  function betRows(bets) {
+    return bets.map((x) => `<div class="psig-bet"><div class="psig-h"><span class="psig-stat">${esc(mkt[x.c.mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(x.c.cur.line)}</span><span class="muted small">W${x.c.r.wk} · ${esc(rowGame(x.c.r))}${x.live ? " · in progress" : ""}</span></div>
+      <div class="psig-chips">${x.sigs.map((t) => `<button type="button" class="psig-chip" data-psig="${t.id}|${t.hit == null ? "" : t.hit}" aria-haspopup="dialog">${chipRow(t, x)}<span class="rinfo" aria-hidden="true">i</span></button>`).join("")}</div></div>`).join("");
+  }
   function playerSignals(pid) {
     try {
-      const bets = [...((qualifying().get(pid)) || new Map()).values()];
+      const bets = playerBets(pid);
       if (!bets.length) return "";
-      bets.sort((a, b) => koMs(a.c) - koMs(b.c) || b.sigs.length - a.sigs.length || a.c.mid.localeCompare(b.c.mid));
-      const rows = bets.map((x) => `<div class="psig-bet"><div class="psig-h"><span class="psig-stat">${esc(mkt[x.c.mid].label)}</span><span class="chip rl-side ${x.side}">${x.side === "over" ? "Over" : "Under"} ${num(x.c.cur.line)}</span><span class="muted small">W${x.c.r.wk} · ${esc(rowGame(x.c.r))}${x.live ? " · in progress" : ""}</span></div>
-        <div class="psig-chips">${x.sigs.map((t) => `<button type="button" class="psig-chip" data-psig="${t.id}|${t.hit == null ? "" : t.hit}" aria-haspopup="dialog">${chipRow(t, x)}<span class="rinfo" aria-hidden="true">i</span></button>`).join("")}</div></div>`).join("");
-      return `<details class="panel psig" data-psbox="${esc(pid)}"${PSIG_OPEN.has(pid) ? " open" : ""}><summary><h3>Signals</h3></summary><div class="body">${rows}</div></details>`;
+      return `<details class="panel psig" data-psbox="${esc(pid)}"${PSIG_OPEN.has(pid) ? " open" : ""}><summary><h3>Signals</h3></summary><div class="body">${betRows(bets)}</div></details>`;
     } catch (e) { console.error("player signals failed", e); return ""; }
   }
+  // Phone player page (Michael 2026-12-24): a tile with the number of bets that fit a signal; tapping it opens them in a pop-up.
+  function signalsTile(pid) {
+    let n = 0;
+    try { n = playerBets(pid).length; } catch (e) { console.error("player signals failed", e); }
+    return n ? `<button type="button" class="sigt" data-sigpop="${esc(pid)}" aria-haspopup="dialog"><span>SIGNALS</span><b>${n}</b><i aria-hidden="true">›</i></button>` : `<div><span>SIGNALS</span><span class="none">None</span></div>`;
+  }
+  function openSignals(pid) {
+    const p = playerById[pid], bets = playerBets(pid); if (!p || !bets.length) return;
+    closePop();
+    const ov = document.createElement("div");
+    ov.id = "scr-ov"; ov.className = "share-ov";
+    ov.innerHTML = `<div class="share-box nw-box sig-box" role="dialog" aria-modal="true" aria-label="Signals for ${esc(p.name)}"><div class="sig-h"><h2>Signals<small>${esc(p.name)}</small></h2><button type="button" class="nw-x" aria-label="Close">✕</button></div>${betRows(bets)}</div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener("click", (e) => { if (e.target === ov || e.target.closest(".nw-x")) closePop(); });
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-sigpop]"); if (b) openSignals(b.dataset.sigpop); });
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-psig]"); if (!b) return;
     e.preventDefault();
@@ -2801,5 +2823,5 @@
   }
   warm();
 
-  window.STIX_RESEARCH = { playerSignals, ledgerInfo, ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return inPass(() => html(pg)); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
+  window.STIX_RESEARCH = { playerSignals, signalsTile, ledgerInfo, ledgerRow, livePlays, html: safeHtml, htmlFor: (pg) => { try { return inPass(() => html(pg)); } catch (e) { console.error("research page failed", e); return ""; } }, analysis: safeAnalysis, analyze, compute, TABS, badge, oppLink, settingsHtml: safeSettings };
 })();

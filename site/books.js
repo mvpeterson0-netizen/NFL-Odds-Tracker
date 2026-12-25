@@ -40,9 +40,11 @@
     let x = rowsFor(pid, mid);
     // Kalshi refreshes every run, so its row here can be newer than the other books' pull.
     if (x && x.k) x = { ...x, rows: [...x.rows.filter((r) => r[0] !== "kalshi"), x.k] };
-    if (!x || x.rows.length < 2) return "";
+    const M = window.STIX_MYBOOKS, my = !!(M && M.on());
+    if (x && my) x = { ...x, rows: x.rows.filter((r) => M.has(r[0])) };
+    if (!x || x.rows.length < (my ? 1 : 2)) return "";
     const withO = x.rows.filter((r) => r[2] != null && !REF.includes(r[0])), withU = x.rows.filter((r) => r[3] != null && !REF.includes(r[0]));
-    if (!withO.length || !withU.length) return "";
+    if (!my && (!withO.length || !withU.length)) return "";
     const bestO = [...withO].sort((a, b) => a[1] - b[1] || dec(b[2]) - dec(a[2]))[0];
     const bestU = [...withU].sort((a, b) => b[1] - a[1] || dec(b[3]) - dec(a[3]))[0];
     const cons = median(x.rows.map((r) => r[1]));
@@ -52,6 +54,9 @@
       const best = side === "o" ? r === bestO : r === bestU;
       return `<td class="${best ? "bk-best" : ""}">${px(r[0], p)}${best ? " ★" : ""}</td>`;
     };
+    if (my) return `<div class="bkbox"><div class="bk-h"><b>Lines at my books</b><span class="muted small">${x.rows.length} book${x.rows.length === 1 ? "" : "s"} · ${fmtTime(x.cap)}</span></div>
+      <table class="bk-t small"><thead><tr><th>Book</th><th>Line</th><th>Over</th><th>Under</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td>${esc(bname(r[0]))}</td><td>${num(r[1])}</td>${cell(r, "o")}${cell(r, "u")}</tr>`).join("")}</tbody></table></div>`;
     return `<div class="bkbox"><div class="bk-h"><b>Lines at other books</b><span class="muted small">${x.rows.length} books · ${fmtTime(x.cap)}${x.k ? ` · Kalshi ${fmtTime(x.kcap)}` : ""}</span></div>
       <div class="bk-sum small">Best Over <b>${num(bestO[1])}</b> ${esc(bname(bestO[0]))} ${px(bestO[0], bestO[2])} · Best Under <b>${num(bestU[1])}</b> ${esc(bname(bestU[0]))} ${px(bestU[0], bestU[3])} · Consensus <b>${num(cons)}</b></div>
       <details><summary class="small">All ${x.rows.length} books</summary><table class="bk-t small"><thead><tr><th>Book</th><th>Line</th><th>Over</th><th>Under</th></tr></thead><tbody>
