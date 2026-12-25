@@ -7,7 +7,7 @@
 // The 2-minute pop-up shows once per browser: closing it (✕, Not now, tapping outside, Escape) or signing in saves PROMPT_ID.
 // A pick tap always opens it (they asked to save a pick). Never shown to someone signed in, over a sign-in link, on the
 // Welcome page, or on the Picks tab (which already shows the sign-in screen). To show the 1-minute pop-up again, change PROMPT_ID.
-// (The old What's new screenshots stay in site/whatsnew/ but aren't used.)
+// (The release pop-up, whatsnew-release.js, was removed 2026-12-24; the screenshots in site/whatsnew/ aren't used.)
 (function () {
   const PROMPT_ID = "2026-10-28-signin";
   const KEY = "stix_signin_prompt";
