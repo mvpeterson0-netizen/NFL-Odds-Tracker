@@ -120,7 +120,8 @@ TRACK_DIR = DATA / "line_checks"
 POLL_INTERVAL = timedelta(minutes=15)
 POLL_SLACK = timedelta(minutes=3)  # runs start on a ~5 min grid; a poll is due once this much of the interval has passed
 # Game day (Michael 2026-12-24): a game kicking off today (Central) is polled every 5 minutes. The faster pulls save only
-# DraftKings/FanDuel; other books and Kalshi are still saved about every 30 minutes (other_books_due).
+# DraftKings/FanDuel; other books are saved by each game's first pull of every half hour (first_in_half_hour), Kalshi by the run
+# at the start of it (other_books_due).
 GAMEDAY_INTERVAL = timedelta(minutes=5)
 OTHER_EVERY_MIN, OTHER_GRACE_MIN = 30, 5
 PREGAME_RETRY = timedelta(minutes=30)  # empty/failed pre-game pulls wait this long, so MAX_ATTEMPTS still spans the window
@@ -133,6 +134,21 @@ def poll_interval(ko, now):
 def other_books_due(now):
     """True for runs in the first few minutes of each half hour (:00-:04 and :30-:34)."""
     return now.minute % OTHER_EVERY_MIN < OTHER_GRACE_MIN
+
+
+def last_pulls():
+    """Each game's latest successful or empty pull of any type, from the pull log."""
+    last = {}
+    for r in read_csv(PULL_LOG_PATH):
+        if r.get("status") in ("ok", "empty") and (t := parse_iso(r.get("attempted_utc", ""))):
+            last[r["game_id"]] = max(t, last.get(r["game_id"], t))
+    return last
+
+
+def first_in_half_hour(last, now):
+    """True when a game has had no pull yet since the last :00 or :30, so this one saves the other books too. (Runs in the first
+    minutes of the half hour are not enough: 15-minute polls can settle at :10, :25, :40 and :55 and never land there.)"""
+    return last is None or last < now.replace(minute=now.minute - now.minute % OTHER_EVERY_MIN, second=0, microsecond=0)
 
 
 def track_path(g):
@@ -410,10 +426,7 @@ def plan_polls(games, now=None, skip=()):
     if not odds_propline.active():
         return []
     now = now or utcnow()
-    last_by = {}
-    for r in read_csv(PULL_LOG_PATH):
-        if r.get("status") in ("ok", "empty") and (t := parse_iso(r.get("attempted_utc", ""))):
-            last_by[r["game_id"]] = max(t, last_by.get(r["game_id"], t))
+    last_by = last_pulls()
     due = []
     for g in games:
         ko = parse_iso(g.get("kickoff_utc", ""))
@@ -724,7 +737,7 @@ def run(keys, games, name_index_for_game, log):
         return sum(known) if known else None
 
     remaining_n = total_left()
-    pulls = _pulls_by_game()
+    pulls, before = _pulls_by_game(), last_pulls()
 
     sweep_note = {g["game_id"]: note for g, note in sweeps}
     due_ids = {g["game_id"] for g in due}
@@ -863,7 +876,7 @@ def run(keys, games, name_index_for_game, log):
             log.append(f"odds: Kalshi skipped ({type(ex).__name__}: {str(ex)[:80]})")
         other_note = ""
         poll_note = ""
-        if pt == "poll" and not other_books_due(captured):
+        if pt == "poll" and not first_in_half_hour(before.get(g["game_id"]), captured):
             others = []
         if pt == "poll" and others:  # a poll stores only the player-markets that changed (see POLL_INTERVAL)
             try:
@@ -883,7 +896,7 @@ def run(keys, games, name_index_for_game, log):
         try:  # anytime-touchdown prices: own files, and a problem here never costs the other lines
             td_note = odds_td.save(event, g, pt, captured, ko, mins, in_window, name_index_for_game(g),
                                    odds_propline.SOURCE if odds_propline.active() else "The Odds API",
-                                   pt != "poll" or other_books_due(captured))
+                                   pt != "poll" or first_in_half_hour(before.get(g["game_id"]), captured))
         except Exception as ex:
             td_note = ""
             log.append(f"odds: anytime TD save skipped ({type(ex).__name__}: {str(ex)[:80]})")
