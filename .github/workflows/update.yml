@@ -148,6 +148,14 @@ jobs:
         continue-on-error: true
         run: python -m pipeline.split_site_data site/data
 
+      - name: Write touchdown and per-book files (TD tab, My books; uploaded copy only, never committed)
+        if: steps.run.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
+        # If this step fails, the TD tab and My books say the data could not be loaded; everything else works.
+        continue-on-error: true
+        run: |
+          python -m pipeline.td site/data/td.json
+          python -m pipeline.book_files site/data/books
+
       - name: Write widget stats (daily use counts and API credits; uploaded copy only, never committed)
         if: steps.run.outputs.site_changed == 'true' || github.event_name == 'push' || inputs.force_build
         continue-on-error: true
