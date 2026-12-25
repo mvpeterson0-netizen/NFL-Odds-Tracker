@@ -155,6 +155,41 @@ def choose_main(caps):
     return main, alts
 
 
+# From this week on, a game's line keeps following the newest stored line and locks at the last one before kickoff (Michael
+# 2026-12-24). Earlier weeks stay graded on the ~3 h pre-game pull: weeks 1-7 have no later line stored.
+LAST_LINE_FROM_WEEK = 16
+
+
+def last_lines(files, kickoffs):
+    """(game, player, market) -> book -> (captured_utc, rows): each book's newest real line stored before kickoff in the line-check
+    files. Polls store a player-market only when it changed, so each book is tracked on its own. A "line removed" marker
+    (blank line) is skipped: the last line that was available stands."""
+    out = defaultdict(dict)
+    for f in files:
+        for c in read_csv(f):
+            ko, cap = kickoffs.get(c["game_id"]), c["captured_utc"]
+            if not ko or cap >= ko or not c.get("gsis_id") or to_float(c.get("line")) is None:
+                continue
+            books = out[(c["game_id"], c["gsis_id"], c["market"])]
+            cur = books.get(c["book"])
+            if cur is None or cap > cur[0]:
+                books[c["book"]] = (cap, [c])
+            elif cap == cur[0]:
+                cur[1].append(c)
+    return out
+
+
+def newest_per_book(caps, books):
+    """The pre-game rows with each book's rows replaced by its newer stored line, if it has one."""
+    by = defaultdict(list)
+    for c in caps:
+        by[c["book"]].append(c)
+    for b, (cap, rows) in (books or {}).items():
+        if b not in by or cap > by[b][0]["captured_utc"]:
+            by[b] = rows
+    return [c for rows in by.values() for c in rows]
+
+
 def snap_alt(snap, alts):
     """Add the other book's line to a line-movement snapshot (Michael 2026-11-24) so the player page can show DraftKings and
     FanDuel side by side. Same shape as a pre-game line's "alt"; the snapshot's own line/book fields are unchanged."""
@@ -559,6 +594,9 @@ def build(log):
                 chk_by[k] = (c["captured_utc"], [c])
             elif c["captured_utc"] == cur_[0]:
                 cur_[1].append(c)
+    last_by = last_lines([f_ for wk_ in sorted({int(g["week"]) for g in games if int(g["week"]) >= LAST_LINE_FROM_WEEK})
+                          for f_ in [TRACK_DIR / f"week_{wk_:02d}.csv"] + sorted(TRACK_DIR.glob(f"week_{wk_:02d}_poll_*.csv"))],
+                         {g["game_id"]: g["kickoff_utc"] for g in games})
     pull_rows = read_csv(PULL_LOG_PATH)
     pulls_by_game = defaultdict(list)
     for p in pull_rows:
@@ -714,6 +752,15 @@ def build(log):
                                 first[c["book"]] = c["captured_utc"]
                         caps = [c for c in caps if c["captured_utc"] == first[c["book"]]]
                         main, alts = choose_main(caps)
+                        if int(g["week"]) >= LAST_LINE_FROM_WEEK:
+                            # Keep the ~3 h line beside the one shown and graded, which is the newest line before kickoff.
+                            m["g3"] = {"line": to_float(main["line"]), "op": to_float(main["over_price"]),
+                                       "up": to_float(main["under_price"]), "book": BOOK_NAMES.get(main["book"], main["book"]),
+                                       "cap": main["captured_utc"]}
+                            snap_alt(m["g3"], alts)
+                            main, alts = choose_main(newest_per_book(caps, last_by.get((gid, pid, okey))))
+                            if not started:
+                                m["live"] = 1
                         m.update({"lstat": "ok", "line": to_float(main["line"]),
                                   "op": to_float(main["over_price"]), "up": to_float(main["under_price"]),
                                   "book": BOOK_NAMES.get(main["book"], main["book"]),

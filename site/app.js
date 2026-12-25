@@ -94,7 +94,7 @@ function hasLineNow(r) { return Object.values((r && r.m) || {}).some((m) => m &&
 function snapTip(m) {
   const lines = (m.snaps || []).map((x) => `${x.label} (${fmtTime(x.cap)}, ${x.book}): ${num(x.line)}  ${odds(x.op).replace(/<[^>]+>/g, "")}/${odds(x.up).replace(/<[^>]+>/g, "")}`);
   return "Line-movement snapshots (not graded):\n" + lines.join("\n") +
-    (m.lstat === "pending" ? "\nThe official pre-game line (~3 h before kickoff) replaces these and is the one graded." : "");
+    (m.lstat === "pending" ? "\nThe last line before kickoff is the one graded." : "");
 }
 function ouCell(m, side) {
   const k = side === "o" ? "op" : "up";
@@ -102,9 +102,11 @@ function ouCell(m, side) {
   const sn = m && m.lstat === "pending" ? latestSnap(m) : null;
   return sn ? `<span class="snap">${odds(sn[k])}</span>` : "";
 }
+// Which line this is: "Now" = still updating until kickoff, "Close" = the last one before kickoff (Week 16 on), "Pre" = ~3 h before (Weeks 1-15).
+function lineWord(m) { return m.live ? "Now" : m.g3 ? "Close" : "Pre"; }
 function moveNote(m) {
   if (!m || !m.snaps || !m.snaps.length || m.lstat !== "ok") return "";
-  const path = m.snaps.map((x) => `${esc(x.label)} ${num(x.line)}`).join(" → ") + ` → Pre ${num(m.line)}`;
+  const path = m.snaps.map((x) => `${esc(x.label)} ${num(x.line)}`).join(" → ") + ` → ${lineWord(m)} ${num(m.line)}`;
   const d = m.line - m.snaps[0].line;
   return `<div class="muted" title="${esc(snapTip(m))}">${path} (${d > 0 ? "+" : ""}${num(d)})</div>`;
 }
@@ -363,7 +365,7 @@ function viewBoard() {
   </div>`;
   if (!items.length) return html + `<p class="muted">No slotted players match these filters for week ${wk}.</p>`;
   html += `<div class="panel scroll board"><table><thead><tr>
-    <th>Game</th><th>Team</th><th>Slot</th><th>Player</th><th>Market</th><th title="Opponent defense rank in this stat vs. this position, using only games before this one. 1 = fewest allowed (toughest).">Opp D rank</th><th class="num" title="Pre-game line captured ~3 h before kickoff (graded). Before that, the latest snapshot is shown with a yellow Mon / Thu / Sun AM / Check chip (not graded).">Line</th>
+    <th>Game</th><th>Team</th><th>Slot</th><th>Player</th><th>Market</th><th title="Opponent defense rank in this stat vs. this position, using only games before this one. 1 = fewest allowed (toughest).">Opp D rank</th><th class="num" title="The newest line, updated until kickoff; the last one before kickoff is graded (Weeks 1–15: the line ~3 h before). Earlier in the week, the latest snapshot is shown with a yellow Mon / Thu / Sun AM / Check chip (not graded).">Line</th>
     <th class="num">Over</th><th class="num">Under</th><th>Book · captured</th><th class="num">Actual</th><th>Result</th>
     <th class="num">Snap %</th><th>Usage</th><th>Notes</th></tr></thead><tbody>`;
   // Rows per run of the same game, so the Game cell can span every row of that run. (A game can appear twice
@@ -602,7 +604,7 @@ function bookCompact(m) {
     const alts = (m.alt || []).map((a) => `${a.book} ${num(a.line)} (${strip(odds(a.op))}/${strip(odds(a.up))})`).join("; ");
     const tip = `${m.book}, captured ${fmtTime(m.cap)}` + (m.mins ? ` (${m.mins} min before kickoff)` : "") +
       (alts ? `. Also: ${alts}` : "") + (moves ? `. Earlier: ${moves}` : "");
-    return `<span title="${esc(tip)}">${esc(BOOK_ABBR[m.book] || m.book)} · Pre</span>`;
+    return `<span title="${esc(tip)}">${esc(BOOK_ABBR[m.book] || m.book)} · ${lineWord(m)}</span>`;
   }
   const sn = m && m.lstat === "pending" ? latestSnap(m) : null;
   if (!sn) return "";
@@ -647,7 +649,7 @@ function viewPlayer(pid) {
     ${pickBoxSafe(pid, mid)}
     <div class="panel">${pg ? `<div class="pace-bar">${window.STIX_PACE.btn(pid, mid, pg)}</div>` : ""}<div class="chart">${chartSVG(rows, mid, { edgeAbove: true, pace: pg ? { pid, gid: pg } : null })}</div>
     <div class="legend"><span><i style="border-color:var(--accent)"></i>Actual</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Pre-game line (green = over hit, red = under)</span><span><i style="border-color:var(--warn-ink);border-top-width:3px;border-top-style:dashed"></i>Latest snapshot (Mon / Thu / Sun AM, or a later line check), until the pre-game line arrives</span></div></div>
-    <div class="panel scroll"><table class="ptable"><thead><tr><th>Wk</th><th>Opponent</th><th title="Opponent defense rank in this stat vs. this position, using only games before this one. 1 = fewest allowed (toughest).">Opp D rank</th><th title="Label · temperature (°F) · wind · precipitation. Hover for details.">Weather</th><th>Slot</th><th class="num" title="Pre-game line captured ~3 h before kickoff (graded). Before that, the latest snapshot is shown with a yellow Mon / Thu / Sun AM / Check chip (not graded).">Line</th>
+    <div class="panel scroll"><table class="ptable"><thead><tr><th>Wk</th><th>Opponent</th><th title="Opponent defense rank in this stat vs. this position, using only games before this one. 1 = fewest allowed (toughest).">Opp D rank</th><th title="Label · temperature (°F) · wind · precipitation. Hover for details.">Weather</th><th>Slot</th><th class="num" title="The newest line, updated until kickoff; the last one before kickoff is graded (Weeks 1–15: the line ~3 h before). Earlier in the week, the latest snapshot is shown with a yellow Mon / Thu / Sun AM / Check chip (not graded).">Line</th>
     <th class="num" title="Over / Under odds">Odds</th><th title="Book · which pull (hover for the exact time and line movement)">Book</th><th class="num">Actual</th><th>Result</th>
     <th class="num" title="Offensive snap share · usage (targets; carries for RBs)">Snap · use</th><th></th></tr></thead><tbody>`;
   for (const r of rows) {
@@ -728,7 +730,7 @@ function pickBoxSafe(pid, mid) {
 }
 
 // ---------- Results tab: how graded pre-game lines finished, over vs under (pushes and voids left out) ----------
-// Uses the app's own grading: the pre-game line (~3 h before kickoff) vs the actual stat. Snapshots are never graded.
+// Uses the app's own grading: the last line before kickoff (Weeks 1-15: ~3 h before) vs the actual stat. Snapshots are never graded.
 // Extra players (not in our slots) are counted only when the "All players" switch is on.
 const RES_POS = ["QB", "RB", "WR", "TE"];
 function gradedProps() {
@@ -869,7 +871,7 @@ function viewLog(live) {
     h += `</tbody></table></div>`;
   }
   if (!hasExtra()) return h + `<div class="panel"><div class="body">${extraWait("this week's pulls, the pull log and run history")}</div></div>`;
-  h += `<div class="panel scroll"><h3>Pull log (snapshots: Mon / Thu / Sun AM; graded line: pre-game ~3 h before kickoff)</h3><table><thead><tr><th>Game</th><th>Type</th><th>Status</th><th>Attempted</th><th class="num">Min before KO</th><th>In window</th><th>Markets</th><th class="num">Lines</th><th class="num">Credits used / left</th><th>Note</th></tr></thead><tbody>`;
+  h += `<div class="panel scroll"><h3>Pull log (snapshots: Mon / Thu / Sun AM; graded line: last before kickoff; Weeks 1–15, ~3 h before)</h3><table><thead><tr><th>Game</th><th>Type</th><th>Status</th><th>Attempted</th><th class="num">Min before KO</th><th>In window</th><th>Markets</th><th class="num">Lines</th><th class="num">Credits used / left</th><th>Note</th></tr></thead><tbody>`;
   const pl = [...D.pull_log].reverse();
   if (!pl.length) h += `<tr><td colspan="10" class="muted">No pulls yet. The first pull runs about 3 hours before the next kickoff.</td></tr>`;
   const PT = { pregame: "Pre-game", mon: "Mon", thu: "Thu", sun: "Sun AM" };
@@ -985,7 +987,7 @@ function guideBody() {
   </div></div>
   <div class="panel"><h3>Other symbols</h3><div class="body"><table class="wrap"><tbody>
     <tr><td><span class="chip snapchip">Mon</span> <span class="chip snapchip">Thu</span> <span class="chip snapchip">Sun AM</span> <span class="chip snapchip">Check</span></td><td class="wrapcell">Line-movement snapshots (Monday 8 AM, Thursday 2 PM, Sunday 8 AM Central) and the latest line check (2 PM Central before game day; more often on game day). Shown until the pre-game line arrives; never graded.</td></tr>
-    <tr><td><b>Line</b> (no chip)</td><td class="wrapcell">Pre-game line captured about 3 hours before kickoff. This is the line that is graded over / under / push / void.</td></tr>
+    <tr><td><b>Line</b> (no chip)</td><td class="wrapcell">The newest DraftKings / FanDuel line. It keeps updating until kickoff, and the last line before kickoff is graded over / under / push / void. Weeks 1–15 were graded on the line about 3 hours before kickoff.</td></tr>
     <tr><td><span class="drk tough">5th</span> / <span class="drk easy">28th</span></td><td class="wrapcell">Opp D rank: how the opponent ranks in that stat against that position, using only games before that game. 1 = fewest allowed (toughest), 32 = most allowed. Colored only after 3+ games: red = top quarter (toughest), green = bottom quarter.</td></tr>
     <tr><td><span class="chip chg">WR2 ↺</span></td><td class="wrapcell">The player's slot changed from the prior week (hover for the reason).</td></tr>
   </tbody></table></div></div>`;
@@ -1025,7 +1027,7 @@ function viewDefense() {
   h += `<div class="panel scroll"><table class="dtable"><thead><tr>
     <th class="num"><button class="sortb" id="d-sort" title="Reverse order">Rank ${S.defAsc ? "▲" : "▼"}</button></th><th>Defense</th>
     <th class="num">${esc(sel.m.label)} <span class="hlong">allowed / game</span><span class="hshort">/g</span></th><th class="num">Games</th><th>This week</th>
-    <th title="The opponent's slotted ${sel.pos}s this week and their ${esc(sel.m.label.toLowerCase())} line. Pre-game line (~3 h before kickoff) once captured; before that, the latest snapshot with a yellow Mon / Thu / Sun AM / Check chip.">Facing · <span class="hlong">${esc(sel.m.label)} </span>line</th></tr></thead><tbody>`;
+    <th title="The opponent's slotted ${sel.pos}s this week and their ${esc(sel.m.label.toLowerCase())} line. The newest line, updated until kickoff; earlier in the week, the latest snapshot with a yellow Mon / Thu / Sun AM / Check chip.">Facing · <span class="hlong">${esc(sel.m.label)} </span>line</th></tr></thead><tbody>`;
   for (const r of rows) {
     const cls = r.n < 3 ? "" : r.rk <= q ? "tough" : r.rk > of - q ? "easy" : "";
     const f = facing[r.team];
