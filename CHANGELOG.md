@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-25 · PR: iPhone status bar · both sides, UI only. The page now draws behind the clock, so the top strip cannot stay stuck on a team color.
 - 2026-12-25 · PR: anytime TD bet-slip taps save to My picks · NFL side, functional (site/td.js, picks.js, live.js, app.js, share.js, pickedit.js). Saved as Over 0.5 touchdowns with the book and price; graded from published play-by-play; no database change.
 - 2026-12-25 · PR: stuck lines say which way · NFL side, UI only (site/outlier.js, outlier.css). A stuck popup now reads Stuck high or Stuck low with one sentence, rows say Higher or Lower instead of Supports or Against, and the rows behind the label are amber.
 - 2026-12-24 · PR: What's new pop-up removed again · both sides, UI only (site/whatsnew-release.js, index.html, howto.js). The iPhone screens PR (#510) brought it back by mistake; this puts #509 back. Undo: Revert.
