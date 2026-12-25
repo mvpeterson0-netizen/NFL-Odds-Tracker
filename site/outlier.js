@@ -236,13 +236,13 @@
   }
   // A stuck line: each row says which way it points; amber when that is the way the line should have gone.
   const arrow = (dir) => (dir > 0 ? "\u2191 Higher" : "\u2193 Lower");
-  const srow = (dir, want, size, title, sub) => xrow(dir > 0 === want > 0 ? "st" : null, `<b>${arrow(dir)}</b>${size == null ? "<i>Not rated</i>" : `<em>${impact(size)} impact</em>`}`, title, sub);
+  const srow = (dir, want, size, title, sub) => xrow(want && dir > 0 === want > 0 ? "st" : null, `<b>${arrow(dir)}</b>${size === undefined ? "" : size === null ? "<i>Not rated</i>" : `<em>${impact(size)} impact</em>`}`, title, sub);
   function factList(x, d, o, kind, up, stk) {
-    const want = x.exp - x.base, moved = o.now - x.base, rain = d.f.find((f) => f[1] === "rain"), top = [], mid = [], low = [];
+    const moved = o.now - x.base, want = stk ? x.exp - x.base : moved, rain = d.f.find((f) => f[1] === "rain"), top = [], mid = [], low = [];
     for (const f of d.f) {
       if (f[1] === "rain") continue;
       const t = tagOf(f[0], moved);
-      if (stk && f[0] != null) top.push({ pct: f[0], html: srow(f[0], want, f[0], f[2], f[3]) });
+      if (f[0] != null) top.push({ pct: f[0], html: srow(f[0], want, f[0], f[2], f[3]) });
       else if (t) top.push({ pct: f[0], html: xrow(t, rated(t, f[0]), f[2], f[3]) });
       else mid.push(xrow(null, "<i>Not rated</i>", f[2], f[3]));
     }
@@ -252,21 +252,21 @@
       const t = o.mid === "rush_yds" || !moved ? null : moved < 0 ? "ok" : "no", w = items.find((f) => f.k === "wx");
       const also = w ? w.sub.split(" · ").filter((p) => !p.startsWith("rain ")) : []; // wind or cold joins the rain row
       const sub = [...also, rain[3]].join(" · ");
-      mid.push(stk && o.mid !== "rush_yds" ? srow(-1, want, null, rain[2], sub) : xrow(t, unrated(t), rain[2], sub));
+      mid.push(o.mid !== "rush_yds" ? srow(-1, want, null, rain[2], sub) : xrow(t, unrated(t), rain[2], sub));
     }
     for (const f of items) {
       if (f.k === "wx" && rain) continue;
       const size = f.k && d.s ? d.s[f.k] : undefined;
       if (f.k === "out" && !size && oldAbsence(o, x)) { low.push(xrow(null, "<i>No change</i>", f.title, `Also out for the W${x.wk} game, so that line already counted it.`)); continue; }
       if (size != null && Math.abs(size) < 1 && f.k !== "out") { low.push(xrow(null, "<i>No change</i>", f.title, f.sub)); continue; }
-      if (size && Math.abs(size) >= 1) { const t = tagOf(size, moved); top.push({ pct: size, html: stk ? srow(size, want, size, f.title, f.sub) : xrow(t, rated(t, size), f.title, f.sub) }); continue; }
-      if (stk && (f.tag === "fit" || f.tag === "vs")) { mid.push(srow((f.tag === "fit") === up ? 1 : -1, want, null, f.title, f.sub)); continue; }
+      if (size && Math.abs(size) >= 1) { const t = tagOf(size, moved); top.push({ pct: size, html: srow(size, want, size, f.title, f.sub) }); continue; }
+      if (f.tag === "fit" || f.tag === "vs") { mid.push(srow((f.tag === "fit") === up ? 1 : -1, want, null, f.title, f.sub)); continue; }
       const t = { fit: "ok", vs: "no" }[f.tag];
       mid.push(xrow(t, f.tag === "note" ? "<i>Note</i>" : unrated(t), f.title, f.sub));
     }
     top.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
-    // Stuck: the rows that explain the label come first, then the ones pointing the other way, then the rest.
-    if (stk) { const rank = (h) => (h.includes('class="ol-xf st"') ? 0 : 1); top.sort((a, b) => rank(a.html) - rank(b.html)); mid.sort((a, b) => rank(a) - rank(b)); }
+    // The amber rows come first, then the ones pointing the other way, then the rest.
+    { const rank = (h) => (h.includes('class="ol-xf st"') ? 0 : 1); top.sort((a, b) => rank(a.html) - rank(b.html)); mid.sort((a, b) => rank(a) - rank(b)); }
     return top.map((r) => r.html).concat(mid, low).join("") || `<p class="ol-none">Nothing we track should have moved this line much.</p>`;
   }
 
@@ -307,21 +307,25 @@
         : `${by > 0 ? "Up" : "Down"} ${num(Math.abs(by))} ${Math.abs(by) === 1 ? "yard" : "yards"} since W${stk.wk}, but the facts point ${side}.`;
     }
     const g = D.games[o.r.gid], when = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko));
-    const list = x ? [] : reasons(o, kind, up), TAG = { fit: "Fits", vs: "Against", no: "Doesn’t explain", note: "Note" };
+    const list = x ? [] : reasons(o, kind, up);
+    // Not stuck: say what amber means, against the same earlier game the rows compare with.
+    if (!stk && x && o.now !== x.base) why = `Amber rows point the way it moved since W${x.wk}: ${num(x.base)} \u2192 ${num(o.now)}.`;
+    else if (!stk && !x && !flat && list.some((f) => f.tag === "fit")) why = `Amber rows point the same way as this ${up ? "rise" : "drop"}.`;
     const color = ((window.STIX_TEAM_COLORS || {})[o.team === "LAR" ? "LA" : o.team] || [])[0];
-    const oldList = () => `<div class="ol-sec">What could explain it</div>` +
+    const oldList = () => `<div class="ol-sec">What’s behind it</div>` +
       (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
-      list.map((f) => `<div class="ol-f"><span class="ol-tag ${f.tag}">${TAG[f.tag]}</span><div><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></div></div>`).join("");
+      `<div class="ol-xfs">` + list.map((f) => f.tag === "fit" || f.tag === "vs" ? srow((f.tag === "fit") === up ? 1 : -1, up ? 1 : -1, undefined, f.title, f.sub) : xrow(null, f.tag === "note" ? "<i>Note</i>" : "<i>Neutral</i>", f.title, f.sub)).join("") + `</div>`;
     el = document.createElement("div");
     el.className = "ol-back";
     el.innerHTML = `<div class="ol-sheet ol-tall" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
       `<div class="ol-chart${kind === "week" ? "" : " has-mini"}">${kind === "week" ? "" : miniChart(o)}<div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em> <span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
-      (why ? `<p class="ol-why">${why}</p>` : "") +
+      (why && kind === "week" ? `<p class="ol-why">${why}</p>` : "") +
       `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${flat ? "" : up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${flat ? "still" : up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up || flat ? "up" : "dn"}">${show(to)}</span></div>` +
       `${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">${esc(o.book || "DraftKings")}, every line recorded this week</div>` : ""}</div>` +
+      (why && kind !== "week" ? `<p class="ol-why">${why}</p>` : "") +
       buttons(o) +
-      (x ? `<div class="ol-sec">${stk ? `Why it should be ${low ? "higher" : "lower"}` : `What should have moved it since W${x.wk}`}</div><div class="ol-xfs"><p class="ol-none">Loading…</p></div>` : oldList()) +
+      (x ? `<div class="ol-sec">${stk ? `Why it should be ${low ? "higher" : "lower"}` : `What’s behind it since W${x.wk}`}</div><div class="ol-xfs"><p class="ol-none">Loading…</p></div>` : oldList()) +
       `</div>`;
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest(".ol-x")) close(); });
     document.body.appendChild(el);
