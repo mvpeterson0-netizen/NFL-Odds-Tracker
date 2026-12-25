@@ -1,25 +1,31 @@
 "use strict";
 // One-time note on the Board about the anytime TD tab (Michael 2026-12-25): a hand-drawn circle around "TD" and a small card under it.
-// It shows once per browser. Not on a first visit (welcome page) or a visit that opens "How to read a player" (howto.js).
+// Everyone gets it once per browser, after 15 seconds on the Board. Tapping TD before then counts as having found it.
 (function () {
   const KEY = "stix_tdtip";
   const get = (k) => { try { return !!localStorage.getItem(k); } catch (e) { return null; } };
   const mark = () => { try { localStorage.setItem(KEY, "1"); } catch (e) { /* storage blocked */ } };
-  const phone = window.matchMedia("(max-width: 760px)");
-  const first = !!(window.STIX_WELCOME && window.STIX_WELCOME.firstVisit());
-  if (get(KEY) !== false || first || (phone.matches && get("stix_howto") === false)) return;
+  if (get(KEY) !== false) return; // already shown, or storage blocked (it could not be remembered)
 
-  let el = null;
-  const tab = () => (document.body.classList.contains("cfb-on") ? null : document.querySelector('#gmb .gmb-tabs [data-gbt="td"]'));
-  const busy = () => !!document.querySelector("#su-ov, .share-ov, .ol-back, #ig-ov");
-  function close() { mark(); if (el) el.remove(); el = null; clearInterval(timer); window.removeEventListener("resize", place); }
+  const WAIT = 15000, STEP = 250;
+  let el = null, spent = 0;
+  const onBoard = () => !document.body.classList.contains("cfb-on") && !!document.querySelector('#gmb .gmb-tabs [data-gbt="td"]');
+  // The TD button on screen now: the one in the pinned bar once the page has scrolled, else the Board's own.
+  const tab = () => {
+    if (!onBoard()) return null;
+    const t = document.querySelector(`${document.body.classList.contains("gmb-pinned") ? ".gmb-pin" : "#gmb"} .gmb-tabs [data-gbt="td"]`), r = t && t.getBoundingClientRect();
+    return r && r.width && r.bottom > 0 && r.top < window.innerHeight ? t : null;
+  };
+  const busy = () => !!document.querySelector("#su-ov, .share-ov, .ol-back, #ig-ov") || document.body.classList.contains("duo-on");
+  function close() { mark(); if (el) el.remove(); el = null; clearInterval(timer); window.removeEventListener("scroll", place); window.removeEventListener("resize", place); }
   function place() {
-    const t = el && tab(); if (!el) return;
-    const r = t && t.getBoundingClientRect();
-    el.hidden = !r || !r.width || busy() || document.body.classList.contains("duo-on");
+    if (!el) return;
+    const t = tab();
+    el.hidden = !t || busy();
     if (el.hidden) return;
-    el.style.left = r.left + window.scrollX + r.width / 2 + "px";
-    el.style.top = r.top + window.scrollY + r.height / 2 + "px";
+    const r = t.getBoundingClientRect();
+    el.style.left = r.left + r.width / 2 + "px";
+    el.style.top = r.top + r.height / 2 + "px";
   }
   function open() {
     el = document.createElement("div"); el.className = "tdn";
@@ -27,15 +33,17 @@
       `<div class="tdn-c" role="status"><b>New: anytime TD view</b><span>Tap TD for each player's touchdown price, recent scores and red zone work.</span><button type="button" aria-label="Close">×</button></div>`;
     el.querySelector("button").addEventListener("click", close);
     document.body.appendChild(el); mark(); place();
+    window.addEventListener("scroll", place, { passive: true });
     window.addEventListener("resize", place);
   }
-  // Wait for the Board, then keep the note on the tab while the Board redraws (live scores, new data).
-  let tries = 0;
+  // Count time spent looking at the Board (not while another pop-up is up or the app is in the background).
   const timer = setInterval(() => {
     if (el) return place();
-    if (++tries > 40) return clearInterval(timer);
-    if (tries > 3 && tab() && !busy() && window.scrollY < 40) open();
-  }, 400);
+    if (!onBoard()) { spent = 0; return; }
+    if (document.hidden || busy()) return;
+    spent += STEP;
+    if (spent >= WAIT && tab()) open();
+  }, STEP);
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('[data-gbt="td"]')) close(); }, true);
   window.addEventListener("hashchange", () => { if (el) close(); });
 })();
