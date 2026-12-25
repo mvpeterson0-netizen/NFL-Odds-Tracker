@@ -19,6 +19,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from . import odds_td
+
 ROOT = "https://api.prop-line.com/v1/sports/football_nfl/odds"
 NCAAF_ROOT = "https://api.prop-line.com/v1/sports/football_ncaaf/odds"   # college football (cfb_odds.py); not used by the NFL pull
 CFB_MARKETS = ["player_pass_yds", "player_rush_yds", "player_reception_yds"]
@@ -65,17 +67,22 @@ def convert_event(ev: dict, markets: list = None) -> dict:
         nb["key"] = key
         nb["markets"] = []
         for m in bk.get("markets", []):
-            if m.get("key") not in (markets or MARKETS):
+            if m.get("key") not in (markets or MARKETS + [odds_td.MARKET]):
                 continue
+            td = m.get("key") == odds_td.MARKET
             nm = {k: v for k, v in m.items() if k != "outcomes"}
             nm.setdefault("last_update", bk.get("last_update", ""))
             nm["outcomes"] = []
             for o in m.get("outcomes", []):
                 # Only Over/Under outcomes with a line are ever used (milestone ladders like "30+ Passing Attempts" carry no
                 # line and would only bloat data/prop_links.csv).
-                if (o.get("name") or "").lower() not in ("over", "under") or o.get("point") is None:
+                if not td and ((o.get("name") or "").lower() not in ("over", "under") or o.get("point") is None):
+                    continue
+                if td and odds_td.side(o) is None:
                     continue
                 o = dict(o)
+                if td:
+                    o["name"] = odds_td.side(o)  # books name this bet three different ways
                 bid = str(o.get("book_outcome_id") or "")
                 if key == "draftkings" and DK_ID.match(bid):
                     o["sid"], o["link"] = bid, dk_link(bid)
@@ -91,7 +98,7 @@ def convert_event(ev: dict, markets: list = None) -> dict:
 
 
 def _request(key: str, root: str = None, markets: list = None):
-    params = urllib.parse.urlencode({"markets": ",".join(markets or MARKETS), "bookmakers": ",".join(BOOK_MAP),
+    params = urllib.parse.urlencode({"markets": ",".join(markets or MARKETS + [odds_td.MARKET]), "bookmakers": ",".join(BOOK_MAP),
                                      "includeLinks": "true", "includeBookIds": "true"})
     req = urllib.request.Request((root or ROOT) + "?" + params, headers={
         "X-API-Key": key, "Accept-Encoding": "gzip", "User-Agent": "nfl-odds-tracker/1.0 (+github actions)"})
