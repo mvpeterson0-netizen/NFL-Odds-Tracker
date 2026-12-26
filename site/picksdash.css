@@ -25,7 +25,7 @@ body:has(.dx) #nt-fab { display: none; }
 .dx-old summary::-webkit-details-marker { display: none; }
 .dx-old summary .dx-chev { margin-left: 0; color: var(--muted); }
 .dx-old[open] .dx-chev { transform: rotate(90deg); }
-.dx-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 30px 38px; column-gap: 8px; align-items: center; min-height: 34px; padding: 1px 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
+.dx-row { display: grid; grid-template-columns: 172px minmax(0, 1fr) 34px; column-gap: 8px; align-items: center; min-height: 34px; padding: 1px 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
 .dx-row:first-child { border-top: 0; }
 .dx-row.dx-done { min-height: 25px; }
 .dx-who { min-width: 0; }
@@ -39,11 +39,10 @@ body:has(.dx) #nt-fab { display: none; }
 .dx-bar i.dx-f-ok, .dx-bar i.dx-f-hit { background: var(--over); } .dx-bar i.dx-f-risk { background: var(--push); } .dx-bar i.dx-f-dead { background: var(--under); }
 .dx-bar u, .dx-bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; text-decoration: none; }
 .dx-bar u { background: var(--ink); } .dx-bar s { background: var(--accent); }
-.dx-n, .dx-r { text-align: right; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.dx-done .dx-r { font-size: 11px; }
-.dx-t-ok, .dx-t-hit { color: var(--over); } .dx-t-risk { color: var(--push); } .dx-t-dead { color: var(--under); }
+.dx-n { text-align: right; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.dx-done .dx-n { font-size: 11px; }
 .dx-open { cursor: pointer; }
-.dx-price { font-size: 12px; text-align: right; color: var(--muted); grid-column: 2 / 4; }
+.dx-price { font-size: 12px; text-align: right; color: var(--muted); grid-column: 2; }
 .dx-hold { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .dx .dx-more { min-height: 30px; min-width: 30px; padding: 0; justify-self: end; background: none; border: 0; box-shadow: none; color: var(--muted); font-size: 16px; }
 .dx-open.on .dx-more { transform: rotate(90deg); justify-self: end; }
