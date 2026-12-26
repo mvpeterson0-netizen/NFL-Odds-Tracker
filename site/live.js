@@ -243,6 +243,7 @@
       <div class="lv-l2 small muted"><span>${now}${esc(vs)} ${esc(r.clock)}${tgt}</span><span class="lv-units ${r.units != null && r.units >= 0 ? "lv-pos" : r.units != null ? "lv-neg" : ""}">${esc(r.unitsTxt)}</span></div>${window.STIX_PICKS && window.STIX_PICKS.ruleBtns ? window.STIX_PICKS.ruleBtns(x, x.gr) : ""}</div>`;
   }
   function panel() {
+    if (window.STIX_DASH && window.STIX_DASH.on()) return window.STIX_DASH.html(); // phones: the dashboard (picksdash.js)
     let rows;
     try { rows = plays().map(evalPlay); } catch (e) { console.error("live tracker failed", e); return ""; }
     if (!rows.length) return "";
@@ -374,5 +375,8 @@
   setInterval(() => { const a = document.getElementById("lv-age"); if (a && active() && FEED.at && !FEED.err) a.textContent = `updated ${Math.max(0, Math.round((Date.now() - FEED.at) / 1000))}s ago`; }, 5000);
   // locks.js hands over the legs it wants polled (plays shaped like plays(), or just { gid } for a spread / total leg) and refreshes now.
   const watch = (list) => { EXTRA = Array.isArray(list) ? list : []; return tick(); };
-  window.STIX_LIVE = { score, stat, panel, bind, pickIds, settled, watch, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf, clockTxt } };
+  // For the phone dashboard: every tracked play (ignores the Today filter) and a short note when the live feed has a problem.
+  const dashRows = () => plays(true).map(evalPlay);
+  const feedNote = () => (FEED.err ? esc(FEED.err) : FEED.at && Date.now() - FEED.at > 120000 && dashRows().some((r) => !r.locked) ? "live numbers are stale" : "");
+  window.STIX_LIVE = { dashRows, feedNote, score, stat, panel, bind, pickIds, settled, watch, _t: { parseBox, parseStatus, frac, evalPlay, FEED, normName, cdf, clockTxt } };
 })();

@@ -1,0 +1,57 @@
+/* Picks dashboard on phones (picksdash.js). App colour variables, so light and dark both work. */
+.dx { margin: 0 -2px; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.dx-tile { background: color-mix(in srgb, var(--ink) 4.5%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent); border-radius: 12px; margin-top: 4px; overflow: hidden; }
+.dx-cols, .dx-rec { display: grid; grid-template-columns: minmax(48px, 1fr) max-content 36px 68px 54px; column-gap: 5px; align-items: center; padding: 0 10px; text-align: right; }
+.dx-cols em { font-style: normal; font-size: 9px; letter-spacing: .05em; color: var(--muted); }
+.dx-cols { grid-template-columns: minmax(48px, 1fr) 84px 36px 68px 54px; }
+.dx-rec { grid-template-columns: minmax(48px, 1fr) 84px 36px 68px 54px; height: 32px; }
+.dx-warn { margin: 0 0 3px; padding: 0 10px; font-size: 11px; color: var(--push); }
+.dx-rec span { text-align: left; font-size: 12px; color: var(--muted); }
+.dx-rec b { font-size: 15px; white-space: nowrap; }
+.dx-sub { text-align: right; font-size: 11px; color: var(--muted); padding: 0 10px 5px; margin-top: -4px; }
+.dx-sub b { color: var(--ink); } .dx-sub b.pk-up { color: var(--over); } .dx-sub b.pk-down { color: var(--under); }
+.dx-act { display: flex; align-items: center; gap: 12px; font-size: 11.5px; color: var(--muted); padding: 4px 2px 0; }
+.dx-act > span { margin-right: auto; }
+.dx .dx-act button { background: none; border: 0; min-height: 28px; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); box-shadow: none; }
+.dx .dx-note { display: none; }
+body:has(#nt-fab) .dx .dx-note { display: inline-block; }
+body:has(.dx) #nt-fab { display: none; }
+.dx .pk-filter { margin: 4px 0 0; }
+.dx-gh { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-top: 3px; padding: 0 11px; font-size: 11px; }
+.dx-gh b { white-space: pre; } .dx-gh i { font-style: normal; color: var(--muted); }
+.dx-gh > span { margin-left: auto; } .dx-gh em { font-style: normal; } .dx-gh .dx-kp { color: var(--accent); margin-right: 6px; }
+.dx-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--over); margin-right: 5px; }
+.dx-old summary { list-style: none; cursor: pointer; min-height: 28px; }
+.dx-old summary::-webkit-details-marker { display: none; }
+.dx-old summary .dx-chev { margin-left: 0; color: var(--muted); }
+.dx-old[open] .dx-chev { transform: rotate(90deg); }
+.dx-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 30px 38px; column-gap: 8px; align-items: center; min-height: 34px; padding: 1px 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
+.dx-row:first-child { border-top: 0; }
+.dx-row.dx-done { min-height: 25px; }
+.dx-who { min-width: 0; }
+.dx-who a { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
+.dx-who small { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dx-done .dx-who { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+.dx-done .dx-who a { flex: 0 1 auto; font-size: 12px; } .dx-done .dx-who small { flex: none; font-size: 9.5px; }
+.dx-bar { position: relative; display: block; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.dx-done .dx-bar { height: 5px; }
+.dx-bar i { display: block; height: 100%; border-radius: 4px; background: var(--muted); }
+.dx-bar i.dx-f-ok, .dx-bar i.dx-f-hit { background: var(--over); } .dx-bar i.dx-f-risk { background: var(--push); } .dx-bar i.dx-f-dead { background: var(--under); }
+.dx-bar u, .dx-bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; text-decoration: none; }
+.dx-bar u { background: var(--ink); } .dx-bar s { background: var(--accent); }
+.dx-n, .dx-r { text-align: right; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.dx-done .dx-r { font-size: 11px; }
+.dx-t-ok, .dx-t-hit { color: var(--over); } .dx-t-risk { color: var(--push); } .dx-t-dead { color: var(--under); }
+.dx-open { cursor: pointer; }
+.dx-price { font-size: 12px; text-align: right; color: var(--muted); grid-column: 2 / 4; }
+.dx-hold { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.dx .dx-more { min-height: 30px; min-width: 30px; padding: 0; justify-self: end; background: none; border: 0; box-shadow: none; color: var(--muted); font-size: 16px; }
+.dx-open.on .dx-more { transform: rotate(90deg); justify-self: end; }
+.dx-menu { display: none; grid-column: 1 / -1; gap: 8px; justify-content: flex-end; padding: 2px 0 6px; }
+.dx-open.on .dx-menu { display: flex; }
+.dx .dx-menu button { min-height: 32px; padding: 0 12px; font-size: 12px; font-weight: 600; border-radius: 8px; }
+.dx .dx-menu .dx-del { color: var(--under); }
+.dx-rule, .dx-row > .pk-rule { grid-column: 1 / -1; }
+.dx-none { padding: 10px 11px; }
+body .dx ~ details.panel.pk-graded { border-radius: 12px !important; margin-top: 8px; }
+body .dx ~ details.panel.pk-graded > summary { padding: 10px 14px; }
