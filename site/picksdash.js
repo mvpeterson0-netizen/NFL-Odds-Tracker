@@ -1,10 +1,10 @@
 "use strict";
 // Picks dashboard for phones (Michael, 2026-12-26; NFL side): records on top (Overall, Week, Today), then one tile per game
-// with every pick on one line: stat so far against the line, an even-pace mark, and projection / units.
+// with every pick on one line: stat so far against the line, an even-pace mark, and the number so far (units once settled).
 // Drawn inside #lv-panel so live.js's 30-second redraw refreshes it. No saving, grading or locking happens here.
 (function () {
   const PHONE = window.matchMedia("(max-width: 760px)");
-  const LP = 68; // where the line mark sits on every bar, %
+  const LP = 85; // where the line mark sits on every bar, %
   const SHORT = { pass_yds: "pass", rush_yds: "rush", rec_yds: "rec yd", rec: "rec", pass_att: "pass att", pass_cmp: "cmp", rush_att: "car" };
   const open = new Set(); // earlier-day game tiles the user has opened
   let sel = null; // the not-yet-started pick showing its Edit / Remove buttons
@@ -17,11 +17,6 @@
   const what = (x) => (x.mid === "td" ? `anytime TD${x.stake && x.stake !== 1 ? ` · ${x.stake} u` : ""}` : `${x.side}${num(x.line)} ${SHORT[x.mid] || x.mid}`);
   const isDay = (ko) => !!ko && new Date(ko).toDateString() === new Date().toDateString();
 
-  // Same blend as live.js evalOne: the pre-game line early, the pace so far later.
-  function projected(r) {
-    const fr = Math.max(r.f || 0, 0.02), w = Math.min(fr / 0.5, 1) * 0.5;
-    return r.cur + (1 - fr) * ((1 - w) * r.x.line + w * (r.cur / fr));
-  }
   function bar(cur, line, status, f) {
     const td = line == null, fill = td ? (status === "hit" ? 100 : 0) : cur == null ? 0 : Math.max(0, Math.min((cur / line) * LP, 100));
     const pace = f != null && f > 0 && f < 1 ? `<s style="left:${(f * LP).toFixed(1)}%"></s>` : "";
@@ -33,11 +28,11 @@
     const tg = r.tgt != null ? ` · ${num(r.tgt)}${r.tgtShare != null ? ` (${r.tgtShare}%)` : ""}` : "";
     const sig = x.codes.length ? ` · <b>${x.codes.map(esc).join(", ")}</b>` : "";
     const note = r.room && /did not play|admin/i.test(r.room) ? ` · ${esc(r.room.startsWith("Did not") ? "DNP" : "ruled")}` : "";
-    let right = "–";
-    if (done) right = r.units == null ? "–" : `<span class="${tone(r.units)}">${sign(r.units, 2)}</span>`;
-    else if (!td && r.cur != null && r.f != null) right = `<span class="dx-t-${r.status}">${x.line < 5 ? projected(r).toFixed(1) : Math.round(projected(r))}</span>`;
+    // One number column: the stat while the pick is open, its units once settled (the stat then moves into the label).
+    const stat = r.cur == null ? "–" : num(r.cur);
+    const val = !done ? stat : r.units == null ? "–" : `<span class="${tone(r.units)}">${sign(r.units, 2)}</span>`;
     const rule = window.STIX_PICKS.ruleBtns(x, x.gr);
-    return `<div class="dx-row ${done ? "dx-done" : ""}">${who(x, `${what(x)}${done ? "" : tg}${sig}${note}`)}${bar(r.cur, td ? null : x.line, r.status, done ? null : r.f)}<span class="dx-n">${r.cur == null ? "–" : num(r.cur)}</span><span class="dx-r">${right}</span>${rule ? `<div class="dx-rule">${rule}</div>` : ""}</div>`;
+    return `<div class="dx-row ${done ? "dx-done" : ""}">${who(x, `${what(x)}${done ? ` · ${stat}` : tg}${sig}${note}`)}${bar(r.cur, td ? null : x.line, r.status, done ? null : r.f)}<span class="dx-n">${val}</span>${rule ? `<div class="dx-rule">${rule}</div>` : ""}</div>`;
   }
   // Not kicked off yet: tap the pick for Edit / Remove (holding the price still edits).
   function openRow(p) {
@@ -48,7 +43,7 @@
     return `<div class="dx-row dx-open${on_ ? " on" : ""}" data-dxrow="${esc(p.id)}">${who(p, what({ ...p, stake: window.STIX_PICKS.stake(p) }))}<span class="dx-price">${price}</span><button type="button" class="dx-more" aria-label="Edit or remove this pick" aria-expanded="${on_}">›</button>
       <div class="dx-menu"><button type="button" class="dx-edit" ${hook}>Edit ${p.mid === "td" ? "price and units" : "line and price"}</button><button type="button" class="dx-del" data-dxdel="${esc(p.id)}">Remove</button></div></div>`;
   }
-  const waitRow = (x) => `<div class="dx-row">${who(x.p, `${what({ ...x.p, stake: 1 })} · ${esc(x.g.why || "locked")}`)}<span></span><span class="dx-n">–</span><span class="dx-r">–</span>${window.STIX_PICKS.ruleBtns(x.p, x.g)}</div>`;
+  const waitRow = (x) => `<div class="dx-row">${who(x.p, `${what({ ...x.p, stake: 1 })} · ${esc(x.g.why || "locked")}`)}<span></span><span class="dx-n">–</span>${window.STIX_PICKS.ruleBtns(x.p, x.g)}</div>`;
 
   function totals(rows) {
     let w = 0, l = 0, ps = 0, pl = 0, stk = 0, bets = 0;
