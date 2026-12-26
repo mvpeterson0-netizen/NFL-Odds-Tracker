@@ -1128,6 +1128,7 @@ function render() {
   if (isCfb && window.STIX_CFB) { try { window.STIX_CFB.bind(arg); } catch (e) { console.error(e); } }
   try { initWeekSliders(); } catch (e) { console.error(e); }
   if (GB_KEEP && GB_KEEP.hash === hash.split("/").slice(0, 2).join("/")) { const gb = document.querySelector("#app .gamebar:not(.tv-chips)"); if (gb) gb.scrollLeft = GB_KEEP.left; }
+  if (window.STIX_NOTES) { try { window.STIX_NOTES.after(); } catch (e) { console.error(e); } }
   // Old #/log links open the Guide & Log page at the Log section.
   if (tab === "log") setTimeout(() => { const el = document.getElementById("g-log"); if (el) el.scrollIntoView(); }, 0);
   if (tab === "search" && window.STIX_SEARCH) { try { window.STIX_SEARCH.bind(); } catch (e) { console.error(e); } }
