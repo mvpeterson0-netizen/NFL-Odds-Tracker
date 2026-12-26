@@ -5,7 +5,7 @@
 // this week, and target share (pass attempts for QBs, carries on the Rush tab). The older list view is at #/list.
 (function () {
   const MINUS = "\u2212";
-  const GB = { tab: "yds", keepY: null, wk: null, flip: {} }; // flip: players switched to another of their lines (pid -> market)
+  const GB = { tab: "yds", keepY: null, wk: null, flip: [] }; // flip: lines tapped under a player, newest first; every player with that line shows it
   const TABS = [
     { id: "yds", label: "Yards", qb: "pass_yds", other: "rec_yds", thr: true },
     { id: "rec", label: "Rec", qb: "pass_cmp", other: "rec", thr: false },
@@ -13,7 +13,8 @@
     { id: "td", label: "TD" },
   ];
   const tabDef = () => TABS.find((t) => t.id === GB.tab) || TABS[0];
-  // Each player's other lines sit under his charts; tapping one swaps it with the line shown (Michael 2026-12-25).
+  // Each player's other lines sit under his charts (Michael 2026-12-25); tapping one switches every player who has
+  // that line to it (Michael 2026-12-26).
   const CHIPS = [["pass_yds", "Pass yds"], ["rec_yds", "Rec yds"], ["rush_yds", "Rush yds"], ["pass_cmp", "Comp"], ["rec", "Catches"], ["td", "TD"]];
   const isYds = (mid) => /_yds$/.test(mid), isRush = (o) => o.mid === "rush_yds";
   // The line a player opens on in this tab. On Yards a running back opens on rushing yards when he has that line.
@@ -265,8 +266,13 @@
       const team = r.team || p.team, sl = slot[p.id] ? slot[p.id].slot : p.pos, lead = leadOf(p, r);
       const make = (mid, any) => (mid === "td" ? (TX().ready() ? tdInfo(p.id, team, sl, r, any) : null) : info(p.id, team, sl, r, mid));
       const base = make(lead); if (!base) continue;
-      const to = GB.flip[p.id], o = (to && to !== lead && make(to, true)) || base;
-      o.by = base.now; o.strip = true; // by: the order never changes when a player is switched
+      // His line: the newest tapped one he has. Reaching the line he opens on keeps that.
+      let o = base;
+      for (const mid of GB.flip) {
+        if (mid === lead) break;
+        const alt = make(mid, true); if (alt) { o = alt; break; }
+      }
+      o.by = base.now; o.strip = true; // by: the order never changes when players are switched
       out.push(o);
     }
     if (td.id === "td") return out.sort((a, b) => (isOut(a) ? 1 : 0) - (isOut(b) ? 1 : 0) || prob(b.by) - prob(a.by) || slotRank(a.slot) - slotRank(b.slot));
@@ -328,7 +334,7 @@
   }
   // A real player for the "How to read a player" card (howto.js): five past lines, both an over and an under, and a move since open.
   function example() {
-    const tab = GB.tab, flip = GB.flip; GB.tab = "yds"; GB.flip = {}; GB.wk = GB.wk || boardWeek();
+    const tab = GB.tab, flip = GB.flip; GB.tab = "yds"; GB.flip = []; GB.wk = GB.wk || boardWeek();
     try {
       const all = gamesFor(GB.wk).filter(([, g]) => !g.final && !started(g)).flatMap(([gid]) => players(gid)).filter((o) => o.mid === "rec_yds" && !isOut(o) && o.now !== o.open &&
         o.weeks.length === 5 && o.weeks.every((w) => w.line != null && w.act != null && w.share != null) && o.weeks.some((w) => w.act > w.line) && o.weeks.some((w) => w.act < w.line));
@@ -342,7 +348,7 @@
   const tabBar = () => `<div class="gmb-tabs" role="group" aria-label="Market">${TABS.map((t) => `<button type="button" class="${t.id === GB.tab ? "on" : ""}" data-gbt="${t.id}" aria-pressed="${t.id === GB.tab}">${t.label}</button>`).join("")}</div>`;
 
   function view() {
-    const was = GB.wk; GB.wk = boardWeek(); if (was !== GB.wk) GB.flip = {};
+    const was = GB.wk; GB.wk = boardWeek(); if (was !== GB.wk) GB.flip = [];
     if (S.game && !(D.games[S.game] && D.games[S.game].wk === GB.wk)) S.game = "";
     TX().load(); // touchdown prices: the TD tab and the TD number under each player
     const gs = gamesFor(GB.wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0)).filter(([gid]) => !S.game || gid === S.game);
@@ -357,7 +363,7 @@
   // One player's game on the yards tab, his team first (welcome page). If he has no game this week: the week's first game.
   function game(pid) {
     const tab = GB.tab, flip = GB.flip;
-    GB.tab = "yds"; GB.flip = {}; GB.wk = boardWeek();
+    GB.tab = "yds"; GB.flip = []; GB.wk = boardWeek();
     try {
       const r = rowFor(pid, GB.wk), gs = gamesFor(GB.wk), hit = gs.find(([gid]) => r && gid === r.gid) || gs[0];
       if (!hit) return "";
@@ -379,14 +385,14 @@
     root.querySelector("#gmb-nomatch").hidden = !q || !!root.querySelector(".gmb-r:not([hidden])");
   }
 
-  // Switch one player to another of his lines, in place. His row keeps its spot; the tab above does not change.
+  // Switch every player to the tapped line, in place. Rows keep their order, the tab above does not change, and the
+  // tapped player stays where he is on screen. Players without that line keep what they show.
   function flip(a, mid) {
-    const pid = a.dataset.gbp, sec = a.closest("[data-gsec]"), gid = sec && sec.dataset.gsec; if (!gid) return;
-    GB.flip[pid] = mid;
-    const list = players(gid), o = list.find((x) => x.pid === pid); if (!o) return;
-    shown[pid] = o;
-    const t = document.createElement("div"); t.innerHTML = row(o, ...span(list));
-    a.replaceWith(t.firstElementChild);
+    const pid = a.dataset.gbp, y = topOf(a), root = document.getElementById("gmb"); if (!root) return;
+    GB.flip = [mid, ...GB.flip.filter((x) => x !== mid)];
+    live([...root.querySelectorAll("[data-gsec]")].map((el) => el.dataset.gsec));
+    const same = root.querySelector(`[data-gbp="${pid}"]`);
+    if (same) window.scrollBy(0, topOf(same) - y);
   }
   // Touchdown prices arrive after the first draw: fill in the TD number without redrawing the Board.
   window.addEventListener("stix:td-loaded", () => document.querySelectorAll("#gmb .gmb-r").forEach((a) => {
@@ -436,7 +442,7 @@
     if (GB.tab === id) return;
     const on = document.body.classList.contains("gmb-pinned"), edge = pinH(), a = on && [...document.querySelectorAll("#gmb .gmb-r:not([hidden])")].find((x) => topOf(x) >= edge - 40);
     const at = a && { y: topOf(a), pid: a.dataset.gbp, gid: a.closest("[data-gsec]").dataset.gsec, t: a.closest(".gmb-team").dataset.t };
-    GB.tab = id; GB.flip = {};
+    GB.tab = id; GB.flip = [];
     render();
     if (!at) return;
     const s = secOf(at.gid), same = s && s.querySelector(`[data-gbp="${at.pid}"]`);
