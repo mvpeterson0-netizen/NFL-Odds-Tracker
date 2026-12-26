@@ -1,0 +1,28 @@
+/* Game notes (owner only; notes.js) */
+#nt-panel h3 { display: flex; justify-content: space-between; align-items: center; }
+#nt-panel .nt-add { font-size: 14px; font-weight: 700; color: var(--accent); background: none; border: 0; min-height: 32px; }
+.nt-note { padding: 10px 0; border-top: 1px solid var(--line); }
+.nt-note:first-child { border-top: 0; padding-top: 0; }
+.nt-meta { font-size: 12px; color: var(--muted); }
+.nt-body { font-size: 16px; margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nt-body b { color: var(--accent); font-weight: 600; }
+.nt-del { float: right; border: 0; background: none; color: var(--muted); font-size: 14px; padding: 0 2px 4px 10px; }
+#nt-fab { position: fixed; right: 16px; bottom: 24px; z-index: 16; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); font-size: 30px; line-height: 1; box-shadow: 0 8px 22px rgba(0,0,0,.4); }
+#nt-fab:hover { background: var(--accent); }
+@media (max-width: 760px) { #nt-fab { bottom: calc(var(--tab-b, 12px) + 76px); } }
+#nt-sheet { position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 3000; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+.nt-card { width: 100%; max-width: 520px; max-height: 100%; overflow-y: auto; background: var(--panel); border-radius: 22px 22px 0 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
+.nt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 16px; }
+.nt-top button { border: 0; background: none; color: var(--muted); font-size: 16px; min-height: 36px; padding: 4px 2px; }
+.nt-top .nt-save { background: var(--accent); color: var(--bg); font-weight: 700; border-radius: 999px; padding: 6px 18px; }
+.nt-top .nt-save:disabled { background: var(--chip); color: var(--muted); }
+.nt-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.nt-chips:empty { margin: 0; }
+.nt-chips > span { font-size: 12px; color: var(--muted); }
+.nt-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.nt-chip img, .nt-chip i { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: var(--chip); margin-left: -8px; }
+.nt-chip b { color: var(--accent); }
+#nt-sheet textarea, #nt-q { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; resize: none; }
+#nt-sheet textarea:focus { outline: none; border-color: var(--accent); }
+#nt-toast { position: fixed; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top) + 12px); z-index: 3001; background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; }
+#nt-toast[hidden] { display: none; }
