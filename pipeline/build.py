@@ -747,6 +747,7 @@ def build(log):
                     if caps:
                         # The graded line is each book's FIRST pre-game capture (the ~3 h pull). Later
                         # pre-kickoff sweeps only fill in players/markets that had no line yet.
+                        every = [c for c in caps if c["captured_utc"] < g["kickoff_utc"] and to_float(c["line"]) is not None]
                         first = {}
                         for c in caps:
                             if c["book"] not in first or c["captured_utc"] < first[c["book"]]:
@@ -759,7 +760,13 @@ def build(log):
                                        "up": to_float(main["under_price"]), "book": BOOK_NAMES.get(main["book"], main["book"]),
                                        "cap": main["captured_utc"]}
                             snap_alt(m["g3"], alts)
-                            main, alts = choose_main(newest_per_book(caps, last_by.get((gid, pid, okey))))
+                            # A later pre-game sweep (prop_captures.csv) can be newer than the newest line check.
+                            latest = {}
+                            for c in every:
+                                if c["captured_utc"] > latest.get(c["book"], ""):
+                                    latest[c["book"]] = c["captured_utc"]
+                            later = [c for c in every if c["captured_utc"] == latest[c["book"]]]
+                            main, alts = choose_main(newest_per_book(later or caps, last_by.get((gid, pid, okey))))
                             if not started:
                                 m["live"] = 1
                         m.update({"lstat": "ok", "line": to_float(main["line"]),

@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-25 · PR: newest line includes late pre-game pulls · NFL side, functional (pipeline/build.py). From Week 16, the chart, Line movement, game log and graded line now use a pre-game sweep in prop_captures.csv when it is newer than the last line check, so they match the Over / Under buttons.
 - 2026-12-25 · PR: game-day line polls every 15 minutes · NFL side, functional (pipeline/odds.py, tests/test_poll.py). Was every 5 minutes. When any game is due, all upcoming games are polled together. Pre-game and line-check pulls are unchanged. Undo: Revert.
 - 2026-12-25 · PR: no team name on the Board · NFL side, UI only (site/gameboard.js, gameboard.css). The team abbreviation is gone from the Board's team headings; the TD tab has no heading, only a line where the second team starts.
 - 2026-12-25 · PR: game total on the Board · NFL side, functional (pipeline/build.py, site/gameboard.js, gameboard.css). Each game's header strip shows the total (O/U, from the nflverse schedule file) after the spread until kickoff; header text is slightly smaller on phones to fit.
