@@ -23,7 +23,7 @@
     return r.cur + (1 - fr) * ((1 - w) * r.x.line + w * (r.cur / fr));
   }
   function bar(cur, line, status, f) {
-    const td = line == null, fill = td || cur == null ? 0 : Math.max(0, Math.min((cur / line) * LP, 100));
+    const td = line == null, fill = td ? (status === "hit" ? 100 : 0) : cur == null ? 0 : Math.max(0, Math.min((cur / line) * LP, 100));
     const pace = f != null && f > 0 && f < 1 ? `<s style="left:${(f * LP).toFixed(1)}%"></s>` : "";
     return `<span class="dx-bar"><i class="dx-f-${status}" style="width:${fill.toFixed(1)}%"></i>${td ? "" : `${pace}<u style="left:${LP}%"></u>`}</span>`;
   }
