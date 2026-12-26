@@ -53,4 +53,5 @@ body:has(.dx) #nt-fab { display: none; }
 .dx .dx-menu .dx-del { color: var(--under); }
 .dx-rule, .dx-row > .pk-rule { grid-column: 1 / -1; }
 .dx-none { padding: 10px 11px; }
-.dx ~ details.pk-graded { border-radius: 12px; margin-top: 8px; }
+body .dx ~ details.panel.pk-graded { border-radius: 12px !important; margin-top: 8px; }
+body .dx ~ details.panel.pk-graded > summary { padding: 10px 14px; }
