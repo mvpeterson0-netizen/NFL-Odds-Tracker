@@ -115,7 +115,7 @@
     let probe = document.getElementById("kb-probe");
     if (!probe) { probe = document.createElement("div"); probe.id = "kb-probe"; probe.setAttribute("aria-hidden", "true"); probe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;pointer-events:none"; document.body.appendChild(probe); }
     let dv = typing ? 0 : Math.round(h - probe.getBoundingClientRect().bottom);
-    if (dv < 3 || dv > 700 || dv > cap) dv = 0;
+    if (dv < 3 || dv > 700) dv = 0; // no 45% cap here: after the keyboard iPhone can strand the fixed area by more than half the screen; a half-height sheet shrinks h too, so dv stays 0
     document.documentElement.style.setProperty("--vv-off", dv + "px");
     if (dbgOn()) dbg(off, sa);
     else { const d = document.getElementById("kb-dbg"); if (d) d.remove(); }

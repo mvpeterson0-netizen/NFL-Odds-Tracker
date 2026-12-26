@@ -227,7 +227,7 @@
     const vv = window.visualViewport;
     const fit = () => { if (!vv) return; el.style.height = vv.height + "px"; el.style.top = vv.offsetTop + "px"; };
     if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit(); }
-    const close = () => { if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } el.remove(); N.sheet = null; paint(); };
+    const close = () => { if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } if (el.contains(document.activeElement)) document.activeElement.blur(); el.remove(); N.sheet = null; paint(); }; // blur first: iPhone skips focusout for a removed field, so the keyboard guard (glass.js) would not run
     el.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) e.preventDefault(); }); // taps on chips keep the keyboard up
     el.addEventListener("input", (e) => {
       if (e.target === q) {
