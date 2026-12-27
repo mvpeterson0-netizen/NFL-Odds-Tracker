@@ -1137,7 +1137,9 @@ def build(log):
         log.append(f"expected lines: skipped ({type(ex).__name__}: {str(ex)[:80]})")
     try:  # the yardage pop-up's lower half; it keeps its older list without this
         from . import why
-        why.build(out, log)
+        gaps = why.build(out, log)
+        from . import line_flags
+        line_flags.update(out, gaps, log, now=now)
     except Exception as ex:
         log.append(f"why: skipped ({type(ex).__name__}: {str(ex)[:80]})")
     write_json(OUT_PATH, out, compact=True)
