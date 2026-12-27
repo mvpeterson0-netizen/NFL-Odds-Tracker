@@ -19,7 +19,8 @@ from .common import ROOT, SITE, read_json, write_json
 
 MODEL_PATH = ROOT / "pipeline" / "why_model.json"
 OUT_PATH = SITE / "data" / "why.json"
-GROUP = {"rec_yds": ("WR", "TE", "RB"), "rush_yds": ("RB",)}
+GROUP = {"rec_yds": ("WR", "TE", "RB"), "rush_yds": ("RB",), "pass_yds": ("QB",)}
+NEW_ROLE = 15                      # snap share up this much (last two games against earlier ones): don't call the line high
 MIN_BASE = 15                      # smaller lines were not fitted
 FLAG_YDS, FLAG_SHARE = 8, 0.15     # a gap this big, in yards and as a share of the line, is called out
 MINUS, ARROW = "\u2212", "\u2192"
@@ -160,6 +161,12 @@ def weather(e):
     return text, wind, False
 
 
+def _windy(e):
+    """Wind in mph as it affects passing: 0 indoors or with no reading."""
+    _text, wind, indoors = weather(e)
+    return 0.0 if indoors or wind is None else wind
+
+
 def _f(v):
     try:
         return float(v)
@@ -175,8 +182,19 @@ def facts(s, pid, mid, team, a):
     if l0 is None or l1 is None or l0 < MIN_BASE or not e0 or not e1:
         return None
     f, info = {}, {"l0": l0, "l1": l1, "e0": e0, "e1": e1}
-    group = GROUP[mid]
-    if mid == "rec_yds":
+    group, mate = GROUP[mid], mid
+    if mid == "pass_yds":          # a quarterback's teammates are his receivers, sized from their receiving lines
+        group, mate = GROUP["rec_yds"], "rec_yds"
+        f["fav"] = (e1["fav"] - e0["fav"]) / 10
+        f["pts"] = (e1["pts"] - e0["pts"]) / 10
+        d0, d1 = s.rank(e0["opp"], mid), s.rank(e1["opp"], mid)
+        f["def"] = ((d1 or 16) - (d0 or 16)) / 32
+        info["def"] = (d0, d1)
+        f["wind"] = (_windy(e1) - _windy(e0)) / 10
+        pool = lambda w: sum(s.line(x, w, mate) or 0 for x in s.team.get((team, w), []) if s.pos(x) in group
+                             and not (w == b and s.ruled_out(x)))
+        base0, base1 = pool(a), pool(b)
+    elif mid == "rec_yds":
         (q0, i0), (q1, i1) = s.qb(team, a), s.qb(team, b)
         if not q0 or not q1:
             return None
@@ -198,7 +216,7 @@ def facts(s, pid, mid, team, a):
     for x in sorted(set(s.team.get((team, a), [])) | set(s.team.get((team, b), []))):
         if x == pid or s.pos(x) not in group:
             continue
-        gone, x0, x1 = s.ruled_out(x), s.line(x, a, mid), s.line(x, b, mid)
+        gone, x0, x1 = s.ruled_out(x), s.line(x, a, mate), s.line(x, b, mate)
         if s.played(x, a) and gone and x0:
             out.append((x, x0))
         elif not s.played(x, a) and not gone and x1 is not None and (s.rows.get(x, {}).get(a) is not None):
@@ -215,9 +233,12 @@ def facts(s, pid, mid, team, a):
     last = games[-1]
     last_line = s.line(pid, last["wk"], mid) or l0
     act = ((last.get("m") or {}).get(mid) or {}).get("act")
-    key = "tshare" if mid == "rec_yds" else "car"
-    hist = [g.get(key) or 0 for g in games]
-    f["role"] = (hist[-1] - sum(hist[:-1][-6:]) / len(hist[:-1][-6:])) / (1 if key == "tshare" else 40) if len(hist) > 1 else 0.0
+    if mid != "pass_yds":
+        key = "tshare" if mid == "rec_yds" else "car"
+        hist = [g.get(key) or 0 for g in games]
+        f["role"] = (hist[-1] - sum(hist[:-1][-6:]) / len(hist[:-1][-6:])) / (1 if key == "tshare" else 40) if len(hist) > 1 else 0.0
+    snaps = [g["snap"] for g in games if g.get("snap") is not None]
+    info["snap_up"] = sum(snaps[-2:]) / 2 - sum(snaps[:-2][-6:]) / len(snaps[:-2][-6:]) if len(snaps) > 3 else 0.0
     f["perf"] = max(-1.0, min(1.5, (act or 0) / last_line - 1)) if act is not None else 0.0
     info.update(out=out, ret=ret, games=games, last=(last["wk"], last_line, act))
     return f, info
@@ -234,7 +255,9 @@ def split(model, f, l0, l1):
 
 
 def movers(s, pid, mid, team, a, limit=6):
-    """Teammates with a line both weeks: (name, change), this player first."""
+    """Teammates with a line both weeks: (name, change). For a quarterback these are his receivers."""
+    if mid == "pass_yds":
+        mid = "rec_yds"
     rows = []
     for x in s.team.get((team, s.cur), []):
         if x == pid or s.pos(x) not in GROUP[mid] or s.ruled_out(x):
@@ -292,7 +315,7 @@ def script(s, pid, mid, team, a, info, yards):
     elif (w1 or 0) >= 15 and (w1 or 0) - (w0 or 0) >= 5:
         bits.append("windier")
     r0, r1 = s.rank(e0["opp"], mid), s.rank(e1["opp"], mid)
-    kind = "pass" if mid == "rec_yds" else "run"
+    kind = "run" if mid == "rush_yds" else "pass"
     if r0 and r1 and abs(r1 - r0) >= 8:
         bits.append(f"a {'weaker' if r1 > r0 else 'tougher'} {kind} defense")
     text = ("Compared with last game: " + ", ".join(bits) + ".") if bits else "Much like last game."
@@ -301,7 +324,7 @@ def script(s, pid, mid, team, a, info, yards):
         rows.append([f"{kind.title()} D (1st = best)", ordinal(r0), ordinal(r1)])
     if (w0 or 0) >= 12 or (w1 or 0) >= 12 or t0.startswith("Rain") or t1.startswith("Rain") or in0 != in1:
         rows.append(["Weather", t0, t1])
-    lines = [("rush_att", "carries", pid)] if mid == "rush_yds" else []
+    lines = [("rush_att", "carries", pid)] if mid == "rush_yds" else [("pass_att", "attempts", pid)] if mid == "pass_yds" else []
     q0, q1 = s.qb(team, a)[1], s.qb(team, s.cur)[1]
     if mid == "rec_yds" and q0 and q0 == q1:
         lines = [("pass_yds", "pass yds", q1), ("pass_att", "attempts", q1)]
@@ -327,8 +350,8 @@ def explain(s, pid, mid, team, a, model):
     heads = []
     qbc = mid == "rec_yds" and info["qb"][0] != info["qb"][1]
     mv = movers(s, pid, mid, team, a)
-    me = [s.short(pid), l1 - l0, 1]
-    moved = {"label": None, "v": [me] + [[n, d, 0] for n, d in mv]} if mv else None
+    me = [s.short(pid), l1 - l0, 1]     # his own bar, except beside a quarterback: passing and receiving yards aren't alike
+    moved = {"label": None, "v": ([] if mid == "pass_yds" else [me]) + [[n, d, 0] for n, d in mv]} if mv else None
     if qbc:
         i0, i1, q0, q1 = info["qb"]
         big.append({"y": y["pie"], "t": "QB change", "kv": [["QB", s.short(i0), s.short(i1)], ["QB pass yds", num(q0), num(q1)]],
@@ -345,14 +368,21 @@ def explain(s, pid, mid, team, a, model):
         row = {"y": y[key], "t": label, "kv": [[f"{s.short(x)} line", num(v) if key == "out" else "none",
                                                 "Out" if key == "out" else num(v)] for x, v in people[:3]]}
         if key == "out" and moved:
-            row.update(cap="Teammates\u2019 lines", mv=moved["v"])
+            row.update(cap="His receivers\u2019 lines" if mid == "pass_yds" else "Teammates\u2019 lines", mv=moved["v"])
         big.append(row)
         heads.append((abs(y[key]), label + "."))
+    if "wind" in y and abs(y["wind"]) >= 1.5:
+        w0, w1 = weather(info["e0"])[0], weather(info["e1"])[0]
+        big.append({"y": y["wind"], "t": "Weather", "kv": [["Wind", w0, w1]]})
+        heads.append((abs(y["wind"]), "Better passing weather." if y["wind"] > 0 else "Worse passing weather."))
+    else:
+        rest += y.get("wind", 0.0)
     if "def" in y and abs(y["def"]) >= 2:
         d0, d1 = info["def"]
-        big.append({"y": y["def"], "t": "Opponent run defense",
-                    "kv": [["Rank vs RBs (1st = best)", f"{info['e0']['opp']} {ordinal(d0)}", f"{info['e1']['opp']} {ordinal(d1)}"]]} if d0 and d1 else {"y": y["def"], "t": "Opponent run defense"})
-        heads.append((abs(y["def"]), f"A {'softer' if y['def'] > 0 else 'tougher'} run defense."))
+        kind, versus = ("pass", "QBs") if mid == "pass_yds" else ("run", "RBs")
+        big.append({"y": y["def"], "t": f"Opponent {kind} defense",
+                    "kv": [[f"Rank vs {versus} (1st = best)", f"{info['e0']['opp']} {ordinal(d0)}", f"{info['e1']['opp']} {ordinal(d1)}"]]} if d0 and d1 else {"y": y["def"], "t": f"Opponent {kind} defense"})
+        heads.append((abs(y["def"]), f"A {'softer' if y['def'] > 0 else 'tougher'} {kind} defense."))
     elif "def" in y:
         rest += y["def"]
     wk, ll, act = info["last"]
@@ -365,12 +395,12 @@ def explain(s, pid, mid, team, a, model):
         heads.append((abs(y["perf"]), "A big last game." if y["perf"] > 0 else "A quiet last game."))
     else:
         rest += y["perf"]
-    if abs(y["role"]) >= 2:
+    if abs(y.get("role", 0.0)) >= 2:
         b = bars("Target share" if mid == "rec_yds" else "Carries", info["games"], "tshare" if mid == "rec_yds" else "car", 100 if mid == "rec_yds" else 1)
         big.append({"y": y["role"], "t": "Bigger role" if y["role"] > 0 else "Smaller role", **({"bars": {**b, "u": "%" if mid == "rec_yds" else ""}} if b else {})})
         heads.append((abs(y["role"]), "His role grew." if y["role"] > 0 else "His role shrank."))
     else:
-        rest += y["role"]
+        rest += y.get("role", 0.0)
     if mid == "rush_yds":
         bf = backfield(s, pid, team)
         if bf:
@@ -378,10 +408,11 @@ def explain(s, pid, mid, team, a, model):
     big.sort(key=lambda r: -abs(r["y"]) if r["y"] is not None else 0)
 
     scripted = 0.0 if qbc else y.get("pie", 0.0) if mid == "rec_yds" else y["fav"] + y["pts"]
-    if mid == "rec_yds" and qbc:
-        scripted = 0.0
     if scripted:
         heads.append((abs(scripted), "The game script points to " + ("more yards." if scripted > 0 else "fewer yards.")))
+    new_role = flag == "hi" and info["snap_up"] >= NEW_ROLE
+    if new_role:                   # a role that just opened is something these numbers size badly (Reggie Virgil, W16)
+        flag = None
     total_gap = gap + rest
     fill = [x for x, v in info["out"] if v > l0 and s.pos(x) == s.pos(pid)]     # a bigger role just opened up
     rows = []
@@ -417,7 +448,10 @@ def explain(s, pid, mid, team, a, model):
         before = [s.line(pid, w, mid) for w in played if s.line(pid, w, mid) is not None]
         if missed >= 2 and before:
             note = f"W{a} was his first game back after missing {missed}. His line was {num(before[-1])} before that."
-        if not flag and abs(total_gap) >= 5:      # too big to call small moves: say it, without the "looks high" box
+        if new_role:
+            rows.append({"y": total_gap, "t": "New role, hard to size",
+                         "p": [f"His snap share is up {info['snap_up']:.0f} points over his last two games."]})
+        elif not flag and abs(total_gap) >= 5:      # too big to call small moves: say it, without the "looks high" box
             past = [s.line(pid, w, mid) for w in played if s.line(pid, w, mid) is not None]
             why = [note] if note.startswith("W") else []
             if total_gap > 0 and past and l1 > max(past):
@@ -433,11 +467,11 @@ def explain(s, pid, mid, team, a, model):
         if r.get("y") is not None:
             r["y"] = round(r["y"])
     heads.sort(key=lambda h: -h[0])
-    head = ("This line looks high." if flag == "hi" else "This line looks low." if flag == "lo"
+    head = ("A new, bigger role." if new_role else "This line looks high." if flag == "hi" else "This line looks low." if flag == "lo"
             else f"A bit {'higher' if total_gap > 0 else 'lower'} than the facts support." if abs(total_gap) >= 5 and (not heads or abs(total_gap) > heads[0][0])
             else heads[0][1] if heads and heads[0][0] >= 3 else "Small moves add up.")
     return {"a": a, "l0": l0, "l1": l1, "book": s.book(pid, s.cur, mid), "head": head, "flag": flag, "gap": round(gap, 1),
-            "fill": bool(fill), "rows": rows}
+            "fill": bool(fill), "new_role": new_role, "rows": rows}
 
 
 def build(out, log, path=OUT_PATH):

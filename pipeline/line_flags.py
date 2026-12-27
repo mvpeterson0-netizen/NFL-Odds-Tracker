@@ -90,7 +90,7 @@ def update(out, why, log, now=None, path=None):
                 row.update({f"last_{k}": v for k, v in side.items()})
                 changed = True
             row.update(player=names.get(pid, pid), kickoff_utc=g["ko"], base_week=entry["a"], base_line=entry["l0"],
-                       fill_in=bool(entry.get("fill")))
+                       fill_in=bool(entry.get("fill")), new_role=bool(entry.get("new_role")))
     graded = 0
     for row in rows:
         if row.get("last_result") or not (out["games"].get(row["gid"]) or {}).get("final"):

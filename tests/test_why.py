@@ -29,7 +29,10 @@ class WhyTest(unittest.TestCase):
     def test_model_signs(self):
         m = read_json(why.MODEL_PATH, {})
         self.assertEqual(set(m), set(why.GROUP))
-        for k, v in m.items():
+        self.assertLess(m["pass_yds"]["coef"]["out"], 0)   # a quarterback without a receiver: down, and up when one returns
+        self.assertGreater(m["pass_yds"]["coef"]["ret"], 0)
+        self.assertGreater(m["pass_yds"]["coef"]["pts"], 0)
+        for k, v in ((k, m[k]) for k in ("rec_yds", "rush_yds")):
             self.assertGreater(v["coef"]["out"], 0, k)     # a teammate going out can only raise a line
             self.assertLess(v["coef"]["ret"], 0, k)        # and one coming back can only lower it
 
@@ -42,6 +45,16 @@ class WhyTest(unittest.TestCase):
         self.assertGreater(row["y"], 0)
         self.assertEqual(one["rows"][-1]["t"], "Game script")
         self.assertEqual((one["l0"], one["l1"]), (40.5, 60.5))
+
+    def test_new_role_is_not_called_high(self):
+        d = site()
+        d["rows"]["1"] = [{**d["rows"]["1"][0], "wk": w, "snap": n} for w, n in ((-1, 5), (0, 5), (1, 60), (2, 70))] + [d["rows"]["1"][1]]
+        d["rows"]["2"][1]["inj"] = ""
+        with tempfile.TemporaryDirectory() as t:
+            one = why.build(d, [], path=Path(t) / "why.json")["1"]["rec_yds"]
+        self.assertTrue(one["new_role"])
+        self.assertIsNone(one["flag"])
+        self.assertIn("New role, hard to size", [r["t"] for r in one["rows"]])
 
     def test_split_adds_up(self):
         m = {"const": 0.0, "coef": {"a": .2, "b": -.1}}

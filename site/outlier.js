@@ -1,6 +1,6 @@
 "use strict";
 // Outlier pop-up (Board, NFL side): tapping an amber box shows the move, its chart, Over/Under buttons and what is behind it:
-// for receiving and RB rushing yards, each change with its yards (data/why.json); else the facts that fit or go against the move. UI only: reads data, changes nothing.
+// for passing, receiving and RB rushing yards, each change with its yards (data/why.json); else the facts that fit or go against the move. UI only: reads data, changes nothing.
 (function () {
   const MINUS = "\u2212";
   const MARKET = { rec_yds: "Receiving yards", rush_yds: "Rushing yards", pass_yds: "Passing yards", rec: "Receptions", pass_cmp: "Completions" };
@@ -344,7 +344,7 @@
     const oldList = () => `<div class="ol-sec">What’s behind it</div>` +
       (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
       `<div class="ol-xfs">` + list.map((f) => f.tag === "fit" || f.tag === "vs" ? srow((f.tag === "fit") === up ? 1 : -1, up ? 1 : -1, undefined, f.title, f.sub) : xrow(null, f.tag === "note" ? "<i>Note</i>" : "<i>Neutral</i>", f.title, f.sub)).join("") + `</div>`;
-    const newer = !snap && o.wk === D.current_week && (o.mid === "rec_yds" || o.mid === "rush_yds" && !o.qb); // may get the new lower half
+    const newer = !snap && o.wk === D.current_week && (o.mid === "rec_yds" || o.mid === "pass_yds" || o.mid === "rush_yds" && !o.qb); // may get the new lower half
     const note = why && !stk ? " ol-old" : ""; // a sentence about the older rows goes away with them
     el = document.createElement("div");
     el.className = "ol-back";
