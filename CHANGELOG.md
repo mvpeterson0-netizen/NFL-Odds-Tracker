@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-26 · PR: hold a pick to rule it · NFL side, phones only, UI only (site/picksdash.js, picksdash.css). The admin Rule Hit / Rule Miss / Clear ruling buttons on the Picks dashboard are hidden until the pick is held. Undo: Revert.
 - 2026-12-26 · PR: more room for pick text on the Picks tab · NFL side, phones only, UI only (site/picksdash.js, picksdash.css). Projected final numbers removed from live rows; the label column is wider and the line mark sits nearer the end of each bar (85%, was 68%). Settled picks show units, with the final stat beside the label. Undo: Revert.
 - 2026-12-26 · PR: scored anytime TD bar turns green · NFL side, phones only, UI only (site/picksdash.js). On the Picks dashboard an anytime TD pick that has scored now shows a full green bar.
 - 2026-12-26 · PR: a tapped line switches every player · NFL side, UI only (site/gameboard.js). Tapping a line under a player on the Board (e.g. Rec yds) now switches every player who has that line, not just him. Players without it keep what they show. Picking a top tab resets. Undo: Revert.
