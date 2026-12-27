@@ -8,6 +8,7 @@
   const SHORT = { pass_yds: "pass", rush_yds: "rush", rec_yds: "rec yd", rec: "rec", pass_att: "pass att", pass_cmp: "cmp", rush_att: "car" };
   const open = new Set(); // earlier-day game tiles the user has opened
   let sel = null; // the not-yet-started pick showing its Edit / Remove buttons
+  let ruling = null; // admin: the pick whose Rule Hit / Rule Miss buttons are showing (hold the row; hidden otherwise)
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
   const sign = (v, d) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`;
@@ -23,6 +24,13 @@
     return `<span class="dx-bar"><i class="dx-f-${status}" style="width:${fill.toFixed(1)}%"></i>${td ? "" : `${pace}<u style="left:${LP}%"></u>`}</span>`;
   }
   const who = (x, sub) => `<span class="dx-who"><a href="#/player/${esc(x.pid)}">${esc(shortName(x.name))}</a><small>${sub}</small></span>`;
+  // Admin buttons stay hidden until the row is held. Rows with nothing to rule get no hold.
+  const ruleAttr = (id, rule) => (rule ? ` data-dxrule="${esc(id)}"` : "");
+  const ruleBox = (id, rule) => (rule ? `<div class="dx-rule"${ruling === String(id) ? "" : " hidden"}>${rule}</div>` : "");
+  function showRuling(id) {
+    ruling = id;
+    document.querySelectorAll("[data-dxrule]").forEach((row) => { const box = row.querySelector(".dx-rule"); if (box) box.hidden = row.dataset.dxrule !== id; });
+  }
   function liveRow(r) {
     const x = r.x, td = x.mid === "td", done = r.locked;
     const tg = r.tgt != null ? ` · ${num(r.tgt)}${r.tgtShare != null ? ` (${r.tgtShare}%)` : ""}` : "";
@@ -32,7 +40,7 @@
     const stat = r.cur == null ? "–" : num(r.cur);
     const val = !done ? stat : r.units == null ? "–" : `<span class="${tone(r.units)}">${sign(r.units, 2)}</span>`;
     const rule = window.STIX_PICKS.ruleBtns(x, x.gr);
-    return `<div class="dx-row ${done ? "dx-done" : ""}">${who(x, `${what(x)}${done ? ` · ${stat}` : tg}${sig}${note}`)}${bar(r.cur, td ? null : x.line, r.status, done ? null : r.f)}<span class="dx-n">${val}</span>${rule ? `<div class="dx-rule">${rule}</div>` : ""}</div>`;
+    return `<div class="dx-row ${done ? "dx-done" : ""}"${ruleAttr(x.pickId, rule)}>${who(x, `${what(x)}${done ? ` · ${stat}` : tg}${sig}${note}`)}${bar(r.cur, td ? null : x.line, r.status, done ? null : r.f)}<span class="dx-n">${val}</span>${ruleBox(x.pickId, rule)}</div>`;
   }
   // Not kicked off yet: tap the pick for Edit / Remove (holding the price still edits).
   function openRow(p) {
@@ -43,7 +51,10 @@
     return `<div class="dx-row dx-open${on_ ? " on" : ""}" data-dxrow="${esc(p.id)}">${who(p, what({ ...p, stake: window.STIX_PICKS.stake(p) }))}<span class="dx-price">${price}</span><button type="button" class="dx-more" aria-label="Edit or remove this pick" aria-expanded="${on_}">›</button>
       <div class="dx-menu"><button type="button" class="dx-edit" ${hook}>Edit ${p.mid === "td" ? "price and units" : "line and price"}</button><button type="button" class="dx-del" data-dxdel="${esc(p.id)}">Remove</button></div></div>`;
   }
-  const waitRow = (x) => `<div class="dx-row">${who(x.p, `${what({ ...x.p, stake: 1 })} · ${esc(x.g.why || "locked")}`)}<span></span><span class="dx-n">–</span>${window.STIX_PICKS.ruleBtns(x.p, x.g)}</div>`;
+  const waitRow = (x) => {
+    const rule = window.STIX_PICKS.ruleBtns(x.p, x.g);
+    return `<div class="dx-row"${ruleAttr(x.p.id, rule)}>${who(x.p, `${what({ ...x.p, stake: 1 })} · ${esc(x.g.why || "locked")}`)}<span></span><span class="dx-n">–</span>${ruleBox(x.p.id, rule)}</div>`;
+  };
 
   function totals(rows) {
     let w = 0, l = 0, ps = 0, pl = 0, stk = 0, bets = 0;
@@ -135,6 +146,30 @@
     sel = sel === row.dataset.dxrow ? null : row.dataset.dxrow;
     document.querySelectorAll("[data-dxrow]").forEach((el) => { const is = el.dataset.dxrow === sel; el.classList.toggle("on", is); el.querySelector(".dx-more").setAttribute("aria-expanded", is); });
   });
+  // Hold a row for half a second to show its ruling buttons; tap anywhere else to hide them.
+  let timer = 0, at = null, held = false;
+  const stop = () => { clearTimeout(timer); timer = 0; };
+  document.addEventListener("pointerdown", (e) => {
+    held = false; stop();
+    const t = e.target && e.target.closest ? e.target : null;
+    const row = t && t.closest("[data-dxrule]");
+    if (!row || t.closest(".dx-rule") || e.button > 0) return;
+    const id = row.dataset.dxrule; at = { x: e.clientX, y: e.clientY };
+    timer = setTimeout(() => {
+      timer = 0; held = true;
+      try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) { /* optional */ }
+      showRuling(id);
+    }, 500);
+  });
+  document.addEventListener("pointermove", (e) => { if (timer && Math.hypot(e.clientX - at.x, e.clientY - at.y) > 10) stop(); });
+  ["pointerup", "pointercancel", "dragstart", "scroll"].forEach((n) => document.addEventListener(n, stop, true));
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("[data-dxrule]")) e.preventDefault(); });
+  // The release after a hold must not open the player page; a tap elsewhere puts the buttons away.
+  document.addEventListener("click", (e) => {
+    const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    if (held) { held = false; if (t.closest("[data-dxrule]")) { e.preventDefault(); e.stopPropagation(); return; } }
+    if (ruling != null && !t.closest(".dx-rule")) showRuling(null);
+  }, true);
   document.addEventListener("toggle", (e) => {
     const g = e.target && e.target.dataset && e.target.dataset.dxg;
     if (g) { if (e.target.open) open.add(g); else open.delete(g); }

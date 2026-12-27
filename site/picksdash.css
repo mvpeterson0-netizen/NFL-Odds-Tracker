@@ -50,7 +50,9 @@ body:has(.dx) #nt-fab { display: none; }
 .dx-open.on .dx-menu { display: flex; }
 .dx .dx-menu button { min-height: 32px; padding: 0 12px; font-size: 12px; font-weight: 600; border-radius: 8px; }
 .dx .dx-menu .dx-del { color: var(--under); }
-.dx-rule, .dx-row > .pk-rule { grid-column: 1 / -1; }
+.dx-rule { grid-column: 1 / -1; }
+.dx-rule[hidden] { display: none; }
+.dx-row[data-dxrule], .dx-row[data-dxrule] a { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .dx-none { padding: 10px 11px; }
 body .dx ~ details.panel.pk-graded { border-radius: 12px !important; margin-top: 8px; }
 body .dx ~ details.panel.pk-graded > summary { padding: 10px 14px; }
