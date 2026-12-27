@@ -1,6 +1,6 @@
 "use strict";
-// Outlier pop-up (Board, NFL side): tapping an amber box shows the move, its chart, Over/Under buttons and the expected
-// line with the facts behind it (yardage lines), else the facts that fit or go against the move. UI only: reads data, changes nothing.
+// Outlier pop-up (Board, NFL side): tapping an amber box shows the move, its chart, Over/Under buttons and what is behind it:
+// for receiving and RB rushing yards, each change with its yards (data/why.json); else the facts that fit or go against the move. UI only: reads data, changes nothing.
 (function () {
   const MINUS = "\u2212";
   const MARKET = { rec_yds: "Receiving yards", rush_yds: "Rushing yards", pass_yds: "Passing yards", rec: "Receptions", pass_cmp: "Completions" };
@@ -270,6 +270,35 @@
     return top.map((r) => r.html).concat(mid, low).join("") || `<p class="ol-none">Nothing we track should have moved this line much.</p>`;
   }
 
+  // The yardage lower half (pipeline/why.py): what changed since his last lined game, each with its share in yards, and the game
+  // script last. A big part the facts do not cover is shown as "this line looks high / low". Estimates, not a pick.
+  let WHY = null, WHY_STAMP = "";
+  const loadWhy = () => (WHY && WHY_STAMP === D.generated_utc) ? WHY : (WHY_STAMP = D.generated_utc, WHY = fetch("data/why.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))).catch((e) => { WHY = null; throw e; }));
+  // Only where it describes the line on screen: same week, same line, same book. A stuck pop-up keeps the older rows if the two
+  // methods point opposite ways, so it never argues with its own headline.
+  function whyFor(j, o, stk) {
+    const d = j.wk === o.wk && ((j.p[o.pid] || {})[o.mid]);
+    if (!d || d.l1 !== o.now || (o.book && d.book && o.book !== d.book)) return null;
+    if (stk && (stk.exp > o.now ? d.gap >= 5 : d.gap <= -5)) return null;
+    return d;
+  }
+  const signed = (v) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${Math.abs(v)}`;
+  const kvRows = (a) => `<div class="ol-kv">${a.map(([k, x, y]) => `<span>${esc(k)}</span><em>${esc(x)}</em><i>→</i><strong>${esc(y)}</strong>`).join("")}</div>`;
+  // Line changes, one bar each side of zero; this player in amber.
+  function moveBars(a) {
+    const max = Math.max(...a.map((r) => Math.abs(r[1])), 10);
+    return `<div class="ol-mv">${a.map(([k, d, me]) => `<span${me ? ' class="me"' : ""}>${esc(k)}</span><span class="bx"><i class="${d < 0 ? "dn" : "up"}${me ? " me" : ""}" style="width:${Math.max((Math.abs(d) / max) * 50, 1.5).toFixed(1)}%"></i></span><strong${me ? ' class="me"' : ""}>${signed(Math.round(d))}</strong>`).join("")}</div>`;
+  }
+  function useBars(b) {
+    const max = Math.max(...b.v.map((r) => r[1]), 1);
+    return `<div class="ol-ub"><small>${esc(b.label)}</small><div>${b.v.map(([w, v]) => `<span><em>${v}${esc(b.u || "")}</em><i style="height:${Math.max((v / max) * 30, 2).toFixed(1)}px"></i><small>${esc(w)}</small></span>`).join("")}</div></div>`;
+  }
+  const table = (t) => `<table class="ol-tb${t.gs ? " gs" : ""}"><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>${t.rows.map((r, i) => `<tr${i === t.me ? ' class="me"' : ""}>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`;
+  const whyRow = (r) => `<div class="ol-nr${r.flag ? " q" : ""}"><div class="n">${r.y == null ? "" : `${signed(r.y)}<small>yds</small>`}</div><div class="t"><b>${esc(r.t)}</b>` +
+    (r.p || []).map((p) => `<p>${esc(p)}</p>`).join("") + (r.kv ? kvRows(r.kv) : "") + (r.cap ? `<small class="cap">${esc(r.cap)}</small>` : "") +
+    (r.mv ? moveBars(r.mv) : "") + (r.bars ? useBars(r.bars) : "") + (r.tbl ? table(r.tbl) : "") + `</div></div>`;
+  const whyHtml = (d, o) => `<div class="ol-nh">${esc(d.head)}</div><p class="ol-ns">${num(d.l0)} in W${d.a}, ${num(o.now)} now · yards are estimates</p>` + d.rows.map(whyRow).join("");
+
   let el = null;
   // Close the outline along the bottom only when everything shows without scrolling.
   function fit() {
@@ -315,17 +344,19 @@
     const oldList = () => `<div class="ol-sec">What’s behind it</div>` +
       (list.some((f) => f.tag === "fit") ? "" : `<p class="ol-none">Nothing in the app’s data points the same way as this move.</p>`) +
       `<div class="ol-xfs">` + list.map((f) => f.tag === "fit" || f.tag === "vs" ? srow((f.tag === "fit") === up ? 1 : -1, up ? 1 : -1, undefined, f.title, f.sub) : xrow(null, f.tag === "note" ? "<i>Note</i>" : "<i>Neutral</i>", f.title, f.sub)).join("") + `</div>`;
+    const newer = !snap && o.wk === D.current_week && (o.mid === "rec_yds" || o.mid === "rush_yds" && !o.qb); // may get the new lower half
+    const note = why && !stk ? " ol-old" : ""; // a sentence about the older rows goes away with them
     el = document.createElement("div");
     el.className = "ol-back";
     el.innerHTML = `<div class="ol-sheet ol-tall" role="dialog" aria-modal="true" aria-label="${esc(o.p.name)}: ${chip}"${color ? ` style="--team:${color}"` : ""}>` +
       `<div class="ol-head">${headshot(o.pid, 48)}<div><div class="ol-name">${esc(o.p.name)}</div><div class="ol-sub">${esc(o.p.pos)} · ${esc(rowGame(o.r))} · ${esc(when)}</div></div><button type="button" class="ol-x" aria-label="Close">×</button></div>` +
       `<div class="ol-chart${kind === "week" ? "" : " has-mini"}">${kind === "week" ? "" : miniChart(o)}<div class="ol-ct">${snap ? "Snap %" : MARKET[o.mid]} · <em>${chip}</em> <span class="ol-d">${chg(to - from, snap ? "pts" : o.mid === "rec" || o.mid === "pass_cmp" ? "" : "yds", snap ? 0 : from)}</span></div>` +
-      (why && kind === "week" ? `<p class="ol-why">${why}</p>` : "") +
+      (why && kind === "week" ? `<p class="ol-why${note}">${why}</p>` : "") +
       `<div class="ol-hero"><span class="ol-from">${show(from)}</span><svg class="ol-arrow ${flat ? "" : up ? "up" : "dn"}" viewBox="0 0 26 26" aria-label="${flat ? "still" : up ? "up to" : "down to"}"><path d="M3 13H22M15 6l7 7-7 7"/></svg><span class="ol-to ${up || flat ? "up" : "dn"}">${show(to)}</span></div>` +
       `${kind === "open" ? openChart(o) : weekChart(o, snap)}${kind === "open" ? `<div class="ol-leg">${esc(o.book || "DraftKings")}, every line recorded this week</div>` : ""}</div>` +
-      (why && kind !== "week" ? `<p class="ol-why">${why}</p>` : "") +
+      (why && kind !== "week" ? `<p class="ol-why${note}">${why}</p>` : "") +
       buttons(o) +
-      (x ? `<div class="ol-sec">${stk ? `Why it should be ${low ? "higher" : "lower"}` : `What’s behind it since W${x.wk}`}</div><div class="ol-xfs"><p class="ol-none">Loading…</p></div>` : oldList()) +
+      `<div class="ol-low${newer ? " ol-wait" : ""}">` + (x ? `<div class="ol-sec">${stk ? `Why it should be ${low ? "higher" : "lower"}` : `What’s behind it since W${x.wk}`}</div><div class="ol-xfs"><p class="ol-none">Loading…</p></div>` : oldList()) + `</div>` +
       `</div>`;
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest(".ol-x")) close(); });
     document.body.appendChild(el);
@@ -335,6 +366,15 @@
     for (let px = parseFloat(getComputedStyle(big).fontSize); px > 24 && hero.scrollWidth > hero.clientWidth; px--) big.style.fontSize = px - 1 + "px";
     fit(); addEventListener("resize", fit);
     addEventListener("keydown", onKey); addEventListener("hashchange", close);
+    if (newer) {
+      const me = el, low = el.querySelector(".ol-low"), show = () => { low.classList.remove("ol-wait"); fit(); };
+      loadWhy().then((j) => {
+        if (el !== me) return;
+        const d = whyFor(j, o, stk);
+        if (d) { low.innerHTML = whyHtml(d, o); el.querySelectorAll(".ol-old").forEach((n) => n.remove()); }
+        show();
+      }).catch(() => { if (el === me) show(); }); // without the file, the older lower half stays
+    }
     if (x) {
       const me = el, box = el.querySelector(".ol-xfs");
       loadFacts().then((j) => {
