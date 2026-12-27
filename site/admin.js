@@ -6,7 +6,7 @@
   const ACC = () => window.STIX_ACCOUNT;
   const inclKey = "stix_admin_include_me";
   const getIncl = () => { try { return localStorage.getItem(inclKey) === "1"; } catch { return false; } };
-  const AD = { incl: getIncl(), days: 7, traffic: null, history: null, users: null, err: "", denied: false, loading: false, loadedFor: null, loadedAt: 0, sel: null, activity: null, actErr: "", tab: (() => { try { const t = localStorage.getItem("stix_admin_tab"); return t === "tweets" || t === "logs" ? t : "traffic"; } catch { return "traffic"; } })() };
+  const AD = { incl: getIncl(), days: 7, traffic: null, history: null, users: null, err: "", denied: false, loading: false, loadedFor: null, loadedAt: 0, sel: null, activity: null, actErr: "", tab: (() => { try { const t = localStorage.getItem("stix_admin_tab"); return t === "tweets" || t === "logs" || t === "flags" ? t : "traffic"; } catch { return "traffic"; } })() };
   // Read-only admin requests: give up on a hung connection after 12 s and retry once (safe to repeat). Writes never retry.
   const RD = { timeoutMs: 12000, retries: 1 };
   const STALE_MS = 120000; // coming back to the app within 2 minutes does not reload anything
@@ -234,7 +234,59 @@
   }
 
   // ---------- Tweet plan tab ----------
-  const tabsBar = () => `<div class="ad-tabs"><button class="gchip ${AD.tab === "traffic" ? "on" : ""}" data-adtab="traffic">Traffic &amp; users</button><button class="gchip ${AD.tab === "tweets" ? "on" : ""}" data-adtab="tweets">Tweet plan</button><button class="gchip ${AD.tab === "logs" ? "on" : ""}" data-adtab="logs">Pulls &amp; runs</button></div>`;
+  const tabsBar = () => `<div class="ad-tabs"><button class="gchip ${AD.tab === "traffic" ? "on" : ""}" data-adtab="traffic">Traffic &amp; users</button><button class="gchip ${AD.tab === "tweets" ? "on" : ""}" data-adtab="tweets">Tweet plan</button><button class="gchip ${AD.tab === "logs" ? "on" : ""}" data-adtab="logs">Pulls &amp; runs</button><button class="gchip ${AD.tab === "flags" ? "on" : ""}" data-adtab="flags">Line flags</button></div>`;
+
+  // ---------- Line flags tab (pipeline/line_flags.py): results of lines the pop-up calls high or low. Admin only: the rows
+  // live in the signal_research table and only admin_signal_research() returns them. High lines are scored as Unders, low
+  // lines as Overs.
+  const LF = { rows: null, err: "", loading: false, at: 0, use: "first", week: null };
+  const LF_MK = { pass_yds: "Pass", rec_yds: "Rec", rush_yds: "Rush" };
+  async function loadFlags() {
+    if (LF.loading) return;
+    LF.loading = true; LF.err = "";
+    const r = await ACC().db("/rest/v1/rpc/admin_signal_research", { method: "POST", body: {}, ...RD });
+    LF.loading = false; LF.at = Date.now();
+    if (r.ok) LF.rows = (((r.data || []).find((x) => x.id === "line_flags") || {}).body || {}).rows || [];
+    else LF.err = /not allowed|42501/i.test(`${r.error} ${r.status}`) ? "This is only for Stix admins." : r.error || "Couldn't load.";
+    rerender();
+  }
+  // Record and units (one unit a line, at the price saved) for lines at least `cut` yards off, on one side.
+  function lfRecord(rows, sign, cut) {
+    const k = LF.use, bet = sign > 0 ? "Under" : "Over", col = sign > 0 ? "under" : "over";
+    const got = rows.filter((r) => ["Over", "Under", "Push"].includes(r[`${k}_result`]) && sign * r[`${k}_gap`] >= cut);
+    let w = 0, l = 0, p = 0, units = 0;
+    for (const r of got) {
+      const res = r[`${k}_result`], price = r[`${k}_${col}`];
+      if (res === "Push") { p++; continue; }
+      if (res === bet) { w++; if (price) units += price > 0 ? price / 100 : 100 / -price; }
+      else { l++; if (price) units -= 1; }
+    }
+    return got.length ? `${w}-${l}${p ? `-${p}` : ""} <span class="muted">${units >= 0 ? "+" : "\u2212"}${Math.abs(units).toFixed(1)}u</span>` : "\u2014";
+  }
+  function flagsPage() {
+    if (!LF.loading && Date.now() - LF.at > STALE_MS) setTimeout(loadFlags, 0);
+    const head = `<div class="ad">${tabsBar()}<div class="ad-head"><h2>Line flags</h2><div class="ad-chips">
+      <button class="gchip ${LF.use === "first" ? "on" : ""}" data-lfuse="first">First seen</button><button class="gchip ${LF.use === "last" ? "on" : ""}" data-lfuse="last">At kickoff</button></div></div>`;
+    if (LF.err) return `${head}<p class="small pk-err">${esc(LF.err)}</p></div>`;
+    if (!LF.rows) return `${head}<p class="muted pad">Loading\u2026</p></div>`;
+    const rows = LF.rows, k = LF.use;
+    const graded = rows.filter((r) => r.last_result && r.last_result !== "Void").length;
+    const weeks = [...new Set(rows.map((r) => r.week))].sort((a, b) => a - b);
+    const wk = weeks.includes(LF.week) ? LF.week : weeks[weeks.length - 1];
+    const record = [5, 8, 12].map((c) => `<tr><td>${c}+ yds</td><td class="num">${lfRecord(rows, 1, c)}</td><td class="num">${lfRecord(rows, -1, c)}</td></tr>`);
+    const list = rows.filter((r) => r.week === wk).sort((a, b) => Math.abs(b[`${k}_gap`]) - Math.abs(a[`${k}_gap`])).map((r) => {
+      const gap = r[`${k}_gap`], res = r[`${k}_result`];
+      return `<tr><td>${esc(r.player)}<div class="muted small">${LF_MK[r.market] || esc(r.market)}${r.new_role ? " \u00b7 new role" : r.fill_in ? " \u00b7 fill-in" : ""}</div></td>
+        <td class="num">${esc(r[`${k}_line`])}</td><td class="num">${gap > 0 ? "+" : "\u2212"}${Math.round(Math.abs(gap))}${r[`${k}_flag`] ? " \u25a0" : ""}</td>
+        <td class="num">${res ? `${res === "Void" ? "" : `${esc(r.act)} `}${res}` : "\u2014"}</td></tr>`;
+    });
+    return `${head}
+      <p class="muted small">${fmtN(rows.length)} lines saved, ${fmtN(graded)} graded. Only admins can see this.</p>
+      <div class="panel"><h3>Record</h3><div class="body">${table(["Gap", "High, on Under", "Low, on Over"], record)}</div></div>
+      <div class="ad-chips">${weeks.map((w) => `<button class="gchip ${w === wk ? "on" : ""}" data-lfweek="${w}">Week ${w}</button>`).join("")}</div>
+      <div class="panel"><h3>Lines</h3><div class="body">${table(["Player", "Line", "Gap", "Result"], list)}
+        <p class="muted small">Gap: yards above (+) or below what the facts support. \u25a0 = the pop-up showed the high or low box.</p></div></div></div>`;
+  }
   async function loadTweets(keep) {
     if (!ACC() || !ACC().signedIn() || TP.loading) return;
     TP.loading = true; TP.err = ""; if (!keep) rerender();
@@ -402,6 +454,7 @@
       return `<div class="panel ac"><h3>Stix admin</h3><div class="body"><p class="small">Sign in with your admin account.</p>${ACC().googleBlock("ad")}</div></div>`;
     }
     if (AD.tab === "tweets") return tweetsPage(); // the tweet plan no longer waits for the traffic numbers
+    if (AD.tab === "flags") return flagsPage();
     const key = `${ACC().user().id}|${AD.days}|${AD.incl}`;
     if (AD.loadedFor !== key && !AD.loading) setTimeout(load, 0);
     if ((AD.loading && !AD.traffic) || AD.loadedFor !== key) return `<p class="muted pad">Loading admin data…</p>`;
@@ -412,6 +465,11 @@
   function bind() {
     document.querySelectorAll("[data-adtab]").forEach((b) => b.addEventListener("click", () => { AD.tab = b.dataset.adtab; try { localStorage.setItem("stix_admin_tab", AD.tab); } catch { /* ignore */ } rerender(); }));
     if (AD.tab === "tweets") { tweetsBind(); return; }
+    if (AD.tab === "flags") {
+      document.querySelectorAll("[data-lfuse]").forEach((b) => b.addEventListener("click", () => { LF.use = b.dataset.lfuse; rerender(); }));
+      document.querySelectorAll("[data-lfweek]").forEach((b) => b.addEventListener("click", () => { LF.week = Number(b.dataset.lfweek); rerender(); }));
+      return;
+    }
     if (document.getElementById("ad-gis")) ACC().bindGoogle("ad");
     document.querySelectorAll("[data-addays]").forEach((b) => b.addEventListener("click", () => { AD.days = Number(b.dataset.addays); AD.sel = null; load(); }));
     const inc = document.getElementById("ad-incl");
@@ -428,7 +486,7 @@
     });
     const x = document.getElementById("ad-close"); if (x) x.addEventListener("click", () => { AD.sel = null; AD.activity = null; rerender(); });
   }
-  if (ACC()) ACC().onChange(() => { AD.loadedFor = null; AD.traffic = null; AD.users = null; AD.sel = null; RA.userId=null; RA.checked=false; RA.allowed=false; rerender(); });
+  if (ACC()) ACC().onChange(() => { LF.rows = null; LF.at = 0; LF.err = ""; AD.loadedFor = null; AD.traffic = null; AD.users = null; AD.sel = null; RA.userId=null; RA.checked=false; RA.allowed=false; rerender(); });
   // Fresh numbers every time the admin page is opened (not the ones loaded on an earlier visit).
   window.addEventListener("hashchange", (e) => {
     const was = (e.oldURL || "").includes("#/admin"), now = (location.hash || "").startsWith("#/admin");
