@@ -75,3 +75,40 @@ a.ol-bet b { font-size: 12.5px; } a.ol-bet span { font-size: 11px; color: var(--
 
 /* --- Phone sizes, NFL side only (2026-12-24): 11 pt floor, 44 pt bet buttons --- */
 @media (max-width: 760px) { :where(body:not(.cfb-on)) .ol-xp i, :where(body:not(.cfb-on)) .ol-xp em, :where(body:not(.cfb-on)) .ol-book, :where(body:not(.cfb-on)) .ol-leg, :where(body:not(.cfb-on)) .ol-mini { font-size: 11px !important; } :where(body:not(.cfb-on)) .ol-ax { font-size: 12.5px !important; } :where(body:not(.cfb-on)) .ol-mini { width: 132px !important; right: 4px; } :where(body:not(.cfb-on)) .ol-mini .ol-mln { display: none; } :where(body:not(.cfb-on)) .ol-mini text { font-size: 9.6px !important; } :where(body:not(.cfb-on)) .ol-from { font-size: 27px; } :where(body:not(.cfb-on)) .ol-to.up { font-size: 36px; } :where(body:not(.cfb-on)) .ol-btns { padding: 0; gap: 8px; } :where(body:not(.cfb-on)) .ol-btns .ol-bet { min-height: 44px !important; height: 44px; padding: 0 !important; font-size: 16px; display: flex !important; align-items: center; justify-content: center; align-content: center; line-height: 1; } }
+
+/* --- Yardage lower half (pipeline/why.py): headline, one row per change with its yards, game script last --- */
+.ol-wait { visibility: hidden; }
+.ol-nh { font-size: 19px; font-weight: 800; line-height: 1.2; margin: 12px 0 0; }
+.ol-ns { font-size: 12px; color: var(--muted); margin: 3px 0 4px; }
+.ol-nr { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ol-nr .n { flex: 0 0 46px; text-align: right; font-size: 20px; font-weight: 800; line-height: 1.1; }
+.ol-nr .n small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+.ol-nr .t { flex: 1; min-width: 0; }
+.ol-nr .t > b { display: block; font-size: 14.5px; }
+.ol-nr .t p { margin: 2px 0 0; font-size: 13px; line-height: 1.35; }
+.ol-nr.q { padding: 10px; margin: 4px 0; border: 1.5px dashed var(--push); border-radius: 12px; }
+.ol-nr.q .n, .ol-nr.q .n small, .ol-nr.q .t > b { color: var(--push); }
+.ol-kv { display: grid; grid-template-columns: 1fr auto auto auto; gap: 2px 7px; margin-top: 4px; font-size: 13px; }
+.ol-kv span, .ol-kv i { color: var(--muted); font-style: normal; } .ol-kv em { color: var(--muted); font-style: normal; text-align: right; } .ol-kv strong { text-align: right; min-width: 56px; }
+.ol-nr .cap { display: block; font-size: 12px; color: var(--muted); margin-top: 9px; }
+.ol-mv { display: grid; grid-template-columns: minmax(82px, max-content) 1fr 34px; gap: 3px 8px; align-items: center; margin-top: 4px; font-size: 13px; }
+.ol-mv strong { text-align: right; }
+.ol-mv .bx { position: relative; height: 9px; }
+.ol-mv .bx::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--line); }
+.ol-mv .bx i { position: absolute; top: 0; left: 50%; height: 9px; border-radius: 2px; background: var(--accent); }
+.ol-mv .bx i.dn { left: auto; right: 50%; background: color-mix(in srgb, var(--ink) 40%, transparent); }
+.ol-mv .bx i.me { background: var(--push); }
+.ol-mv .me { color: var(--push); font-weight: 700; }
+.ol-ub { margin-top: 8px; }
+.ol-ub > small { font-size: 12px; color: var(--muted); }
+.ol-ub > div { display: flex; gap: 10px; align-items: flex-end; margin-top: 3px; }
+.ol-ub span { flex: 1; max-width: 46px; text-align: center; }
+.ol-ub em { display: block; font-style: normal; font-size: 12px; font-weight: 700; }
+.ol-ub i { display: block; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--accent) 65%, transparent); }
+.ol-ub span small { font-size: 11px; color: var(--muted); }
+.ol-tb { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+.ol-sheet .ol-tb th { padding: 2px 0 3px; border: 0; background: none; position: static; font-size: 11.5px; font-weight: 600; color: var(--muted); text-align: right; text-transform: none; letter-spacing: 0; }
+.ol-sheet .ol-tb td { padding: 3px 0; border: 0; border-top: 1px solid var(--line); text-align: right; font-weight: 600; background: none; }
+.ol-sheet .ol-tb :is(td, th):first-child { text-align: left; color: var(--muted); font-weight: 500; }
+.ol-sheet .ol-tb tr.me td { color: var(--ink); font-weight: 800; }
+.ol-sheet .ol-tb.gs td:nth-child(2) { color: var(--muted); font-weight: 500; }

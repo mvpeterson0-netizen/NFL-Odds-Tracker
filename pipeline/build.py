@@ -1135,6 +1135,11 @@ def build(log):
     except Exception as ex:
         out["expected"] = {}
         log.append(f"expected lines: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+    try:  # the yardage pop-up's lower half; it keeps its older list without this
+        from . import why
+        why.build(out, log)
+    except Exception as ex:
+        log.append(f"why: skipped ({type(ex).__name__}: {str(ex)[:80]})")
     write_json(OUT_PATH, out, compact=True)
     # tiny "data changed" stamp: the app checks this every 5 minutes and downloads data.json only when it differs
     (OUT_PATH.parent / "stamp.txt").write_text(out["generated_utc"] + "\n", encoding="utf-8")
