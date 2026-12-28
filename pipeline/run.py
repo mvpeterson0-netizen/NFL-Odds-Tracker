@@ -12,7 +12,7 @@ import os
 import sys
 import traceback
 
-from . import kalshi, cfb, context_log, espn, espn_box, game_intelligence, history, history_2025, injury_intel, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, td, trim, weather
+from . import kalshi, cfb, context_log, espn, espn_box, game_intelligence, history, history_2025, injury_intel, matchup, nflverse, ngs, notify, odds, pace, rec_detail, script, spread_lock, supa, td, trim, weather
 from .common import DATA, SITE, append_csv, iso, read_json, utcnow
 
 BUILD_VERSION = "3"  # separate expanding-history challenger; original frozen models unchanged
@@ -33,6 +33,7 @@ def main() -> int:
     before = _file_hash(out_path)
     before_intel = _file_hash(intel_path)
     before_ngs = _file_hash(ngs_path)
+    before_matchup = _file_hash(matchup.PATH)
     try:
         sched_changed = nflverse.refresh_schedule()
         if sched_changed:
@@ -126,6 +127,11 @@ def main() -> int:
         except Exception as ex:
             log.append(f"pace: skipped ({type(ex).__name__}: {str(ex)[:80]})")
 
+        try:  # optional source: field zones, run holes and QB situations for the matchup view (site/data/matchup.json)
+            matchup.refresh(log)
+        except Exception as ex:
+            log.append(f"matchup: skipped ({type(ex).__name__}: {str(ex)[:80]})")
+
         try:  # optional source: touchdowns and red-zone chances for the TD tab (data/td_results.json)
             td.refresh(log)
         except Exception as ex:
@@ -183,7 +189,7 @@ def main() -> int:
             "trigger": os.environ.get("GITHUB_EVENT_NAME", "local"), "status": status,
             "built": "yes" if built else "no", "summary": " | ".join(log)[:1500], "error": err,
         }], RUN_FIELDS)
-        site_changed = _file_hash(out_path) != before or _file_hash(intel_path) != before_intel or _file_hash(ngs_path) != before_ngs
+        site_changed = _file_hash(out_path) != before or _file_hash(intel_path) != before_intel or _file_hash(ngs_path) != before_ngs or _file_hash(matchup.PATH) != before_matchup
         gh_out = os.environ.get("GITHUB_OUTPUT")
         if gh_out:
             with open(gh_out, "a") as f:
