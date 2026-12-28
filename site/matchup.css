@@ -1,6 +1,8 @@
 /* Matchup view (site/matchup.js). The sheet is always dark so the field reads the same in either theme. */
-.mx-ring { position: relative; flex: none; display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 2.5px var(--accent); margin: 0 2px; cursor: pointer; }
-.mx-ring.gold { box-shadow: 0 0 0 2.5px #c99a16; }
+.mx-ring { position: relative; flex: none; display: inline-flex; border-radius: 50%; margin: 0 2px; cursor: pointer; }
+.mx-ring.good { box-shadow: 0 0 0 3px #22a95a; }
+.mx-ring.even { box-shadow: 0 0 0 3px #e3b318; }
+.mx-ring.bad { box-shadow: 0 0 0 3px #e0453c; }
 .mx-ring::after { content: ""; position: absolute; inset: -9px; } /* bigger tap target */
 .mx-btn { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
 body.mx-open { overflow: hidden; }
