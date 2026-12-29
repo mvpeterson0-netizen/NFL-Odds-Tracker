@@ -1,10 +1,12 @@
 // Coach usage quotes in the game log (2026-12-29, NFL side, Michael). A speaker sits next to each game that had a
 // head-coach quote about the player (usage or praise) beforehand; tapping it shows the quote and a link to the video.
-// Data: coach_quotes.json ({players: {pid: {week: [{c: coach, d: "YYYY-MM-DD", t: quote (optional), k: Y|N|S|P|R, s: seconds, u: url, r: 1|0|null}]}}}).
+// Data: coach_quotes.json on the coach-quotes-data branch ({players: {pid: {week: [{c: coach, d: "YYYY-MM-DD", t: quote (optional), k: Y|N|S|P|R, s: seconds, u: url, r: 1|0|null}]}}}).
 // Colors: blue = game not played yet; green = he did what he said; red = he did not; grey = not graded. Display only,
 // not a signal. If the file is missing or has no quotes, nothing changes on the page.
 (function () {
   "use strict";
+  // The laptop uploads this file to its own branch after each run, so new quotes appear without a site change.
+  const SRC = "https://raw.githubusercontent.com/mvpeterson0-netizen/nfl-odds-tracker/coach-quotes-data/coach_quotes.json";
   let Q = null;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -66,7 +68,7 @@
       });
     });
   }
-  window.addEventListener("load", () => fetch("coach_quotes.json", { cache: "no-cache" })
+  window.addEventListener("load", () => fetch(SRC, { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
       Q = j && j.players;
