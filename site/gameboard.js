@@ -18,7 +18,7 @@
   const CHIPS = [["pass_yds", "Pass yds"], ["rec_yds", "Rec yds"], ["rush_yds", "Rush yds"], ["pass_cmp", "Comp"], ["rec", "Catches"], ["td", "TD"]];
   const isYds = (mid) => /_yds$/.test(mid), isRush = (o) => o.mid === "rush_yds";
   // The line a player opens on in this tab. On Yards a running back opens on rushing yards when he has that line.
-  const leadOf = (p, r) => (GB.tab === "td" ? "td" : p.pos === "QB" ? tabDef().qb : GB.tab === "yds" && p.pos === "RB" && nowLine(r.m.rush_yds) ? "rush_yds" : tabDef().other);
+  const leadOf = (p, r) => (GB.tab === "td" ? "td" : p.pos === "QB" ? tabDef().qb : GB.tab === "yds" && p.pos === "RB" && (nowLine(r.m.rush_yds) || !nowLine(r.m.rec_yds)) ? "rush_yds" : tabDef().other);
   const C1 = 216, C2 = 160;
   // On phones the right-hand graph's name sits under it, beside the other lines, so both charts are 12 shorter (Michael 2026-12-25).
   const tight = (o) => !!o.strip && phone.matches && window.innerWidth > 370, // narrow phones have no room for the name there
@@ -77,9 +77,10 @@
   const tagOf = (book) => (window.STIX_MYBOOKS ? window.STIX_MYBOOKS.tag(book) : "");
   // His stat so far in a game being played (ESPN's box score, live.js), or null until he is in it.
   const liveStat = (r, team, p, mid) => (started(D.games[r.gid]) && window.STIX_LIVE ? window.STIX_LIVE.stat(r.gid, team, p.name, mkt[mid].stat) : null);
-  function info(pid, team, slot, r, mid) {
+  // pend: keep him on the Board with "TBD" when this line is not posted yet (Michael 2026-12-29).
+  function info(pid, team, slot, r, mid, pend) {
     const p = playerById[pid], m = r.m[mid], now = nowLine(m);
-    if (!p || !now) return null;
+    if (!p || !m || (!now && !pend)) return null;
     const rows = rowsOf(pid), wk = r.wk || GB.wk;
     const played = rows.filter((x) => x.wk < GB.wk && x.played === true && x.final).sort((a, b) => a.wk - b.wk);
     const snaps = played.map((x) => x.snap).filter((v) => v != null);
@@ -89,12 +90,12 @@
       return { line: mm.lstat === "ok" ? mm.line : null, act: on && mm.act != null ? mm.act : null,
         share: on ? x.tshare : null, att: on ? ((x.m || {}).pass_att || {}).act : null, car: on ? (x.car ?? ((x.m || {}).rush_att || {}).act) : null };
     });
-    const hist = history(m, now), prior = weeks.filter((w) => w.line != null), live = liveStat(r, team, p, mid);
+    const hist = now ? history(m, now) : [], prior = weeks.filter((w) => w.line != null), live = liveStat(r, team, p, mid);
     const snap1 = snaps.length ? snaps[snaps.length - 1] : null, prev = snaps.slice(0, -1);
-    return { pid, p, team, slot, r, wk, mid, qb: p.pos === "QB", now: now.v, book: now.book, live, act: r.final && m.act != null ? m.act : live, hist, open: hist[0].v,
+    return { pid, p, team, slot, r, wk, mid, qb: p.pos === "QB", now: now ? now.v : null, book: now ? now.book : null, live, act: r.final && m.act != null ? m.act : live, hist, open: now ? hist[0].v : null,
       weeks, lastLine: prior.length ? prior[prior.length - 1].line : null, snap1, volNow: (nowLine(r.m[p.pos === "QB" && mid !== "rush_yds" ? "pass_att" : "rush_att"]) || {}).v ?? null,
       snapAvg: prev.length ? prev.reduce((s, v) => s + v, 0) / prev.length : null,
-      snapTr: p.pos === "QB" ? null : snapTrend(played.filter((x) => x.snap != null), GB.wk), lineTr: lineTrend(prior.map((w) => w.line), now.v),
+      snapTr: !now || p.pos === "QB" ? null : snapTrend(played.filter((x) => x.snap != null), GB.wk), lineTr: now ? lineTrend(prior.map((w) => w.line), now.v) : null,
       adot: p.pos === "QB" || !tg ? null : l3.reduce((s, x) => s + (x.ay || 0), 0) / tg };
   }
 
@@ -128,6 +129,7 @@
     return (v) => pt + (h - pt - pb) * (0.5 - (v - mid) / span);
   };
   function spark(o, t0, t1) {
+    if (o.now == null) return "";
     const w = 40, h = 13, vals = o.hist.map((p) => p.v), lo = Math.min(...vals), hi = Math.max(...vals), span = Math.max(hi - lo, o.open < 12 ? 1 : 4), mid = (hi + lo) / 2;
     const X = (t) => (t1 > t0 ? 2 + ((Math.max(t0, t) - t0) / (t1 - t0)) * (w - 4) : 2), Y = (v) => h / 2 - ((v - mid) / span) * (h - 5);
     let d = `M${f1(X(o.hist[0].t))} ${f1(Y(o.hist[0].v))}`;
@@ -138,7 +140,7 @@
   }
 
   function chart(o, thr) {
-    const H = chartH(o), step = C1 / 6, vals = o.weeks.map((w) => w.line).filter((v) => v != null).concat(o.now);
+    const H = chartH(o), step = C1 / 6, vals = o.weeks.map((w) => w.line).concat(o.now).filter((v) => v != null);
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const ly = (v) => H - (23 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 7);
     let s = `<svg viewBox="0 0 ${C1} ${H}" role="img" aria-label="Line and actual by week">`;
@@ -164,6 +166,7 @@
       const cx = step * c.i + step / 2, col = c.now ? "var(--accent)" : "var(--ink)";
       s += `<circle cx="${cx}" cy="${f1(ly(c.v))}" r="${c.now ? 2.8 : 1.8}" fill="${col}"/><text x="${cx}" y="${f1(ly(c.v) - 5)}" text-anchor="middle" font-size="${c.now ? 13 : 11}" font-weight="${c.now ? 750 : 500}" fill="${c.now ? "var(--accent)" : "var(--muted)"}">${num(c.v)}</text>`;
     }
+    if (o.now == null) s += `<text x="${step * 5.5}" y="${H - 27}" text-anchor="middle" font-size="12" font-weight="750" fill="var(--accent)">TBD</text>`;
     // Tap target over the boxed column, on top of its bar and labels.
     if (hit) s += `<rect class="gmb-box-hit" data-gbo="week" x="${5 * step}" y="0" width="${step}" height="${H}" fill="transparent"/>`;
     return s + "</svg>";
@@ -206,10 +209,10 @@
 
   function row(o, t0, t1) {
     if (o.mid === "td") return tdRow(o);
-    const thr = isYds(o.mid), d = o.now - o.open, inj = (o.r.inj || "").match(/Questionable|Doubtful|\bOut\b|Injured Reserve/i);
+    const thr = o.now != null && isYds(o.mid), d = o.now == null ? null : o.now - o.open, inj = (o.r.inj || "").match(/Questionable|Doubtful|\bOut\b|Injured Reserve/i);
     const out = isOut(o), flag = out ? ' <b class="gmb-inj out">OUT</b>' : inj ? ` <b class="gmb-inj" title="${esc(o.r.inj)}">${{ q: "Q", d: "D", o: "O", i: "IR" }[inj[0][0].toLowerCase()]}</b>` : "";
     return `<a class="gmb-r${o.qb ? " qb" : ""}${out ? " isout" : ""}" data-q="${esc((o.p.name + " " + o.team + " " + (TEAMN[o.team] || "")).toLowerCase())}" href="#/player/${esc(o.pid)}" data-gbp="${esc(o.pid)}" data-gbm="${o.mid}"><div class="gmb-t">${headshot(o.pid, 24)}<span class="gmb-n">${esc(lastName(o.p.name))}${flag}</span><span class="gmb-pos">${esc(o.slot)}${tagOf(o.book)}</span>` +
-      `<span class="gmb-mv${thr && movedOpen(o) ? ' gmb-hi" data-gbo="open' : ""}" title="Line since open">${spark(o, t0, t1)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d === 0 ? "0" : signed(d)}</b></span>` +
+      `<span class="gmb-mv${thr && movedOpen(o) ? ' gmb-hi" data-gbo="open' : ""}" title="Line since open">${spark(o, t0, t1)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d == null ? "" : d === 0 ? "0" : signed(d)}</b></span>` +
       `<span class="gmb-m${movedSnap(o) || o.snapTr ? ' gmb-hi" data-gbo="snap' : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` +
       `<span class="gmb-m ad">${o.adot == null || isRush(o) ? "" : `<i>aDOT</i> ${o.adot < 0 ? MINUS : ""}${f1(Math.abs(o.adot))}`}</span></div>` +
       `<div class="gmb-g">${chart(o, thr)}${volume(o)}</div>${strips(o)}</a>`;
@@ -220,9 +223,9 @@
   // his red-zone carries + targets (td.js). A week with no price, or that he missed, shows no guess.
   const TX = () => window.STIX_TD, prob = (o) => TX().prob(o), odds = (o) => TX().fmt(o);
   const TD_LONGEST = 900; // longer prices (under a 10% chance) are left off the list
-  function tdInfo(pid, team, slot, r, any) {
+  function tdInfo(pid, team, slot, r, any, pend) {
     const now = TX().price(pid, GB.wk), rows = D.rows[pid] || [], p = playerById[pid];
-    if (now == null || (!any && now > TD_LONGEST)) return null;
+    if (now == null ? !pend : !any && now > TD_LONGEST) return null;
     const at = (w) => TX().got(pid, rows.find((y) => y.wk === w)), done = rows.filter((x) => x.final && at(x.wk));
     return { pid, p, team, slot, r, qb: false, now, mid: "td", tds: done.reduce((s, x) => s + at(x.wk)[0], 0), n: done.length,
       weeks: D.weeks.filter((w) => w <= GB.wk).slice(-6).map((w) => ({ o: TX().price(pid, w), got: at(w) })) };
@@ -237,6 +240,7 @@
       if (w.got && w.got[0]) { const h = 16 + Math.min(w.got[0] - 1, 2) * 7; a += `<rect x="${cx - 14}" y="${HT - 1 - h}" width="28" height="${h}" rx="3" fill="var(--over)" opacity=".25"/><text x="${cx}" y="${HT - h / 2 + 3.3}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--over)">${w.got[0]}</text>`; }
       else if (w.got) a += `<rect x="${cx - 14}" y="${HT - 3}" width="28" height="2.5" rx="1.2" fill="var(--muted)" opacity=".55"/><text x="${cx}" y="${HT - 6.5}" text-anchor="middle" font-size="11.5" fill="var(--muted)">0</text>`;
       else if (!last) a += `<text x="${cx}" y="${HT - 5}" text-anchor="middle" font-size="11" fill="var(--muted)" opacity=".6">${MINUS}</text>`;
+      if (last && w.o == null) dots += `<text x="${cx}" y="26" text-anchor="middle" font-size="12" font-weight="750" fill="var(--accent)">TBD</text>`;
       if (w.o != null) {
         line.push(`${f1(cx)},${f1(Y(w.o))}`);
         dots += `<circle cx="${cx}" cy="${f1(Y(w.o))}" r="${last ? 2.8 : 1.8}" fill="${last ? "var(--accent)" : "var(--ink)"}"/><text x="${cx}" y="${f1(Y(w.o) - 5)}" text-anchor="middle" font-size="${last ? 13 : 11}" font-weight="${last ? 750 : 500}" fill="${last ? "var(--accent)" : "var(--muted)"}">${odds(w.o)}</text>`;
@@ -251,10 +255,10 @@
     for (const q of pts) b += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2.2" fill="var(--push)"/><text x="${f1(q[0])}" y="${f1(q[1] - 5.5)}" text-anchor="middle" font-size="11.5" fill="var(--ink)">${q[2]}</text>`;
     const out = isOut(o);
     return `<a class="gmb-r${out ? " isout" : ""}" data-q="${esc((o.p.name + " " + o.team + " " + (TEAMN[o.team] || "")).toLowerCase())}" href="#/player/${esc(o.pid)}" data-gbp="${esc(o.pid)}" data-gbm="${o.mid}"><div class="gmb-t">${headshot(o.pid, 24)}<span class="gmb-n">${esc(lastName(o.p.name))}${out ? ' <b class="gmb-inj out">OUT</b>' : ""}</span><span class="gmb-pos">${esc(o.slot)}</span>` +
-      `<span class="gmb-td"><b>${o.tds}</b> TD in ${o.n}</span><span class="gmb-td nd">needs <b>${Math.round(prob(o.now) * 100)}%</b></span></div><div class="gmb-g">${a}</svg>${b}</svg></div>${strips(o)}</a>`;
+      `<span class="gmb-td"><b>${o.tds}</b> TD in ${o.n}</span>${o.now == null ? "" : `<span class="gmb-td nd">needs <b>${Math.round(prob(o.now) * 100)}%</b></span>`}</div><div class="gmb-g">${a}</svg>${b}</svg></div>${strips(o)}</a>`;
   }
 
-  // Players in a game with a line in this tab's market: the week's slots first, then anyone else with a line.
+  // Players in a game: the week's slots (with or without a line yet), then anyone else with a line in this tab's market.
   function players(gid) {
     const td = tabDef(), slot = {};
     for (const s of slotsFor(GB.wk)) slot[s.pid] = s;
@@ -264,8 +268,10 @@
       if (!raw || raw.gid !== gid) continue;
       const r = rowsOf(p.id).find((x) => x.wk === GB.wk) || raw;
       const team = r.team || p.team, sl = slot[p.id] ? slot[p.id].slot : p.pos, lead = leadOf(p, r);
-      const make = (mid, any) => (mid === "td" ? (TX().ready() ? tdInfo(p.id, team, sl, r, any) : null) : info(p.id, team, sl, r, mid));
-      const base = make(lead); if (!base) continue;
+      const make = (mid, any, pend) => (mid === "td" ? (TX().ready() ? tdInfo(p.id, team, sl, r, any, pend) : null) : info(p.id, team, sl, r, mid, pend));
+      // A slot player stays listed before kickoff even with no line yet, unless he is ruled out (Rush: QBs and RBs only).
+      const g = D.games[gid], wait = !!slot[p.id] && !g.final && !started(g) && !isOut({ r, pid: p.id }) && (td.id !== "rush" || p.pos === "QB" || p.pos === "RB");
+      const base = make(lead, false, wait); if (!base) continue;
       // His line: the newest tapped one he has. Reaching the line he opens on keeps that.
       let o = base;
       for (const mid of GB.flip) {
@@ -275,7 +281,7 @@
       o.by = base.now; o.strip = true; // by: the order never changes when players are switched
       out.push(o);
     }
-    if (td.id === "td") return out.sort((a, b) => (isOut(a) ? 1 : 0) - (isOut(b) ? 1 : 0) || prob(b.by) - prob(a.by) || slotRank(a.slot) - slotRank(b.slot));
+    if (td.id === "td") return out.sort((a, b) => (isOut(a) ? 1 : 0) - (isOut(b) ? 1 : 0) || (b.by == null ? 0 : prob(b.by)) - (a.by == null ? 0 : prob(a.by)) || slotRank(a.slot) - slotRank(b.slot));
     return out.sort((a, b) => (isOut(a) ? 1 : 0) - (isOut(b) ? 1 : 0) || (a.p.pos === "QB" ? 0 : 1) - (b.p.pos === "QB" ? 0 : 1) || b.by - a.by || slotRank(a.slot) - slotRank(b.slot));
   }
 
@@ -357,7 +363,7 @@
     const search = `<input type="search" id="gmb-q" placeholder="Search" aria-label="Search player or team" autocomplete="off" value="${esc(S.q)}">`;
     const h = lists.map(([gid, g, list]) => section(gid, g, list)).join("");
     const mine = window.STIX_MYBOOKS ? window.STIX_MYBOOKS.bar() : "", intro = typeof introStrip === "function" ? introStrip() : "";
-    return `<div class="gmb" id="gmb">${intro}${mine}${gameBar(GB.wk, { spread: true })}<div class="gmb-bar">${tabBar()}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player or team with a line matches.</p></div>`;
+    return `<div class="gmb" id="gmb">${intro}${mine}${gameBar(GB.wk, { spread: true })}<div class="gmb-bar">${tabBar()}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player or team matches.</p></div>`;
   }
 
   // One player's game on the yards tab, his team first (welcome page). If he has no game this week: the week's first game.
