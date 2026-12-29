@@ -1,6 +1,6 @@
 // Coach usage quotes in the game log (2026-12-29, NFL side, Michael). A speaker sits next to each game that had a
-// head-coach quote about the player's usage beforehand; tapping it shows the quote and a link to the video.
-// Data: coach_quotes.json ({players: {pid: {week: [{c: coach, d: "YYYY-MM-DD", t: quote (optional), k: Y|N|S|P, s: seconds, u: url, r: 1|0|null}]}}}).
+// head-coach quote about the player (usage or praise) beforehand; tapping it shows the quote and a link to the video.
+// Data: coach_quotes.json ({players: {pid: {week: [{c: coach, d: "YYYY-MM-DD", t: quote (optional), k: Y|N|S|P|R, s: seconds, u: url, r: 1|0|null}]}}}).
 // Colors: blue = game not played yet; green = he did what he said; red = he did not; grey = not graded. Display only,
 // not a signal. If the file is missing or has no quotes, nothing changes on the page.
 (function () {
@@ -10,11 +10,13 @@
   const SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const when = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "numeric", day: "numeric" });
   const tone = (list, upcoming) => upcoming ? "up" : list.some((x) => x.r === 0) ? (list.some((x) => x.r === 1) ? "na" : "no") : list.some((x) => x.r === 1) ? "yes" : "na";
-  const LABEL = { Y: "Expected to play", N: "Expected to miss", S: "We'll see", P: "Bigger role" };
+  const LABEL = { Y: "Expected to play", N: "Expected to miss", S: "We'll see", P: "Bigger role", R: "Praise" };
   const clock = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-  // With no quote words (t), the line says what kind of statement it was and links to that moment in the video.
-  const quotes = (list) => list.map((x) => { const link = /^https:\/\/www\.youtube\.com\//.test(x.u || "") ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">▶ Watch${x.s != null ? " at " + clock(x.s) : ""}</a>` : "";
-    return `<p>${x.t ? "“" + esc(x.t) + "”" : esc(LABEL[x.k] || "Usage comment")}</p><div>${esc(x.c)}${x.d ? " · " + esc(when(x.d)) : ""} ${link}</div>`; }).join("");
+  // Tapping a quote opens the video a few seconds before the words. With no quote words (t), the line says what kind of statement it was.
+  const at = (x) => { if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}/.test(x.u || "")) return "";
+    return x.s != null ? x.u.split("&")[0] + "&t=" + Math.max(0, x.s - 3) + "s" : x.u; };
+  const quotes = (list) => list.map((x) => { const url = at(x), body = `<p>${x.t ? "“" + esc(x.t) + "”" : esc(LABEL[x.k] || "Coach comment")}</p><div>${esc(x.c)}${x.d ? " · " + esc(when(x.d)) : ""}${url ? ` <b>▶ Watch${x.s != null ? " at " + clock(x.s) : ""}</b>` : ""}</div>`;
+    return url ? `<a class="cq-q" href="${esc(url)}" target="_blank" rel="noopener">${body}</a>` : body; }).join("");
 
   function panel(row) {
     const table = row.tagName === "TR";

@@ -4,7 +4,8 @@
 .cq { padding: 6px 12px 10px; text-align: left; white-space: normal; }
 .cq p { margin: 6px 0 2px; font-size: 14px; line-height: 1.35; }
 .cq div { font-size: 12px; color: var(--muted); }
-.cq a { margin-left: 6px; font-weight: 600; text-decoration: none; }
+.cq-q { display: block; color: inherit; text-decoration: none; }
+.cq b { margin-left: 6px; font-weight: 600; color: var(--accent); }
 /* The receiving table has eight narrow columns: on a row with a speaker, it takes the weather icon's place. */
 .lt.t .lt-r[data-cq] i { display: none; }
 .lt.t .cq-b { padding: 4px 0; margin-left: 2px; position: relative; z-index: 1; }
