@@ -5,7 +5,7 @@
 (function () {
   let M = null;
   const WEAK = 22, STRONG = 11;              // defense rank by yards or EPA allowed, 1 = fewest
-  const GOLD_AT = 0.5;                       // gold ring: at least half of the player's work is where the defense ranks WEAK or worse
+  const LEAN = 0.2;                          // ring: green or red when weak and strong shares differ by this much, else yellow
   const MARKET = { z: ["rec_yds", "Rec yds"], l: ["rush_yds", "Rush yds"], q: ["pass_yds", "Pass yds"] };
   const ZONES = ["deep", "medium", "short"].flatMap((d) => ["left", "middle", "right"].map((s) => `${d} ${s}`));
   const LANES = [["LE", "Left", "end", 27], ["LT", "Left", "tackle", 80], ["LG", "Left", "guard", 132], ["M", "Middle", "", 185], ["RG", "Right", "guard", 238], ["RT", "Right", "tackle", 290], ["RE", "Right", "end", 343]];
@@ -33,6 +33,17 @@
     if (f.type === "z") return f.e.z.reduce((a, s, i) => a + (def.z[i] >= WEAK ? s : 0), 0);
     if (f.type === "l") return f.e.l.reduce((a, s, i) => a + (def.l[i] >= WEAK ? Math.max(s, 0) : 0), 0);
     return ["nb", "bz"].reduce((a, k) => a + (def.s[k][0] >= WEAK ? f.e.q[k].share : 0), 0);
+  }
+
+  // Ring colour: the share of his work against weak spots minus the share against strong ones.
+  function strong(f, def) {
+    if (f.type === "z") return f.e.z.reduce((a, s, i) => a + (def.z[i] != null && def.z[i] <= STRONG ? s : 0), 0);
+    if (f.type === "l") return f.e.l.reduce((a, s, i) => a + (def.l[i] != null && def.l[i] <= STRONG ? Math.max(s, 0) : 0), 0);
+    return ["nb", "bz"].reduce((a, k) => a + (def.s[k][0] != null && def.s[k][0] <= STRONG ? f.e.q[k].share : 0), 0);
+  }
+  function verdict(f) {
+    const net = weak(f, f.def) - strong(f, f.def);
+    return net >= LEAN ? ["good", "favorable"] : net <= -LEAN ? ["bad", "tough"] : ["even", "mixed"];
   }
 
   // ---------- summary sentence ----------
@@ -203,11 +214,12 @@
       const row = img.closest("[data-gbp]"), f = row && facts(row.dataset.gbp);
       if (!f) return;
       const ring = document.createElement("span");
-      ring.className = "mx-ring" + (weak(f, f.def) >= GOLD_AT ? " gold" : "");
+      const [tint, word] = verdict(f);
+      ring.className = `mx-ring ${tint}`;
       ring.dataset.mx = f.pid;
       ring.setAttribute("role", "button");
       ring.setAttribute("tabindex", "0");
-      ring.setAttribute("aria-label", `${f.p.name} matchup`);
+      ring.setAttribute("aria-label", `${f.p.name} matchup: ${word}`);
       img.replaceWith(ring);
       ring.appendChild(img);
     });
