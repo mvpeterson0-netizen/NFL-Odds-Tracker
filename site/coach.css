@@ -1,0 +1,11 @@
+/* Coach usage quotes in the game log (coach.js) */
+.cq-b { background: none; border: 0; padding: 4px; margin: -4px 0 -4px 2px; cursor: pointer; vertical-align: middle; line-height: 0; color: var(--muted); box-shadow: none; min-height: 0; }
+.cq-b.up { color: var(--accent); } .cq-b.yes { color: var(--over); } .cq-b.no { color: var(--under); }
+.cq { padding: 6px 12px 10px; text-align: left; white-space: normal; }
+.cq p { margin: 6px 0 2px; font-size: 14px; line-height: 1.35; }
+.cq div { font-size: 12px; color: var(--muted); }
+.cq a { margin-left: 6px; font-weight: 600; text-decoration: none; }
+/* The receiving table has eight narrow columns: on a row with a speaker, it takes the weather icon's place. */
+.lt.t .lt-r[data-cq] i { display: none; }
+.lt.t .cq-b { padding: 4px 0; margin-left: 2px; position: relative; z-index: 1; }
+.lt.t .cq-b svg { width: 13px; height: 13px; }
