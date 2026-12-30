@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 4:37 PM Central
+**Last updated:** Wed 4:42 PM Central
 
 **Status:** Working  
-**Current coach:** Kellen Moore (New Orleans Saints)  
-**Videos done:** 2,955  
-**Videos left:** 10  
-**Estimated finish:** Wed 11:18 PM Central
+**Current coach:** Mike Macdonald (Seattle Seahawks)  
+**Videos done:** 2,957  
+**Videos left:** 8  
+**Estimated finish:** Wed 11:21 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -40,7 +40,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | New York Jets | 83 | 2 |
 | Philadelphia Eagles | 65 | 0 |
 | Pittsburgh Steelers | 97 | 0 |
-| San Francisco 49ers | 92 | 3 |
-| Seattle Seahawks | 69 | 1 |
+| San Francisco 49ers | 93 | 2 |
+| Seattle Seahawks | 70 | 0 |
 | Tampa Bay Buccaneers | 102 | 2 |
 | Washington Commanders | 93 | 0 |
