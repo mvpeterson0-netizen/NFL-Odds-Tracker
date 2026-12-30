@@ -335,21 +335,35 @@
     strip.scrollTo({ left: b.offsetLeft - 8, behavior: smooth ? "smooth" : "auto" });
   }
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let turning = "";
-  // Page turn to a game. Browsers without view transitions (and Reduce Motion) just jump there.
+  let turning = false;
+  // Page turn to a game. The header and game strip stay where they are; only the players slide. Drawn with element
+  // animations rather than view transitions, which jumped without sliding on Michael's iPhone (2026-12-29).
   function turn(gid) {
-    const sec = secOf(gid); if (!sec) return;
-    const to = () => Math.max(0, window.scrollY + topOf(sec) - (pinH() || 70) + 1), d = to() - window.scrollY;
-    const move = () => { window.scrollTo(0, to()); pinned(); window.scrollTo(0, to()); for (const bar of document.querySelectorAll(".gx-bar")) mark(bar, gid, false); };
-    turning = gid;
-    const root = document.documentElement;
-    if (calm.matches || !document.startViewTransition) move();
-    else {
-      root.classList.add("gx-page");
-      root.style.setProperty("--gx-dir", d >= 0 ? 1 : -1);
-      document.startViewTransition(move).finished.finally(() => root.classList.remove("gx-page"));
+    const sec = secOf(gid), bar = document.querySelector("#gmb .gx-bar"), list = document.querySelector("#gmb .gmb-games"); if (!sec || !bar || !list || turning) return;
+    const off = stuckAt() + bar.offsetHeight, y = Math.max(0, window.scrollY + topOf(sec) - off);
+    const order = ordered().map(([g]) => g), cur = bar.querySelector(".gx.on"), dir = cur && order.indexOf(gid) < order.indexOf(cur.dataset.go) ? -1 : 1;
+    mark(bar, gid, true);
+    if (calm.matches || !phone.matches || !list.animate || Math.abs(y - window.scrollY) < 2) { window.scrollTo(0, y); return; }
+    // A still copy of what is on screen slides out while the picked game slides in.
+    const box = list.getBoundingClientRect(), ghost = document.createElement("div");
+    ghost.className = "gmb gx-ghost"; ghost.setAttribute("aria-hidden", "true");
+    const from = bar.getBoundingClientRect().bottom;
+    Object.assign(ghost.style, { top: from + "px", left: box.left + "px", width: box.width + "px" });
+    for (const el of list.querySelectorAll(".gmb-game:not([hidden])")) {
+      const r = el.getBoundingClientRect(); if (r.bottom <= from || r.top >= window.innerHeight) continue;
+      const c = el.cloneNode(true), cs = getComputedStyle(el); c.removeAttribute("data-gsec");
+      Object.assign(c.style, { position: "absolute", left: "0", top: r.top - from + "px", width: r.width + "px", margin: "0", borderTop: cs.borderTop, paddingTop: cs.paddingTop });
+      ghost.appendChild(c);
     }
-    setTimeout(() => { turning = ""; pinned(); }, 450);
+    turning = true;
+    document.body.appendChild(ghost);
+    window.scrollTo(0, y);
+    const opt = { duration: 260, easing: "cubic-bezier(.3,.7,.2,1)", fill: "both" };
+    const done = () => { ghost.remove(); slide.cancel(); turning = false; spy(); };
+    ghost.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-dir * 100}%)` }], opt);
+    const slide = list.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: "translateX(0)" }], opt);
+    slide.onfinish = done;
+    setTimeout(() => { if (turning) done(); }, 500); // never leave the copy on screen
   }
   // A sideways swipe on the games turns to the next or previous one. The screen edges are left to the phone's back gesture.
   let sw = null;
@@ -358,7 +372,7 @@
     if (!sw) return;
     const t = e.changedTouches[0], dx = t.clientX - sw[0], dy = t.clientY - sw[1]; sw = null;
     if (Math.abs(dx) < 70 || Math.abs(dy) > 40) return;
-    const list = ordered().map(([g]) => g), cur = document.querySelector(`${document.body.classList.contains("gmb-pinned") ? ".gmb-pin" : "#gmb"} .gx.on`), i = cur ? list.indexOf(cur.dataset.go) : -1;
+    const list = ordered().map(([g]) => g), cur = document.querySelector("#gmb .gx.on"), i = cur ? list.indexOf(cur.dataset.go) : -1;
     const next = i < 0 ? null : list[i + (dx < 0 ? 1 : -1)]; if (next) turn(next);
   }, { passive: true });
 
@@ -456,46 +470,42 @@
     const el = a.querySelector(".gmb-ks"), o = shown[a.dataset.gbp]; if (el && o) el.innerHTML = strip(o);
   }));
 
-  // ---------- pinned bar (phones) ----------
-  // Once the game strip scrolls away, a bar takes the header's place: the strip, with the game being read marked, and search.
+  // ---------- the strip stays under the header (phones) ----------
+  // The header and the game strip never leave the screen, so changing games stays on the Board (Michael 2026-12-29).
   const phone = window.matchMedia("(max-width: 760px)");
-  let pin = null, pinHtml = "";
   const topOf = (el) => el.getBoundingClientRect().top;
-  const pinH = () => (pin && pin.offsetHeight) || 0;
-  function pinned() {
-    const root = document.getElementById("gmb"), bar = root && root.querySelector(".gx-bar"), top = document.querySelector("header.top");
-    const on = !!bar && phone.matches && !document.body.classList.contains("duo-on") && bar.getBoundingClientRect().bottom < (top ? top.getBoundingClientRect().bottom : 0);
-    document.body.classList.toggle("gmb-pinned", on);
-    if (!on && pin) pin.hidden = true;
-    if (!bar) return;
-    if (on) {
-      if (!pin) { pin = document.createElement("div"); pin.className = "gmb gmb-pin"; pin.addEventListener("click", pinTap); document.body.appendChild(pin); }
-      pin.hidden = false;
-      const html = gameStrip(); // rebuilt only when a game, spread or total changes
-      if (html !== pinHtml) { pinHtml = html; pin.innerHTML = html; }
-    }
+  const stuckAt = () => { const t = document.querySelector("header.top"); return phone.matches && t && !document.body.classList.contains("duo-on") ? t.offsetHeight : 0; };
+  // Marks the game being read in the strip.
+  function spy() {
+    const root = document.getElementById("gmb"), bar = root && root.querySelector(".gx-bar"); if (!bar) return;
+    const top = stuckAt();
+    root.style.setProperty("--top-h", top + "px");
+    bar.classList.toggle("stuck", phone.matches && window.scrollY > 0 && topOf(bar) <= top + 1);
     if (turning) return;
-    const edge = (on ? pinH() : 70) + 40, secs = [...root.querySelectorAll(".gmb-game:not([hidden])")]; let sec = secs.filter((x) => topOf(x) <= edge).pop() || secs[0]; if (!sec) return;
-    const where = on ? pin : bar, cur = where.querySelector(".gx.on");
+    const edge = top + bar.offsetHeight + 40, secs = [...root.querySelectorAll(".gmb-game:not([hidden])")]; let sec = secs.filter((x) => topOf(x) <= edge).pop() || secs[0]; if (!sec) return;
+    const cur = bar.querySelector(".gx.on");
     // Wide screens put games side by side: keep the picked one, else take the first of that row.
     const level = (x) => x && Math.abs(topOf(x) - topOf(sec)) < 4;
     if (level(cur && secOf(cur.dataset.go))) sec = secOf(cur.dataset.go); else sec = secs.find(level);
-    if (!cur || cur.dataset.go !== sec.dataset.gsec || !where.querySelector(".gx-ink").style.width) mark(where, sec.dataset.gsec, true);
+    if (!cur || cur.dataset.go !== sec.dataset.gsec || !bar.querySelector(".gx-ink").style.width) mark(bar, sec.dataset.gsec, true);
   }
   const secOf = (gid) => document.querySelector(`#gmb [data-gsec="${gid}"]`);
   function openSearch() {
     const q = document.getElementById("gmb-q"); if (!q) return;
     q.hidden = false; window.scrollTo(0, 0); q.focus();
   }
-  function pinTap(e) {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.go) turn(b.dataset.go); else openSearch();
-  }
   let tick = false;
-  const later = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pinned(); }); } };
+  const later = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; spy(); }); } };
   window.addEventListener("scroll", later, { passive: true });
   window.addEventListener("resize", later);
   new MutationObserver(later).observe(document.getElementById("app"), { childList: true, subtree: true });
+  // Tapping Board in the bottom bar while on the Board goes back to the top.
+  document.addEventListener("click", (e) => {
+    if (e.target.closest && e.target.closest('#tabs a[data-tab="board"]') && document.getElementById("gmb") && /^(#\/board)?$/.test(location.hash)) {
+      const first = (ordered()[0] || [])[0], on = document.querySelector("#gmb .gx.on");
+      if (on && on.dataset.go !== first) turn(first); else window.scrollTo(0, 0);
+    }
+  });
 
   function bind() {
     const root = document.getElementById("gmb"); if (!root) return;
@@ -519,7 +529,7 @@
     if (GB.keepY != null) { const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0); }
     // A game picked elsewhere in the app: go to it, then leave nothing filtered.
     const want = S.game; S.game = "";
-    requestAnimationFrame(() => { if (want) turn(want); else pinned(); });
+    requestAnimationFrame(() => { spy(); if (want) turn(want); });
   }
 
   window.STIX_BOARD = { view, bind, live, example, game, week: boardWeek, line: nowLine }; // game, week, line: welcome.js
