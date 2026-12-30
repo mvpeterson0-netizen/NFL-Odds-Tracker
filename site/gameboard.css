@@ -135,4 +135,5 @@ a.gmb-r.isout { opacity: .45; }
 }
 #gmb .gmb-games { overflow-x: clip; }
 .gx-ghost { position: fixed; z-index: 3; bottom: 0; margin: 0; overflow: hidden; pointer-events: none; }
+.gx-glow { position: fixed; inset: 0 0 auto 0; z-index: -1; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .gx-ink { transition: none; } }

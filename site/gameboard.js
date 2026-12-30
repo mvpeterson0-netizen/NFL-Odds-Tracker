@@ -338,32 +338,48 @@
   let turning = false;
   // Page turn to a game. The header and game strip stay where they are; only the players slide. Drawn with element
   // animations rather than view transitions, which jumped without sliding on Michael's iPhone (2026-12-29).
+  // A still copy of just the games on screen. Sliding these two small sheets, not the full list of every game, keeps the motion smooth on a phone.
+  function sheet(list, bar) {
+    const box = list.getBoundingClientRect(), from = bar.getBoundingClientRect().bottom, el0 = document.createElement("div");
+    el0.className = "gmb gx-ghost"; el0.setAttribute("aria-hidden", "true");
+    Object.assign(el0.style, { top: from + "px", left: box.left + "px", width: box.width + "px" });
+    for (const el of list.querySelectorAll(".gmb-game:not([hidden])")) {
+      const r = el.getBoundingClientRect(); if (r.bottom <= from || r.top >= window.innerHeight) continue;
+      const c = el.cloneNode(true), cs = getComputedStyle(el); c.removeAttribute("data-gsec");
+      c.querySelectorAll("img").forEach((i) => { i.loading = "eager"; i.decoding = "sync"; });
+      Object.assign(c.style, { position: "absolute", left: "0", top: r.top - from + "px", width: r.width + "px", margin: "0", borderTop: cs.borderTop, paddingTop: cs.paddingTop });
+      el0.appendChild(c);
+    }
+    return el0;
+  }
   function turn(gid) {
     const sec = secOf(gid), bar = document.querySelector("#gmb .gx-bar"), list = document.querySelector("#gmb .gmb-games"); if (!sec || !bar || !list || turning) return;
     const off = stuckAt() + bar.offsetHeight, y = Math.max(0, window.scrollY + topOf(sec) - off);
     const order = ordered().map(([g]) => g), cur = bar.querySelector(".gx.on"), dir = cur && order.indexOf(gid) < order.indexOf(cur.dataset.go) ? -1 : 1;
-    mark(bar, gid, true);
-    if (calm.matches || !phone.matches || !list.animate || Math.abs(y - window.scrollY) < 2) { window.scrollTo(0, y); return; }
-    // A still copy of what is on screen slides out while the picked game slides in.
-    const box = list.getBoundingClientRect(), ghost = document.createElement("div");
-    ghost.className = "gmb gx-ghost"; ghost.setAttribute("aria-hidden", "true");
-    const from = bar.getBoundingClientRect().bottom;
-    Object.assign(ghost.style, { top: from + "px", left: box.left + "px", width: box.width + "px" });
-    for (const el of list.querySelectorAll(".gmb-game:not([hidden])")) {
-      const r = el.getBoundingClientRect(); if (r.bottom <= from || r.top >= window.innerHeight) continue;
-      const c = el.cloneNode(true), cs = getComputedStyle(el); c.removeAttribute("data-gsec");
-      Object.assign(c.style, { position: "absolute", left: "0", top: r.top - from + "px", width: r.width + "px", margin: "0", borderTop: cs.borderTop, paddingTop: cs.paddingTop });
-      ghost.appendChild(c);
-    }
+    if (calm.matches || !phone.matches || !list.animate || Math.abs(y - window.scrollY) < 2) { mark(bar, gid, true); window.scrollTo(0, y); return; }
+    // The game on screen slides out as one page while the picked game slides in beside it.
     turning = true;
-    document.body.appendChild(ghost);
+    const out = sheet(list, bar); document.body.appendChild(out);
+    // The page's team-color glow changes with the game, so a copy of the old color fades out instead of snapping.
+    const was = getComputedStyle(document.body, "::before"), glow = document.createElement("div");
+    glow.className = "gx-glow"; glow.setAttribute("aria-hidden", "true"); glow.style.backgroundImage = was.backgroundImage; glow.style.height = was.height;
+    if (was.content !== "none") document.body.appendChild(glow);
+    list.style.visibility = "hidden";
     window.scrollTo(0, y);
-    const opt = { duration: 260, easing: "cubic-bezier(.3,.7,.2,1)", fill: "both" };
-    const done = () => { ghost.remove(); slide.cancel(); turning = false; spy(); };
-    ghost.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-dir * 100}%)` }], opt);
-    const slide = list.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: "translateX(0)" }], opt);
-    slide.onfinish = done;
-    setTimeout(() => { if (turning) done(); }, 500); // never leave the copy on screen
+    const into = sheet(list, bar), far = list.getBoundingClientRect().width + 24;
+    into.style.transform = `translateX(${dir * far}px)`; document.body.appendChild(into);
+    let over = false;
+    const done = () => { if (over) return; over = true; list.style.visibility = ""; out.remove(); into.remove(); glow.remove(); turning = false; spy(); };
+    // Wait until both pages are painted before starting the clock, or a phone skips the first half of the slide.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (over) return;
+      mark(bar, gid, true);
+      const opt = { duration: 300, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" };
+      glow.animate([{ opacity: 1 }, { opacity: 0 }], opt);
+      out.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-dir * far}px)` }], opt);
+      into.animate([{ transform: `translateX(${dir * far}px)` }, { transform: "translateX(0)" }], opt).onfinish = done;
+    }));
+    setTimeout(done, 800); // never leave the copies on screen
   }
   // A sideways swipe on the games turns to the next or previous one. The screen edges are left to the phone's back gesture.
   let sw = null;
