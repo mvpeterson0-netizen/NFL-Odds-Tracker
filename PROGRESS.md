@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 10:31 AM Central
+**Last updated:** Wed 10:37 AM Central
 
 **Status:** Working  
 **Current coach:** Kyle Shanahan (San Francisco 49ers)  
-**Videos done:** 2,780  
-**Videos left:** 160  
-**Estimated finish:** Wed 12:10 PM Central
+**Videos done:** 2,785  
+**Videos left:** 155  
+**Estimated finish:** Wed 12:16 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -40,7 +40,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | New York Jets | 82 | 3 |
 | Philadelphia Eagles | 64 | 0 |
 | Pittsburgh Steelers | 97 | 0 |
-| San Francisco 49ers | 40 | 54 |
+| San Francisco 49ers | 45 | 49 |
 | Seattle Seahawks | 69 | 0 |
 | Tampa Bay Buccaneers | 0 | 101 |
 | Washington Commanders | 93 | 0 |
