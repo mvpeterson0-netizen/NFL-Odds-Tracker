@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 12:29 PM Central
+**Last updated:** Wed 12:39 PM Central
 
 **Status:** Working  
-**Current coach:** Kevin Stefanski (Atlanta Falcons)  
-**Videos done:** 2,932  
-**Videos left:** 21  
-**Estimated finish:** Wed 12:40 PM Central
+**Current coach:** Ben Johnson (Chicago Bears)  
+**Videos done:** 2,934  
+**Videos left:** 19  
+**Estimated finish:** Wed 12:50 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -18,7 +18,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Baltimore Ravens | 95 | 0 |
 | Buffalo Bills | 70 | 0 |
 | Carolina Panthers | 112 | 0 |
-| Chicago Bears | 80 | 2 |
+| Chicago Bears | 82 | 0 |
 | Cincinnati Bengals | 54 | 0 |
 | Cleveland Browns | 149 | 2 |
 | Dallas Cowboys | 93 | 0 |
