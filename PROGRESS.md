@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 4:35 AM Central
+**Last updated:** Wed 4:41 AM Central
 
 **Status:** Working  
 **Current coach:** Jeff Hafley (Miami Dolphins)  
-**Videos done:** 2,077  
-**Videos left:** 863  
-**Estimated finish:** Wed 1:24 PM Central
+**Videos done:** 2,090  
+**Videos left:** 850  
+**Estimated finish:** Wed 1:22 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -32,7 +32,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Las Vegas Raiders | 92 | 0 |
 | Los Angeles Chargers | 68 | 0 |
 | Los Angeles Rams | 87 | 0 |
-| Miami Dolphins | 8 | 88 |
+| Miami Dolphins | 21 | 75 |
 | Minnesota Vikings | 0 | 54 |
 | New England Patriots | 73 | 0 |
 | New Orleans Saints | 0 | 146 |
