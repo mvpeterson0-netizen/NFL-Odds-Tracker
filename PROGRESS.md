@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 8:44 PM Central
+**Last updated:** Tue 8:49 PM Central
 
-**Status:** Working  
+**Status:** Getting the video list (about 15 minutes)  
 **Current coach:** Zac Taylor (Cincinnati Bengals)  
 **Videos done:** 1,114  
 **Videos left:** 1,826  
-**Estimated finish:** Wed 10:07 AM Central
+**Estimated finish:** Wed 10:29 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
