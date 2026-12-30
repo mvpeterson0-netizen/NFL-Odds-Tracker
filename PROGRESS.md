@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 7:54 AM Central
+**Last updated:** Wed 7:59 AM Central
 
 **Status:** Working  
 **Current coach:** John Harbaugh (New York Giants)  
-**Videos done:** 2,452  
-**Videos left:** 488  
-**Estimated finish:** Wed 11:19 AM Central
+**Videos done:** 2,465  
+**Videos left:** 475  
+**Estimated finish:** Wed 11:17 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -36,7 +36,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Minnesota Vikings | 54 | 0 |
 | New England Patriots | 73 | 0 |
 | New Orleans Saints | 146 | 0 |
-| New York Giants | 87 | 45 |
+| New York Giants | 100 | 32 |
 | New York Jets | 0 | 85 |
 | Philadelphia Eagles | 0 | 64 |
 | Pittsburgh Steelers | 0 | 97 |
