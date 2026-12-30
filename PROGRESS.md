@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 12:39 PM Central
+**Last updated:** Wed 12:54 PM Central
 
 **Status:** Working  
-**Current coach:** Ben Johnson (Chicago Bears)  
-**Videos done:** 2,934  
-**Videos left:** 19  
-**Estimated finish:** Wed 12:50 PM Central
+**Current coach:** Todd Monken (Cleveland Browns)  
+**Videos done:** 2,936  
+**Videos left:** 17  
+**Estimated finish:** Wed 1:06 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -20,7 +20,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Carolina Panthers | 112 | 0 |
 | Chicago Bears | 82 | 0 |
 | Cincinnati Bengals | 54 | 0 |
-| Cleveland Browns | 149 | 2 |
+| Cleveland Browns | 151 | 0 |
 | Dallas Cowboys | 93 | 0 |
 | Denver Broncos | 78 | 0 |
 | Detroit Lions | 96 | 1 |
