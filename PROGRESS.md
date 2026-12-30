@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 11:24 PM Central
+**Last updated:** Tue 11:30 PM Central
 
 **Status:** Working  
 **Current coach:** Sean Payton (Denver Broncos)  
-**Videos done:** 1,417  
-**Videos left:** 1,523  
-**Estimated finish:** Wed 10:02 AM Central
+**Videos done:** 1,430  
+**Videos left:** 1,510  
+**Estimated finish:** Wed 10:01 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -22,7 +22,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Cincinnati Bengals | 54 | 0 |
 | Cleveland Browns | 149 | 0 |
 | Dallas Cowboys | 93 | 0 |
-| Denver Broncos | 52 | 26 |
+| Denver Broncos | 65 | 13 |
 | Detroit Lions | 0 | 96 |
 | Green Bay Packers | 0 | 194 |
 | Houston Texans | 91 | 1 |
