@@ -1,11 +1,11 @@
 # Coach quote job
 
-**Last updated:** Wed 4:03 AM Central
+**Last updated:** Wed 4:08 AM Central
 
 **Status:** Working  
 **Current coach:** Sean McVay (Los Angeles Rams)  
-**Videos done:** 2,036  
-**Videos left:** 904  
+**Videos done:** 2,049  
+**Videos left:** 891  
 **Estimated finish:** Wed 11:39 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
@@ -31,7 +31,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Kansas City Chiefs | 64 | 1 |
 | Las Vegas Raiders | 92 | 0 |
 | Los Angeles Chargers | 68 | 0 |
-| Los Angeles Rams | 54 | 33 |
+| Los Angeles Rams | 67 | 20 |
 | Miami Dolphins | 0 | 96 |
 | Minnesota Vikings | 0 | 54 |
 | New England Patriots | 73 | 0 |
