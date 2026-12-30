@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 12:18 PM Central
+**Last updated:** Wed 12:29 PM Central
 
 **Status:** Working  
-**Current coach:** Robert Saleh (Tennessee Titans)  
-**Videos done:** 2,931  
-**Videos left:** 22  
-**Estimated finish:** Wed 12:28 PM Central
+**Current coach:** Kevin Stefanski (Atlanta Falcons)  
+**Videos done:** 2,932  
+**Videos left:** 21  
+**Estimated finish:** Wed 12:40 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -14,7 +14,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 |---|---:|---:|
 | Tennessee Titans | 83 | 0 |
 | Arizona Cardinals | 78 | 1 |
-| Atlanta Falcons | 79 | 1 |
+| Atlanta Falcons | 80 | 0 |
 | Baltimore Ravens | 95 | 0 |
 | Buffalo Bills | 70 | 0 |
 | Carolina Panthers | 112 | 0 |
