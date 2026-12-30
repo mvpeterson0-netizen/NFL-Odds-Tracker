@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 9:20 PM Central
+**Last updated:** Tue 9:25 PM Central
 
 **Status:** Working  
 **Current coach:** Todd Monken (Cleveland Browns)  
-**Videos done:** 1,165  
-**Videos left:** 1,775  
-**Estimated finish:** Wed 1:53 PM Central
+**Videos done:** 1,178  
+**Videos left:** 1,762  
+**Estimated finish:** Wed 1:50 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -20,7 +20,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Carolina Panthers | 112 | 0 |
 | Chicago Bears | 80 | 0 |
 | Cincinnati Bengals | 54 | 0 |
-| Cleveland Browns | 42 | 107 |
+| Cleveland Browns | 55 | 94 |
 | Dallas Cowboys | 0 | 93 |
 | Denver Broncos | 0 | 78 |
 | Detroit Lions | 0 | 96 |
