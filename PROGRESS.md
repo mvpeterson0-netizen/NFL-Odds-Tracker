@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 2:30 AM Central
+**Last updated:** Wed 2:35 AM Central
 
 **Status:** Working  
-**Current coach:** Liam Coen (Jacksonville Jaguars)  
-**Videos done:** 1,825  
-**Videos left:** 1,115  
-**Estimated finish:** Wed 11:59 AM Central
+**Current coach:** Andy Reid (Kansas City Chiefs)  
+**Videos done:** 1,839  
+**Videos left:** 1,101  
+**Estimated finish:** Wed 11:33 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -28,7 +28,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Houston Texans | 92 | 0 |
 | Indianapolis Colts | 80 | 0 |
 | Jacksonville Jaguars | 91 | 0 |
-| Kansas City Chiefs | 0 | 65 |
+| Kansas City Chiefs | 14 | 51 |
 | Las Vegas Raiders | 0 | 92 |
 | Los Angeles Chargers | 67 | 1 |
 | Los Angeles Rams | 0 | 87 |
