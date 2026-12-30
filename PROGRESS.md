@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 3:07 PM Central
+**Last updated:** Wed 3:10 PM Central
 
-**Status:** Working  
-**Current coach:** Kyle Shanahan (San Francisco 49ers)  
-**Videos done:** 2,948  
-**Videos left:** 10  
-**Estimated finish:** Wed 3:15 PM Central
+**Status:** Waiting for the next scheduled run  
+**Current coach:** Todd Bowles (Tampa Bay Buccaneers)  
+**Videos done:** 2,949  
+**Videos left:** 9  
+**Estimated finish:** Wed 3:34 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -42,5 +42,5 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Pittsburgh Steelers | 97 | 0 |
 | San Francisco 49ers | 92 | 2 |
 | Seattle Seahawks | 69 | 0 |
-| Tampa Bay Buccaneers | 101 | 3 |
+| Tampa Bay Buccaneers | 102 | 2 |
 | Washington Commanders | 93 | 0 |
