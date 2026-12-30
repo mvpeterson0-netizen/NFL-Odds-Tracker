@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 10:31 PM Central
+**Last updated:** Tue 10:36 PM Central
 
 **Status:** Working  
 **Current coach:** Brian Schottenheimer (Dallas Cowboys)  
-**Videos done:** 1,343  
-**Videos left:** 1,597  
-**Estimated finish:** Wed 10:00 AM Central
+**Videos done:** 1,356  
+**Videos left:** 1,584  
+**Estimated finish:** Wed 9:59 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -21,7 +21,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Chicago Bears | 80 | 0 |
 | Cincinnati Bengals | 54 | 0 |
 | Cleveland Browns | 149 | 0 |
-| Dallas Cowboys | 71 | 22 |
+| Dallas Cowboys | 84 | 9 |
 | Denver Broncos | 0 | 78 |
 | Detroit Lions | 0 | 96 |
 | Green Bay Packers | 0 | 194 |
