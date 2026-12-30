@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 3:37 AM Central
+**Last updated:** Wed 3:42 AM Central
 
 **Status:** Working  
-**Current coach:** Klint Kubiak (Las Vegas Raiders)  
-**Videos done:** 1,972  
-**Videos left:** 968  
-**Estimated finish:** Wed 12:39 PM Central
+**Current coach:** Sean McVay (Los Angeles Rams)  
+**Videos done:** 1,984  
+**Videos left:** 956  
+**Estimated finish:** Wed 11:37 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -29,9 +29,9 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Indianapolis Colts | 80 | 0 |
 | Jacksonville Jaguars | 91 | 0 |
 | Kansas City Chiefs | 64 | 1 |
-| Las Vegas Raiders | 83 | 9 |
-| Los Angeles Chargers | 67 | 1 |
-| Los Angeles Rams | 0 | 87 |
+| Las Vegas Raiders | 92 | 0 |
+| Los Angeles Chargers | 68 | 0 |
+| Los Angeles Rams | 2 | 85 |
 | Miami Dolphins | 0 | 96 |
 | Minnesota Vikings | 0 | 54 |
 | New England Patriots | 73 | 0 |
