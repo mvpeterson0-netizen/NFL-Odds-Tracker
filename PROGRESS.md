@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 8:54 PM Central
+**Last updated:** Tue 8:59 PM Central
 
 **Status:** Getting the video list (about 15 minutes)  
 **Current coach:** Zac Taylor (Cincinnati Bengals)  
-**Videos done:** 1,114  
-**Videos left:** 1,826  
-**Estimated finish:** Wed 10:34 AM Central
+**Videos done:** 1,116  
+**Videos left:** 1,824  
+**Estimated finish:** Wed 1:20 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -19,7 +19,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Buffalo Bills | 70 | 0 |
 | Carolina Panthers | 112 | 0 |
 | Chicago Bears | 80 | 0 |
-| Cincinnati Bengals | 45 | 9 |
+| Cincinnati Bengals | 47 | 7 |
 | Cleveland Browns | 0 | 149 |
 | Dallas Cowboys | 0 | 93 |
 | Denver Broncos | 0 | 78 |
