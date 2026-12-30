@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 8:19 PM Central
+**Last updated:** Tue 8:24 PM Central
 
 **Status:** Working  
-**Current coach:** Ben Johnson (Chicago Bears)  
-**Videos done:** 1,062  
-**Videos left:** 1,878  
-**Estimated finish:** Wed 10:44 AM Central
+**Current coach:** Zac Taylor (Cincinnati Bengals)  
+**Videos done:** 1,074  
+**Videos left:** 1,866  
+**Estimated finish:** Wed 9:42 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -18,8 +18,8 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Baltimore Ravens | 95 | 0 |
 | Buffalo Bills | 70 | 0 |
 | Carolina Panthers | 112 | 0 |
-| Chicago Bears | 73 | 7 |
-| Cincinnati Bengals | 0 | 54 |
+| Chicago Bears | 80 | 0 |
+| Cincinnati Bengals | 5 | 49 |
 | Cleveland Browns | 0 | 149 |
 | Dallas Cowboys | 0 | 93 |
 | Denver Broncos | 0 | 78 |
