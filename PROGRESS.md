@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 9:15 AM Central
+**Last updated:** Wed 9:20 AM Central
 
 **Status:** Working  
-**Current coach:** Nick Sirianni (Philadelphia Eagles)  
-**Videos done:** 2,634  
-**Videos left:** 306  
-**Estimated finish:** Wed 11:24 AM Central
+**Current coach:** Mike McCarthy (Pittsburgh Steelers)  
+**Videos done:** 2,646  
+**Videos left:** 294  
+**Estimated finish:** Wed 11:25 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -38,8 +38,8 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | New Orleans Saints | 146 | 0 |
 | New York Giants | 132 | 0 |
 | New York Jets | 82 | 3 |
-| Philadelphia Eagles | 55 | 9 |
-| Pittsburgh Steelers | 0 | 97 |
+| Philadelphia Eagles | 64 | 0 |
+| Pittsburgh Steelers | 3 | 94 |
 | San Francisco 49ers | 0 | 94 |
 | Seattle Seahawks | 69 | 0 |
 | Tampa Bay Buccaneers | 0 | 101 |
