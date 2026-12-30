@@ -1,8 +1,8 @@
 # Coach quote job
 
-**Last updated:** Wed 11:46 AM Central
+**Last updated:** Wed 11:47 AM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Todd Bowles (Tampa Bay Buccaneers)  
 **Videos done:** 2,930  
 **Videos left:** 10  
