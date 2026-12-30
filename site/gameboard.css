@@ -121,17 +121,29 @@ body.gmb-pinned .top { visibility: hidden; }
 @media (prefers-reduced-transparency: reduce) { .gmb-pin { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (max-width: 350px) { .gmb-ks { padding-left: 2px; } }
 .gmb-vl { margin-left: auto; align-self: center; font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-/* One-time TD tab note (tdtip.js). The box sits at the middle of the TD button. */
-.tdn { position: fixed; z-index: 60; width: 0; height: 0; }
-.tdn[hidden] { display: none; }
-.tdn svg { position: absolute; left: -32px; top: -26px; width: 66px; height: 52px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; overflow: visible; pointer-events: none; }
-.tdn svg { transform: rotate(-4deg); }
-.tdn path { stroke-dasharray: 1; animation: tdn-draw .8s .2s ease-out both; }
-.tdn-c { position: absolute; left: -130px; top: 34px; width: 232px; box-sizing: border-box; padding: 9px 30px 10px 12px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--card, var(--bg)); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 13px; line-height: 1.35; }
-.tdn-c b { display: block; font-size: 14px; }
-.tdn-c button { position: absolute; top: 0; right: 0; width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 18px; }
-@keyframes tdn-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .tdn path { animation: none; } }
-
 /* The game header with the total in it stays on one line on phones. */
 @media (max-width: 480px) { :where(body:not(.cfb-on)) .gmb-gh { column-gap: 5px; font-size: 11px; letter-spacing: -.25px; } :where(body:not(.cfb-on)) .gmb-gh b { font-size: 15px; } }
+
+/* Game strip and page turn (NFL Board, Michael 2026-12-29) */
+.gx-bar { display: flex; align-items: stretch; gap: 4px; margin: 0 0 8px; min-width: 0; }
+.gx-strip { position: relative; display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 4px; }
+.gx-strip::-webkit-scrollbar { display: none; }
+.gmb .gx, .gmb .gx-s { font: inherit; min-height: 0; margin: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--muted); border-radius: 16px; }
+.gmb .gx { position: relative; z-index: 1; flex: none; display: flex; flex-direction: column; align-items: flex-start; padding: 8px; line-height: 16px; white-space: nowrap; }
+.gmb .gx-s { flex: none; width: 32px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.gx-t { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; font-size: 15px; line-height: 20px; }
+.gx-t b { color: var(--ink); font-weight: 700; }
+.gx-t em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--accent); }
+.gx small { font-size: 11px; }
+.gx-ink { position: absolute; top: 0; left: 0; width: 0; border-radius: 16px; background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 65%, transparent); transition: transform .24s cubic-bezier(.22,1,.36,1), width .24s cubic-bezier(.22,1,.36,1); }
+#gmb-q { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; height: 40px; margin: 0 0 8px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); }
+.gmb-pin .gx-bar { margin: 0; }
+.gmb-pin .gx small { display: none; }
+/* The pinned strip and bottom tabs stay still while the page turns. */
+html.gx-page .gmb-pin { view-transition-name: gx-pin; }
+html.gx-page #tabs { view-transition-name: gx-tabs; }
+html.gx-page::view-transition-old(root) { animation: gx-out .24s cubic-bezier(.3,.7,.2,1) both; mix-blend-mode: normal; }
+html.gx-page::view-transition-new(root) { animation: gx-in .24s cubic-bezier(.3,.7,.2,1) both; mix-blend-mode: normal; }
+@keyframes gx-out { to { transform: translateX(calc(var(--gx-dir) * -100%)); } }
+@keyframes gx-in { from { transform: translateX(calc(var(--gx-dir) * 100%)); } }
+@media (prefers-reduced-motion: reduce) { .gx-ink { transition: none; } }
