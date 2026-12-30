@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 7:28 PM Central
+**Last updated:** Tue 7:33 PM Central
 
 **Status:** Getting the video list (about 15 minutes)  
 **Current coach:** Joe Brady (Buffalo Bills)  
 **Videos done:** 955  
 **Videos left:** 1,977  
-**Estimated finish:** Wed 10:50 AM Central
+**Estimated finish:** Wed 10:55 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
