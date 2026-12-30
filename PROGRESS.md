@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 2:40 AM Central
+**Last updated:** Wed 2:45 AM Central
 
 **Status:** Working  
 **Current coach:** Andy Reid (Kansas City Chiefs)  
-**Videos done:** 1,853  
-**Videos left:** 1,087  
-**Estimated finish:** Wed 11:30 AM Central
+**Videos done:** 1,867  
+**Videos left:** 1,073  
+**Estimated finish:** Wed 11:25 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -28,7 +28,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Houston Texans | 92 | 0 |
 | Indianapolis Colts | 80 | 0 |
 | Jacksonville Jaguars | 91 | 0 |
-| Kansas City Chiefs | 28 | 37 |
+| Kansas City Chiefs | 42 | 23 |
 | Las Vegas Raiders | 0 | 92 |
 | Los Angeles Chargers | 67 | 1 |
 | Los Angeles Rams | 0 | 87 |
