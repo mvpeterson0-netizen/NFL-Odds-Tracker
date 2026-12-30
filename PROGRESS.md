@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 4:42 PM Central
+**Last updated:** Wed 4:45 PM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Mike Macdonald (Seattle Seahawks)  
 **Videos done:** 2,957  
 **Videos left:** 8  
-**Estimated finish:** Wed 11:21 PM Central
+**Estimated finish:** Wed 11:23 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
