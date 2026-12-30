@@ -1,8 +1,9 @@
 "use strict";
 // Board (NFL side, #/board): every player in a game on one screen, game by game. UI only: it reads data the app already
 // loads (games, rows, slots, defrank) and changes nothing in the pipeline or the stored data. Each player: row 1 = name,
-// line move since it opened, snap % of his last game, aDOT (last 3); row 2 = line and actual for the last 5 weeks plus
-// this week, and target share (pass attempts for QBs, carries on the Rush tab). The older list view is at #/list.
+// line move since it opened, snap % of his last game; row 2 = line and actual for the last 5 weeks plus
+// this week, and target share (pass attempts for QBs, carries with rushing yards). A strip of games sits on top: tapping one turns to it.
+// The older list view is at #/list.
 (function () {
   const MINUS = "\u2212";
   const GB = { tab: "yds", keepY: null, wk: null, flip: [] }; // flip: lines tapped under a player, newest first; every player with that line shows it
@@ -84,7 +85,6 @@
     const rows = rowsOf(pid), wk = r.wk || GB.wk;
     const played = rows.filter((x) => x.wk < GB.wk && x.played === true && x.final).sort((a, b) => a.wk - b.wk);
     const snaps = played.map((x) => x.snap).filter((v) => v != null);
-    const l3 = played.slice(-3).filter((x) => x.tgt != null), tg = l3.reduce((s, x) => s + x.tgt, 0);
     const weeks = D.weeks.filter((w) => w < GB.wk).slice(-5).map((w) => {
       const x = rows.find((y) => y.wk === w) || {}, mm = (x.m || {})[mid] || {}, on = x.played === true;
       return { line: mm.lstat === "ok" ? mm.line : null, act: on && mm.act != null ? mm.act : null,
@@ -95,8 +95,7 @@
     return { pid, p, team, slot, r, wk, mid, qb: p.pos === "QB", now: now ? now.v : null, book: now ? now.book : null, live, act: r.final && m.act != null ? m.act : live, hist, open: now ? hist[0].v : null,
       weeks, lastLine: prior.length ? prior[prior.length - 1].line : null, snap1, volNow: (nowLine(r.m[p.pos === "QB" && mid !== "rush_yds" ? "pass_att" : "rush_att"]) || {}).v ?? null,
       snapAvg: prev.length ? prev.reduce((s, v) => s + v, 0) / prev.length : null,
-      snapTr: !now || p.pos === "QB" ? null : snapTrend(played.filter((x) => x.snap != null), GB.wk), lineTr: now ? lineTrend(prior.map((w) => w.line), now.v) : null,
-      adot: p.pos === "QB" || !tg ? null : l3.reduce((s, x) => s + (x.ay || 0), 0) / tg };
+      snapTr: !now || p.pos === "QB" ? null : snapTrend(played.filter((x) => x.snap != null), GB.wk), lineTr: now ? lineTrend(prior.map((w) => w.line), now.v) : null };
   }
 
   // Recent trends (Michael 2026-12-24), so an outlier is not only about the latest game.
@@ -213,8 +212,7 @@
     const out = isOut(o), flag = out ? ' <b class="gmb-inj out">OUT</b>' : inj ? ` <b class="gmb-inj" title="${esc(o.r.inj)}">${{ q: "Q", d: "D", o: "O", i: "IR" }[inj[0][0].toLowerCase()]}</b>` : "";
     return `<a class="gmb-r${o.qb ? " qb" : ""}${out ? " isout" : ""}" data-q="${esc((o.p.name + " " + o.team + " " + (TEAMN[o.team] || "")).toLowerCase())}" href="#/player/${esc(o.pid)}" data-gbp="${esc(o.pid)}" data-gbm="${o.mid}"><div class="gmb-t">${headshot(o.pid, 24)}<span class="gmb-n">${esc(lastName(o.p.name))}${flag}</span><span class="gmb-pos">${esc(o.slot)}${tagOf(o.book)}</span>` +
       `<span class="gmb-mv${thr && movedOpen(o) ? ' gmb-hi" data-gbo="open' : ""}" title="Line since open">${spark(o, t0, t1)}<b class="${d > 0 ? "up" : d < 0 ? "dn" : "flat"}">${d == null ? "" : d === 0 ? "0" : signed(d)}</b></span>` +
-      `<span class="gmb-m${movedSnap(o) || o.snapTr ? ' gmb-hi" data-gbo="snap' : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` +
-      `<span class="gmb-m ad">${o.adot == null || isRush(o) ? "" : `<i>aDOT</i> ${o.adot < 0 ? MINUS : ""}${f1(Math.abs(o.adot))}`}</span></div>` +
+      `<span class="gmb-m${movedSnap(o) || o.snapTr ? ' gmb-hi" data-gbo="snap' : ""}"><i>Snap</i> ${o.snap1 == null ? MINUS : Math.round(o.snap1) + "%"}</span>` + `</div>` +
       `<div class="gmb-g">${chart(o, thr)}${volume(o)}</div>${strips(o)}</a>`;
   }
 
@@ -282,6 +280,9 @@
       out.push(o);
     }
     if (td.id === "td") return out.sort((a, b) => (isOut(a) ? 1 : 0) - (isOut(b) ? 1 : 0) || (b.by == null ? 0 : prob(b.by)) - (a.by == null ? 0 : prob(a.by)) || slotRank(a.slot) - slotRank(b.slot));
+    // Touchdowns showing (the last tapped line): most likely scorer first, no price last (Michael 2026-12-29).
+    const tdp = (o) => (o.mid === "td" && o.now != null ? prob(o.now) : -1);
+    if (GB.flip[0] === "td") return out.sort((a, b) => (isOut(a) ? 1 : 0) - (isOut(b) ? 1 : 0) || tdp(b) - tdp(a) || slotRank(a.slot) - slotRank(b.slot));
     return out.sort((a, b) => (isOut(a) ? 1 : 0) - (isOut(b) ? 1 : 0) || (a.p.pos === "QB" ? 0 : 1) - (b.p.pos === "QB" ? 0 : 1) || b.by - a.by || slotRank(a.slot) - slotRank(b.slot));
   }
 
@@ -301,11 +302,11 @@
     return chips ? `<div class="gmb-th"><span class="gmb-def" title="${esc(opp)} defense rank against each position, 1 = fewest allowed"><i>vs ${esc(opp)} D</i>${chips}</span></div>` : "";
   }
 
-  function gameHead(gid, g) {
+  function gameHead(gid, g, full) {
     const live = started(g) && window.STIX_LIVE ? window.STIX_LIVE.score(gid) : "";
-    const sp = g.spread, w = g.wx || {}, bits = [g.final ? "Final" : started(g) ? live || "In progress" : new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko))];
-    if (sp != null && !started(g)) bits.push(sp === 0 ? "Pick'em" : `${sp > 0 ? g.home : g.away} ${MINUS}${Math.abs(sp)}`);
-    if (g.total != null && !started(g)) bits.push(`O/U ${g.total}`);
+    const sp = g.spread, w = g.wx || {}, bits = g.final ? ["Final"] : started(g) ? [live || "In progress"] : full ? [new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(g.ko))] : [];
+    if (full && sp != null && !started(g)) bits.push(sp === 0 ? "Pick'em" : `${sp > 0 ? g.home : g.away} ${MINUS}${Math.abs(sp)}`);
+    if (full && g.total != null && !started(g)) bits.push(`O/U ${g.total}`);
     if (w.roof === "dome") bits.push("Dome");
     else {
       const v = wxValues(w);
@@ -313,6 +314,53 @@
     }
     return `<div class="gmb-gh"><b>${esc(g.away)} @ ${esc(g.home)}</b>${bits.map((x, i) => `<span${!i && started(g) ? ' class="gmb-live"' : ""}>${esc(x)}</span>`).join("")}</div>`;
   }
+
+  // ---------- game strip (Michael 2026-12-29): tap a game to turn to it; every game stays listed ----------
+  const when = (ko) => { const p = {}; for (const x of new Intl.DateTimeFormat("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }).formatToParts(new Date(ko))) p[x.type] = x.value; return `${p.weekday} ${p.hour}${p.minute === "00" ? "" : p.minute}${p.dayPeriod[0].toLowerCase()}`; };
+  const ordered = () => gamesFor(GB.wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0)); // finished games last
+  function gameStrip() {
+    const tab = ([gid, g]) => {
+      const sp = g.spread, fav = !sp ? "" : sp > 0 ? g.home : g.away, t = g.final ? "Final" : when(g.ko);
+      const side = (tm, pk) => `<span class="gx-t"><b>${esc(tm)}</b>${fav === tm ? `<em>${MINUS}${Math.abs(sp)}</em>` : pk ? "<em>PK</em>" : ""}</span>`;
+      return `<button type="button" class="gx" data-go="${esc(gid)}" aria-label="Go to ${esc(g.away)} at ${esc(g.home)}">${side(g.away)}${side(g.home, sp === 0)}<small>${esc(t)}</small>${g.total == null || g.final ? "" : `<small>o/u ${g.total}</small>`}</button>`;
+    };
+    return `<div class="gx-bar"><button type="button" class="gx-s" data-find aria-label="Search player or team"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div class="gx-strip"><span class="gx-ink"></span>${ordered().map(tab).join("")}</div></div>`;
+  }
+  // The highlight moves to the game being read, and the strip keeps it in view.
+  function mark(bar, gid, smooth) {
+    const strip = bar.querySelector(".gx-strip"), b = strip && strip.querySelector(`[data-go="${gid}"]`); if (!b) return;
+    strip.querySelectorAll(".gx").forEach((x) => x.classList.toggle("on", x === b));
+    const ink = strip.querySelector(".gx-ink");
+    ink.style.width = b.offsetWidth + "px"; ink.style.height = b.offsetHeight + "px"; ink.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+    strip.scrollTo({ left: b.offsetLeft - 8, behavior: smooth ? "smooth" : "auto" });
+  }
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let turning = "";
+  // Page turn to a game. Browsers without view transitions (and Reduce Motion) just jump there.
+  function turn(gid) {
+    const sec = secOf(gid); if (!sec) return;
+    const to = () => Math.max(0, window.scrollY + topOf(sec) - (pinH() || 70) + 1), d = to() - window.scrollY;
+    const move = () => { window.scrollTo(0, to()); pinned(); window.scrollTo(0, to()); for (const bar of document.querySelectorAll(".gx-bar")) mark(bar, gid, false); };
+    turning = gid;
+    const root = document.documentElement;
+    if (calm.matches || !document.startViewTransition) move();
+    else {
+      root.classList.add("gx-page");
+      root.style.setProperty("--gx-dir", d >= 0 ? 1 : -1);
+      document.startViewTransition(move).finished.finally(() => root.classList.remove("gx-page"));
+    }
+    setTimeout(() => { turning = ""; pinned(); }, 450);
+  }
+  // A sideways swipe on the games turns to the next or previous one. The screen edges are left to the phone's back gesture.
+  let sw = null;
+  document.addEventListener("touchstart", (e) => { const t = e.touches[0]; sw = e.touches.length === 1 && e.target.closest && e.target.closest("#gmb .gmb-games") && t.clientX > 30 && t.clientX < window.innerWidth - 30 ? [t.clientX, t.clientY] : null; }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (!sw) return;
+    const t = e.changedTouches[0], dx = t.clientX - sw[0], dy = t.clientY - sw[1]; sw = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 40) return;
+    const list = ordered().map(([g]) => g), cur = document.querySelector(`${document.body.classList.contains("gmb-pinned") ? ".gmb-pin" : "#gmb"} .gx.on`), i = cur ? list.indexOf(cur.dataset.go) : -1;
+    const next = i < 0 ? null : list[i + (dx < 0 ? 1 : -1)]; if (next) turn(next);
+  }, { passive: true });
 
   const shown = {}; // the player objects on screen, for the outlier pop-up
 
@@ -331,7 +379,7 @@
     const root = document.getElementById("gmb"); if (!root || !GB.wk) return;
     for (const gid of gids) {
       const el = root.querySelector(`[data-gsec="${gid}"]`), g = D.games[gid]; if (!el || !g) continue;
-      const list = GB.tab === "td" && !TX().ready() ? [] : players(gid);
+      const list = players(gid);
       for (const o of list) shown[o.pid] = o;
       const t = document.createElement("div"); t.innerHTML = section(gid, g, list);
       el.replaceWith(t.firstElementChild);
@@ -351,19 +399,15 @@
     } finally { GB.tab = tab; GB.flip = flip; }
   }
 
-  const tabBar = () => `<div class="gmb-tabs" role="group" aria-label="Market">${TABS.map((t) => `<button type="button" class="${t.id === GB.tab ? "on" : ""}" data-gbt="${t.id}" aria-pressed="${t.id === GB.tab}">${t.label}</button>`).join("")}</div>`;
-
   function view() {
     const was = GB.wk; GB.wk = boardWeek(); if (was !== GB.wk) GB.flip = [];
     if (S.game && !(D.games[S.game] && D.games[S.game].wk === GB.wk)) S.game = "";
-    TX().load(); // touchdown prices: the TD tab and the TD number under each player
-    const gs = gamesFor(GB.wk).sort((a, b) => (a[1].final ? 1 : 0) - (b[1].final ? 1 : 0)).filter(([gid]) => !S.game || gid === S.game);
-    const lists = gs.map(([gid, g]) => [gid, g, GB.tab === "td" && !TX().ready() ? [] : players(gid)]);
+    TX().load(); // touchdown prices: the TD number under each player
+    const lists = ordered().map(([gid, g]) => [gid, g, players(gid)]);
     for (const [, , list] of lists) for (const o of list) shown[o.pid] = o;
-    const search = `<input type="search" id="gmb-q" placeholder="Search" aria-label="Search player or team" autocomplete="off" value="${esc(S.q)}">`;
     const h = lists.map(([gid, g, list]) => section(gid, g, list)).join("");
     const mine = window.STIX_MYBOOKS ? window.STIX_MYBOOKS.bar() : "", intro = typeof introStrip === "function" ? introStrip() : "";
-    return `<div class="gmb" id="gmb">${intro}${mine}${gameBar(GB.wk, { spread: true })}<div class="gmb-bar">${tabBar()}${search}</div>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player or team matches.</p></div>`;
+    return `<div class="gmb" id="gmb">${intro}${mine}${gameStrip()}<input type="search" id="gmb-q" placeholder="Search player or team" aria-label="Search player or team" autocomplete="off" value="${esc(S.q)}"${S.q ? "" : " hidden"}>${h ? `<div class="gmb-games">${h}</div>` : `<p class="muted pad">No games found for week ${GB.wk}.</p>`}<p class="muted pad" id="gmb-nomatch" hidden>No player or team matches.</p></div>`;
   }
 
   // One player's game on the yards tab, his team first (welcome page). If he has no game this week: the week's first game.
@@ -376,7 +420,7 @@
       const [gid, g] = hit, list = players(gid).map((o) => Object.assign(o, { strip: false })), times = list.flatMap((o) => o.hist.map((p) => p.t)).filter((t) => t > 0);
       const t0 = times.length ? Math.min(...times) : 0, t1 = times.length ? Math.max(...times) : 0;
       const his = list.find((o) => o.pid === pid), order = his && his.team === g.home ? [g.home, g.away] : [g.away, g.home];
-      return `<section class="gmb-game">${gameHead(gid, g)}${order.map((t) => {
+      return `<section class="gmb-game">${gameHead(gid, g, true)}${order.map((t) => {
         const mine = list.filter((o) => o.team === t);
         return mine.length ? `<div class="gmb-team" data-t="${esc(t)}">${teamHead(t, t === g.home ? g.away : g.home, mine)}${mine.map((o) => row(o, t0, t1)).join("")}</div>` : "";
       }).join("") || '<p class="muted small gmb-none">No lines posted yet.</p>'}</section>`;
@@ -395,10 +439,17 @@
   // tapped player stays where he is on screen. Players without that line keep what they show.
   function flip(a, mid) {
     const pid = a.dataset.gbp, y = topOf(a), root = document.getElementById("gmb"); if (!root) return;
+    const tops = () => new Map([...root.querySelectorAll("[data-gbp]")].map((el) => [el.dataset.gbp, topOf(el)]));
+    const was = tops();
     GB.flip = [mid, ...GB.flip.filter((x) => x !== mid)];
     live([...root.querySelectorAll("[data-gsec]")].map((el) => el.dataset.gsec));
     const same = root.querySelector(`[data-gbp="${pid}"]`);
     if (same) window.scrollBy(0, topOf(same) - y);
+    if (calm.matches) return;
+    for (const el of root.querySelectorAll("[data-gbp]")) {
+      const t = topOf(el), dy = was.get(el.dataset.gbp) - t;
+      if (dy && t < window.innerHeight && t > -200) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" });
+    }
   }
   // Touchdown prices arrive after the first draw: fill in the TD number without redrawing the Board.
   window.addEventListener("stix:td-loaded", () => document.querySelectorAll("#gmb .gmb-r").forEach((a) => {
@@ -406,36 +457,39 @@
   }));
 
   // ---------- pinned bar (phones) ----------
-  // Once the tabs scroll away, a bar takes the header's place: the game being read, its two teams, the tabs and search.
+  // Once the game strip scrolls away, a bar takes the header's place: the strip, with the game being read marked, and search.
   const phone = window.matchMedia("(max-width: 760px)");
-  let pin = null, pinKey = "";
+  let pin = null, pinHtml = "";
   const topOf = (el) => el.getBoundingClientRect().top;
   const pinH = () => (pin && pin.offsetHeight) || 0;
   function pinned() {
-    const root = document.getElementById("gmb"), bar = root && root.querySelector(".gmb-bar"), top = document.querySelector("header.top");
+    const root = document.getElementById("gmb"), bar = root && root.querySelector(".gx-bar"), top = document.querySelector("header.top");
     const on = !!bar && phone.matches && !document.body.classList.contains("duo-on") && bar.getBoundingClientRect().bottom < (top ? top.getBoundingClientRect().bottom : 0);
     document.body.classList.toggle("gmb-pinned", on);
-    if (!on) { if (pin) pin.hidden = true; return; }
-    if (!pin) { pin = document.createElement("div"); pin.className = "gmb-pin"; pin.addEventListener("click", pinTap); document.body.appendChild(pin); }
-    pin.hidden = false;
-    const edge = pinH() + 40, teams = [...root.querySelectorAll(".gmb-team:not([hidden])")];
-    const secs = [...root.querySelectorAll(".gmb-game:not([hidden])")], sec = secs.filter((x) => topOf(x) <= edge).pop() || secs[0]; if (!sec) { pin.hidden = true; return; }
-    const at = teams.filter((x) => sec.contains(x) && topOf(x) <= edge).pop() || teams.find((x) => sec.contains(x));
-    const gid = sec.dataset.gsec, g = D.games[gid], team = at ? at.dataset.t : "";
-    const key = [gid, team, GB.tab, S.q].join("|"); if (key === pinKey) return; pinKey = key;
-    const tb = (t) => `<button type="button" class="gmb-pt${t === team ? " on" : ""}" data-pt="${esc(t)}" aria-label="Go to ${esc(TEAMN[t] || t)}">${esc(t)}</button>`;
-    pin.innerHTML = `<div class="gmb-pg">${tb(g.away)}<i>@</i>${tb(g.home)}</div>` +
-      `<div class="gmb-bar">${tabBar()}<button type="button" class="gmb-ps">${S.q ? esc(S.q) : "Search"}</button></div>`;
-    pin.dataset.g = gid;
+    if (!on && pin) pin.hidden = true;
+    if (!bar) return;
+    if (on) {
+      if (!pin) { pin = document.createElement("div"); pin.className = "gmb gmb-pin"; pin.addEventListener("click", pinTap); document.body.appendChild(pin); }
+      pin.hidden = false;
+      const html = gameStrip(); // rebuilt only when a game, spread or total changes
+      if (html !== pinHtml) { pinHtml = html; pin.innerHTML = html; }
+    }
+    if (turning) return;
+    const edge = (on ? pinH() : 70) + 40, secs = [...root.querySelectorAll(".gmb-game:not([hidden])")]; let sec = secs.filter((x) => topOf(x) <= edge).pop() || secs[0]; if (!sec) return;
+    const where = on ? pin : bar, cur = where.querySelector(".gx.on");
+    // Wide screens put games side by side: keep the picked one, else take the first of that row.
+    const level = (x) => x && Math.abs(topOf(x) - topOf(sec)) < 4;
+    if (level(cur && secOf(cur.dataset.go))) sec = secOf(cur.dataset.go); else sec = secs.find(level);
+    if (!cur || cur.dataset.go !== sec.dataset.gsec || !where.querySelector(".gx-ink").style.width) mark(where, sec.dataset.gsec, true);
   }
-  const goTo = (el) => { if (el) window.scrollTo(0, window.scrollY + topOf(el) - pinH() + 1); };
   const secOf = (gid) => document.querySelector(`#gmb [data-gsec="${gid}"]`);
+  function openSearch() {
+    const q = document.getElementById("gmb-q"); if (!q) return;
+    q.hidden = false; window.scrollTo(0, 0); q.focus();
+  }
   function pinTap(e) {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.gbt) return setTab(b.dataset.gbt);
-    if (b.dataset.pt) { const s = secOf(pin.dataset.g); goTo(s && s.querySelector(`[data-t="${b.dataset.pt}"]`)); }
-    else { window.scrollTo(0, 0); const q = document.getElementById("gmb-q"); if (q) q.focus(); }
-    pinned();
+    if (b.dataset.go) turn(b.dataset.go); else openSearch();
   }
   let tick = false;
   const later = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pinned(); }); } };
@@ -443,22 +497,10 @@
   window.addEventListener("resize", later);
   new MutationObserver(later).observe(document.getElementById("app"), { childList: true, subtree: true });
 
-  // Changing the tab keeps the reader at the same player, or at his team when he has no line on the new tab.
-  function setTab(id) {
-    if (GB.tab === id) return;
-    const on = document.body.classList.contains("gmb-pinned"), edge = pinH(), a = on && [...document.querySelectorAll("#gmb .gmb-r:not([hidden])")].find((x) => topOf(x) >= edge - 40);
-    const at = a && { y: topOf(a), pid: a.dataset.gbp, gid: a.closest("[data-gsec]").dataset.gsec, t: a.closest(".gmb-team").dataset.t };
-    GB.tab = id; GB.flip = [];
-    render();
-    if (!at) return;
-    const s = secOf(at.gid), same = s && s.querySelector(`[data-gbp="${at.pid}"]`);
-    if (same) window.scrollTo(0, window.scrollY + topOf(same) - at.y); else goTo((s && s.querySelector(`[data-t="${at.t}"]`)) || s);
-    pinned();
-  }
-
   function bind() {
     const root = document.getElementById("gmb"); if (!root) return;
-    root.querySelectorAll("[data-gbt]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.gbt)));
+    root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => turn(b.dataset.go)));
+    root.querySelector("[data-find]").addEventListener("click", openSearch);
     root.querySelector("#gmb-q").addEventListener("input", (e) => { S.q = e.target.value; filter(root); });
     filter(root);
     // Tapping an amber box opens its outlier pop-up; anywhere else on a player opens his page on the market shown,
@@ -475,6 +517,9 @@
     });
     root.addEventListener("keydown", (e) => { const k = (e.key === "Enter" || e.key === " ") && e.target.closest("[data-gbk]"); if (k) { e.preventDefault(); flip(k.closest("[data-gbp]"), k.dataset.gbk); } });
     if (GB.keepY != null) { const y = GB.keepY; GB.keepY = null; setTimeout(() => window.scrollTo(0, y), 0); }
+    // A game picked elsewhere in the app: go to it, then leave nothing filtered.
+    const want = S.game; S.game = "";
+    requestAnimationFrame(() => { if (want) turn(want); else pinned(); });
   }
 
   window.STIX_BOARD = { view, bind, live, example, game, week: boardWeek, line: nowLine }; // game, week, line: welcome.js
