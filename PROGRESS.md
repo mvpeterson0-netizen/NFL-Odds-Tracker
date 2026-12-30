@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 1:10 PM Central
+**Last updated:** Wed 1:29 PM Central
 
 **Status:** Working  
-**Current coach:** Aaron Glenn (New York Jets)  
-**Videos done:** 2,939  
-**Videos left:** 14  
-**Estimated finish:** Wed 1:20 PM Central
+**Current coach:** Todd Bowles (Tampa Bay Buccaneers)  
+**Videos done:** 2,942  
+**Videos left:** 11  
+**Estimated finish:** Wed 1:38 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -38,9 +38,9 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | New Orleans Saints | 146 | 1 |
 | New York Giants | 132 | 0 |
 | New York Jets | 83 | 2 |
-| Philadelphia Eagles | 64 | 1 |
+| Philadelphia Eagles | 65 | 0 |
 | Pittsburgh Steelers | 97 | 0 |
 | San Francisco 49ers | 91 | 3 |
 | Seattle Seahawks | 69 | 0 |
-| Tampa Bay Buccaneers | 99 | 4 |
+| Tampa Bay Buccaneers | 101 | 2 |
 | Washington Commanders | 93 | 0 |
