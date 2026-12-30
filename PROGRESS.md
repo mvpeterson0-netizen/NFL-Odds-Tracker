@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 8:41 AM Central
+**Last updated:** Wed 8:49 AM Central
 
 **Status:** Working  
-**Current coach:** Aaron Glenn (New York Jets)  
-**Videos done:** 2,568  
-**Videos left:** 372  
-**Estimated finish:** Wed 11:10 AM Central
+**Current coach:** Nick Sirianni (Philadelphia Eagles)  
+**Videos done:** 2,580  
+**Videos left:** 360  
+**Estimated finish:** Wed 11:13 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -37,8 +37,8 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | New England Patriots | 73 | 0 |
 | New Orleans Saints | 146 | 0 |
 | New York Giants | 132 | 0 |
-| New York Jets | 71 | 14 |
-| Philadelphia Eagles | 0 | 64 |
+| New York Jets | 82 | 3 |
+| Philadelphia Eagles | 1 | 63 |
 | Pittsburgh Steelers | 0 | 97 |
 | San Francisco 49ers | 0 | 94 |
 | Seattle Seahawks | 69 | 0 |
