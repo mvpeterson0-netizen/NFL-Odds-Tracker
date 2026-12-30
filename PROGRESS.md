@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 6:35 AM Central
+**Last updated:** Wed 6:40 AM Central
 
 **Status:** Working  
 **Current coach:** Kellen Moore (New Orleans Saints)  
-**Videos done:** 2,272  
-**Videos left:** 668  
-**Estimated finish:** Wed 11:26 AM Central
+**Videos done:** 2,283  
+**Videos left:** 657  
+**Estimated finish:** Wed 11:30 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -35,7 +35,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Miami Dolphins | 96 | 0 |
 | Minnesota Vikings | 54 | 0 |
 | New England Patriots | 73 | 0 |
-| New Orleans Saints | 53 | 93 |
+| New Orleans Saints | 64 | 82 |
 | New York Giants | 0 | 132 |
 | New York Jets | 0 | 85 |
 | Philadelphia Eagles | 0 | 64 |
