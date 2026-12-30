@@ -1,11 +1,11 @@
 # Coach quote job
 
-**Last updated:** Wed 12:01 AM Central
+**Last updated:** Wed 12:07 AM Central
 
 **Status:** Working  
 **Current coach:** Dan Campbell (Detroit Lions)  
-**Videos done:** 1,508  
-**Videos left:** 1,432  
+**Videos done:** 1,521  
+**Videos left:** 1,419  
 **Estimated finish:** Wed 10:05 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
@@ -23,7 +23,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Cleveland Browns | 149 | 0 |
 | Dallas Cowboys | 93 | 0 |
 | Denver Broncos | 78 | 0 |
-| Detroit Lions | 65 | 31 |
+| Detroit Lions | 78 | 18 |
 | Green Bay Packers | 0 | 194 |
 | Houston Texans | 91 | 1 |
 | Indianapolis Colts | 80 | 0 |
