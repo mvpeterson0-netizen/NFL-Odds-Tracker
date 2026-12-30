@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 10:06 AM Central
+**Last updated:** Wed 10:11 AM Central
 
 **Status:** Working  
-**Current coach:** Mike McCarthy (Pittsburgh Steelers)  
-**Videos done:** 2,738  
-**Videos left:** 202  
-**Estimated finish:** Wed 11:42 AM Central
+**Current coach:** Kyle Shanahan (San Francisco 49ers)  
+**Videos done:** 2,749  
+**Videos left:** 191  
+**Estimated finish:** Wed 11:58 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -39,8 +39,8 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | New York Giants | 132 | 0 |
 | New York Jets | 82 | 3 |
 | Philadelphia Eagles | 64 | 0 |
-| Pittsburgh Steelers | 95 | 2 |
-| San Francisco 49ers | 0 | 94 |
+| Pittsburgh Steelers | 97 | 0 |
+| San Francisco 49ers | 9 | 85 |
 | Seattle Seahawks | 69 | 0 |
 | Tampa Bay Buccaneers | 0 | 101 |
 | Washington Commanders | 93 | 0 |
