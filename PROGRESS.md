@@ -1,11 +1,11 @@
 # Coach quote job
 
-**Last updated:** Wed 2:00 AM Central
+**Last updated:** Wed 2:05 AM Central
 
 **Status:** Working  
 **Current coach:** Liam Coen (Jacksonville Jaguars)  
-**Videos done:** 1,777  
-**Videos left:** 1,163  
+**Videos done:** 1,790  
+**Videos left:** 1,150  
 **Estimated finish:** Wed 10:52 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
@@ -27,7 +27,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Green Bay Packers | 194 | 0 |
 | Houston Texans | 92 | 0 |
 | Indianapolis Colts | 80 | 0 |
-| Jacksonville Jaguars | 43 | 48 |
+| Jacksonville Jaguars | 56 | 35 |
 | Kansas City Chiefs | 0 | 65 |
 | Las Vegas Raiders | 0 | 92 |
 | Los Angeles Chargers | 67 | 1 |
