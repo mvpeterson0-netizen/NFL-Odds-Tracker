@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 2:28 PM Central
+**Last updated:** Wed 3:07 PM Central
 
 **Status:** Working  
-**Current coach:** Joe Brady (Buffalo Bills)  
-**Videos done:** 2,943  
-**Videos left:** 15  
-**Estimated finish:** Wed 2:40 PM Central
+**Current coach:** Kyle Shanahan (San Francisco 49ers)  
+**Videos done:** 2,948  
+**Videos left:** 10  
+**Estimated finish:** Wed 3:15 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -18,18 +18,18 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Baltimore Ravens | 95 | 0 |
 | Buffalo Bills | 71 | 0 |
 | Carolina Panthers | 112 | 0 |
-| Chicago Bears | 82 | 1 |
+| Chicago Bears | 83 | 0 |
 | Cincinnati Bengals | 54 | 0 |
 | Cleveland Browns | 151 | 0 |
-| Dallas Cowboys | 93 | 1 |
+| Dallas Cowboys | 94 | 0 |
 | Denver Broncos | 78 | 0 |
-| Detroit Lions | 96 | 1 |
+| Detroit Lions | 97 | 0 |
 | Green Bay Packers | 194 | 0 |
 | Houston Texans | 92 | 0 |
 | Indianapolis Colts | 81 | 0 |
 | Jacksonville Jaguars | 91 | 0 |
 | Kansas City Chiefs | 64 | 1 |
-| Las Vegas Raiders | 92 | 1 |
+| Las Vegas Raiders | 93 | 0 |
 | Los Angeles Chargers | 68 | 0 |
 | Los Angeles Rams | 87 | 0 |
 | Miami Dolphins | 97 | 0 |
@@ -40,7 +40,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | New York Jets | 83 | 2 |
 | Philadelphia Eagles | 65 | 0 |
 | Pittsburgh Steelers | 97 | 0 |
-| San Francisco 49ers | 91 | 3 |
+| San Francisco 49ers | 92 | 2 |
 | Seattle Seahawks | 69 | 0 |
 | Tampa Bay Buccaneers | 101 | 3 |
 | Washington Commanders | 93 | 0 |
