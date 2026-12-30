@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 1:34 AM Central
+**Last updated:** Wed 1:39 AM Central
 
 **Status:** Working  
 **Current coach:** Matt LaFleur (Green Bay Packers)  
-**Videos done:** 1,713  
-**Videos left:** 1,227  
-**Estimated finish:** Wed 11:38 AM Central
+**Videos done:** 1,726  
+**Videos left:** 1,214  
+**Estimated finish:** Wed 11:36 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -24,7 +24,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Dallas Cowboys | 93 | 0 |
 | Denver Broncos | 78 | 0 |
 | Detroit Lions | 96 | 0 |
-| Green Bay Packers | 174 | 20 |
+| Green Bay Packers | 187 | 7 |
 | Houston Texans | 91 | 1 |
 | Indianapolis Colts | 80 | 0 |
 | Jacksonville Jaguars | 0 | 91 |
