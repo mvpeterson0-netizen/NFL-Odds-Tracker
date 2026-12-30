@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 5:23 AM Central
+**Last updated:** Wed 5:28 AM Central
 
 **Status:** Working  
 **Current coach:** Kevin O'Connell (Minnesota Vikings)  
-**Videos done:** 2,190  
-**Videos left:** 750  
-**Estimated finish:** Wed 12:35 PM Central
+**Videos done:** 2,201  
+**Videos left:** 739  
+**Estimated finish:** Wed 12:37 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -33,7 +33,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Los Angeles Chargers | 68 | 0 |
 | Los Angeles Rams | 87 | 0 |
 | Miami Dolphins | 96 | 0 |
-| Minnesota Vikings | 25 | 29 |
+| Minnesota Vikings | 36 | 18 |
 | New England Patriots | 73 | 0 |
 | New Orleans Saints | 0 | 146 |
 | New York Giants | 0 | 132 |
