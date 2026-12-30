@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Tue 7:43 PM Central
+**Last updated:** Tue 7:48 PM Central
 
 **Status:** Working  
 **Current coach:** Joe Brady (Buffalo Bills)  
-**Videos done:** 973  
-**Videos left:** 1,967  
-**Estimated finish:** Wed 10:45 AM Central
+**Videos done:** 986  
+**Videos left:** 1,954  
+**Estimated finish:** Wed 10:44 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -16,7 +16,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Arizona Cardinals | 78 | 1 |
 | Atlanta Falcons | 79 | 0 |
 | Baltimore Ravens | 95 | 0 |
-| Buffalo Bills | 54 | 16 |
+| Buffalo Bills | 67 | 3 |
 | Carolina Panthers | 112 | 0 |
 | Chicago Bears | 0 | 80 |
 | Cincinnati Bengals | 0 | 54 |
