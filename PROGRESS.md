@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 11:04 AM Central
+**Last updated:** Wed 11:09 AM Central
 
 **Status:** Working  
 **Current coach:** Todd Bowles (Tampa Bay Buccaneers)  
-**Videos done:** 2,832  
-**Videos left:** 108  
-**Estimated finish:** Wed 12:22 PM Central
+**Videos done:** 2,840  
+**Videos left:** 100  
+**Estimated finish:** Wed 12:23 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -42,5 +42,5 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Pittsburgh Steelers | 97 | 0 |
 | San Francisco 49ers | 91 | 3 |
 | Seattle Seahawks | 69 | 0 |
-| Tampa Bay Buccaneers | 1 | 100 |
+| Tampa Bay Buccaneers | 9 | 92 |
 | Washington Commanders | 93 | 0 |
