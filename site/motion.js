@@ -29,7 +29,7 @@
   document.addEventListener("pointerdown", (e) => {
     at = { x: e.clientX, y: e.clientY }; drop();
     const el = e.target.closest && e.target.closest(TAP);
-    if (!el || el.disabled || still.matches) return;
+    if (!el || el.disabled || still.matches || el.closest(".gx-bar")) return; // game tabs: the glow stayed on screen on iPhone
     const go = () => { wait = null; glow(el, e.clientX, e.clientY); };
     wait = { go, t: setTimeout(go, 40) };
   }, { capture: true, passive: true });

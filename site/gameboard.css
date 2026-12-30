@@ -108,17 +108,6 @@ a.gmb-r.isout { opacity: .45; }
 .gmb-ks span { position: relative; height: 24px; line-height: 24px; padding: 0 8px; border-radius: 7px; background: var(--chip); color: var(--muted); font-size: 12px; white-space: nowrap; cursor: pointer; }
 .gmb-ks span::after { content: ""; position: absolute; inset: -9px -3px; }
 .gmb-ks b { color: var(--ink); font-weight: 650; }
-/* Pinned bar (phones): takes the header's place while the Board is scrolled */
-.gmb-pin { position: fixed; z-index: 6; top: 0; left: 0; right: 0; padding: max(6px, env(safe-area-inset-top)) 6px 6px; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); }
-.gmb-pin[hidden] { display: none; }
-body.gmb-pinned .top { visibility: hidden; }
-.gmb-pin .gmb-bar { margin: 0; }
-.gmb-pg { display: flex; align-items: center; height: 34px; padding: 0 6px; font-size: 16px; color: var(--muted); }
-.gmb-pg i { font-style: normal; font-size: 14px; }
-.gmb-pin .gmb-pt { font: inherit; min-height: 0; height: 34px; margin: 0; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--muted); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.gmb-pin .gmb-pt.on { color: var(--ink); font-weight: 700; }
-.gmb-pin .gmb-ps { flex: 1; min-width: 0; height: 36px; min-height: 0; margin: 0 0 0 auto; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--muted); font: inherit; font-size: 16px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (prefers-reduced-transparency: reduce) { .gmb-pin { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (max-width: 350px) { .gmb-ks { padding-left: 2px; } }
 .gmb-vl { margin-left: auto; align-self: center; font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 /* The game header with the total in it stays on one line on phones. */
@@ -137,13 +126,13 @@ body.gmb-pinned .top { visibility: hidden; }
 .gx small { font-size: 11px; }
 .gx-ink { position: absolute; top: 0; left: 0; width: 0; border-radius: 16px; background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 65%, transparent); transition: transform .24s cubic-bezier(.22,1,.36,1), width .24s cubic-bezier(.22,1,.36,1); }
 #gmb-q { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; height: 40px; margin: 0 0 8px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); }
-.gmb-pin .gx-bar { margin: 0; }
-.gmb-pin .gx small { display: none; }
-/* The pinned strip and bottom tabs stay still while the page turns. */
-html.gx-page .gmb-pin { view-transition-name: gx-pin; }
-html.gx-page #tabs { view-transition-name: gx-tabs; }
-html.gx-page::view-transition-old(root) { animation: gx-out .24s cubic-bezier(.3,.7,.2,1) both; mix-blend-mode: normal; }
-html.gx-page::view-transition-new(root) { animation: gx-in .24s cubic-bezier(.3,.7,.2,1) both; mix-blend-mode: normal; }
-@keyframes gx-out { to { transform: translateX(calc(var(--gx-dir) * -100%)); } }
-@keyframes gx-in { from { transform: translateX(calc(var(--gx-dir) * 100%)); } }
+/* Phones: the strip stays under the header; players turn like pages beneath it. */
+@media (max-width: 760px) {
+  body:not(.duo-on):not(.cfb-on) #gmb .gx-bar { position: sticky; top: var(--top-h, 60px); z-index: 4; margin: 0 -6px; padding: 4px 6px 8px; }
+  body:not(.duo-on):not(.cfb-on) #gmb .gx-bar.stuck { background: var(--bg); border-bottom: 1px solid var(--line); }
+  /* Once stuck, header and strip read as one solid block: nothing shows through between or behind them. */
+  body:not(.duo-on):not(.cfb-on):has(#gmb .gx-bar.stuck) .top { background: var(--bg); }
+}
+#gmb .gmb-games { overflow-x: clip; }
+.gx-ghost { position: fixed; z-index: 3; bottom: 0; margin: 0; overflow: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .gx-ink { transition: none; } }
