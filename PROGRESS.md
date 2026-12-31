@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 8:22 AM Central
+**Last updated:** Thu 10:13 AM Central
 
-**Status:** Waiting for the next scheduled run  
-**Current coach:** David Blough (Washington Commanders)  
-**Videos done:** 3,196  
+**Status:** Working  
+**Current coach:** Matt LaFleur (Green Bay Packers)  
+**Videos done:** 3,197  
 **Videos left:** 7  
-**Estimated finish:** Thu 8:42 AM Central
+**Estimated finish:** Thu 10:16 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -26,7 +26,7 @@ HC = head coach, OC = offensive coordinator.
 | Dallas Cowboys | 94 | 0 | 12 | 0 |
 | Denver Broncos | 79 | 0 | 0 | 0 |
 | Detroit Lions | 98 | 0 | 0 | 0 |
-| Green Bay Packers | 194 | 0 | 16 | 0 |
+| Green Bay Packers | 195 | 0 | 16 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
 | Indianapolis Colts | 81 | 0 | 15 | 0 |
 | Jacksonville Jaguars | 91 | 0 | 0 | 0 |
