@@ -933,14 +933,16 @@ details.psig:not([open]) > summary h3 { border-bottom: 0; margin-bottom: 0; }
 
 /* --- Phone sizes, NFL side only (2026-12-24): Signals at the 11 pt floor --- */
 @media (max-width: 760px) {
-:where(body:not(.cfb-on)) .sg-tile { padding: 11px 10px 8px; } :where(body:not(.cfb-on)) .sg-hd b.sg-ttl2 { font-size: 15px; } :where(body:not(.cfb-on)) .sg-hd .rinfo { width: 18px; height: 18px; font-size: 12px; }
-:where(body:not(.cfb-on)) .sg-cell3 .sg-hd .sg-roi { font-size: 16px; letter-spacing: -.2px; margin-right: 0; white-space: nowrap; }
-:where(body:not(.cfb-on)) .sg-cell3 .sg-tg { top: 38px; left: 8px; right: 8px; } :where(body:not(.cfb-on)) .sg-tg button, :where(body:not(.cfb-on)) .sg-cell3 .sg-tg button { font-size: 11px; height: 24px; padding: 0; letter-spacing: -.2px; border-radius: 7px; } :where(body:not(.cfb-on)) .sg-tg button .sg-n { font-size: 11px; margin-left: 0; }
-:where(body:not(.cfb-on)) .sg-cell3 .sg-tg button::after { top: -10px; bottom: -10px; }
-:where(body:not(.cfb-on)) .sg-cell3 .sg-r2 { margin-top: 36px; } :where(body:not(.cfb-on)) .sg-nb { margin-left: 3px; } :where(body:not(.cfb-on)) .sg-cell3 .sg-st { display: block; text-align: left; line-height: 1.35; } :where(body:not(.cfb-on)) .sg-cell3 .sg-st br { display: inline; }
-:where(body:not(.cfb-on)) .sg-spark { max-width: none; } :where(body:not(.cfb-on)) .sg-ax text { font-size: 11px; opacity: .9; } :where(body:not(.cfb-on)) .sg-spark .sg-bl { display: none; }
-:where(body:not(.cfb-on)) .sg-seg { max-width: none; margin: 0; } :where(body:not(.cfb-on)) .sg-seg button { height: 38px; font-size: 15px; } :where(body:not(.cfb-on)) .sg-fwdnote { margin: 0 2px 10px; font-size: 13px; }
-:where(body:not(.cfb-on)) .sg-tnf { font-size: 14px !important; padding: 10px 16px !important; } :where(body:not(.cfb-on)) .ps-link { font-size: 14px; }
+/* Compact tiles again (Michael 2026-12-31: the larger buttons looked stretched). Text stays 11px or more; the filter buttons keep a tall invisible tap area. */
+:where(body:not(.cfb-on)) .sg-hd b.sg-ttl2 { font-size: 15px; } :where(body:not(.cfb-on)) .sg-hd .rinfo { width: 16px; height: 16px; font-size: 11px; }
+:where(body:not(.cfb-on)) .sg-cell3 .sg-hd .sg-roi { font-size: 17px; letter-spacing: -.2px; margin-right: 0; white-space: nowrap; }
+:where(body:not(.cfb-on)) .sg-cell3 .sg-tg { top: 31px; left: 8px; right: 8px; } :where(body:not(.cfb-on)) .sg-tg button, :where(body:not(.cfb-on)) .sg-cell3 .sg-tg button { font-size: 11px; height: 20px; padding: 0; letter-spacing: -.2px; border-radius: 6px; } :where(body:not(.cfb-on)) .sg-tg button .sg-n { font-size: 11px; margin-left: 0; }
+:where(body:not(.cfb-on)) .sg-cell3 .sg-tg button::after { top: -8px; bottom: -14px; }
+:where(body:not(.cfb-on)) .sg-cell3 .sg-r2 { margin-top: 26px; } :where(body:not(.cfb-on)) .sg-nb { margin-left: 2px; } :where(body:not(.cfb-on)) .sg-cell3 .sg-st { justify-content: flex-start; gap: 3px; font-size: 12px; } :where(body:not(.cfb-on)) .sg-cell3 .sg-st .sg-wk { margin-left: auto; }
+:where(body:not(.cfb-on)) .sg-spark { max-width: none; } :where(body:not(.cfb-on)) .sg-ax text { font-size: 11px; opacity: .9; } :where(body:not(.cfb-on)) .sg-spark .sg-bl { display: none; } :where(body:not(.cfb-on)) .sg-tile .sg-nospark { display: none; }
+:where(body:not(.cfb-on)) .sg-seg { max-width: none; margin: 0; } :where(body:not(.cfb-on)) .sg-seg button { height: 28px; padding: 0; font-size: 13px; } :where(body:not(.cfb-on)) .sg-fwdnote { margin: 0 2px 10px; font-size: 13px; }
+:where(body:not(.cfb-on)) .sg-tnf { font-size: 13px !important; padding: 6px 11px !important; } :where(body:not(.cfb-on)) .ps-link { font-size: 13px; }
+@media (max-width: 400px) { :where(body:not(.cfb-on)) .sg-hd b.sg-ttl2 { font-size: 14px; } :where(body:not(.cfb-on)) .sg-cell3 .sg-hd .sg-roi { font-size: 15px; } :where(body:not(.cfb-on)) .sg-cell3 .sg-hd { gap: 4px; } }
 :where(body:not(.cfb-on)) #tabs a, :where(body:not(.cfb-on)) #tabs .tabbtn { font-size: 11px !important; }
 }
 /* My books (Account page) */
