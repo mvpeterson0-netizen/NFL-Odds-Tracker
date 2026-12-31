@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-31: Signal ledger Week summary shows the Called Out and RB Cleared bets from the games they were found on (Weeks 1-16), labeled not forward and left out of every forward total.
 - 2026-12-31 · PR: compact signal tiles · NFL side, UI only (site/research.js, style.css). Phone tiles, chart, buttons and record switch are shorter; a tile with no graded bets in the record shown sorts last.
 - 2026-12-31 · PR: four tiles on Signals · NFL side, UI only (site/research.js, style.css, tools/ledger_export.js). QB Rush, TR-UP3, Called Out and RB Cleared stay; Low YPC, Big Dog and Catch ↑ move to the Indicators page and leave player pages. Rules and records unchanged.
 - 2026-12-31 · PR: no record box on Signals · NFL side, UI only (site/research.js). Tapping a signal tile goes straight to its players; the description box, week-by-week history and heading above the list are gone, on Signals and Indicators.

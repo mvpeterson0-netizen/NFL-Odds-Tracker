@@ -87,11 +87,12 @@ tfoot tr.sep th,tfoot tr.sep td{border-top:2px solid var(--line)}
 <section id="p-summary" hidden>
 <div class="chips" id="chips"></div>
 <div class="cards" id="cards"></div>
-<div class="bar"><button id="copy">Copy week summary as text</button><span class="mute" id="copied"></span></div>
+<div id="found"></div>
+<div class="bar" id="copybar"><button id="copy">Copy week summary as text</button><span class="mute" id="copied"></span></div>
 <div id="detail"></div>
 <div class="notes">
 <p>Tap a card or a signal to open the props that qualified. Each bet counts once within a group even when several signals fire on it.</p>
-<p>Front page = the signals behind the tiles on the Signals page today; Indicators = the other tiles (including the folded group). Only forward results are counted.</p>
+<p>Front page = the signals behind the tiles on the Signals page today; Indicators = the other tiles (including the folded group). Only forward results are counted. The coach signal box is separate and shows the games those signals were found on.</p>
 </div>
 </section>
 </div>
@@ -197,7 +198,19 @@ tf+='<tr><th>Not shown (no tile): L10, SP4</th><td></td><td></td><td></td>'+D.we
 document.querySelector('#t tfoot').innerHTML=tf;
 /* ---- summary page ---- */
 var sel=LW;
-function chips(){var h='';D.weeks.slice().reverse().forEach(function(w){h+='<button data-w="'+w+'" class="'+(w===sel?'on':'')+'">Week '+w+'</button>'});$('chips').innerHTML=h;[].forEach.call($('chips').querySelectorAll('button'),function(b){b.onclick=function(){sel=+b.dataset.w;drawSummary()}})}
+/* Coach signals only: the bets from the games they were found on (before forward). Shown here, never added to any forward total. */
+var FR=D.rules.filter(function(r){return r.found&&Object.keys(r.found).length});
+var FW=[];FR.forEach(function(r){Object.keys(r.found).forEach(function(w){if(FW.indexOf(+w)<0)FW.push(+w)})});FW.sort(function(a,b){return a-b});
+var WKS=D.weeks.concat(FW.filter(function(w){return D.weeks.indexOf(w)<0})).sort(function(a,b){return a-b});
+function line(a){var n=a[0]+a[1];return '<span><span class="wl">'+a[0]+'-'+a[1]+'</span><span class="u '+cls(a[2])+'">'+f2(a[2])+'u</span></span> <span class="'+cls(a[2])+'">&middot; '+roi(a[2],n)+' ROI</span>'}
+function foundBox(){if(!FR.length)return '';var h='<div class="box"><b>Coach signals: games they were found on (not forward)</b><div class="mute" style="padding:0 0 8px;line-height:1.45">These games are where the signals were discovered, so they do not test them. Not counted in any total above.</div>';
+ FR.forEach(function(r){var bs=r.found[String(sel)]||[],nm='<span class="nm">'+esc(r.name)+' <span class="rid">Week '+sel+'</span></span>';
+  h+=bs.length?'<details class="rl"><summary>'+nm+line(agg(bs))+'</summary>'+betRows(bs)+'</details>':'<div class="mute" style="padding:9px 0;border-top:1px solid var(--line)">'+esc(r.name)+': no bets found in Week '+sel+'.</div>';
+  var wk='';FW.forEach(function(w){var x=r.found[String(w)];if(x)wk+='<div class="bl"><span></span><span><span class="m">Week '+w+'</span></span><span class="r">'+line(agg(x))+'</span></div>'});
+  var all=[];FW.forEach(function(w){all=all.concat(r.found[String(w)]||[])});
+  h+='<details class="rl"><summary><span class="nm">'+esc(r.name)+': week by week</span>'+line(agg(all))+'</summary>'+wk+'</details>'});
+ return h+'</div>'}
+function chips(){var h='';WKS.slice().reverse().forEach(function(w){h+='<button data-w="'+w+'" class="'+(w===sel?'on':'')+'">Week '+w+'</button>'});$('chips').innerHTML=h;[].forEach.call($('chips').querySelectorAll('button'),function(b){b.onclick=function(){sel=+b.dataset.w;drawSummary()}})}
 function card(g){var bs=grpBets(g,sel),u=agg(bs),n=bs.length;
  return '<div class="card"><h3>'+GN[g]+'</h3><div class="big '+cls(u[2])+'">'+f2(u[2])+'u</div><div class="row"><b>'+u[0]+'-'+u[1]+'</b><span class="'+cls(u[2])+'">'+roi(u[2],n)+' ROI</span><span class="mute">'+n+' bets</span></div>'+(n?'<details class="dd"><summary>Show the '+n+' props</summary>'+betRows(bs)+'</details>':'')+'</div>'}
 function listBox(g){var rows=D.rules.filter(function(r){return (g==='all'||r.grp===g)&&(r.bets[String(sel)]||[]).length}).map(function(r){return {r:r,a:agg(r.bets[String(sel)])}}).sort(function(a,b){return b.a[2]-a.a[2]});
@@ -205,8 +218,9 @@ function listBox(g){var rows=D.rules.filter(function(r){return (g==='all'||r.grp
  if(!rows.length)return h+'<div class="mute" style="padding:0 0 10px">No signal had a forward bet this week.</div></div>';
  rows.forEach(function(o){var r=o.r;h+='<details class="rl"><summary><span class="nm">'+esc(r.name)+(r.id!==r.name?' <span class="rid">'+esc(r.id)+'</span>':'')+'</span><span><span class="wl">'+o.a[0]+'-'+o.a[1]+'</span><span class="u '+cls(o.a[2])+'">'+f2(o.a[2])+'u</span></span><span class="pill '+r.v.c+'">'+r.v.label+'</span></summary>'+betRows(r.bets[String(sel)])+'</details>'});
  return h+'</div>'}
-function drawSummary(){chips();$('cards').innerHTML=['front','ind','all'].map(card).join('');
- $('detail').innerHTML='<h2>Week '+sel+' by signal</h2>'+listBox('front')+listBox('ind');$('copied').textContent=''}
+function drawSummary(){chips();var fwd=D.weeks.indexOf(sel)>=0;$('cards').innerHTML=fwd?['front','ind','all'].map(card).join(''):'<div class="card"><div class="small">No forward results for Week '+sel+'. Forward tracking starts in Week '+D.weeks[0]+'.</div></div>';
+ $('found').innerHTML=foundBox();$('copybar').style.display=fwd?'':'none';
+ $('detail').innerHTML=fwd?'<h2>Week '+sel+' by signal</h2>'+listBox('front')+listBox('ind'):'';$('copied').textContent=''}
 $('copy').onclick=function(){var L=['Stix frozen signals, Week '+sel+' (forward results, each bet counted once)'];
  ['front','ind','all'].forEach(function(g){var bs=grpBets(g,sel),u=agg(bs);L.push(GN[g]+': '+u[0]+'-'+u[1]+', '+f2(u[2])+'u, '+roi(u[2],bs.length)+' ROI')});
  L.push('Small samples; only forward results count.');var t=L.join('\n');
