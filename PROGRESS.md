@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 12:23 AM Central
+**Last updated:** Thu 12:28 AM Central
 
 **Status:** Working  
-**Current coach:** Pete Carmichael (Buffalo Bills)  
-**Videos done:** 2,995  
-**Videos left:** 208  
-**Estimated finish:** Thu 3:24 AM Central
+**Current coach:** Travis Switzer (Cleveland Browns)  
+**Videos done:** 3,007  
+**Videos left:** 196  
+**Estimated finish:** Thu 3:19 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -20,9 +20,9 @@ HC = head coach, OC = offensive coordinator.
 | Baltimore Ravens | 95 | 0 | 1 | 0 |
 | Buffalo Bills | 72 | 0 | 16 | 0 |
 | Carolina Panthers | 113 | 0 | 0 | 0 |
-| Chicago Bears | 83 | 0 | 0 | 1 |
+| Chicago Bears | 83 | 0 | 1 | 0 |
 | Cincinnati Bengals | 54 | 0 | 0 | 0 |
-| Cleveland Browns | 151 | 0 | 0 | 27 |
+| Cleveland Browns | 151 | 0 | 11 | 16 |
 | Dallas Cowboys | 94 | 0 | 0 | 12 |
 | Denver Broncos | 79 | 0 | 0 | 0 |
 | Detroit Lions | 98 | 0 | 0 | 0 |
