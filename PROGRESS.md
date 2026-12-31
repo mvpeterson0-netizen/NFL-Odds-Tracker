@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 12:12 AM Central
+**Last updated:** Thu 12:17 AM Central
 
 **Status:** Working  
-**Current coach:** Nathaniel Hackett (Arizona Cardinals)  
-**Videos done:** 2,969  
-**Videos left:** 234  
-**Estimated finish:** Thu 3:35 AM Central
+**Current coach:** Pete Carmichael (Buffalo Bills)  
+**Videos done:** 2,982  
+**Videos left:** 221  
+**Estimated finish:** Thu 3:29 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -15,10 +15,10 @@ HC = head coach, OC = offensive coordinator.
 | Team | HC done | HC left | OC done | OC left |
 |---|---:|---:|---:|---:|
 | Tennessee Titans | 83 | 0 | 0 | 0 |
-| Arizona Cardinals | 79 | 1 | 4 | 9 |
+| Arizona Cardinals | 79 | 1 | 13 | 0 |
 | Atlanta Falcons | 80 | 0 | 0 | 0 |
-| Baltimore Ravens | 95 | 0 | 0 | 1 |
-| Buffalo Bills | 72 | 0 | 0 | 16 |
+| Baltimore Ravens | 95 | 0 | 1 | 0 |
+| Buffalo Bills | 72 | 0 | 3 | 13 |
 | Carolina Panthers | 113 | 0 | 0 | 0 |
 | Chicago Bears | 83 | 0 | 0 | 1 |
 | Cincinnati Bengals | 54 | 0 | 0 | 0 |
