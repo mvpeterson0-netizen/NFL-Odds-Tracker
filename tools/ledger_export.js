@@ -79,7 +79,7 @@ function serve() {
       const tabs = R.TABS, grp = {};
       for (const id of ids) {
         const t = tabs.find((x) => x.id === id), par = tabs.find((x) => x.members && Object.values(x.members).includes(id));
-        grp[id] = (par ? par.page === "ind" : t.page === "ind") ? "ind" : "front"; // qbr* tiles (page "old") sit on the Signals page via the qbru tile
+        grp[id] = (par ? par.page === "ind" || par.moved : t.page === "ind") ? "ind" : "front"; // qbr* tiles (page "old") sit on the Signals page via the qbru tile
       }
       const bets = {};
       for (const id of ids) bets[id] = weeks.flatMap((w) => R.analyze(id, w).filter((x) => x.out !== "push").map(R.ledgerRow));
