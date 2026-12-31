@@ -1,19 +1,19 @@
 # Coach quote job
 
-**Last updated:** Wed 4:45 PM Central
+**Last updated:** Wed 11:18 PM Central
 
-**Status:** Waiting for the next scheduled run  
-**Current coach:** Mike Macdonald (Seattle Seahawks)  
-**Videos done:** 2,957  
-**Videos left:** 8  
-**Estimated finish:** Wed 11:23 PM Central
+**Status:** Working  
+**Current coach:** Mike LaFleur (Arizona Cardinals)  
+**Videos done:** 2,958  
+**Videos left:** 13  
+**Estimated finish:** Wed 11:29 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
 | Team | Done | Left |
 |---|---:|---:|
 | Tennessee Titans | 83 | 0 |
-| Arizona Cardinals | 78 | 1 |
+| Arizona Cardinals | 79 | 1 |
 | Atlanta Falcons | 80 | 0 |
 | Baltimore Ravens | 95 | 0 |
 | Buffalo Bills | 72 | 0 |
@@ -22,7 +22,7 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Cincinnati Bengals | 54 | 0 |
 | Cleveland Browns | 151 | 0 |
 | Dallas Cowboys | 94 | 0 |
-| Denver Broncos | 78 | 0 |
+| Denver Broncos | 78 | 1 |
 | Detroit Lions | 98 | 0 |
 | Green Bay Packers | 194 | 0 |
 | Houston Texans | 93 | 0 |
@@ -31,15 +31,15 @@ Reload to refresh. It updates about every 5 minutes while the job is running.
 | Kansas City Chiefs | 64 | 1 |
 | Las Vegas Raiders | 93 | 0 |
 | Los Angeles Chargers | 68 | 0 |
-| Los Angeles Rams | 87 | 0 |
+| Los Angeles Rams | 87 | 1 |
 | Miami Dolphins | 97 | 0 |
 | Minnesota Vikings | 54 | 0 |
 | New England Patriots | 74 | 0 |
-| New Orleans Saints | 147 | 0 |
-| New York Giants | 132 | 0 |
+| New Orleans Saints | 147 | 1 |
+| New York Giants | 132 | 1 |
 | New York Jets | 83 | 2 |
 | Philadelphia Eagles | 65 | 0 |
-| Pittsburgh Steelers | 97 | 0 |
+| Pittsburgh Steelers | 97 | 1 |
 | San Francisco 49ers | 93 | 2 |
 | Seattle Seahawks | 70 | 0 |
 | Tampa Bay Buccaneers | 102 | 2 |
