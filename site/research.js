@@ -1687,7 +1687,7 @@
   function playersHtml(tabs, picked) {
     const rows = playerRows(tabs, picked, false), live = liveHtml(tabs, picked) + doneHtml(tabs, picked);
     const lastV = sgView() === "last";
-    const head = `<h3 class="sg-sec">${lastV ? `Still to play, week ${sgWk()}${picked.length ? ` · ${picked.length > 1 ? "fit any of " + picked.length + " picked signals" : "fit this signal"}` : ""} (${rows.length})` : picked.length ? `Players who fit ${picked.length > 1 ? "any of " + picked.length + " picked signals" : "this signal"} (${rows.length})` : `Players hitting the most signals (${rows.length})`}</h3>`;
+    const head = picked.length && !lastV ? "" : `<h3 class="sg-sec">${lastV ? `Still to play, week ${sgWk()}${picked.length ? ` · ${picked.length > 1 ? "fit any of " + picked.length + " picked signals" : "fit this signal"}` : ""} (${rows.length})` : `Players hitting the most signals (${rows.length})`}</h3>`;
     const hidN = HID.up + HID.live, hidNote = hidN ? `<p class="muted small">${hidN} pick${hidN === 1 ? "" : "s"} already in My picks ${hidN === 1 ? "is" : "are"} hidden here until the game is final.</p>` : "";
     if (!rows.length) return head + hidNote + `<p class="muted">${lastV ? "No players left to play from last week's games." : picked.length > 1 ? "No upcoming player fits any of those signals." : picked.length === 1 && picked[0] && picked[0].id === "wx1" ? "No open-air game has a forecast or locked wind of 15+ mph right now. Players show as Projected while the forecast is 15+ mph, then lock in or drop at the wind reading about 20 minutes before kickoff (you get an alert when it locks in)." : "No upcoming players right now. Lines for most games arrive Monday night to Tuesday; this fills in as they do."}</p>` + live;
     const per = sgWide() ? Math.max(1, rows.length) : PAGE;
@@ -1734,10 +1734,8 @@
     let inner = topSection(tabs); // also sets RL.unlocked
     RL.sigs = RL.sigs.filter((id) => RL.unlocked.has(id));
     const picked = RL.sigs.map((id) => tabs.find((t) => t.id === id));
-    let det = "";
-    const rec = !picked.length ? "" : picked.length === 1 && anyTog(picked[0].id) ? anyPanel(picked[0]) : recordPanel(picked);
-    const list = `<div id="rl-body">${playersHtml(tabs, picked)}</div>`;
-    det += sgWide() ? list + rec : rec + list; // desktop: players right under the tiles, the record after them
+    // Michael 2026-12-31: a picked signal goes straight to its players (no record box or heading above the list).
+    const det = `<div id="rl-body">${playersHtml(tabs, picked)}</div>`;
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
