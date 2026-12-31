@@ -803,7 +803,11 @@ textarea.tp-in { resize: vertical; }
 .sg-tg button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
 /* Player signals page (2026-11-24) */
-.sg-ttl-side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 8px; } .sg-ttl-side > span, .sg-ttl-side > .sg-tnf { position: static !important; transform: none !important; margin-left: auto !important; } .sg-ttl-side .gsec { margin: 0; } .ps-link { flex: none; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; white-space: nowrap; }
+.sg-ttl-side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 8px; } .sg-ttl-side > span, .sg-ttl-side > .sg-tnf { position: static !important; transform: none !important; margin-left: auto !important; } .sg-ttl-side .gsec { margin: 0; } 
+/* Sundays: the kickoff-time filters share the line with Player signals (Michael 2026-12-31), so everything on it is tighter */
+.sg-ttl-side:has(> span) { column-gap: 6px; } .sg-ttl-side:has(> span) .ps-link { padding: 6px 8px; } .sg-ttl-side > span { gap: 2px !important; } .sg-ttl-side > span > .sg-tnf { padding: 8px 8px !important; }
+@media (max-width: 400px) { .sg-ttl-side:has(> span > :nth-child(4)) .ps-link { font-size: 13px !important; padding: 6px; } .sg-ttl-side > span > .sg-tnf:first-child:nth-last-child(4), .sg-ttl-side > span > .sg-tnf:first-child:nth-last-child(4) ~ .sg-tnf { font-size: 12px !important; padding: 8px 4px !important; } }
+.ps-link { flex: none; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; white-space: nowrap; }
 .ps-row.ps-fire { border-left: 3px solid var(--accent); background: var(--chip); padding-left: 8px; } .ps-row.ps-off { opacity: .6; }
 .ps-ok { color: var(--accent); font-weight: 600; } .ps-det { flex: 1 1 100%; } .ps-det ul { margin: 6px 0 0; padding-left: 18px; }
 
