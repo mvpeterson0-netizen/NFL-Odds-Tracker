@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 10:13 AM Central
+**Last updated:** Thu 10:16 AM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Matt LaFleur (Green Bay Packers)  
 **Videos done:** 3,197  
 **Videos left:** 7  
-**Estimated finish:** Thu 10:16 AM Central
+**Estimated finish:** Thu 10:36 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
