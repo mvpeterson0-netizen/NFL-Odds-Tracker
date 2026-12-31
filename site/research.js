@@ -1330,7 +1330,7 @@
     });
     if (!pts.some((q) => q.n)) return `<div class="sg-nospark muted small">no graded bets</div>`;
     const wd = sgWide(), k = wd ? 1.5 : 1; // k scales the label spacing: on desktop the chart is drawn at its real pixel size
-    const w = wd ? sgChartW() : 170, h = wd ? 160 : hOverride || 84, l = wd ? 40 : 40, r = wd ? 14 : 11, tp = wd ? 8 : 6, bt = wd ? 20 : 17, n = pts.length, base = h - bt;
+    const w = wd ? sgChartW() : 170, h = wd ? 160 : hOverride || 68, l = wd ? 40 : 40, r = wd ? 14 : 11, tp = wd ? 8 : 6, bt = wd ? 20 : 17, n = pts.length, base = h - bt;
     const vals = pts.flatMap((q) => [q.roi, q.cum]).filter((v) => v != null).concat(0, band ? [band.lo, band.hi] : []);
     let mn = Math.min(...vals), mx = Math.max(...vals); if (mx - mn < 20) { mx += 10; mn -= 10; }
     const rg = mx - mn, X = (i) => (n < 2 ? (l + w - r) / 2 : l + (i * (w - l - r)) / (n - 1)), Y = (v) => tp + ((mx - v) / rg) * (base - tp);
@@ -1388,7 +1388,7 @@
     return `<div class="sg-cell${t.opts ? " sg-cell3" : t.front ? " sg-cell3 sg-ntg" : ""}${locked ? " sg-locked" : ""}"${locked ? ' aria-hidden="true"' : ""}><button type="button" class="sg-tile ${on ? "on" : ""}${anyTog(t.id) ? " any" : ""}${(() => { const f = flagOf(t); return f ? " sg-flag-" + f : ""; })()}" data-sig="${t.id}" aria-pressed="${on}" ${locked ? "tabindex=\"-1\"" : ""}>
       <div class="sg-hd"><b class="sg-ttl2" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}">${esc(ttl)}</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}" ${locked ? "tabindex=\"-1\"" : ""}>i</span>${t3 ? roiSpan : ""}</div>
       <div class="sg-r2">${t3 ? "" : roiSpan}<span class="small sg-st">${s.n ? `${recTxt(s)} <span class="muted sg-nb">${s.n} bets</span>` : `<span class="muted">no bets</span>`}<br><span class="sg-wk"><b>${cnt}</b> ${tnfOn() ? "today" : (sgView() === "last" ? "last" : sgView() === "next" ? "next" : "this") + " wk"}</span></span></div>
-      ${st.by ? spark(st.by, RL.fwd ? null : roiBand(t), t.front && !t.opts ? 86 : 0) : ""}</button>${tg}</div>`;
+      ${st.by ? spark(st.by, RL.fwd ? null : roiBand(t), t.front && !t.opts ? 90 : 0) : ""}</button>${tg}</div>`;
   }
   const sideTxt = (t) => (t.side === "over" ? "Over" : t.side === "under" ? "Under" : "Over / Under");
   // Toggle default (Michael 2026-11-12): a signal with a toggle (QB-R2, QB-R4) opens on whichever setting has the larger ROI so far this season.
@@ -1431,7 +1431,8 @@
       return { t, by, s: tally(sc) };
     });
     const rk = new Map(tabs.map((t) => [t.id, rankStat(t)]));
-    rows.sort((a, b) => { const x = rk.get(a.t.id), y = rk.get(b.t.id); return (b.t.id === "sy" ? 1 : 0) - (a.t.id === "sy" ? 1 : 0) || (y.n ? 1 : 0) - (x.n ? 1 : 0) || (y.roi ?? -1e9) - (x.roi ?? -1e9) || a.t.n - b.t.n; });
+    // Michael 2026-12-31: a tile with no graded bets in the record shown goes last, so two empty tiles share a short row.
+    rows.sort((a, b) => { if (SGPAGE === "main" && !a.s.n !== !b.s.n) return a.s.n ? -1 : 1; const x = rk.get(a.t.id), y = rk.get(b.t.id); return (b.t.id === "sy" ? 1 : 0) - (a.t.id === "sy" ? 1 : 0) || (y.n ? 1 : 0) - (x.n ? 1 : 0) || (y.roi ?? -1e9) - (x.roi ?? -1e9) || a.t.n - b.t.n; });
     // Michael 2026-11-13: every Signals tile is open to everyone; no sign-in gate. (FREE_TILES / placeGate / the sign-in box stay in the file, unused.)
     const gate = false;
     RL.unlocked = new Set(rows.filter((x, i) => !gate || i < FREE_TILES).map((x) => x.t.id));
