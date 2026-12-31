@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 12:33 AM Central
+**Last updated:** Thu 12:38 AM Central
 
 **Status:** Working  
-**Current coach:** Travis Switzer (Cleveland Browns)  
-**Videos done:** 3,020  
-**Videos left:** 183  
-**Estimated finish:** Thu 3:12 AM Central
+**Current coach:** Klayton Adams (Dallas Cowboys)  
+**Videos done:** 3,033  
+**Videos left:** 170  
+**Estimated finish:** Thu 3:06 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -22,8 +22,8 @@ HC = head coach, OC = offensive coordinator.
 | Carolina Panthers | 113 | 0 | 0 | 0 |
 | Chicago Bears | 83 | 0 | 1 | 0 |
 | Cincinnati Bengals | 54 | 0 | 0 | 0 |
-| Cleveland Browns | 151 | 0 | 24 | 3 |
-| Dallas Cowboys | 94 | 0 | 0 | 12 |
+| Cleveland Browns | 151 | 0 | 27 | 0 |
+| Dallas Cowboys | 94 | 0 | 10 | 2 |
 | Denver Broncos | 79 | 0 | 0 | 0 |
 | Detroit Lions | 98 | 0 | 0 | 0 |
 | Green Bay Packers | 194 | 0 | 0 | 16 |
