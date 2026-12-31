@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-31 · PR: no record box on Signals · NFL side, UI only (site/research.js). Tapping a signal tile goes straight to its players; the description box, week-by-week history and heading above the list are gone, on Signals and Indicators.
 - 2026-12-31 · PR: shorter Signals header · NFL side, UI only (site/research.js, style.css). The two lines of explainer text are gone and Player signals sits beside the title, so the tiles start higher.
 - 2026-12-29 · PR: smoother game page turn on iPhone · NFL side, UI only (site/gameboard.js, gameboard.css). Only the two games on screen slide, instead of the full list, and the slide starts after they are drawn; the team-color glow fades instead of snapping. Undo: the PR's Revert button.
 - 2026-12-29 · PR: Board header and games stay put when changing games · NFL side, UI only (site/gameboard.js, gameboard.css, motion.js). The header and game strip no longer scroll away; only the players turn like a page, drawn without view transitions (they jumped on iPhone). The leftover tap glow on game tabs is off. Tapping Board in the bottom bar returns to the top. Undo: the PR's Revert button.
