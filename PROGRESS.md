@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Wed 11:25 PM Central
+**Last updated:** Wed 11:30 PM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Mike McCarthy (Pittsburgh Steelers)  
 **Videos done:** 2,963  
 **Videos left:** 8  
-**Estimated finish:** Wed 11:32 PM Central
+**Estimated finish:** Wed 11:54 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
