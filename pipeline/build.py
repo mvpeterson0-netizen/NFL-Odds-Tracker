@@ -18,7 +18,7 @@ from .weather import load as load_weather, load_hourly as load_weather_hourly
 from .nflverse import FACTS_PATH, PRIOR_STARTS_PATH, Data, load_sources
 from .odds import CAPTURES_PATH, LINKS_PATH, PULL_LOG_PATH, SNAPSHOTS, TRACK_DIR, WINDOW_CLOSE, WINDOW_OPEN, ptype
 from .slots import update_slots
-from . import espn_box, supa
+from . import coach_feed, espn_box, supa
 from . import spread_lock
 from .rec_detail import RecDetail
 
@@ -1050,6 +1050,11 @@ def build(log):
     except Exception as ex:
         books_out = {}
         log.append(f"build: other books skipped ({type(ex).__name__}: {str(ex)[:80]})")
+    try:  # coach quote flags are optional: a problem here must never stop the build
+        coach_flags = coach_feed.update(players, games, cur, now, log)
+    except Exception as ex:
+        coach_flags = read_json(DATA / "coach_flags.json", {})
+        log.append(f"build: coach quote feed skipped ({type(ex).__name__}: {str(ex)[:80]})")
     out = {
         "generated_utc": iso(now),
         "repo": os.environ.get("GITHUB_REPOSITORY", ""),
@@ -1060,6 +1065,7 @@ def build(log):
         "markets": [{"id": m[0], "key": m[1], "stat": m[2], "label": m[3], "pos": list(m[4])} for m in MARKETS],
         "players": sorted(players.values(), key=lambda p: (p["team"], p["pos"], p["name"])),
         "rows": rows_out,
+        "coach_flags": coach_flags,
         "analysis": analysis_out,
         "slots": slots_out,
         # Top 40 for slotted players, plus up to 40 for extra players (shown only with "All players" on),
