@@ -1,11 +1,11 @@
 # Coach quote job
 
-**Last updated:** Thu 1:15 AM Central
+**Last updated:** Thu 1:20 AM Central
 
 **Status:** Working  
-**Current coach:** Doug Nussmeier (New Orleans Saints)  
-**Videos done:** 3,117  
-**Videos left:** 86  
+**Current coach:** Matt Nagy (New York Giants)  
+**Videos done:** 3,129  
+**Videos left:** 74  
 **Estimated finish:** Thu 1:51 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
@@ -37,8 +37,8 @@ HC = head coach, OC = offensive coordinator.
 | Miami Dolphins | 97 | 0 | 16 | 0 |
 | Minnesota Vikings | 54 | 0 | 13 | 0 |
 | New England Patriots | 74 | 0 | 12 | 0 |
-| New Orleans Saints | 148 | 0 | 6 | 8 |
-| New York Giants | 133 | 0 | 0 | 12 |
+| New Orleans Saints | 148 | 0 | 14 | 0 |
+| New York Giants | 133 | 0 | 4 | 8 |
 | New York Jets | 83 | 2 | 0 | 0 |
 | Philadelphia Eagles | 65 | 0 | 0 | 16 |
 | Pittsburgh Steelers | 98 | 0 | 0 | 0 |
