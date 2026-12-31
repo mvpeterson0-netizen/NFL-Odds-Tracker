@@ -789,6 +789,8 @@ textarea.tp-in { resize: vertical; }
 .sg-hd .rinfo { flex: none; } @media (max-width: 380px) { .sg-hd b.sg-ttl2 { font-size: 14px; } .sg-cell3 .sg-hd .sg-roi { font-size: 17px; } }
 /* Signals tile without a toggle (Big Beat): ROI in the title row like the toggle tiles, record row right under the title (no toggle row to clear) */
 .sg-cell3.sg-ntg .sg-r2 { margin-top: 6px; }
+.sg-cell3.sg-ntg .sg-hd { gap: 3px; } .sg-cell3.sg-ntg .sg-hd b.sg-ttl2 { font-size: 13px; white-space: nowrap; letter-spacing: -.2px; } body .sg-cell3.sg-ntg .sg-hd .sg-roi { font-size: 14px; letter-spacing: -.3px; white-space: nowrap; }
+@media (max-width: 380px) { .sg-cell3.sg-ntg .sg-hd .rinfo { width: 14px; height: 14px; font-size: 9px; } }
 
 /* Signal tile toggles: larger tap area, same look (Michael 2026-11-22). Each button gets an invisible extension (4px up, 12px down into the record row, 2px sideways into the gaps), and the toggle row sits above the title/(i) tap zones that reach down over it. */
 .sg-cell3 .sg-tg { z-index: 2; }

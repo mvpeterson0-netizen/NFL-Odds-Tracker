@@ -10,3 +10,6 @@
 .lt.t .lt-r[data-cq] i { display: none; }
 .lt.t .cq-b { padding: 4px 0; margin-left: 2px; position: relative; z-index: 1; }
 .lt.t .cq-b svg { width: 13px; height: 13px; }
+.cq-b.sig { position: relative; }
+.cq-b.sig::after { content: ""; position: absolute; top: 0; right: 0; width: 7px; height: 7px; border-radius: 50%; background: #e3b341; }
+.cq .cq-sig { display: inline-block; margin: 6px 6px 0 0; padding: 1px 8px; border-radius: 999px; border: 1px solid #e3b341; color: inherit; font-size: 12px; font-weight: 600; }

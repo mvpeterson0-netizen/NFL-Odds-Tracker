@@ -51,6 +51,8 @@ const RULES = [
   ["CU-aDOT", "cuadot", "Catch ↑+ · aDOT", "Dec 1", "2026-12-01 21:14", 13, null],
   ["CU-WOPR", "cuwopr", "Catch ↑+ · WOPR", "Dec 1", "2026-12-01 21:14", 13, null],
   ["YAC-LD", "yacs", "YAC Spike", "Dec 14", "2026-12-14 19:46", 15, null],
+  ["CQ-CRIT", "cqcrit", "Called Out", "Dec 31", "2026-12-31 06:30", 17, null],
+  ["CQ-RBPLAY", "cqrb", "RB Cleared", "Dec 31", "2026-12-31 06:30", 17, null],
 ];
 // A rule is on the front page when its tile is on the Signals page, otherwise an indicator. Read from the app's own tile list each run.
 const QBR = new Set(["qbr4", "qbr1", "qbr2"]);
