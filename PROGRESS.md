@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 1:46 AM Central
+**Last updated:** Thu 1:49 AM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** David Blough (Washington Commanders)  
-**Videos done:** 3,188  
-**Videos left:** 15  
-**Estimated finish:** Thu 1:52 AM Central
+**Videos done:** 3,196  
+**Videos left:** 7  
+**Estimated finish:** Thu 2:09 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -45,4 +45,4 @@ HC = head coach, OC = offensive coordinator.
 | San Francisco 49ers | 93 | 2 | 0 | 1 |
 | Seattle Seahawks | 70 | 0 | 15 | 0 |
 | Tampa Bay Buccaneers | 104 | 0 | 15 | 0 |
-| Washington Commanders | 93 | 0 | 5 | 8 |
+| Washington Commanders | 93 | 0 | 13 | 0 |
