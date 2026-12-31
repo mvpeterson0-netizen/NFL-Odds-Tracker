@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 1:03 PM Central
+**Last updated:** Thu 1:16 PM Central
 
 **Status:** Working  
-**Current coach:** Matt LaFleur (Green Bay Packers)  
-**Videos done:** 3,198  
-**Videos left:** 15  
-**Estimated finish:** Thu 1:10 PM Central
+**Current coach:** Liam Coen (Jacksonville Jaguars)  
+**Videos done:** 3,200  
+**Videos left:** 13  
+**Estimated finish:** Thu 1:22 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -26,10 +26,10 @@ HC = head coach, OC = offensive coordinator.
 | Dallas Cowboys | 94 | 0 | 12 | 1 |
 | Denver Broncos | 79 | 0 | 0 | 0 |
 | Detroit Lions | 98 | 0 | 0 | 0 |
-| Green Bay Packers | 196 | 1 | 16 | 0 |
+| Green Bay Packers | 197 | 0 | 16 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
 | Indianapolis Colts | 81 | 0 | 15 | 0 |
-| Jacksonville Jaguars | 91 | 1 | 0 | 0 |
+| Jacksonville Jaguars | 92 | 0 | 0 | 0 |
 | Kansas City Chiefs | 64 | 1 | 0 | 0 |
 | Las Vegas Raiders | 93 | 0 | 0 | 0 |
 | Los Angeles Chargers | 68 | 0 | 0 | 0 |
