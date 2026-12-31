@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 1:38 PM Central
+**Last updated:** Thu 1:45 PM Central
 
 **Status:** Working  
-**Current coach:** Klay Kubiak (San Francisco 49ers)  
-**Videos done:** 3,206  
-**Videos left:** 7  
-**Estimated finish:** Thu 1:42 PM Central
+**Current coach:** Zac Robinson (Tampa Bay Buccaneers)  
+**Videos done:** 3,207  
+**Videos left:** 6  
+**Estimated finish:** Thu 1:49 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -44,5 +44,5 @@ HC = head coach, OC = offensive coordinator.
 | Pittsburgh Steelers | 98 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 1 | 0 |
 | Seattle Seahawks | 70 | 0 | 15 | 0 |
-| Tampa Bay Buccaneers | 104 | 0 | 15 | 1 |
+| Tampa Bay Buccaneers | 104 | 0 | 16 | 0 |
 | Washington Commanders | 94 | 0 | 13 | 0 |
