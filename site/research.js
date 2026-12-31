@@ -79,7 +79,7 @@
       desc: () => `Bet the <b>Over</b> on every posted passing, rushing and receiving prop of a player when his <b>head coach criticized him</b> in a press conference before the game (a fumble, drop, turnover, mistake, or "he has to be better").<div class="sg-sub">Claude reads each quote before kickoff and keeps only clear criticism of that player. Touchdown props are not included.</div>` },
     { id: "cqrb", n: 51, side: "under", cq: true, front: true, label: "RB Cleared", short: () => "His head coach said the RB will play: bet his rushing Unders",
       title: "RB rushing yards and attempts Under after his head coach says he will play", why: "Many are backs coming back from an injury who may get a lighter load than the line assumes.",
-      desc: () => `Bet an RB's <b>rushing yards Under</b> and <b>rush attempts Under</b> when his <b>head coach said before the game that he will play, practice, be available or be good to go</b>.<div class="sg-sub">"I'm hopeful" and "we'll see" do not count.</div>` },
+      desc: () => `Bet an RB's <b>rushing yards Under</b> and <b>rush attempts Under</b> when his <b>head coach said before the game that he will play, practice, be available or be good to go</b>.<div class="sg-sub">Picked by a word list before kickoff, with no one reading it. "We'll see" and day-to-day do not count. A quote such as "I'm hopeful for how he's going to play" does.</div>` },
     { id: "qbr1", page: "old", n: 1, side: "under", combo: true, label: "QB-R1", short: () => "L3 gm avg ≥25yd and line ≥25yd",
       title: "QB rushing yards → Under (rushes a lot, high line)", why: "Books may price a rushing QB's recent output too high.",
       desc: () => `Bet a QB's <b>rushing yards Under</b> when both are true:<ul class="sg-ul"><li>This week's rushing-yards line is <b>25 or more</b>.</li><li>In his <b>last 3 games played</b> he averaged <b>25 or more</b> rushing yards.</li></ul><div class="sg-sub">The idea is that a QB who runs a lot gets a high line, and that line may be set too high.</div>` },
@@ -978,6 +978,9 @@
   // Display only: the same rules, wording taken from each tab's desc() above, shown as gate cards plus a results chart.
   // No rule, threshold, list, score or number changes. Numbers come from the AUDIT / AUDIT_YR / STUDY tables above.
   const SGI_SPRITE = `<svg id="sgi-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sgi-callout" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H21l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><line x1="24" y1="15" x2="24" y2="23" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="29" r="2.4" fill="currentColor"/></symbol>
+<symbol id="sgi-cleared" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H21l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 22l6 6 11-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="sgi-read" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="21" cy="21" r="13"/><line x1="31" y1="31" x2="41" y2="41" stroke-width="5"/><line x1="15" y1="18" x2="27" y2="18"/><line x1="15" y1="25" x2="23" y2="25"/></g></symbol>
 <symbol id="sgi-form" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="22.5" x2="44" y2="22.5" stroke-width="1" stroke-dasharray="2.5 2.5" stroke-opacity=".45"/><g fill="currentColor" fill-opacity=".6" stroke="none"><circle cx="11" cy="27" r="2.7"/><circle cx="17.5" cy="27" r="2.7"/><circle cx="24" cy="27" r="2.7"/><circle cx="30.5" cy="27" r="2.7"/><circle cx="37" cy="27" r="2.7"/></g><circle cx="24" cy="34" r="3.2" fill="currentColor" stroke="none"/><circle cx="31.5" cy="40" r="3.2" fill="currentColor" stroke="none"/><path d="M34.5 40C42 40 44 33 44 25L44 9" stroke-width="2.6"/><path d="M44 5.5L40.2 10M44 5.5L47.8 10" stroke-width="2.6"/></g></symbol>
 <symbol id="sgi-streak" viewBox="0 0 48 48"><line x1="5" y1="26" x2="43" y2="26" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="8" y="20" width="8" height="22" rx="2" fill="currentColor"/><rect x="20" y="22" width="8" height="20" rx="2" fill="currentColor"/><rect x="32" y="17" width="8" height="25" rx="2" fill="currentColor"/></symbol>
 <symbol id="sgi-up" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round"><line x1="7" y1="36" x2="21" y2="36" stroke-opacity=".4" stroke-width="3"/><line x1="27" y1="14" x2="41" y2="14" stroke-width="3.5"/><line x1="24" y1="33" x2="24" y2="19" stroke-width="2.5" stroke-dasharray="1 4"/><path d="M24 17l-4 4.5M24 17l4 4.5" stroke-width="2.5"/></g></symbol>
@@ -1046,8 +1049,8 @@
     s03: { bet: "Under · rec yds · WR", g: () => [{ i: "risef", c: "bl", l: "Yards rising", s: "Strictly higher in each of his last 3 games played" }] },
     sp1: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "sdog", c: "gr", l: "Team underdog by 10+", s: "Opponent favored by 10 or more" }] },
     sp2: { bet: "Under · receptions · WR TE RB", g: () => [{ i: "sdog", c: "gr", l: "Team underdog by 10+", s: "Opponent favored by 10 or more" }] },
-    cqcrit: { bet: "Over · passing, rushing and receiving props", g: () => [{ i: "rise", c: "am", l: "Head coach criticized him", s: "Before this game, judged from the quote" }] },
-    cqrb: { bet: "Under · rush yds + attempts · RB", g: () => [{ i: "streak", c: "bl", l: "Head coach said he will play", s: "Will play, practice, be available or good to go" }] },
+    cqcrit: { bet: "Over · passing, rushing and receiving props", g: () => [{ i: "callout", c: "am", l: "His head coach calls him out", s: "A fumble, drop, turnover, mistake or \"has to be better\"" }, { i: "read", c: "bl", l: "The quote passes a read", s: "A word list finds it. Claude keeps only clear fault of that player, before kickoff" }] },
+    cqrb: { bet: "Under · rush yds + attempts · RB", g: () => [{ i: "cleared", c: "bl", l: "His head coach says he will play", s: "Will play, practice, be available or good to go. A word list picks it, and \"we'll see\" does not count. Running backs only" }] },
     sp3: { bet: "Over · QB pass yds", g: () => [{ i: "sfav", c: "gr", l: "Team favored by 10+", s: "Spread of 10 or more in his team's favor" }] },
     sp4: { bet: "Under · QB pass yds", g: () => [{ i: "sdog", c: "gr", l: "Team underdog by 10+", s: "Opponent favored by 10 or more" }] },
     sp5: { bet: "Under · rushing · QB RB", g: () => [{ i: "sband", c: "gr", l: "Underdog by 3 to 6.5", s: "Opponent favored by 3 to 6.5" }] },
@@ -1074,8 +1077,8 @@
   };
   // "Why it works" (Michael 2026-12-13): proposed explanations approved by Michael, not tested causes. Display only.
   const WHY = {
-    cqcrit: "Not known. A guess: coaches give a criticized player a chance to make up for it, and the market does not price that.",
-    cqrb: "Not known. A guess: many of these backs are returning from injury and get a lighter load than the line assumes.",
+    cqcrit: "A player his coach calls out often gets the chance to make it right, with more looks and more focus on him. The lines do not seem to price that. This reason is a guess and has not been tested.",
+    cqrb: "Many of these backs are coming back from an injury. The coach says he will play, the line expects a normal day, and he gets a lighter share. This reason is a guess and has not been tested.",
     qbru: { 1: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of.", 2: "The public heavily favors rushing Overs on QBs who really run, especially after a recent running game.", 3: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of. Play-calling very rarely shifts toward more QB runs, so the raise responds to an outlier." },
     cm1te: "When the QB's line drops, his receivers have less yardage to share than their lines suggest, especially for TEs.",
     cm120: "When the QB's line drops, his receivers have less yardage to share than their lines suggest.",
@@ -1379,6 +1382,10 @@
     const ids = FLAG_MEMBERS[t.id] || (t.members ? Object.values(t.members) : [t.id]);
     return ids.some((i) => FLAG_BY[i] === "must") ? "must" : ids.some((i) => FLAG_BY[i] === "prom") ? "prom" : "";
   }
+  // Coach quote tiles before their first graded forward week (Michael 2026-12-31): the weekly chart's frame, waiting on that week.
+  function fwdWait(t) {
+    return `<svg class="sg-spark" viewBox="0 0 170 90" role="img" aria-label="Weekly ROI starts with Week ${fwdWk(t)}"><g class="sg-ax"><line x1="40" x2="40" y1="6" y2="73"/><line x1="40" x2="159" y1="73" y2="73"/><text x="37" y="43" text-anchor="end">0%</text><text x="99.5" y="87" text-anchor="middle">W${fwdWk(t)}</text></g><line x1="40" x2="159" y1="40" y2="40" style="stroke:var(--line)" stroke-dasharray="3 3"/><g class="sg-ax"><text x="99.5" y="28" text-anchor="middle">first results after W${fwdWk(t)}</text></g></svg>`;
+  }
   function tileHtml(t, st, locked) {
     const on = RL.sigs.includes(t.id), s = st.s, cls = s.n ? (s.U > 0 ? "la-pos" : s.U < 0 ? "la-neg" : "") : "";
     const cnt = sgFilt(compute(t.id)).length + computeLiveCount(t.id) + doneBets(t.id).length; // this week's players: upcoming + in progress + completed
@@ -1388,7 +1395,7 @@
     return `<div class="sg-cell${t.opts ? " sg-cell3" : t.front ? " sg-cell3 sg-ntg" : ""}${locked ? " sg-locked" : ""}"${locked ? ' aria-hidden="true"' : ""}><button type="button" class="sg-tile ${on ? "on" : ""}${anyTog(t.id) ? " any" : ""}${(() => { const f = flagOf(t); return f ? " sg-flag-" + f : ""; })()}" data-sig="${t.id}" aria-pressed="${on}" ${locked ? "tabindex=\"-1\"" : ""}>
       <div class="sg-hd"><b class="sg-ttl2" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}">${esc(ttl)}</b><span class="rinfo" role="button" tabindex="0" data-rinfo="${t.id}" aria-label="About ${esc(ttl)}" ${locked ? "tabindex=\"-1\"" : ""}>i</span>${t3 ? roiSpan : ""}</div>
       <div class="sg-r2">${t3 ? "" : roiSpan}<span class="small sg-st">${s.n ? `${recTxt(s)} <span class="muted sg-nb">${s.n} bets</span>` : `<span class="muted">no bets</span>`}<br><span class="sg-wk"><b>${cnt}</b> ${tnfOn() ? "today" : (sgView() === "last" ? "last" : sgView() === "next" ? "next" : "this") + " wk"}</span></span></div>
-      ${st.by ? spark(st.by, RL.fwd ? null : roiBand(t), t.front && !t.opts ? 90 : 0) : ""}</button>${tg}</div>`;
+      ${t.cq && RL.fwd && !s.n ? fwdWait(t) : st.by ? spark(st.by, RL.fwd ? null : roiBand(t), t.front && !t.opts ? 90 : 0) : ""}</button>${tg}</div>`;
   }
   const sideTxt = (t) => (t.side === "over" ? "Over" : t.side === "under" ? "Under" : "Over / Under");
   // Toggle default (Michael 2026-11-12): a signal with a toggle (QB-R2, QB-R4) opens on whichever setting has the larger ROI so far this season.
