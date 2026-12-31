@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 12:59 AM Central
+**Last updated:** Thu 1:04 AM Central
 
 **Status:** Working  
-**Current coach:** Bobby Slowik (Miami Dolphins)  
-**Videos done:** 3,084  
-**Videos left:** 119  
-**Estimated finish:** Thu 2:43 AM Central
+**Current coach:** Wes Phillips (Minnesota Vikings)  
+**Videos done:** 3,095  
+**Videos left:** 108  
+**Estimated finish:** Thu 2:10 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -34,8 +34,8 @@ HC = head coach, OC = offensive coordinator.
 | Las Vegas Raiders | 93 | 0 | 0 | 0 |
 | Los Angeles Chargers | 68 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
-| Miami Dolphins | 97 | 0 | 14 | 2 |
-| Minnesota Vikings | 54 | 0 | 0 | 13 |
+| Miami Dolphins | 97 | 0 | 16 | 0 |
+| Minnesota Vikings | 54 | 0 | 9 | 4 |
 | New England Patriots | 74 | 0 | 0 | 12 |
 | New Orleans Saints | 148 | 0 | 0 | 14 |
 | New York Giants | 133 | 0 | 0 | 12 |
