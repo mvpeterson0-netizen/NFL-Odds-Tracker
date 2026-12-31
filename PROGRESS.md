@@ -1,11 +1,11 @@
 # Coach quote job
 
-**Last updated:** Thu 1:35 AM Central
+**Last updated:** Thu 1:40 AM Central
 
 **Status:** Working  
-**Current coach:** Brian Fleury (Seattle Seahawks)  
-**Videos done:** 3,163  
-**Videos left:** 40  
+**Current coach:** Zac Robinson (Tampa Bay Buccaneers)  
+**Videos done:** 3,175  
+**Videos left:** 28  
 **Estimated finish:** Thu 1:52 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
@@ -43,6 +43,6 @@ HC = head coach, OC = offensive coordinator.
 | Philadelphia Eagles | 65 | 0 | 16 | 0 |
 | Pittsburgh Steelers | 98 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 0 | 1 |
-| Seattle Seahawks | 70 | 0 | 10 | 5 |
-| Tampa Bay Buccaneers | 104 | 0 | 0 | 15 |
+| Seattle Seahawks | 70 | 0 | 15 | 0 |
+| Tampa Bay Buccaneers | 104 | 0 | 7 | 8 |
 | Washington Commanders | 93 | 0 | 0 | 13 |
