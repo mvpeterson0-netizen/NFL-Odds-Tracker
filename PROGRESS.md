@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 10:16 AM Central
+**Last updated:** Thu 1:03 PM Central
 
-**Status:** Waiting for the next scheduled run  
+**Status:** Working  
 **Current coach:** Matt LaFleur (Green Bay Packers)  
-**Videos done:** 3,197  
-**Videos left:** 7  
-**Estimated finish:** Thu 10:36 AM Central
+**Videos done:** 3,198  
+**Videos left:** 15  
+**Estimated finish:** Thu 1:10 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -22,21 +22,21 @@ HC = head coach, OC = offensive coordinator.
 | Carolina Panthers | 113 | 0 | 0 | 0 |
 | Chicago Bears | 83 | 0 | 1 | 0 |
 | Cincinnati Bengals | 54 | 0 | 0 | 0 |
-| Cleveland Browns | 151 | 0 | 27 | 0 |
-| Dallas Cowboys | 94 | 0 | 12 | 0 |
+| Cleveland Browns | 151 | 0 | 27 | 2 |
+| Dallas Cowboys | 94 | 0 | 12 | 1 |
 | Denver Broncos | 79 | 0 | 0 | 0 |
 | Detroit Lions | 98 | 0 | 0 | 0 |
-| Green Bay Packers | 195 | 0 | 16 | 0 |
+| Green Bay Packers | 196 | 1 | 16 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
 | Indianapolis Colts | 81 | 0 | 15 | 0 |
-| Jacksonville Jaguars | 91 | 0 | 0 | 0 |
+| Jacksonville Jaguars | 91 | 1 | 0 | 0 |
 | Kansas City Chiefs | 64 | 1 | 0 | 0 |
 | Las Vegas Raiders | 93 | 0 | 0 | 0 |
 | Los Angeles Chargers | 68 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
 | Miami Dolphins | 97 | 0 | 16 | 0 |
 | Minnesota Vikings | 54 | 0 | 13 | 0 |
-| New England Patriots | 74 | 0 | 12 | 0 |
+| New England Patriots | 74 | 0 | 12 | 1 |
 | New Orleans Saints | 148 | 0 | 14 | 0 |
 | New York Giants | 133 | 0 | 12 | 0 |
 | New York Jets | 83 | 2 | 0 | 0 |
@@ -44,5 +44,5 @@ HC = head coach, OC = offensive coordinator.
 | Pittsburgh Steelers | 98 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 0 | 1 |
 | Seattle Seahawks | 70 | 0 | 15 | 0 |
-| Tampa Bay Buccaneers | 104 | 0 | 15 | 0 |
-| Washington Commanders | 93 | 0 | 13 | 0 |
+| Tampa Bay Buccaneers | 104 | 0 | 15 | 1 |
+| Washington Commanders | 93 | 1 | 13 | 0 |
