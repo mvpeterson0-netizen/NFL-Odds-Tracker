@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 1:27 PM Central
+**Last updated:** Thu 1:38 PM Central
 
 **Status:** Working  
-**Current coach:** Dan Quinn (Washington Commanders)  
-**Videos done:** 3,201  
-**Videos left:** 12  
-**Estimated finish:** Thu 1:34 PM Central
+**Current coach:** Klay Kubiak (San Francisco 49ers)  
+**Videos done:** 3,206  
+**Videos left:** 7  
+**Estimated finish:** Thu 1:42 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -22,8 +22,8 @@ HC = head coach, OC = offensive coordinator.
 | Carolina Panthers | 113 | 0 | 0 | 0 |
 | Chicago Bears | 83 | 0 | 1 | 0 |
 | Cincinnati Bengals | 54 | 0 | 0 | 0 |
-| Cleveland Browns | 151 | 0 | 27 | 2 |
-| Dallas Cowboys | 94 | 0 | 12 | 1 |
+| Cleveland Browns | 151 | 0 | 29 | 0 |
+| Dallas Cowboys | 94 | 0 | 13 | 0 |
 | Denver Broncos | 79 | 0 | 0 | 0 |
 | Detroit Lions | 98 | 0 | 0 | 0 |
 | Green Bay Packers | 197 | 0 | 16 | 0 |
@@ -36,13 +36,13 @@ HC = head coach, OC = offensive coordinator.
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
 | Miami Dolphins | 97 | 0 | 16 | 0 |
 | Minnesota Vikings | 54 | 0 | 13 | 0 |
-| New England Patriots | 74 | 0 | 12 | 1 |
+| New England Patriots | 74 | 0 | 13 | 0 |
 | New Orleans Saints | 148 | 0 | 14 | 0 |
 | New York Giants | 133 | 0 | 12 | 0 |
 | New York Jets | 83 | 2 | 0 | 0 |
 | Philadelphia Eagles | 65 | 0 | 16 | 0 |
 | Pittsburgh Steelers | 98 | 0 | 0 | 0 |
-| San Francisco 49ers | 93 | 2 | 0 | 1 |
+| San Francisco 49ers | 93 | 2 | 1 | 0 |
 | Seattle Seahawks | 70 | 0 | 15 | 0 |
 | Tampa Bay Buccaneers | 104 | 0 | 15 | 1 |
 | Washington Commanders | 94 | 0 | 13 | 0 |
