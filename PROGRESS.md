@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 1:04 AM Central
+**Last updated:** Thu 1:10 AM Central
 
 **Status:** Working  
-**Current coach:** Wes Phillips (Minnesota Vikings)  
-**Videos done:** 3,095  
-**Videos left:** 108  
-**Estimated finish:** Thu 2:10 AM Central
+**Current coach:** Josh McDaniels (New England Patriots)  
+**Videos done:** 3,106  
+**Videos left:** 97  
+**Estimated finish:** Thu 1:59 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -35,8 +35,8 @@ HC = head coach, OC = offensive coordinator.
 | Los Angeles Chargers | 68 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
 | Miami Dolphins | 97 | 0 | 16 | 0 |
-| Minnesota Vikings | 54 | 0 | 9 | 4 |
-| New England Patriots | 74 | 0 | 0 | 12 |
+| Minnesota Vikings | 54 | 0 | 13 | 0 |
+| New England Patriots | 74 | 0 | 7 | 5 |
 | New Orleans Saints | 148 | 0 | 0 | 14 |
 | New York Giants | 133 | 0 | 0 | 12 |
 | New York Jets | 83 | 2 | 0 | 0 |
