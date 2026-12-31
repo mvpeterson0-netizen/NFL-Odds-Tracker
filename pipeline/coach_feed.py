@@ -1,8 +1,11 @@
 """Coach quote signals (NFL side, 2026-12-31): add newly read quotes to data/coach_flags.json.
 
-The quote job publishes coach_signal_quotes.json on the coach-quotes-data branch, after each quote has been read and
-confirmed. An entry is taken only for the current week and only before that player's kickoff, so a signal can never gain
-a bet after the game started. The first quote logged for a player-week is kept; later uploads never change it.
+Criticism and RB availability are judged the way the study that found them judged them. RB availability: keyword rules
+only, published by the quote job in coach_signal_candidates.json. Criticism: keyword rules find candidates, then the
+study's reader (Claude) reads each one and publishes the ones that pass in coach_crit_reads.json. Both files are on the
+coach-quotes-data branch. An entry is taken only for the current week and only before that player's kickoff, so a signal
+can never gain a bet after the game started. The first quote logged for a player-week is kept; later uploads never
+change it.
 """
 from __future__ import annotations
 
@@ -11,8 +14,8 @@ import re
 
 from .common import DATA, http_get, iso, parse_iso, read_json, write_json
 
-FEED_URL = ("https://raw.githubusercontent.com/mvpeterson0-netizen/nfl-odds-tracker/"
-            "coach-quotes-data/coach_signal_quotes.json")
+FEED_BASE = "https://raw.githubusercontent.com/mvpeterson0-netizen/nfl-odds-tracker/coach-quotes-data/"
+FEEDS = (("coach_signal_candidates.json", "rbplay"), ("coach_crit_reads.json", "crit"))  # (file, the only sig taken)
 FLAGS_PATH = DATA / "coach_flags.json"
 SIGS = {"crit": "cqcrit", "rbplay": "cqrb"}
 
@@ -51,10 +54,17 @@ def merge(flags: dict, feed: dict, players: dict, games: list, cur: int, now) ->
 def update(players: dict, games: list, cur: int, now, log: list) -> dict:
     """Read the feed, save anything new and return the flags the app should show."""
     flags = read_json(FLAGS_PATH, {})
-    body, _, status = http_get(FEED_URL, timeout=20, retries=1)
-    if status == 200:
-        added = merge(flags, json.loads(body.decode("utf-8")), players, games, cur, now)
-        if added:
-            write_json(FLAGS_PATH, flags)
-            log.append(f"build: {added} coach quote signal flag(s) added")
+    added = 0
+    for name, sig in FEEDS:
+        body, _, status = http_get(FEED_BASE + name, timeout=20, retries=1)
+        if status != 200:
+            continue
+        feed = json.loads(body.decode("utf-8"))
+        for weeks in (feed.get("players") or {}).values():
+            for week, rows in weeks.items():
+                weeks[week] = [q for q in rows if q.get("sig") == sig]
+        added += merge(flags, feed, players, games, cur, now)
+    if added:
+        write_json(FLAGS_PATH, flags)
+        log.append(f"build: {added} coach quote signal flag(s) added")
     return flags
