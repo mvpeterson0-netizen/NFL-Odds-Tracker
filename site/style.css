@@ -803,7 +803,11 @@ textarea.tp-in { resize: vertical; }
 .sg-tg button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
 /* Player signals page (2026-11-24) */
-.sg-tagrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px 0 6px; } .sg-tagrow .sg-tag { margin: 0; flex: 1 1 auto; } .ps-link { flex: none; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; white-space: nowrap; }
+.sg-ttl-side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 8px; } .sg-ttl-side > span, .sg-ttl-side > .sg-tnf { position: static !important; transform: none !important; margin-left: auto !important; } .sg-ttl-side .gsec { margin: 0; } 
+/* Sundays: the kickoff-time filters share the line with Player signals (Michael 2026-12-31), so everything on it is tighter */
+.sg-ttl-side:has(> span) { column-gap: 6px; } .sg-ttl-side:has(> span) .ps-link { padding: 6px 8px; } .sg-ttl-side > span { gap: 2px !important; } .sg-ttl-side > span > .sg-tnf { padding: 8px 8px !important; }
+@media (max-width: 400px) { .sg-ttl-side:has(> span > :nth-child(4)) .ps-link { font-size: 13px !important; padding: 6px; } .sg-ttl-side > span > .sg-tnf:first-child:nth-last-child(4), .sg-ttl-side > span > .sg-tnf:first-child:nth-last-child(4) ~ .sg-tnf { font-size: 12px !important; padding: 8px 4px !important; } }
+.ps-link { flex: none; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; white-space: nowrap; }
 .ps-row.ps-fire { border-left: 3px solid var(--accent); background: var(--chip); padding-left: 8px; } .ps-row.ps-off { opacity: .6; }
 .ps-ok { color: var(--accent); font-weight: 600; } .ps-det { flex: 1 1 100%; } .ps-det ul { margin: 6px 0 0; padding-left: 18px; }
 
@@ -934,7 +938,7 @@ details.psig:not([open]) > summary h3 { border-bottom: 0; margin-bottom: 0; }
 :where(body:not(.cfb-on)) .sg-cell3 .sg-tg button::after { top: -10px; bottom: -10px; }
 :where(body:not(.cfb-on)) .sg-cell3 .sg-r2 { margin-top: 36px; } :where(body:not(.cfb-on)) .sg-nb { margin-left: 3px; } :where(body:not(.cfb-on)) .sg-cell3 .sg-st { display: block; text-align: left; line-height: 1.35; } :where(body:not(.cfb-on)) .sg-cell3 .sg-st br { display: inline; }
 :where(body:not(.cfb-on)) .sg-spark { max-width: none; } :where(body:not(.cfb-on)) .sg-ax text { font-size: 11px; opacity: .9; } :where(body:not(.cfb-on)) .sg-spark .sg-bl { display: none; }
-:where(body:not(.cfb-on)) .sg-seg { max-width: none; margin: 10px 0 6px; } :where(body:not(.cfb-on)) .sg-seg button { height: 38px; font-size: 15px; } :where(body:not(.cfb-on)) .sg-fwdnote { margin: 0 2px 10px; font-size: 13px; }
+:where(body:not(.cfb-on)) .sg-seg { max-width: none; margin: 0; } :where(body:not(.cfb-on)) .sg-seg button { height: 38px; font-size: 15px; } :where(body:not(.cfb-on)) .sg-fwdnote { margin: 0 2px 10px; font-size: 13px; }
 :where(body:not(.cfb-on)) .sg-tnf { font-size: 14px !important; padding: 10px 16px !important; } :where(body:not(.cfb-on)) .ps-link { font-size: 14px; }
 :where(body:not(.cfb-on)) #tabs a, :where(body:not(.cfb-on)) #tabs .tabbtn { font-size: 11px !important; }
 }
