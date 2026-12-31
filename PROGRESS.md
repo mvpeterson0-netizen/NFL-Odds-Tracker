@@ -2,11 +2,11 @@
 
 **Last updated:** Thu 1:45 PM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Zac Robinson (Tampa Bay Buccaneers)  
 **Videos done:** 3,207  
 **Videos left:** 6  
-**Estimated finish:** Thu 1:49 PM Central
+**Estimated finish:** Thu 2:06 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
