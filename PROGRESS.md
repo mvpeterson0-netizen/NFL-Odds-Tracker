@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 12:49 AM Central
+**Last updated:** Thu 12:54 AM Central
 
 **Status:** Working  
-**Current coach:** Jim Bob Cooter (Indianapolis Colts)  
-**Videos done:** 3,058  
-**Videos left:** 145  
-**Estimated finish:** Thu 2:55 AM Central
+**Current coach:** Bobby Slowik (Miami Dolphins)  
+**Videos done:** 3,071  
+**Videos left:** 132  
+**Estimated finish:** Thu 2:49 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -28,13 +28,13 @@ HC = head coach, OC = offensive coordinator.
 | Detroit Lions | 98 | 0 | 0 | 0 |
 | Green Bay Packers | 194 | 0 | 16 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
-| Indianapolis Colts | 81 | 0 | 3 | 12 |
+| Indianapolis Colts | 81 | 0 | 15 | 0 |
 | Jacksonville Jaguars | 91 | 0 | 0 | 0 |
 | Kansas City Chiefs | 64 | 1 | 0 | 0 |
 | Las Vegas Raiders | 93 | 0 | 0 | 0 |
 | Los Angeles Chargers | 68 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
-| Miami Dolphins | 97 | 0 | 0 | 16 |
+| Miami Dolphins | 97 | 0 | 1 | 15 |
 | Minnesota Vikings | 54 | 0 | 0 | 13 |
 | New England Patriots | 74 | 0 | 0 | 12 |
 | New Orleans Saints | 148 | 0 | 0 | 14 |
