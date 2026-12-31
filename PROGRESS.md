@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 6:19 AM Central
+**Last updated:** Thu 7:20 AM Central
 
 **Status:** Waiting for the next scheduled run  
 **Current coach:** David Blough (Washington Commanders)  
 **Videos done:** 3,196  
 **Videos left:** 7  
-**Estimated finish:** Thu 6:39 AM Central
+**Estimated finish:** Thu 7:40 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
