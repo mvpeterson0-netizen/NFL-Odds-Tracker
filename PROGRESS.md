@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 2:30 PM Central
+**Last updated:** Thu 3:21 PM Central
 
 **Status:** Waiting for the next scheduled run  
 **Current coach:** Zac Robinson (Tampa Bay Buccaneers)  
 **Videos done:** 3,209  
 **Videos left:** 5  
-**Estimated finish:** Thu 2:50 PM Central
+**Estimated finish:** Thu 3:42 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
