@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 2:28 PM Central
+**Last updated:** Thu 2:30 PM Central
 
-**Status:** Working  
-**Current coach:** Andy Reid (Kansas City Chiefs)  
-**Videos done:** 3,208  
-**Videos left:** 6  
-**Estimated finish:** Thu 2:32 PM Central
+**Status:** Waiting for the next scheduled run  
+**Current coach:** Zac Robinson (Tampa Bay Buccaneers)  
+**Videos done:** 3,209  
+**Videos left:** 5  
+**Estimated finish:** Thu 2:50 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -44,5 +44,5 @@ HC = head coach, OC = offensive coordinator.
 | Pittsburgh Steelers | 98 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 1 | 0 |
 | Seattle Seahawks | 70 | 0 | 15 | 0 |
-| Tampa Bay Buccaneers | 104 | 0 | 16 | 1 |
+| Tampa Bay Buccaneers | 104 | 0 | 17 | 0 |
 | Washington Commanders | 94 | 0 | 13 | 0 |
