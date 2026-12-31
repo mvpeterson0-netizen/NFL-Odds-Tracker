@@ -73,6 +73,13 @@
       id, n, side: "under", label, tile, page: pg || undefined, spread: !!spr, optTile: (v) => (lblT || lbl)[v - 1], opts: mem.map((_, i) => i + 1), optFmt: (v) => lbl[v - 1], members: Object.fromEntries(mem.map((m, i) => [i + 1, m])), cm: id === "cm1",
       short: () => memTab(id).short(), title: `${what} (${lbl.join(" / ")})`, why: "", desc: () => memTab(id).desc(),
     })),
+    // Coach quote signals (Michael 2026-12-31). Flags are in data/coach_flags.json, read before kickoff from head coach press conferences.
+    { id: "cqcrit", n: 50, side: "over", cq: true, front: true, label: "Called Out", short: () => "His head coach criticized him: bet his Overs",
+      title: "Every prop Over after his head coach criticized him", why: "A public knock may be followed by a bounce-back or a point made of using him.",
+      desc: () => `Bet the <b>Over</b> on every posted passing, rushing and receiving prop of a player when his <b>head coach criticized him</b> in a press conference before the game (a fumble, drop, turnover, mistake, or "he has to be better").<div class="sg-sub">Claude reads each quote before kickoff and keeps only clear criticism of that player. Touchdown props are not included.</div>` },
+    { id: "cqrb", n: 51, side: "under", cq: true, front: true, label: "RB Cleared", short: () => "His head coach said the RB will play: bet his rushing Unders",
+      title: "RB rushing yards and attempts Under after his head coach says he will play", why: "Many are backs coming back from an injury who may get a lighter load than the line assumes.",
+      desc: () => `Bet an RB's <b>rushing yards Under</b> and <b>rush attempts Under</b> when his <b>head coach said before the game that he will play, practice, be available or be good to go</b>.<div class="sg-sub">"I'm hopeful" and "we'll see" do not count.</div>` },
     { id: "qbr1", page: "old", n: 1, side: "under", combo: true, label: "QB-R1", short: () => "L3 gm avg ≥25yd and line ≥25yd",
       title: "QB rushing yards → Under (rushes a lot, high line)", why: "Books may price a rushing QB's recent output too high.",
       desc: () => `Bet a QB's <b>rushing yards Under</b> when both are true:<ul class="sg-ul"><li>This week's rushing-yards line is <b>25 or more</b>.</li><li>In his <b>last 3 games played</b> he averaged <b>25 or more</b> rushing yards.</li></ul><div class="sg-sub">The idea is that a QB who runs a lot gets a high line, and that line may be set too high.</div>` },
@@ -503,6 +510,7 @@
   const spreadTxt = (f) => (f > 0 ? `favored by ${num(f)}` : f < 0 ? `${num(-f)}-pt underdog` : "pick'em");
   const koMs = (c) => new Date(c.r.ko).getTime();
 
+  const cqDay = (d) => { const [, m, day] = String(d).split("-"); return `${+m}/${+day}`; };
   function compute(tab) {
     tab = MEM(tab);
     if (TABS.find((t) => t.id === tab)?.cm) return computeCM(TABS.find((t) => t.id === tab));
@@ -510,7 +518,7 @@
     if (TABS.find((t) => t.id === tab)?.nqb) return computeNQB(TABS.find((t) => t.id === tab));
     if (TABS.find((t) => t.id === tab)?.frozen) return frozenCandidates(tab);
     const out = [];
-    const indTab = TABS.find((t) => t.id === tab)?.page === "ind"; // Indicator rules cover every quoted player (as the audit did), not just slotted ones
+    const indTab = TABS.find((t) => t.id === tab)?.page === "ind" || !!TABS.find((t) => t.id === tab)?.cq; // Indicator and coach quote rules cover every quoted player, not just slotted ones
     for (const c of candidates(indTab)) {
       const pl = prevLine(c), line = c.cur.line;
       if (!ruleHits(c.r, c.mid, { line, up: c.cur.up }, c.p, c.past, c.played, c.prev).hits.includes(tab)) continue;
@@ -519,7 +527,11 @@
       const sh = sharesOf(c.prev);
       let cells, note;
       const ind = TABS.find((t) => t.id === tab)?.page === "ind";
-      if (ind && LY_IDS.has(tab)) {
+      if (tab === "cqcrit" || tab === "cqrb") {
+        const q = (D.coach_flags || {})[tab][`${c.r.wk}|${c.p.id}`];
+        cells = [`<b>${num(line)}</b>`, `${esc(q.coach)} · ${cqDay(q.date)}`];
+        note = `${q.coach}, ${cqDay(q.date)}: “${q.quote}”`; // the row renderer escapes notes
+      } else if (ind && LY_IDS.has(tab)) {
         const d = c.prev && c.prev.rd;
         cells = [`${num(pl)} → <b>${num(line)}</b> <b>${signed(line - pl)}</b>`, d ? `${d.rc} catches, ${num(c.pm.act, 0)} yds · 1st half ${num(d.h1, 0)} · longest ${num(d.lc, 0)}` : "—"];
         note = d ? `Last game: ${num(c.pm.act, 0)} yds vs ${num(pl)} line` : "";
@@ -570,6 +582,7 @@
     return out;
   }
   const HEADS = {
+    cqcrit: ["Line", "Coach"], cqrb: ["Line", "Coach"],
     qbru: ["Line", "Last 3"], qbr1: ["Line", "Last 3"], qbr4: ["Line", "Last 3"], qbr2: ["Line (last game → now)", "Last 3"],
     cm1te: ["Line (last week → now)", "QB vs receivers"], cm120: ["Line (last week → now)", "QB vs receivers"],
     qbch: ["Line", "QB"], nqb2: ["Line", "QB"], nqb1: ["Line", "QB"],
@@ -940,8 +953,12 @@
     return x && x.lo != null && x.hi != null ? { lo: x.lo, hi: x.hi } : null;
   }
   const NO_REPLAY = "No historical replay is loaded for this signal yet. The tile scores finished games on the wind reading taken about 20 minutes before kickoff, and starts with no record.";
+  // Coach quote signals (2026-12-31): discovery weeks only, week-cluster 95% interval. Forward from Week 17.
+  STUDY.cqcrit = { rec: "69–33", roi: 26.6, lo: 7.7, hi: 46.2, yr: null, win: "2026 wk 1–16, the weeks it was found in", found: "Found on these same weeks after testing several kinds of quote, so this is not proof. 32 player-games. Only the forward record counts." };
+  STUDY.cqrb = { rec: "24–3", roi: 67.4, lo: 33.6, hi: 89.1, yr: null, win: "2026 wk 1–16, the weeks it was found in", found: "Found on these same weeks, one of many splits looked at, so expect much less going forward. Only the forward record counts." };
   function auditLine(t) {
     const st = STUDY[t.id] || r3(t);
+    if (st && t.cq) return `<b>Discovery weeks only</b> (${st.win})<br><b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI, 95% interval <b>${pc(st.lo)} to ${pc(st.hi)}</b>.<br>${st.found}`;
     if (st && t.id === "wx1") return `<b>Replay on wind measured after the game</b><br>2024 + 2025, receiving yards Under (WR/TE/RB): <b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI, 95% interval <b>${pc(st.lo)} to ${pc(st.hi)}</b>. 2024 alone: ${pc(st.yr[0])} (interval spans zero); 2025 alone: ${pc(st.yr[1])}.<br>Passing yards have no 2024 lines; 2024 receptions, added 2026-12-13, are not in these figures (they went 82–73, +0.8%). (2025 alone, all three markets: 270–170, +15.5%). This is not a test of the 20-minute reading, which has no record yet. Picked after seeing results.`;
     if (st && t.id === "wxr3") return `<b>2026, 4 games</b><br><b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI.`;
     if (st && st.yrl) return `<b>${st.yrl.length === 4 ? "Four" : "Three"}-season replay</b> (${st.win})<br>${st.yrl.map((y, i) => `${y}: <b>${pc(st.yr[i])}</b> ROI`).join("<br>")}<br>All seasons: <b>${st.rec}</b>, <b>${pc(st.roi)}</b> ROI, 95% interval <b>${pc(st.lo)} to ${pc(st.hi)}</b>.<br>${st.found || "Found on 2025 and 2026 weeks 1–10, so 2024 is the only season not used to find it."}${st.approx || ""} Picked after seeing results; the interval does not account for the many versions tried.`;
@@ -1025,6 +1042,8 @@
     s03: { bet: "Under · rec yds · WR", g: () => [{ i: "risef", c: "bl", l: "Yards rising", s: "Strictly higher in each of his last 3 games played" }] },
     sp1: { bet: "Under · rec yds · WR TE RB", g: () => [{ i: "sdog", c: "gr", l: "Team underdog by 10+", s: "Opponent favored by 10 or more" }] },
     sp2: { bet: "Under · receptions · WR TE RB", g: () => [{ i: "sdog", c: "gr", l: "Team underdog by 10+", s: "Opponent favored by 10 or more" }] },
+    cqcrit: { bet: "Over · passing, rushing and receiving props", g: () => [{ i: "rise", c: "am", l: "Head coach criticized him", s: "Before this game, judged from the quote" }] },
+    cqrb: { bet: "Under · rush yds + attempts · RB", g: () => [{ i: "streak", c: "bl", l: "Head coach said he will play", s: "Will play, practice, be available or good to go" }] },
     sp3: { bet: "Over · QB pass yds", g: () => [{ i: "sfav", c: "gr", l: "Team favored by 10+", s: "Spread of 10 or more in his team's favor" }] },
     sp4: { bet: "Under · QB pass yds", g: () => [{ i: "sdog", c: "gr", l: "Team underdog by 10+", s: "Opponent favored by 10 or more" }] },
     sp5: { bet: "Under · rushing · QB RB", g: () => [{ i: "sband", c: "gr", l: "Underdog by 3 to 6.5", s: "Opponent favored by 3 to 6.5" }] },
@@ -1051,6 +1070,8 @@
   };
   // "Why it works" (Michael 2026-12-13): proposed explanations approved by Michael, not tested causes. Display only.
   const WHY = {
+    cqcrit: "Not known. A guess: coaches give a criticized player a chance to make up for it, and the market does not price that.",
+    cqrb: "Not known. A guess: many of these backs are returning from injury and get a lighter load than the line assumes.",
     qbru: { 1: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of.", 2: "The public heavily favors rushing Overs on QBs who really run, especially after a recent running game.", 3: "Running QBs see lots of variance in their lines, and high rushing lines are easy to fall short of. Play-calling very rarely shifts toward more QB runs, so the raise responds to an outlier." },
     cm1te: "When the QB's line drops, his receivers have less yardage to share than their lines suggest, especially for TEs.",
     cm120: "When the QB's line drops, his receivers have less yardage to share than their lines suggest.",
@@ -1271,7 +1292,7 @@
   // "Since freeze" view (Michael 2026-11-27): swipe right on the Signals heading to switch every tile to the record counted from the week each signal was frozen.
   // Display only: no rule, list, score or stored data changes, and the tile order does not move. A freeze week is the first week whose bets are forward;
   // FWD_WK is from claude/frozen-signal-register.md and the CHANGELOG (Wk 10 is a transition week, left out). tr3 (merged Thu 2026-11-26) starts Wk 13 to be safe.
-  const FWD_WK0 = 11, FWD_WK = { syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, tr3r: 13, rrwt: 13, cuadot: 13, cuwopr: 13, yacs: 15, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
+  const FWD_WK0 = 11, FWD_WK = { cqcrit: 17, cqrb: 17, syc40: 12, syl45: 12, wx1: 12, gr1: 12, gr1d: 13, sp6: 12, tr3: 13, tr3r: 13, rrwt: 13, cuadot: 13, cuwopr: 13, yacs: 15, rp1: 13, nqb2: 13, nqb1: 13, wx18: 13, wxr3: 13 };
   const fwdId = (t) => (t.members ? t.members[RL.opt[t.id]] : t.id);
   const fwdWk = (t) => FWD_WK[fwdId(t)] ?? FWD_WK0;
   // Michael 2026-11-28: Week 12 Sunday/Monday games count as forward for the signals frozen during Week 12 (GR1-D, NQB). Week 12 Thursday/Friday games stay out.
@@ -1903,6 +1924,9 @@
     const pm = prev && prev.m ? prev.m[mid] : null;
     const pl = pm && pm.lstat === "ok" && pm.line != null ? pm.line : null;
     const hits = [], line = m.line;
+    const cqKey = `${r.wk}|${p.id}`, cqF = D.coach_flags || {};
+    if (cqF.cqcrit && cqF.cqcrit[cqKey]) hits.push("cqcrit");
+    if (p.pos === "RB" && (mid === "rush_yds" || mid === "rush_att") && cqF.cqrb && cqF.cqrb[cqKey]) hits.push("cqrb");
     if (p.pos === "QB" && mid === "rush_yds") {
       const l3 = played.map((x) => (x.m && x.m[mid] ? x.m[mid].act : null)).filter((v) => v != null).slice(-3);
       if (line >= 25 && l3.length === 3 && l3.reduce((a, b) => a + b, 0) / 3 >= 25) hits.push("qbr1");
@@ -2193,7 +2217,7 @@
       return out;
     }
     for (const p of D.players) {
-      if (p.extra && t?.page !== "ind") continue;
+      if (p.extra && t?.page !== "ind" && !t?.cq) continue;
       const rows = (D.rows[p.id] || []).slice().sort((a, b) => a.wk - b.wk);
       for (const r of rows) {
         if (r.wk !== wk || !r.final) continue;
@@ -2223,6 +2247,7 @@
   function why(x) {
     const line = num(x.m.line);
     switch (x.rule.id) {
+      case "cqcrit": case "cqrb": { const q = ((D.coach_flags || {})[x.rule.id] || {})[`${x.r.wk}|${x.p.id}`]; return q ? `${esc(q.coach)}: “${esc(q.quote.length > 90 ? q.quote.slice(0, 90) + "…" : q.quote)}”` : ""; }
       case "qbru": return RL.opt.qbru === 3 ? `Line ${num(x.pl)} → ${line}` : "";
       case "rrwt": return `Line ${num(x.lpl)} → ${line}`;
       case "qbr2": case "sc1": case "sc2": case "sy25": case "synl": case "syc40": case "syl45": case "syypc": case "fhr30": case "fhnl": case "bl200": case "nlu20": return `Line ${num(x.pl)} → ${line}`;
@@ -2720,7 +2745,7 @@
 
   // Frozen-ledger export (tools/ledger_export.js reads this in a headless browser; nothing on screen uses it): one graded bet as a plain row.
   const ledgerRow = (x) => { const { p, r, mid, m } = x, w = why(x);
-    return [p.id, mid, p.name, mkt[mid].label, `${r.team} ${r.ha === "home" ? "vs" : "@"} ${r.opp}`, `${p.pos} · ${r.slot || ""}`, x.side === "over" ? "Over" : "Under", String(num(m.line)), String(odds(x.odds)), String(num(m.act)), x.out === "push" ? 0 : x.u, x.out === "hit" ? 1 : 0, String(w || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim(), r.ko || "", r.wk, x.out]; };
+    return [p.id, mid, p.name, mkt[mid].label, `${r.team} ${r.ha === "home" ? "vs" : "@"} ${r.opp}`, `${p.pos} · ${r.slot || ""}`, x.side === "over" ? "Over" : "Under", String(num(m.line)), String(odds(x.odds)), String(num(m.act)), x.out === "push" ? 0 : x.u, x.out === "hit" ? 1 : 0, String(w || "").replace(/<[^>]*>/g, "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim(), r.ko || "", r.wk, x.out]; };
   // Frozen-ledger page (site/ledger.html, inside the More+ tab): open the Signals page's own info popup for one signal, set to that signal's toggle without leaving it changed.
   const ledgerInfo = (id) => { const par = TABS.find((x) => x.members && Object.values(x.members).includes(id));
     if (!par) return openInfo(id);

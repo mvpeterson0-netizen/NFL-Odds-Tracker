@@ -2,7 +2,8 @@
 // head-coach quote about the player (usage or praise) beforehand; tapping it shows the quote and a link to the video.
 // Data: coach_quotes.json on the coach-quotes-data branch ({players: {pid: {week: [{c: coach, d: "YYYY-MM-DD", t: quote (optional), k: Y|N|S|P|R, s: seconds, u: url, r: 1|0|null}]}}}).
 // Colors: blue = game not played yet; green = he did what he said; red = he did not; grey = not graded. Display only,
-// not a signal. If the file is missing or has no quotes, nothing changes on the page.
+// not a signal. A quote that triggers one of the coach quote signals (D.coach_flags, the same list the signals are
+// scored from) carries that signal's name. If both sources are missing, nothing changes on the page.
 (function () {
   "use strict";
   // The laptop uploads this file to its own branch after each run, so new quotes appear without a site change.
@@ -17,7 +18,25 @@
   // Tapping a quote opens the video a few seconds before the words. With no quote words (t), the line says what kind of statement it was.
   const at = (x) => { if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}/.test(x.u || "")) return "";
     return x.s != null ? x.u.split("&")[0] + "&t=" + Math.max(0, x.s - 3) + "s" : x.u; };
-  const quotes = (list) => list.map((x) => { const url = at(x), body = `<p>${x.t ? "“" + esc(x.t) + "”" : esc(LABEL[x.k] || "Coach comment")}</p><div>${esc(x.c)}${x.d ? " · " + esc(when(x.d)) : ""}${url ? ` <b>▶ Watch${x.s != null ? " at " + clock(x.s) : ""}</b>` : ""}</div>`;
+  const SIG = { cqcrit: "Called Out signal: Over", cqrb: "RB Cleared signal: rushing Under" };
+  const vid = (u) => (/[?&]v=([\w-]{11})/.exec(u || "") || [])[1];
+  const head = (t) => String(t || "").toLowerCase().replace(/[^a-z]/g, "").slice(0, 30);
+  // This player's quotes by week: the feed's, plus every flagged quote, so the card never disagrees with the signal.
+  function forPlayer(pid) {
+    const by = {};
+    for (const [w, list] of Object.entries((Q && Q[pid]) || {})) by[w] = list.map((x) => ({ ...x }));
+    const flags = (typeof D !== "undefined" && D && D.coach_flags) || {};
+    for (const id of Object.keys(SIG)) for (const [key, f] of Object.entries(flags[id] || {})) {
+      const [w, p] = key.split("|");
+      if (p !== pid) continue;
+      const list = by[w] || (by[w] = []);
+      let x = list.find((q) => vid(q.u) === vid(f.url) && head(q.t) === head(f.quote));
+      if (!x) list.unshift((x = { c: f.coach, d: f.date, t: f.quote, u: f.url, r: null }));
+      (x.sigs || (x.sigs = [])).push(id);
+    }
+    return by;
+  }
+  const quotes = (list) => list.map((x) => { const url = at(x), tags = (x.sigs || []).map((id) => `<span class="cq-sig ${id}">${SIG[id]}</span>`).join(""), body = `${tags}<p>${x.t ? "“" + esc(x.t) + "”" : esc(LABEL[x.k] || "Coach comment")}</p><div>${esc(x.c)}${x.d ? " · " + esc(when(x.d)) : ""}${url ? ` <b>▶ Watch${x.s != null ? " at " + clock(x.s) : ""}</b>` : ""}</div>`;
     return url ? `<a class="cq-q" href="${esc(url)}" target="_blank" rel="noopener">${body}</a>` : body; }).join("");
 
   function panel(row) {
@@ -46,13 +65,14 @@
     // The row itself may replay the game on tap, so the speaker keeps its tap to itself.
     btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); toggle(row, btn); });
     btn.addEventListener("keydown", (e) => e.stopPropagation());
+    if (list.some((x) => x.sigs)) { btn.classList.add("sig"); btn.setAttribute("aria-label", "Coach quote before this game, part of a signal"); }
     cell.appendChild(btn);
     if (upcoming) toggle(row, btn); // this week's quote starts open
   }
   function decorate() {
     const m = /^#\/player\/([^/?]+)/.exec(location.hash || "");
-    const by = m && Q && Q[decodeURIComponent(m[1])];
-    if (!by) return;
+    if (!m) return;
+    const by = forPlayer(decodeURIComponent(m[1]));
     document.querySelectorAll("#app .lt-r:not(.lt-h)").forEach((row) => {
       const list = by[row.children[0].textContent.trim()];
       if (list && list.length) mark(row, list, row.classList.contains("up"), row.children[1]);
@@ -71,11 +91,12 @@
   window.addEventListener("load", () => fetch(SRC, { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
-      Q = j && j.players;
-      if (!Q || !Object.keys(Q).length) return;
+      Q = (j && j.players) || null;
+    })
+    .catch(() => {})
+    .then(() => {
       const app = document.getElementById("app");
       new MutationObserver(decorate).observe(app, { childList: true, subtree: true });
       decorate();
-    })
-    .catch(() => {}));
+    }));
 })();

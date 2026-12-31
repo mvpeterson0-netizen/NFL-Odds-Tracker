@@ -73,7 +73,8 @@ MANUAL = {
 NOT_IN_LEDGER = "Not in the research ledger."
 # Signals that cannot get a historical test, with the reason.
 _WXWHY = "The live signal reads the pre-kickoff %s forecast. Forecasts were never stored for 2024-2026 history; only observed (post-game) weather exists, so a historical test would use inputs a bettor never had. The Forward test is the only test."
-NO_HISTORY = {"WX-W": _WXWHY % "wind", "WX-R": _WXWHY % "rain"}
+_CQWHY = "Coach quotes exist only for 2026, and weeks 1 to 16 are where this was found, so there is no untouched history. The Forward test is the only test."
+NO_HISTORY = {"CQ-CRIT": _CQWHY, "CQ-RBPLAY": _CQWHY, "WX-W": _WXWHY % "wind", "WX-R": _WXWHY % "rain"}
 
 
 def num(x):
