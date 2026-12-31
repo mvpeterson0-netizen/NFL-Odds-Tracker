@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Thu 1:25 AM Central
+**Last updated:** Thu 1:30 AM Central
 
 **Status:** Working  
 **Current coach:** Sean Mannion (Philadelphia Eagles)  
-**Videos done:** 3,141  
-**Videos left:** 62  
-**Estimated finish:** Thu 1:51 AM Central
+**Videos done:** 3,152  
+**Videos left:** 51  
+**Estimated finish:** Thu 1:52 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running.
 
@@ -40,7 +40,7 @@ HC = head coach, OC = offensive coordinator.
 | New Orleans Saints | 148 | 0 | 14 | 0 |
 | New York Giants | 133 | 0 | 12 | 0 |
 | New York Jets | 83 | 2 | 0 | 0 |
-| Philadelphia Eagles | 65 | 0 | 4 | 12 |
+| Philadelphia Eagles | 65 | 0 | 15 | 1 |
 | Pittsburgh Steelers | 98 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 0 | 1 |
 | Seattle Seahawks | 70 | 0 | 0 | 15 |
