@@ -226,7 +226,11 @@
   const FREE_RULES = 3;
   const signedIn = () => { try { return !!(window.STIX_ACCOUNT && window.STIX_ACCOUNT.signedIn()); } catch (e) { return false; } };
   let SGPAGE = "main"; // "main" = Signals, "ind" = the Indicator page (#/search/indicators)
-  const visibleTabs = () => TABS.filter((t) => !t.hid && (t.front ? SGPAGE === "main" : (t.page || "main") === SGPAGE)); // front = scored like an Indicator, shown on Signals // gating is by tile order on the page (first 3 free), see topSection
+  // Michael 2026-12-31: Low YPC, Big Dog and Catch ↑ moved to the Indicators page (down since frozen). `moved` changes only where they show:
+  // `page` stays as it was, so their rules, player pool and records are unchanged.
+  for (const t of TABS) if (["sy", "su", "cup"].includes(t.id)) t.moved = true;
+  const onSignals = (t) => !!t.front || (!t.moved && (t.page || "main") === "main");
+  const visibleTabs = () => TABS.filter((t) => !t.hid && (t.front ? SGPAGE === "main" : (t.moved ? "ind" : t.page || "main") === SGPAGE)); // front = scored like an Indicator, shown on Signals // gating is by tile order on the page (first 3 free), see topSection
   // Combined tiles: the signal id currently toggled (a plain tile is its own id), and its tab.
   const MEM = (id) => { const t = TABS.find((x) => x.id === id); return t && t.members ? t.members[RL.opt[id]] : id; };
   const memTab = (id) => TABS.find((x) => x.id === MEM(id));
@@ -1317,7 +1321,7 @@
   // Desktop layout (Michael 2026-12-03): Signals main page on a screen 1100 px or wider: all tiles across the top (6 in a row from 1350 px, else 3),
   // every matching player below, no paging. Phones, duo mode, the Indicators page and CFB are unchanged. Display only.
   const sgWide = () => SGPAGE === "main" && !!window.matchMedia && matchMedia("(min-width: 1100px)").matches && !document.body.classList.contains("duo-on");
-  const sgCols = () => (document.documentElement.clientWidth >= 1330 ? (SGPAGE === "main" && visibleTabs().length === 5 ? 5 : 6) : 3); // 5 Signals tiles = 5 columns
+  const sgCols = () => (SGPAGE === "main" && visibleTabs().length === 4 ? 4 : document.documentElement.clientWidth >= 1330 ? (SGPAGE === "main" && visibleTabs().length === 5 ? 5 : 6) : 3); // 5 Signals tiles = 5 columns
   const sgChartW = () => { const n = sgCols(), main = Math.min(document.documentElement.clientWidth, 1840) - 40; return Math.floor((main - (n - 1) * 10) / n) - 22; };
   function spark(by, band, hOverride) {
     let W = 0, L = 0, U = 0; const pts = by.map(({ w, list }) => {
@@ -1409,9 +1413,9 @@
   const rankTally = (t) => tally(sigRec(t).all.filter((x) => x.r.wk < curWk()));
   function rankStat(t) { return t.opts ? withOpt(t, bestOpt(t, rankTally), () => rankTally(t)) : rankTally(t); }
   const IND_GROUPS = [
+    ["Moved off Signals", "Down since they were frozen.", ["sy", "su", "cup"]],
     ["Spread-based · timing unverified", "The spread is nflverse's closing-type number, which may differ from the one posted 3 hours before kickoff.", ["sp3", "sp6", "gr1d", "sp5"]],
     ["Found on 2024 to 2026", "Picked after seeing results. 2024 receptions and 2023 were added later and are the unseen slices, shown in each pop-up. On 2023, Price 130-149 and New QB lost money.", ["gr1", "wx", "rp1", "nqb"]],
-    ["Receiving-metric scan · picked after seeing weeks 9–12", "Catch ↑ narrowed by a season receiving metric. Cut-offs set on 2025 and 2026 weeks 1 to 8; the two versions were picked after seeing weeks 9 to 12. Forward from Week 13.", ["cup"]],
     ["Low aDOT after a YAC spike · forward from Week 15", "Picked after seeing 2023 to 2026. The range of likely returns includes zero.", ["yacs"]],
     ["Fading", "Much smaller on the 2024 hold-out than when found (L9 +4.5%, S03 −1%). On 2023: L9 +8.0%, S03 −5.6%.", ["l9", "s03"]],
     ["Did not hold up on 2024", "Negative on 2024, the season held out when these were found. None made more than +1% on 2023 receiving bets either. Definitions stay frozen and forward logging continues.", ["gs", "qbch", "fh", "bl200", "nlu20", "sy25", "synl"], "fold"], // "fold": starts closed, opened with its header button (Michael 2026-11-27)
@@ -1641,7 +1645,7 @@
     LIVE_PASS = true;
     try {
       const map = new Map();
-      for (const t of TABS.filter((x) => !x.hid && !x.challenger && (x.front || (x.page || "main") === "main"))) {
+      for (const t of TABS.filter((x) => !x.hid && !x.challenger && onSignals(x))) {
         for (const v of togsOf(t, [])) {
           for (const x of atToggle(t, v, () => compute(t.id))) {
             const side = x.side || t.side;
@@ -1739,10 +1743,10 @@
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
-    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Five tiles live on Signals: Low YPC, QB Rush, Big Dog, TR-UP3 and Catch ↑. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : gsecRow("Signals", `<a class="ps-link" href="#/search/players">Player signals ›</a>`);
+    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Four tiles live on Signals: QB Rush, TR-UP3, Called Out and RB Cleared. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : gsecRow("Signals", `<a class="ps-link" href="#/search/players">Player signals ›</a>`);
     const fwdNote = SGPAGE === "main" ? `<div class="sgview sg-seg" role="tablist" aria-label="Record shown"><button type="button" role="tab" aria-selected="${!!RL.fwd}" class="${RL.fwd ? "on" : ""}" data-sgrec="1">Forward Record</button><button type="button" role="tab" aria-selected="${!RL.fwd}" class="${RL.fwd ? "" : "on"}" data-sgrec="0">All 2026</button></div>` : RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
     SG_DRAWN = sgShape();
-    return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : sgCols() === 5 ? " sg-five" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
+    return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : sgCols() === 5 ? " sg-five" : sgCols() === 4 ? " sg-four" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
   }
   // Redraw when a resize changes the desktop shape (layout on/off or chart width).
   let SG_DRAWN = "", sgT = 0;
@@ -2761,7 +2765,7 @@
     try {
       for (const live of [false, true]) {
         LIVE_PASS = live;
-        for (const t of TABS.filter((x) => !x.hid && !x.challenger && (x.front || (x.page || "main") === "main"))) { // front Signals page tiles only (Michael 2026-12-13)
+        for (const t of TABS.filter((x) => !x.hid && !x.challenger && onSignals(x))) { // front Signals page tiles only (Michael 2026-12-13)
           for (const v of t.opts || [null]) {
             for (const x of atToggle(t, v, () => compute(t.id))) {
               const side = x.side || t.side;

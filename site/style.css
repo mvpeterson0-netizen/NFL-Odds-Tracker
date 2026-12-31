@@ -840,6 +840,7 @@ textarea.tp-in { resize: vertical; }
 main:has(#rl.sg-wide) { max-width: 1840px; }
 .sg-wide .sg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .sg-six .sg-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sg-four .sg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sg-wide .sg-tile { cursor: pointer; padding: 10px 10px 6px; }
 .sg-wide .sg-tile:hover { border-color: var(--accent); }
 .sg-wide .sg-hd b.sg-ttl2 { font-size: 15px; white-space: nowrap; }
