@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 7:21 AM Central
+**Last updated:** Fri 7:22 AM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Mike LaFleur (Arizona Cardinals)  
 **Videos done:** 3,259  
 **Videos left:** 4  
-**Estimated finish:** Fri 7:24 AM Central
+**Estimated finish:** Fri 7:42 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
