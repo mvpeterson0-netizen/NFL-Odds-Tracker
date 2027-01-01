@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 10:26 AM Central
+**Last updated:** Fri 10:36 AM Central
 
 **Status:** Working  
-**Current coach:** Jeff Hafley (Miami Dolphins)  
-**Videos done:** 3,261  
-**Videos left:** 7  
-**Estimated finish:** Fri 10:31 AM Central
+**Current coach:** Aaron Glenn (New York Jets)  
+**Videos done:** 3,262  
+**Videos left:** 6  
+**Estimated finish:** Fri 10:41 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -39,7 +39,7 @@ HC = head coach, OC = offensive coordinator.
 | New England Patriots | 74 | 0 | 14 | 0 |
 | New Orleans Saints | 148 | 1 | 15 | 0 |
 | New York Giants | 133 | 0 | 15 | 0 |
-| New York Jets | 83 | 3 | 0 | 0 |
+| New York Jets | 84 | 2 | 0 | 0 |
 | Philadelphia Eagles | 65 | 0 | 20 | 0 |
 | Pittsburgh Steelers | 99 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 6 | 0 |
