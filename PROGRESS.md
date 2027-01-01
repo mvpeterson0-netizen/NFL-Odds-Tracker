@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 6:37 AM Central
+**Last updated:** Fri 6:38 AM Central
 
-**Status:** Working  
-**Current coach:** Zac Robinson (Tampa Bay Buccaneers)  
-**Videos done:** 3,257  
-**Videos left:** 6  
-**Estimated finish:** Fri 6:41 AM Central
+**Status:** Waiting for the next scheduled run  
+**Current coach:** David Blough (Washington Commanders)  
+**Videos done:** 3,258  
+**Videos left:** 5  
+**Estimated finish:** Fri 6:58 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -45,4 +45,4 @@ HC = head coach, OC = offensive coordinator.
 | San Francisco 49ers | 93 | 2 | 6 | 0 |
 | Seattle Seahawks | 70 | 0 | 17 | 0 |
 | Tampa Bay Buccaneers | 104 | 0 | 18 | 0 |
-| Washington Commanders | 94 | 0 | 13 | 1 |
+| Washington Commanders | 94 | 0 | 14 | 0 |
