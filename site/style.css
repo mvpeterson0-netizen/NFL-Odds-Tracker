@@ -951,3 +951,5 @@ details.psig:not([open]) > summary h3 { border-bottom: 0; margin-bottom: 0; }
 .mb-row i { width: 24px; height: 24px; flex: none; box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 15px; }
 .mb-row[aria-checked="true"] { font-weight: 700; } .mb-row[aria-checked="true"] i { background: var(--accent); border-color: var(--accent); color: var(--bg); } .mb-row[aria-checked="true"] i::before { content: "✓"; }
 .mb .body > .small { margin: 10px 0 2px; font-size: 13px; }
+/* Coach Speak has the longest title; with a record showing, its ROI ran past the tile on phones (2027-01-01). */
+@media (max-width: 420px) { body .sg-tile[data-sig="coach"] .sg-hd { gap: 2px; } body .sg-tile[data-sig="coach"] .sg-hd b.sg-ttl2 { font-size: 13px; letter-spacing: -.3px; } body .sg-cell3 .sg-tile[data-sig="coach"] .sg-hd .sg-roi { font-size: 14px; letter-spacing: -.3px; } }
