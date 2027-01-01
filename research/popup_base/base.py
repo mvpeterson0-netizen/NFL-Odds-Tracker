@@ -22,20 +22,20 @@ U = {side: cat(lambda g, c=c: g["UNITS"][c]) for side, c in (("under", "U"), ("o
 
 ALL, WT, SKILL = ("QB",), ("WR", "TE"), ("WR", "TE", "RB")
 YDS, REC, RUSH, PASS, BOTH = ("rec_yds",), ("rec",), ("rush_yds",), ("pass_yds",), ("rec_yds", "rec")
-Y4, Y3, Y2 = (2023, 2024, 2025, 2026), (2024, 2025, 2026), (2025, 2026)
+Y4 = (2023, 2024, 2025, 2026)
 # id: (markets, positions, side, seasons, last 2026 week)
 S = {}
 def add(ids, mk, pos, side, yrs, cut):
     for i in ids.split():
         S[i] = (mk, pos, side, yrs, cut)
 
-add("qbru qbr1 qbr2 qbr4", RUSH, ALL, "under", Y3, 11)
+add("qbru qbr1 qbr2 qbr4", RUSH, ALL, "under", Y4, 11)
 add("sy25 synl syc40 syl45 syypc fhr30 fhnl bl200 nlu20 sp6 sp1", YDS, SKILL, "under", Y4, 11)
 add("l9 s03", YDS, ("WR",), "under", Y4, 11)
 add("sc1 qbch", YDS, WT, "under", Y4, 11)
-add("sc2", RUSH, ("RB",), "under", Y3, 11)
-add("sp5", RUSH, ("QB", "RB"), "under", Y3, 11)
-add("gr1 gr1d", RUSH, ("QB", "RB"), "under", Y3, 11)
+add("sc2", RUSH, ("RB",), "under", Y4, 11)
+add("sp5", RUSH, ("QB", "RB"), "under", Y4, 11)
+add("gr1 gr1d", RUSH, ("QB", "RB"), "under", Y4, 11)
 add("sp2", REC, SKILL, "under", Y4, 11)
 add("tr3 tr3r", BOTH, SKILL, "under", Y4, 11)
 add("rp1 rrwt", REC, WT, "under", Y4, 11)
@@ -44,10 +44,10 @@ add("nqb2 nqb1", BOTH, WT, "under", Y4, 11)
 add("wx18", BOTH, WT, "under", Y4, 12)
 add("wxr3", BOTH, WT, "under", (2026,), 12)
 add("wx1", YDS, SKILL, "under", (2024, 2025), 0)
-add("cm1te", YDS, ("TE",), "under", Y2, 9)
-add("cm120", YDS, SKILL, "under", Y2, 9)
-add("sp3", PASS, ALL, "over", Y2, 9)
-add("sp4", PASS, ALL, "under", Y2, 9)
+add("cm1te", YDS, ("TE",), "under", Y4, 11)
+add("cm120", YDS, SKILL, "under", Y4, 11)
+add("sp3", PASS, ALL, "over", Y4, 11)
+add("sp4", PASS, ALL, "under", Y4, 11)
 
 
 # pop-up id -> research rule id (research/three_season/rules.py)

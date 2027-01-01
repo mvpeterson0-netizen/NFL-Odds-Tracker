@@ -18,6 +18,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 MK = ("rec_yds", "rec")
+ALLMK = MK + ("rush_yds", "pass_yds")   # rushing and passing 2023 lines were bought 2027-01-01
 
 
 def load(pkl, seed):
@@ -41,7 +42,10 @@ RULES = {"SC1": "SC1", "L9": "L9", "S03": "S03", "SP1": "SP1", "SP6": "SP6", "SY
          "SY-YPC": "SY-YPC", "SY-R25": "SY-R25", "SY-NL": "SY-NL", "FH-R30": "FH-R30", "FH-NL": "FH-NL", "BL-200": "BL-200",
          "NL-U20": "NL-U20", "QBCH": "QBCH", "SP2": "SP2", "L10": "L10", "Catch ↑": "Catch Up", "CU-aDOT": "CU-aDOT",
          "CU-WOPR": "CU-WOPR", "RP1": "RP1", "TR-UP3": "TR-UP3", "TR-UP3-R": "TR-UP3-R", "NQB-2": "NQB-2", "NQB-1": "NQB-1",
-         "WX-W": None, "L1": "L1", "L2": "L2", "L3": "L3", "L5": "L5", "L8": "L8", "WX1": "WX1"}
+         "WX-W": None, "L1": "L1", "L2": "L2", "L3": "L3", "L5": "L5", "L8": "L8", "WX1": "WX1",
+         # need rushing or passing lines (tested since 2027-01-01)
+         "QB-R4": "QBRu-25", "QB-R1": "QB-R1", "QB-R2": "QB-R2", "CM1-TE": "CM1-TE", "CM1-20": "CM1-20", "SC2": "SC2", "GR1": "GR1",
+         "GR1-D": "GR1-D", "SP3": "SP3", "SP5": "SP5", "L4": "L4", "L6": "L6", "L7": "L7"}
 
 
 def masks(g):
@@ -53,7 +57,7 @@ def masks(g):
             m = F["outdoor"] & (F["wind"] >= 18) & np.isin(F["pos"], ("WR", "TE")) & np.isin(F["mid"], ("rec", "rec_yds"))
             out[name] = (np.asarray(m), "U")
         else:
-            out[name] = (R[rid][3] & np.isin(F["mid"], MK), R[rid][2])
+            out[name] = (R[rid][3] & np.isin(F["mid"], ALLMK), R[rid][2])
     return out
 
 
@@ -105,7 +109,7 @@ def player_signals():
     src = (ROOT / "site/research.js").read_text()
     block = src.split("const PS = [")[1].split("\n  ];")[0]
     rows = [json.loads(x.rstrip(",")) for x in (ln.strip() for ln in block.splitlines()) if x.startswith("[")]
-    return [r for r in rows if r[4] in MK]
+    return [r for r in rows if r[4] in ALLMK]
 
 
 def conditions(g, team, ha):
@@ -159,7 +163,7 @@ def main():
     g23 = load("/tmp/ts23.pkl", "1")          # 2023: Low YPC career = 2022 (seed) + 2023 games before the bet
     g46 = load("/tmp/three_season.pkl", "0")  # 2024-26: unchanged, as published
     m23, m46 = masks(g23), masks(g46)
-    out = {"run_date": "2026-12-14", "rules": {}, "base": {}, "players": {}}
+    out = {"run_date": "2027-01-01", "rules": {}, "base": {}, "players": {}}
     F, W = g23["F"], g23["WK"]
     reg = W <= 18
     for name in RULES:
@@ -169,7 +173,7 @@ def main():
         r["reg"] = stat(all23)
         r["verdict"] = verdict(r["reg"])
         r["post"] = stat(bets(g23, mask & ~reg, side))
-        r["mkt"] = {k: stat([b for b in all23 if b[2] == k]) for k in MK}
+        r["mkt"] = {k: stat([b for b in all23 if b[2] == k]) for k in ALLMK}
         mask46, _ = m46[name]
         cut = 8 if name.startswith("CU-") else 12 if name == "WX-W" else 11
         keep = (g46["S"] < 2026) | (g46["WK"] <= cut)
@@ -180,18 +184,21 @@ def main():
             old = [b for b in old if b[0] < 2026] + wind_2026(cut)
         r["cut"] = cut
         r["old"], r["new"] = stat(old), stat(old + all23)
-        r["old_mkt"] = {k: stat([b for b in old if b[2] == k]) for k in MK}
-        r["new_mkt"] = {k: stat([b for b in old + all23 if b[2] == k]) for k in MK}
+        r["old_mkt"] = {k: stat([b for b in old if b[2] == k]) for k in ALLMK}
+        r["new_mkt"] = {k: stat([b for b in old + all23 if b[2] == k]) for k in ALLMK}
         r["old_yr"] = {y: stat([b for b in old if b[0] == y]) for y in (2024, 2025, 2026)}
         out["rules"][name] = r
     wr = np.isin(F["pos"], ("WR", "TE"))
     for k in MK:
         for side in "UO":
             out["base"][f"{k}-{side}"] = stat(bets(g23, wr & (g23["MID"] == k) & reg, side))
+    for k in ("rush_yds", "pass_yds"):   # every player quoted in the market
+        for side in "UO":
+            out["base"][f"{k}-{side}"] = stat(bets(g23, (g23["MID"] == k) & reg, side))
 
     games = {r["game_id"]: r for r in csv.DictReader(open("/tmp/nfl_cache/games.csv")) if r["season"] == "2023"}
     props = [r for r in csv.DictReader(open(ROOT / "data/history_graded/props_2023.csv"))
-             if r["game_type"] == "REG" and r["result"] in ("over", "under", "push") and r["market"] in MK]
+             if r["game_type"] == "REG" and r["result"] in ("over", "under", "push") and r["market"] in ALLMK]
     pooled = []
     for sid, pid, name, pos, mkt, cond, side, *_ in player_signals():
         rows = []
