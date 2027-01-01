@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 8:21 AM Central
+**Last updated:** Fri 9:20 AM Central
 
 **Status:** Waiting for the next scheduled run  
 **Current coach:** Jesse Minter (Baltimore Ravens)  
 **Videos done:** 3,260  
-**Videos left:** 5  
-**Estimated finish:** Fri 8:42 AM Central
+**Videos left:** 6  
+**Estimated finish:** Fri 9:42 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -39,7 +39,7 @@ HC = head coach, OC = offensive coordinator.
 | New England Patriots | 74 | 0 | 14 | 0 |
 | New Orleans Saints | 148 | 0 | 15 | 0 |
 | New York Giants | 133 | 0 | 15 | 0 |
-| New York Jets | 83 | 2 | 0 | 0 |
+| New York Jets | 83 | 3 | 0 | 0 |
 | Philadelphia Eagles | 65 | 0 | 20 | 0 |
 | Pittsburgh Steelers | 99 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 6 | 0 |
