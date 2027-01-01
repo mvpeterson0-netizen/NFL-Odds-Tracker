@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 12:36 PM Central
+**Last updated:** Fri 1:22 PM Central
 
-**Status:** Waiting for the next scheduled run  
-**Current coach:** Todd Bowles (Tampa Bay Buccaneers)  
-**Videos done:** 3,270  
-**Videos left:** 7  
-**Estimated finish:** Fri 12:59 PM Central
+**Status:** Working  
+**Current coach:** Robert Saleh (Tennessee Titans)  
+**Videos done:** 3,271  
+**Videos left:** 10  
+**Estimated finish:** Fri 1:31 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -14,19 +14,19 @@ HC = head coach, OC = offensive coordinator.
 
 | Team | HC done | HC left | OC done | OC left |
 |---|---:|---:|---:|---:|
-| Tennessee Titans | 83 | 1 | 0 | 0 |
+| Tennessee Titans | 84 | 1 | 0 | 0 |
 | Arizona Cardinals | 80 | 0 | 15 | 0 |
 | Atlanta Falcons | 81 | 0 | 0 | 0 |
 | Baltimore Ravens | 97 | 0 | 2 | 0 |
 | Buffalo Bills | 73 | 0 | 18 | 0 |
-| Carolina Panthers | 113 | 0 | 1 | 0 |
+| Carolina Panthers | 113 | 1 | 1 | 0 |
 | Chicago Bears | 84 | 0 | 3 | 0 |
 | Cincinnati Bengals | 55 | 0 | 0 | 0 |
 | Cleveland Browns | 151 | 0 | 30 | 0 |
 | Dallas Cowboys | 95 | 0 | 15 | 0 |
 | Denver Broncos | 79 | 0 | 2 | 0 |
 | Detroit Lions | 99 | 0 | 2 | 0 |
-| Green Bay Packers | 198 | 0 | 18 | 0 |
+| Green Bay Packers | 198 | 1 | 18 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
 | Indianapolis Colts | 81 | 0 | 18 | 0 |
 | Jacksonville Jaguars | 93 | 0 | 0 | 0 |
@@ -40,7 +40,7 @@ HC = head coach, OC = offensive coordinator.
 | New Orleans Saints | 148 | 1 | 15 | 0 |
 | New York Giants | 135 | 0 | 15 | 0 |
 | New York Jets | 84 | 2 | 0 | 0 |
-| Philadelphia Eagles | 66 | 0 | 20 | 0 |
+| Philadelphia Eagles | 66 | 1 | 20 | 0 |
 | Pittsburgh Steelers | 99 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 6 | 0 |
 | Seattle Seahawks | 70 | 0 | 17 | 0 |
