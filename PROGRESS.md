@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 2:22 PM Central
+**Last updated:** Fri 2:34 PM Central
 
 **Status:** Working  
-**Current coach:** Joe Brady (Buffalo Bills)  
-**Videos done:** 3,276  
-**Videos left:** 12  
-**Estimated finish:** Fri 2:33 PM Central
+**Current coach:** Klint Kubiak (Las Vegas Raiders)  
+**Videos done:** 3,279  
+**Videos left:** 9  
+**Estimated finish:** Fri 2:43 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -22,7 +22,7 @@ HC = head coach, OC = offensive coordinator.
 | Carolina Panthers | 114 | 0 | 1 | 0 |
 | Chicago Bears | 84 | 0 | 3 | 0 |
 | Cincinnati Bengals | 55 | 0 | 0 | 0 |
-| Cleveland Browns | 151 | 2 | 30 | 0 |
+| Cleveland Browns | 153 | 0 | 30 | 0 |
 | Dallas Cowboys | 95 | 0 | 15 | 0 |
 | Denver Broncos | 79 | 0 | 2 | 0 |
 | Detroit Lions | 99 | 0 | 2 | 0 |
@@ -31,7 +31,7 @@ HC = head coach, OC = offensive coordinator.
 | Indianapolis Colts | 81 | 0 | 18 | 0 |
 | Jacksonville Jaguars | 93 | 0 | 0 | 0 |
 | Kansas City Chiefs | 65 | 0 | 0 | 0 |
-| Las Vegas Raiders | 93 | 1 | 0 | 0 |
+| Las Vegas Raiders | 94 | 0 | 0 | 0 |
 | Los Angeles Chargers | 69 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
 | Miami Dolphins | 98 | 1 | 19 | 0 |
