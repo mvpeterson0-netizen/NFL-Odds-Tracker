@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 6:26 AM Central
+**Last updated:** Fri 6:32 AM Central
 
 **Status:** Working  
-**Current coach:** Klayton Adams (Dallas Cowboys)  
-**Videos done:** 3,231  
-**Videos left:** 32  
-**Estimated finish:** Fri 6:49 AM Central
+**Current coach:** Josh McDaniels (New England Patriots)  
+**Videos done:** 3,244  
+**Videos left:** 19  
+**Estimated finish:** Fri 6:45 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -24,19 +24,19 @@ HC = head coach, OC = offensive coordinator.
 | Cincinnati Bengals | 55 | 0 | 0 | 0 |
 | Cleveland Browns | 151 | 0 | 30 | 0 |
 | Dallas Cowboys | 95 | 0 | 15 | 0 |
-| Denver Broncos | 79 | 0 | 0 | 2 |
-| Detroit Lions | 98 | 0 | 0 | 2 |
-| Green Bay Packers | 197 | 0 | 16 | 2 |
+| Denver Broncos | 79 | 0 | 2 | 0 |
+| Detroit Lions | 98 | 0 | 2 | 0 |
+| Green Bay Packers | 197 | 0 | 18 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
-| Indianapolis Colts | 81 | 0 | 15 | 3 |
+| Indianapolis Colts | 81 | 0 | 18 | 0 |
 | Jacksonville Jaguars | 93 | 0 | 0 | 0 |
 | Kansas City Chiefs | 65 | 0 | 0 | 0 |
 | Las Vegas Raiders | 93 | 0 | 0 | 0 |
 | Los Angeles Chargers | 69 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
-| Miami Dolphins | 97 | 0 | 17 | 2 |
-| Minnesota Vikings | 54 | 0 | 13 | 1 |
-| New England Patriots | 74 | 0 | 13 | 1 |
+| Miami Dolphins | 97 | 0 | 19 | 0 |
+| Minnesota Vikings | 54 | 0 | 14 | 0 |
+| New England Patriots | 74 | 0 | 14 | 0 |
 | New Orleans Saints | 148 | 0 | 15 | 0 |
 | New York Giants | 133 | 0 | 13 | 2 |
 | New York Jets | 83 | 2 | 0 | 0 |
