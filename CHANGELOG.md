@@ -1,4 +1,5 @@
 # Changelog
+- 2027-01-01 · PR: college lines use the free Odds API keys first · CFB side, functional (pipeline/cfb_odds.py): the credit floor drops from 3,000 to 5, so the 500-credit free keys are no longer skipped. Undo: Revert.
 - 2026-12-31: Signal ledger Week summary shows the Called Out and RB Cleared bets from the games they were found on (Weeks 1-16), labeled not forward and left out of every forward total.
 - 2026-12-31 · PR: compact signal tiles · NFL side, UI only (site/research.js, style.css). Phone tiles, chart, buttons and record switch are shorter; a tile with no graded bets in the record shown sorts last.
 - 2026-12-31 · PR: four tiles on Signals · NFL side, UI only (site/research.js, style.css, tools/ledger_export.js). QB Rush, TR-UP3, Called Out and RB Cleared stay; Low YPC, Big Dog and Catch ↑ move to the Indicators page and leave player pages. Rules and records unchanged.

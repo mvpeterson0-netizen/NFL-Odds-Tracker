@@ -25,11 +25,11 @@ SPORT = "americanfootball_ncaaf"
 MARKETS = ["player_pass_yds", "player_rush_yds", "player_reception_yds"]
 CHECK_HORIZON = timedelta(days=3, hours=18)
 PREGAME_MIN, PREGAME_MAX = 45, 75            # minutes before kickoff in which the graded pull is made
-CREDIT_FLOOR = 3000                          # never spend below this on any key (the monthly allowance is 20,000)
+CREDIT_FLOOR = 5                             # stop a key here; low so the 500-credit free keys are used before the paid one (Michael 2027-01-01)
 MATCH_TOLERANCE = timedelta(hours=6)
 # Credit-saving weekend (Michael, 2026-11-27): until this time CFB makes ONLY the graded pregame pull (45-75 min before
 # kickoff, no early "first" pull) and its credit floor is lowered, so one pull per game fits the small balance left
-# before the monthly reset. After it, the normal rules and the 3,000 floor apply again automatically.
+# before the monthly reset. After it, the normal rules and CREDIT_FLOOR apply again automatically.
 WEEKEND_FROM = datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc)
 WEEKEND_UNTIL = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
 WEEKEND_FLOOR = 1000

@@ -23,7 +23,7 @@ class WeekendTests(unittest.TestCase):
 
     def test_floor_lowered_then_restored(self):
         self.assertEqual(cfb_odds.credit_floor(NOW), 1000)
-        self.assertEqual(cfb_odds.credit_floor(cfb_odds.WEEKEND_UNTIL), 3000)
+        self.assertEqual(cfb_odds.credit_floor(cfb_odds.WEEKEND_UNTIL), 5)
 
     def test_normal_rules_after_the_weekend(self):
         later = cfb_odds.WEEKEND_UNTIL + timedelta(days=2)
@@ -32,10 +32,10 @@ class WeekendTests(unittest.TestCase):
 
     def test_pick_key_uses_weekend_floor(self):
         def get(url, params):
-            return "[]", {"x-requests-remaining": "1990"}, 200
-        self.assertEqual(cfb_odds.pick_key(["k"], get, NOW)[2], 1990)
+            return "[]", {"x-requests-remaining": "900"}, 200
         with self.assertRaises(cfb_odds.Stop):
-            cfb_odds.pick_key(["k"], get, cfb_odds.WEEKEND_UNTIL)
+            cfb_odds.pick_key(["k"], get, NOW)
+        self.assertEqual(cfb_odds.pick_key(["k"], get, cfb_odds.WEEKEND_UNTIL)[2], 900)
 
 
 if __name__ == "__main__":
