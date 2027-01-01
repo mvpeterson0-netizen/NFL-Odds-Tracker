@@ -32,7 +32,7 @@ def files(season):
             f"roster_{season}.csv": f"weekly_rosters/roster_weekly_{season}.csv"}
 POS = ("QB", "RB", "WR", "TE", "FB")
 # book spelling -> nflverse spelling, 2023 only (added 2026-12-14; other seasons keep their published matching)
-ALIAS = {"2023": {"Gabriel Davis": "Gabe Davis", "Michael Thomas (NO)": "Michael Thomas"}}
+ALIAS = {"2023": {"Gabriel Davis": "Gabe Davis", "Michael Thomas (NO)": "Michael Thomas", "Lamar Jackson (BAL)": "Lamar Jackson"}}
 
 
 def fetch(cache: Path):
