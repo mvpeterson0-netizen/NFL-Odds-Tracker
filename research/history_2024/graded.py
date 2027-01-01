@@ -23,6 +23,7 @@ from research.signal_stacks.dataset import FIELDS, KEY2MID, MARKETS, BOOK_ORDER,
 ROOT = Path(__file__).resolve().parents[2]
 NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download"
 SEASON = "2024"
+EXTRA = ("odds_rec",)   # 2024 receptions (2026-12-13); research/history_unseen adds the 2027-01-01 rushing/passing pulls
 
 
 def files(season):
@@ -97,9 +98,10 @@ def build(cache: Path, out: Path):
         snap_ts = a["response"].get("timestamp", "")
         per = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
         books_all = list((a["response"].get("data") or {}).get("bookmakers", []))
-        extra = Path(f).parent.parent / "odds_rec" / Path(f).name      # 2024 receptions, pulled 2026-12-13 at the same snapshot
-        if extra.exists():
-            books_all += (json.load(open(extra))["response"].get("data") or {}).get("bookmakers", [])
+        for folder in EXTRA:      # markets bought later at the same snapshot
+            extra = Path(f).parent.parent / folder / Path(f).name
+            if extra.exists():
+                books_all += (json.load(open(extra))["response"].get("data") or {}).get("bookmakers", [])
         for b in books_all:
             if b["key"] not in BOOK_ORDER:
                 continue
