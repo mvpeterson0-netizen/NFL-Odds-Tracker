@@ -1,0 +1,805 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:17Z",
+ "event_id": "175d9f07fc52d99b21bc772b1499c3d8",
+ "game_id": "2023_01_ARI_WAS",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-10T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Arizona Cardinals",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-10T13:55:09Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:52:33Z",
+       "outcomes": [
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 187.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 187.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 207.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 207.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:52:33Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson",
+         "name": "Over",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson",
+         "name": "Under",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 23.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-10T13:55:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:54:01Z",
+       "outcomes": [
+        {
+         "description": "Josh Dobbs",
+         "name": "Over",
+         "point": 190.5,
+         "price": 100
+        },
+        {
+         "description": "Josh Dobbs",
+         "name": "Under",
+         "point": 190.5,
+         "price": -137
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 213.5,
+         "price": -135
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 213.5,
+         "price": -101
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:54:01Z",
+       "outcomes": [
+        {
+         "description": "Josh Dobbs",
+         "name": "Over",
+         "point": 12.5,
+         "price": -123
+        },
+        {
+         "description": "Josh Dobbs",
+         "name": "Under",
+         "point": 12.5,
+         "price": -111
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 24.5,
+         "price": -103
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 24.5,
+         "price": -133
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 61.5,
+         "price": -127
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 61.5,
+         "price": -108
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 31.5,
+         "price": -119
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 57.5,
+         "price": -121
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 57.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-10T13:54:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:55:05Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -165
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 125
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 174.5,
+         "price": -400
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 174.5,
+         "price": 255
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 224.5,
+         "price": 125
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 224.5,
+         "price": -167
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 240
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -375
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 174.5,
+         "price": -175
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 174.5,
+         "price": 130
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 149.5,
+         "price": -420
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 149.5,
+         "price": 265
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 249.5,
+         "price": 440
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 249.5,
+         "price": -835
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 199.5,
+         "price": 120
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 199.5,
+         "price": -159
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 224.5,
+         "price": 230
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 224.5,
+         "price": -345
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 188.5,
+         "price": -114
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 188.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 211.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 211.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:55:05Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -215
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 155
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 58.5,
+         "price": -118
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 57.5,
+         "price": -113
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": -118
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 32.5,
+         "price": -114
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 32.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 24.5,
+         "price": -113
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 79.5,
+         "price": 270
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 79.5,
+         "price": -420
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -480
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 295
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 59.5,
+         "price": 100
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 59.5,
+         "price": -130
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 265
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -400
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 39.5,
+         "price": -385
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 39.5,
+         "price": 255
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -420
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 270
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 69.5,
+         "price": 165
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 69.5,
+         "price": -235
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 290
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -455
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 135
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -180
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 19.5,
+         "price": -180
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 19.5,
+         "price": 135
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 39.5,
+         "price": 285
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 39.5,
+         "price": -455
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 49.5,
+         "price": -186
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 49.5,
+         "price": 138
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -148
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 112
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 155
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -220
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 148
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -200
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 89.5,
+         "price": 430
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 89.5,
+         "price": -835
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 450
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -835
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-10T13:55:03Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:46:51Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 213.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 213.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:46:51Z",
+       "outcomes": [
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 24.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-10T13:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:53:46Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 213.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 213.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:53:46Z",
+       "outcomes": [
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 31.5,
+         "price": -125
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 31.5,
+         "price": -105
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "James Conner",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "James Conner",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 24.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    }
+   ],
+   "commence_time": "2023-09-10T17:00:00Z",
+   "home_team": "Washington Commanders",
+   "id": "175d9f07fc52d99b21bc772b1499c3d8",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-10T14:00:42Z",
+  "previous_timestamp": "2023-09-10T13:50:41Z",
+  "timestamp": "2023-09-10T13:55:42Z"
+ }
+}

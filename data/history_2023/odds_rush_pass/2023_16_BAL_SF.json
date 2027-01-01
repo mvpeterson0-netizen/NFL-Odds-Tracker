@@ -1,0 +1,993 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:28Z",
+ "event_id": "809b12cea8824cbfd8643214b2e16192",
+ "game_id": "2023_16_BAL_SF",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-25T22:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Baltimore Ravens",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-25T22:09:58Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T22:06:41Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 215.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 215.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 252.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 252.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T22:06:41Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 85.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 85.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 41.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-25T22:10:05Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T22:09:02Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T22:09:02Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -130
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": 100
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-25T22:09:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T22:09:56Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 256.5,
+         "price": -111
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 256.5,
+         "price": -123
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 217.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 217.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T22:09:56Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 83.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 83.5,
+         "price": -109
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 53.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 53.5,
+         "price": -117
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -109
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 6.5,
+         "price": -127
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 6.5,
+         "price": -108
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-25T22:09:58Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T22:06:20Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 251.5,
+         "price": -114
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 251.5,
+         "price": -114
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": -121
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": -108
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 215.5,
+         "price": -113
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -420
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 270
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 224.5,
+         "price": -245
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 224.5,
+         "price": 175
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": 114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -148
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -180
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 135
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 210
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -305
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 274.5,
+         "price": 155
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 274.5,
+         "price": -215
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T22:06:20Z",
+       "outcomes": [
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 39.5,
+         "price": -148
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 39.5,
+         "price": 112
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 11.5,
+         "price": -112
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 11.5,
+         "price": -117
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 6.5,
+         "price": -121
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 6.5,
+         "price": -108
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 83.5,
+         "price": -114
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 83.5,
+         "price": -114
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 69.5,
+         "price": -240
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 69.5,
+         "price": 170
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -159
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": 120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 49.5,
+         "price": 143
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 49.5,
+         "price": -195
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -315
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 210
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 89.5,
+         "price": 116
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 89.5,
+         "price": -152
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 175
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -245
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 99.5,
+         "price": 175
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 99.5,
+         "price": -250
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 79.5,
+         "price": -139
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 79.5,
+         "price": 107
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 29.5,
+         "price": -375
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 29.5,
+         "price": 245
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -143
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 42.5,
+         "price": -113
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 59.5,
+         "price": 265
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 59.5,
+         "price": -420
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 55.5,
+         "price": -113
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-25T22:10:06Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T22:08:23Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-25T22:10:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T22:06:50Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 218.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T22:06:50Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 82.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 82.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 52.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 52.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 9.5,
+         "price": 100
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": 110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-25T22:09:58Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T22:05:59Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 256.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 256.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 214.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 214.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 217.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 217.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T22:05:59Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -140
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 82.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 82.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 83.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 83.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -135
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 53.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-26T01:16:00Z",
+   "home_team": "San Francisco 49ers",
+   "id": "809b12cea8824cbfd8643214b2e16192",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-25T22:15:38Z",
+  "previous_timestamp": "2023-12-25T22:05:38Z",
+  "timestamp": "2023-12-25T22:10:38Z"
+ }
+}

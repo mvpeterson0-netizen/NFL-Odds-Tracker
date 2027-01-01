@@ -1,0 +1,1317 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:24Z",
+ "event_id": "89e5efd7cfa4a336f328dc372458c1aa",
+ "game_id": "2023_15_BAL_JAX",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-17T22:20:00Z",
+ "response": {
+  "data": {
+   "away_team": "Baltimore Ravens",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-17T22:15:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T22:14:09Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 225.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 225.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 214.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 214.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T22:14:09Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-17T22:15:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T22:15:08Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 227.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 227.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T22:15:08Z",
+       "outcomes": [
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-17T22:15:00Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T22:12:47Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 227.5,
+         "price": -108
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 227.5,
+         "price": -127
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 217.5,
+         "price": -103
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 217.5,
+         "price": -133
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T22:12:47Z",
+       "outcomes": [
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 30.5,
+         "price": -111
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 30.5,
+         "price": -123
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -123
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -111
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -119
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 54.5,
+         "price": -117
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 54.5,
+         "price": -117
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 47.5,
+         "price": -119
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-17T22:15:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T22:11:47Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 224.5,
+         "price": -121
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 224.5,
+         "price": -108
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 214.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 214.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 220
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -315
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": 160
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": -225
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 199.5,
+         "price": -250
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 199.5,
+         "price": 180
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 174.5,
+         "price": -625
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 174.5,
+         "price": 370
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 274.5,
+         "price": 410
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 274.5,
+         "price": -770
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 274.5,
+         "price": 300
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 274.5,
+         "price": -480
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -400
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 260
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": 116
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -152
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -177
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 132
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 226.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 226.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T22:11:47Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -180
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 133
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 31.5,
+         "price": -118
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 44.5,
+         "price": -118
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -136
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 29.5,
+         "price": -134
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 29.5,
+         "price": 102
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -112
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 46.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 46.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 12.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 12.5,
+         "price": -114
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 29.5,
+         "price": 380
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 39.5,
+         "price": 170
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 39.5,
+         "price": -240
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 19.5,
+         "price": 175
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 19.5,
+         "price": -245
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 250
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 290
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -455
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 49.5,
+         "price": 125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 49.5,
+         "price": -167
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": 148
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": -200
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 39.5,
+         "price": -159
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 39.5,
+         "price": 120
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 69.5,
+         "price": 410
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 69.5,
+         "price": -770
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 29.5,
+         "price": 410
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 29.5,
+         "price": -715
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 29.5,
+         "price": -385
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 29.5,
+         "price": 250
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -122
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": -106
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 175
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -245
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 49.5,
+         "price": 350
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 49.5,
+         "price": -590
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 430
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -835
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 59.5,
+         "price": 230
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 59.5,
+         "price": -345
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 210
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -305
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 50.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-17T22:15:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T22:11:26Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 227.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 227.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T22:11:26Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 55.5,
+         "price": -105
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 46.5,
+         "price": -120
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 45.5,
+         "price": -105
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 29.5,
+         "price": -105
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 14.5,
+         "price": -105
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 12.5,
+         "price": 100
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 13.5,
+         "price": -105
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 13.5,
+         "price": -125
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 14.5,
+         "price": 105
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 14.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-17T22:15:14Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T22:14:00Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-17T22:14:56Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T22:11:59Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 217.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 217.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 227.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 227.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T22:11:59Z",
+       "outcomes": [
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "D'Ernest Johnson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -135
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 30.5,
+         "price": -125
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 30.5,
+         "price": -130
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -130
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 54.5,
+         "price": -130
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-18T01:23:00Z",
+   "home_team": "Jacksonville Jaguars",
+   "id": "89e5efd7cfa4a336f328dc372458c1aa",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-17T22:20:38Z",
+  "previous_timestamp": "2023-12-17T22:10:38Z",
+  "timestamp": "2023-12-17T22:15:38Z"
+ }
+}

@@ -1,0 +1,770 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:46Z",
+ "event_id": "1c4772551a69fb6409e6a77dbd6845ab",
+ "game_id": "2023_07_PIT_LA",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-22T17:05:00Z",
+ "response": {
+  "data": {
+   "away_team": "Pittsburgh Steelers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T16:59:50Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T16:57:42Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 260.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 260.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 211.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 211.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T16:57:42Z",
+       "outcomes": [
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Darrell Henderson",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Darrell Henderson",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T16:59:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:00:43Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 215.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 215.5,
+         "price": -120
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 261.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 261.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:00:43Z",
+       "outcomes": [
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Royce Freeman",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Royce Freeman",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T16:59:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:00:41Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 215.5,
+         "price": -117
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 215.5,
+         "price": -117
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 261.5,
+         "price": -117
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 261.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:00:41Z",
+       "outcomes": [
+        {
+         "description": "Royce Freeman",
+         "name": "Over",
+         "point": 36.5,
+         "price": -127
+        },
+        {
+         "description": "Royce Freeman",
+         "name": "Under",
+         "point": 36.5,
+         "price": -108
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 28.5,
+         "price": -119
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -119
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 1.5,
+         "price": -129
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 1.5,
+         "price": -106
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 52.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T16:59:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T16:57:25Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 299.5,
+         "price": 235
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 299.5,
+         "price": -360
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 274.5,
+         "price": 130
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 274.5,
+         "price": -175
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 174.5,
+         "price": -360
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 174.5,
+         "price": 235
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 199.5,
+         "price": -770
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 199.5,
+         "price": 420
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 224.5,
+         "price": 130
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 224.5,
+         "price": -175
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 224.5,
+         "price": -305
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 224.5,
+         "price": 210
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 249.5,
+         "price": -150
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 249.5,
+         "price": 114
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 199.5,
+         "price": -157
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 199.5,
+         "price": 118
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 249.5,
+         "price": 245
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 249.5,
+         "price": -375
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 324.5,
+         "price": 440
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 324.5,
+         "price": -835
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 259.5,
+         "price": -113
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 210.5,
+         "price": -113
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 210.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T16:57:25Z",
+       "outcomes": [
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 51.5,
+         "price": -113
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 29.5,
+         "price": -107
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 29.5,
+         "price": -122
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 28.5,
+         "price": -113
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -118
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 39.5,
+         "price": -275
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 39.5,
+         "price": 190
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 49.5,
+         "price": 370
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 49.5,
+         "price": -625
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 19.5,
+         "price": 275
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 19.5,
+         "price": -435
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 69.5,
+         "price": 250
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 79.5,
+         "price": 430
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 79.5,
+         "price": -835
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 19.5,
+         "price": -275
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 19.5,
+         "price": 190
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 39.5,
+         "price": 190
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 39.5,
+         "price": -275
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 59.5,
+         "price": 143
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 59.5,
+         "price": -195
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 29.5,
+         "price": -770
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 29.5,
+         "price": 420
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 49.5,
+         "price": -130
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 49.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T16:59:50Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T16:58:09Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 215.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T16:58:09Z",
+       "outcomes": [
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 28.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 28.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T16:59:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T16:58:22Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 215.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 215.5,
+         "price": -120
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 261.5,
+         "price": -120
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 261.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-22T20:06:00Z",
+   "home_team": "Los Angeles Rams",
+   "id": "1c4772551a69fb6409e6a77dbd6845ab",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T17:05:40Z",
+  "previous_timestamp": "2023-10-22T16:55:40Z",
+  "timestamp": "2023-10-22T17:00:42Z"
+ }
+}

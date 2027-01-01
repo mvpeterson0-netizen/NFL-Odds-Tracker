@@ -1,0 +1,830 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:42Z",
+ "event_id": "7c8e887a27e43988654b137a001f6d3b",
+ "game_id": "2023_06_WAS_ATL",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-15T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Washington Commanders",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-15T13:54:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:53:16Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 198.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 198.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 233.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 233.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:53:16Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson",
+         "name": "Over",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson",
+         "name": "Under",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 68.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 68.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-15T13:55:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:54:36Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 238.5,
+         "price": -105
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 238.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:54:36Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 68.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 68.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 37.5,
+         "price": -125
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 37.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-15T13:55:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:51:35Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 201.5,
+         "price": -117
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 201.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:51:35Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 68.5,
+         "price": -117
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 68.5,
+         "price": -117
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 37.5,
+         "price": -129
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 37.5,
+         "price": -106
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 8.5,
+         "price": -123
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 8.5,
+         "price": -111
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -117
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": -117
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 16.5,
+         "price": -121
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 16.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-15T13:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:54:19Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 202.5,
+         "price": -114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 202.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 236.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 236.5,
+         "price": -113
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 174.5,
+         "price": -275
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 174.5,
+         "price": 190
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 224.5,
+         "price": 155
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 224.5,
+         "price": -220
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 149.5,
+         "price": -715
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 149.5,
+         "price": 400
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -360
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 240
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 123
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -162
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 274.5,
+         "price": 230
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 274.5,
+         "price": -335
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 199.5,
+         "price": -124
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 199.5,
+         "price": -105
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 299.5,
+         "price": 430
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 299.5,
+         "price": -835
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 249.5,
+         "price": 300
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 249.5,
+         "price": -480
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 224.5,
+         "price": -162
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 224.5,
+         "price": 123
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:54:19Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -455
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 285
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 58.5,
+         "price": -114
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 58.5,
+         "price": -114
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 69.5,
+         "price": -112
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -117
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 16.5,
+         "price": -117
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 8.5,
+         "price": -121
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 8.5,
+         "price": -108
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 37.5,
+         "price": -113
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 430
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -770
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -385
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 49.5,
+         "price": 250
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 79.5,
+         "price": 145
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -200
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 160
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -220
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -195
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": 145
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 39.5,
+         "price": 102
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 39.5,
+         "price": -130
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 19.5,
+         "price": 265
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 19.5,
+         "price": -420
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 49.5,
+         "price": 195
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 49.5,
+         "price": -278
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 255
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -385
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 29.5,
+         "price": -230
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 29.5,
+         "price": 163
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 89.5,
+         "price": 230
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 89.5,
+         "price": -345
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 19.5,
+         "price": -715
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 19.5,
+         "price": 400
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 99.5,
+         "price": 360
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 99.5,
+         "price": -625
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 19.5,
+         "price": 114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 19.5,
+         "price": -150
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -205
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 260
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -400
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-15T13:55:00Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:53:35Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 238.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:53:35Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-15T13:54:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:54:09Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 201.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 201.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 238.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 238.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-15T17:03:00Z",
+   "home_team": "Atlanta Falcons",
+   "id": "7c8e887a27e43988654b137a001f6d3b",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-15T14:00:40Z",
+  "previous_timestamp": "2023-10-15T13:50:40Z",
+  "timestamp": "2023-10-15T13:55:41Z"
+ }
+}

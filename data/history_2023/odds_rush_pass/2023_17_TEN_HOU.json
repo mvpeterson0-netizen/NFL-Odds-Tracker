@@ -1,0 +1,1156 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:32Z",
+ "event_id": "1eefaa757efae485b1164d514ef95c72",
+ "game_id": "2023_17_TEN_HOU",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-31T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tennessee Titans",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-31T14:54:47Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:58Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 260.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 260.5,
+         "price": 100
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:58Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-31T14:54:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:51:00Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 264.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 264.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 212.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 212.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:51:00Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 7.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 57.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-31T14:54:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:55:16Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 260.5,
+         "price": -129
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 260.5,
+         "price": -106
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 217.5,
+         "price": -117
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 217.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:55:16Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -121
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -113
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -117
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -117
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 58.5,
+         "price": -117
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 58.5,
+         "price": -117
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -113
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -121
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -121
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-31T14:54:36Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:16Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 210.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 210.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": 130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -175
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 224.5,
+         "price": -295
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 224.5,
+         "price": 205
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 174.5,
+         "price": -360
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 174.5,
+         "price": 235
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 199.5,
+         "price": -157
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 199.5,
+         "price": 120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": -148
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": 112
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 299.5,
+         "price": 235
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 299.5,
+         "price": -345
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 224.5,
+         "price": 128
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 224.5,
+         "price": -167
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 249.5,
+         "price": 240
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 249.5,
+         "price": -360
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 258.5,
+         "price": -114
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 258.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:16Z",
+       "outcomes": [
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 57.5,
+         "price": -113
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 28.5,
+         "price": -117
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 28.5,
+         "price": -112
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -113
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 5.5,
+         "price": -117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 5.5,
+         "price": -112
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -108
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 59.5,
+         "price": 123
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 59.5,
+         "price": -162
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 69.5,
+         "price": 215
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 69.5,
+         "price": -315
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 59.5,
+         "price": 100
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 59.5,
+         "price": -129
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 39.5,
+         "price": -385
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 39.5,
+         "price": 250
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -159
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": 120
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -107
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -121
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -286
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": 200
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 69.5,
+         "price": 165
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 69.5,
+         "price": -230
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 49.5,
+         "price": -186
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 49.5,
+         "price": 138
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": -360
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": 240
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 39.5,
+         "price": 195
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 39.5,
+         "price": -278
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-31T14:55:19Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:51:21Z",
+       "outcomes": [
+        {
+         "description": "CJ Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "CJ Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 58.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:55:45Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 260.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 260.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:55:45Z",
+       "outcomes": [
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-31T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:40Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 260.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 260.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:40Z",
+       "outcomes": [
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 57.5,
+         "price": -105
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 30.5,
+         "price": -105
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 30.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 28.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 28.5,
+         "price": -105
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": 105
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 7.5,
+         "price": 100
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 5.5,
+         "price": -135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 5.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:53:11Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 260.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 260.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 217.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 217.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:53:11Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 58.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 58.5,
+         "price": -130
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -130
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -135
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-31T18:03:00Z",
+   "home_team": "Houston Texans",
+   "id": "1eefaa757efae485b1164d514ef95c72",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-31T15:00:38Z",
+  "previous_timestamp": "2023-12-31T14:50:38Z",
+  "timestamp": "2023-12-31T14:55:38Z"
+ }
+}

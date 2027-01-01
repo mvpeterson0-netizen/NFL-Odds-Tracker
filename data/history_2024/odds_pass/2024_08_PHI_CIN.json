@@ -1,0 +1,766 @@
+{
+ "downloaded_utc": "2027-01-01T13:44:26Z",
+ "event_id": "9b5367d7e95dd05cb7517d99484bf95b",
+ "game_id": "2024_08_PHI_CIN",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-10-27T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Philadelphia Eagles",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-10-27T13:55:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:56:01Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 257.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 257.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-10-27T13:54:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:52:27Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 221.5,
+         "price": -117
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 221.5,
+         "price": -117
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 259.5,
+         "price": -117
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 259.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-10-27T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:55:52Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 257.5,
+         "price": -113
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 257.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 221.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 221.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-10-27T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:55:48Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 259.5,
+         "price": -113
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 260.5,
+         "price": -113
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 260.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 239.5,
+         "price": 150
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 239.5,
+         "price": -205
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 269.5,
+         "price": 114
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 269.5,
+         "price": -150
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 189.5,
+         "price": -305
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 189.5,
+         "price": 205
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 155
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 229.5,
+         "price": 116
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 229.5,
+         "price": -152
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 219.5,
+         "price": -400
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 219.5,
+         "price": 265
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 279.5,
+         "price": 145
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 279.5,
+         "price": -200
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 249.5,
+         "price": -155
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 249.5,
+         "price": 118
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 259.5,
+         "price": 255
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 259.5,
+         "price": -385
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 299.5,
+         "price": 245
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 299.5,
+         "price": -375
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 209.5,
+         "price": -155
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 209.5,
+         "price": 118
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 239.5,
+         "price": -210
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 239.5,
+         "price": 150
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 289.5,
+         "price": 188
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 289.5,
+         "price": -275
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 179.5,
+         "price": -435
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 179.5,
+         "price": 280
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": 195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -278
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 229.5,
+         "price": -286
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 229.5,
+         "price": 200
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-10-27T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:55:44Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 259.5,
+         "price": -113
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 260.5,
+         "price": -113
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 260.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 239.5,
+         "price": 150
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 239.5,
+         "price": -205
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 269.5,
+         "price": 114
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 269.5,
+         "price": -150
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 189.5,
+         "price": -305
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 189.5,
+         "price": 205
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 155
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 229.5,
+         "price": 116
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 229.5,
+         "price": -152
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 219.5,
+         "price": -400
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 219.5,
+         "price": 265
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 279.5,
+         "price": 145
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 279.5,
+         "price": -200
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 249.5,
+         "price": -155
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 249.5,
+         "price": 118
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 259.5,
+         "price": 255
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 259.5,
+         "price": -385
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 299.5,
+         "price": 245
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 299.5,
+         "price": -375
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 209.5,
+         "price": -155
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 209.5,
+         "price": 118
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 239.5,
+         "price": -210
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 239.5,
+         "price": 150
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 289.5,
+         "price": 188
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 289.5,
+         "price": -275
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 179.5,
+         "price": -435
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 179.5,
+         "price": 280
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": 195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -278
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 229.5,
+         "price": -286
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 229.5,
+         "price": 200
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-10-27T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:56:05Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 222.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 222.5,
+         "price": -120
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 262.5,
+         "price": -120
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 262.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-10-27T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:55:57Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 262.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 262.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 222.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-10-27T13:55:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:55:26Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 249.5,
+         "price": -140
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 249.5,
+         "price": 110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 224.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 224.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-10-27T13:55:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-10-27T13:55:09Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 262.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 262.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 222.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2024-10-27T17:00:00Z",
+   "home_team": "Cincinnati Bengals",
+   "id": "9b5367d7e95dd05cb7517d99484bf95b",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-10-27T14:00:38Z",
+  "previous_timestamp": "2024-10-27T13:50:38Z",
+  "timestamp": "2024-10-27T13:55:38Z"
+ }
+}

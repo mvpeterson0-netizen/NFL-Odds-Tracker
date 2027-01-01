@@ -1,0 +1,957 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:16Z",
+ "event_id": "44ce059ff332b5b1169459132488a51e",
+ "game_id": "2023_14_IND_CIN",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-10T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Indianapolis Colts",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-10T14:52:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:55:13Z",
+       "outcomes": [
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 229.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 229.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 229.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 229.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:55:13Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 76.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 76.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-10T14:53:54Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:52:38Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 230.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 230.5,
+         "price": -105
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 232.5,
+         "price": -125
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 232.5,
+         "price": -105
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:52:38Z",
+       "outcomes": [
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": 110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -140
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 74.5,
+         "price": -125
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 74.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-10T14:53:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:54:05Z",
+       "outcomes": [
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 232.5,
+         "price": -117
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 232.5,
+         "price": -117
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 230.5,
+         "price": -119
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:54:05Z",
+       "outcomes": [
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 12.5,
+         "price": -111
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 12.5,
+         "price": -123
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 74.5,
+         "price": -119
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": 104
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -142
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-10T14:53:57Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:53:06Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 227.5,
+         "price": -113
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 227.5,
+         "price": -115
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 249.5,
+         "price": 135
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 249.5,
+         "price": -182
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 233.5,
+         "price": -113
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 199.5,
+         "price": -315
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 199.5,
+         "price": 220
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 199.5,
+         "price": -265
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 199.5,
+         "price": 185
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 224.5,
+         "price": -148
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 224.5,
+         "price": 112
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 249.5,
+         "price": 155
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 249.5,
+         "price": -220
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 224.5,
+         "price": -122
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 224.5,
+         "price": -106
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 274.5,
+         "price": 295
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 274.5,
+         "price": -480
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 174.5,
+         "price": -670
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 174.5,
+         "price": 380
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 274.5,
+         "price": 260
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 274.5,
+         "price": -400
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:06Z",
+       "outcomes": [
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 63.5,
+         "price": -113
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 74.5,
+         "price": -113
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 59.5,
+         "price": -275
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 59.5,
+         "price": 188
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 109.5,
+         "price": 450
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 109.5,
+         "price": -835
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 79.5,
+         "price": 115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 79.5,
+         "price": -150
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 79.5,
+         "price": 210
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 79.5,
+         "price": -305
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 69.5,
+         "price": 125
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 69.5,
+         "price": -167
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 69.5,
+         "price": -148
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 69.5,
+         "price": 112
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 99.5,
+         "price": 285
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 99.5,
+         "price": -455
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 89.5,
+         "price": 350
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 89.5,
+         "price": -590
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 49.5,
+         "price": -560
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 49.5,
+         "price": 340
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 19.5,
+         "price": 165
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 19.5,
+         "price": -235
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 59.5,
+         "price": -143
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 59.5,
+         "price": 112
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 89.5,
+         "price": 180
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 89.5,
+         "price": -250
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 29.5,
+         "price": 390
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 29.5,
+         "price": -670
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-10T14:54:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:53:03Z",
+       "outcomes": [
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:03Z",
+       "outcomes": [
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 75.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 75.5,
+         "price": -120
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 73.5,
+         "price": -120
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 63.5,
+         "price": -105
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 1.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-10T14:54:50Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:51:54Z",
+       "outcomes": [
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": 110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -150
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-10T14:53:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:52:48Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 230.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 230.5,
+         "price": -125
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 232.5,
+         "price": -125
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 232.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:52:48Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Jake Browning",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": -130
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 74.5,
+         "price": -125
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 74.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-10T18:03:00Z",
+   "home_team": "Cincinnati Bengals",
+   "id": "44ce059ff332b5b1169459132488a51e",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-10T15:00:39Z",
+  "previous_timestamp": "2023-12-10T14:50:38Z",
+  "timestamp": "2023-12-10T14:55:39Z"
+ }
+}

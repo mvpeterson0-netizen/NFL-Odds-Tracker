@@ -1,0 +1,856 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:35Z",
+ "event_id": "46b392b972587cb9f66805dcea8dcac9",
+ "game_id": "2023_18_MIN_DET",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-01-07T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Minnesota Vikings",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-07T14:55:09Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:54:42Z",
+       "outcomes": [
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 265.5,
+         "price": -110
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 265.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 208.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 208.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:54:42Z",
+       "outcomes": [
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-07T14:55:31Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:53:34Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 267.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 267.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:53:34Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-07T14:54:37Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:54:36Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-07T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:51:41Z",
+       "outcomes": [
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 267.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 267.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:51:41Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-07T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:55:29Z",
+       "outcomes": [
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 224.5,
+         "price": -315
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 224.5,
+         "price": 215
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 274.5,
+         "price": 128
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 274.5,
+         "price": -167
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 299.5,
+         "price": 225
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 299.5,
+         "price": -335
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 199.5,
+         "price": -139
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 199.5,
+         "price": 108
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 224.5,
+         "price": 143
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 224.5,
+         "price": -195
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 249.5,
+         "price": -150
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 249.5,
+         "price": 115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 206.5,
+         "price": -114
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 206.5,
+         "price": -114
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 259.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:55:29Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -159
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": 120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -112
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 39.5,
+         "price": -225
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 39.5,
+         "price": 160
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -112
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 69.5,
+         "price": 185
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -265
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 112
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -148
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 59.5,
+         "price": 165
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 59.5,
+         "price": -230
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -109
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": 220
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-07T14:54:46Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:53:50Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 217.5,
+         "price": -119
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 267.5,
+         "price": -117
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 267.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:53:50Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -108
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -127
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -113
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 2.5,
+         "price": -121
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-07T14:54:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:54:35Z",
+       "outcomes": [
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 267.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 267.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 217.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 217.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:54:35Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 54.5,
+         "price": -105
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -105
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 1.5,
+         "price": 105
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 3.5,
+         "price": 122
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 3.5,
+         "price": -165
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-07T14:54:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:51:28Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 217.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 217.5,
+         "price": -125
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 257.5,
+         "price": -125
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 257.5,
+         "price": -125
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 267.5,
+         "price": -125
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 267.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:51:28Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 56.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 56.5,
+         "price": -125
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Under",
+         "point": 2.5,
+         "price": -140
+        },
+        {
+         "description": "Nick Mullens",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 43.5,
+         "price": -130
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Ty Chandler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-07T18:01:00Z",
+   "home_team": "Detroit Lions",
+   "id": "46b392b972587cb9f66805dcea8dcac9",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-07T15:00:38Z",
+  "previous_timestamp": "2024-01-07T14:50:38Z",
+  "timestamp": "2024-01-07T14:55:38Z"
+ }
+}

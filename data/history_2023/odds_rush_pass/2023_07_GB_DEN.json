@@ -1,0 +1,986 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:46Z",
+ "event_id": "e5a039468378fe43795987ade2d44536",
+ "game_id": "2023_07_GB_DEN",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-22T17:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "Green Bay Packers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T17:19:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:19:18Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 235.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 235.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 218.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 218.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:19:18Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jaleel Mclaughlin",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Jaleel Mclaughlin",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 37.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T17:19:40Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:20:58Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 218.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:20:58Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 32.5,
+         "price": -120
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 21.5,
+         "price": 100
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T17:19:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:20:41Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 230.5,
+         "price": -119
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 218.5,
+         "price": -106
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 218.5,
+         "price": -129
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:20:41Z",
+       "outcomes": [
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 32.5,
+         "price": -113
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 32.5,
+         "price": -121
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 21.5,
+         "price": 104
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 21.5,
+         "price": -142
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 53.5,
+         "price": -119
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 46.5,
+         "price": -101
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 46.5,
+         "price": -135
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 12.5,
+         "price": -121
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 12.5,
+         "price": -113
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 37.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T17:19:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:17:54Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 231.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 231.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 224.5,
+         "price": -139
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 224.5,
+         "price": 107
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 249.5,
+         "price": 143
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 249.5,
+         "price": -195
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 199.5,
+         "price": -305
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 199.5,
+         "price": 205
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 274.5,
+         "price": 440
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 274.5,
+         "price": -835
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 274.5,
+         "price": 270
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 274.5,
+         "price": -420
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -175
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 130
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 230
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -345
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 224.5,
+         "price": 118
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -157
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -400
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 265
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 174.5,
+         "price": -770
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 174.5,
+         "price": 430
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 213.5,
+         "price": -114
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 213.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:17:54Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 48.5,
+         "price": -112
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 49.5,
+         "price": 107
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 49.5,
+         "price": -139
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 13.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 18.5,
+         "price": -113
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 32.5,
+         "price": -112
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 32.5,
+         "price": -117
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 29.5,
+         "price": -530
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 29.5,
+         "price": 330
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 59.5,
+         "price": 350
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 59.5,
+         "price": -590
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 19.5,
+         "price": 160
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 19.5,
+         "price": -220
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 39.5,
+         "price": -215
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 39.5,
+         "price": 155
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 49.5,
+         "price": 195
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 49.5,
+         "price": -278
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 39.5,
+         "price": 150
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 39.5,
+         "price": -205
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": 350
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -590
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 220
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 69.5,
+         "price": 310
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 69.5,
+         "price": -500
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 19.5,
+         "price": -590
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 19.5,
+         "price": 350
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 460
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -835
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 59.5,
+         "price": 175
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 59.5,
+         "price": -245
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 49.5,
+         "price": 295
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 49.5,
+         "price": -455
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 39.5,
+         "price": 105
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 39.5,
+         "price": -137
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -103
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -127
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 39.5,
+         "price": -195
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 39.5,
+         "price": 143
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 29.5,
+         "price": -143
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 29.5,
+         "price": 110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 29.5,
+         "price": 300
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 29.5,
+         "price": 370
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 29.5,
+         "price": -625
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 29.5,
+         "price": -210
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 29.5,
+         "price": 150
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 49.5,
+         "price": -105
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 49.5,
+         "price": -124
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 46.5,
+         "price": -113
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 36.5,
+         "price": -118
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T17:18:20Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:13:19Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:13:19Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 37.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T17:19:42Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:18:31Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 230.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 230.5,
+         "price": -120
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 218.5,
+         "price": -120
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 218.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-22T20:26:00Z",
+   "home_team": "Denver Broncos",
+   "id": "e5a039468378fe43795987ade2d44536",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T17:25:42Z",
+  "previous_timestamp": "2023-10-22T17:15:41Z",
+  "timestamp": "2023-10-22T17:20:42Z"
+ }
+}

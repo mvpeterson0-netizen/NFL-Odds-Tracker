@@ -1,0 +1,741 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:28Z",
+ "event_id": "25aea15aa16519945e654a0a5158ccf0",
+ "game_id": "2023_16_LV_KC",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-25T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Las Vegas Raiders",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-25T14:54:51Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T14:51:50Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 204.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 204.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 269.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 269.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T14:51:50Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 66.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-25T14:54:43Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T14:55:14Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T14:55:14Z",
+       "outcomes": [
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 68.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 68.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-25T14:54:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T14:53:44Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 203.5,
+         "price": -117
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 203.5,
+         "price": -117
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 268.5,
+         "price": -117
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 268.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T14:53:44Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": -119
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 68.5,
+         "price": -103
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 68.5,
+         "price": -133
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -111
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-25T14:54:54Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T14:52:57Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 270.5,
+         "price": -113
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 270.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 202.5,
+         "price": -114
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 202.5,
+         "price": -114
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -124
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 199.5,
+         "price": -105
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 224.5,
+         "price": -400
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 224.5,
+         "price": 260
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 174.5,
+         "price": -265
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 174.5,
+         "price": 185
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 249.5,
+         "price": -195
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 249.5,
+         "price": 140
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 224.5,
+         "price": 155
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 224.5,
+         "price": -215
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 299.5,
+         "price": 165
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 299.5,
+         "price": -235
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 274.5,
+         "price": -104
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 274.5,
+         "price": -127
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T14:52:57Z",
+       "outcomes": [
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 69.5,
+         "price": 104
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 69.5,
+         "price": -136
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 19.5,
+         "price": -114
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 19.5,
+         "price": -114
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 29.5,
+         "price": 188
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 29.5,
+         "price": -265
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 79.5,
+         "price": 170
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 79.5,
+         "price": -235
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 59.5,
+         "price": -167
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 59.5,
+         "price": 128
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 49.5,
+         "price": -315
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 49.5,
+         "price": 220
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 89.5,
+         "price": 270
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 89.5,
+         "price": -420
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 66.5,
+         "price": -113
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 66.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-25T14:54:28Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T14:52:49Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 68.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 68.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-25T14:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T14:51:12Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 203.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T14:51:12Z",
+       "outcomes": [
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 68.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 68.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 69.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 70.5,
+         "price": -105
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 70.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -150
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 1.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-25T14:55:20Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-25T14:55:06Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 203.5,
+         "price": -125
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 203.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 268.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 268.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-25T14:55:06Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -120
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 68.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 68.5,
+         "price": -130
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-25T18:01:00Z",
+   "home_team": "Kansas City Chiefs",
+   "id": "25aea15aa16519945e654a0a5158ccf0",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-25T15:00:38Z",
+  "previous_timestamp": "2023-12-25T14:50:38Z",
+  "timestamp": "2023-12-25T14:55:38Z"
+ }
+}

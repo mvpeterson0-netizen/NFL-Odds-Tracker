@@ -1,0 +1,1317 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:10Z",
+ "event_id": "eb77c9dad13ef82ba5ff4dcf439d3bab",
+ "game_id": "2023_12_BAL_LAC",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-26T22:20:00Z",
+ "response": {
+  "data": {
+   "away_team": "Baltimore Ravens",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-26T22:14:56Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T22:11:59Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 241.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 241.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 244.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 244.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T22:11:59Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -114
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -114
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 37.5,
+         "price": -114
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 37.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 13.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 13.5,
+         "price": -114
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 15.5,
+         "price": -114
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 15.5,
+         "price": -114
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 50.5,
+         "price": -114
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 50.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -114
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-26T22:15:07Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T22:15:13Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 252.5,
+         "price": 100
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 252.5,
+         "price": -130
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 233.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T22:15:13Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 48.5,
+         "price": 100
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -130
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 41.5,
+         "price": 105
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 41.5,
+         "price": -135
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 43.5,
+         "price": -135
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 43.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-26T22:14:39Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T22:13:07Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 233.5,
+         "price": -133
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 233.5,
+         "price": -103
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 252.5,
+         "price": -101
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 252.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T22:13:07Z",
+       "outcomes": [
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 41.5,
+         "price": 100
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 41.5,
+         "price": -137
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 48.5,
+         "price": -104
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 48.5,
+         "price": -131
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 16.5,
+         "price": -121
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -121
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 48.5,
+         "price": 100
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -137
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-26T22:15:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T22:12:30Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 233.5,
+         "price": -113
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 249.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 249.5,
+         "price": -112
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 250.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 199.5,
+         "price": -560
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 199.5,
+         "price": 340
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 135
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -182
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 274.5,
+         "price": 250
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 274.5,
+         "price": -385
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -315
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 215
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": -143
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": 112
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 274.5,
+         "price": 163
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 274.5,
+         "price": -225
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 224.5,
+         "price": -240
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 224.5,
+         "price": 170
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -835
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 440
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 299.5,
+         "price": 300
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 299.5,
+         "price": -480
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T22:12:30Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -112
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -117
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 49.5,
+         "price": -112
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 49.5,
+         "price": -117
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -112
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 39.5,
+         "price": 102
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 39.5,
+         "price": -134
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -109
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 123
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -162
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 59.5,
+         "price": 170
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 59.5,
+         "price": -235
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 39.5,
+         "price": -230
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 39.5,
+         "price": 165
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 29.5,
+         "price": -625
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 29.5,
+         "price": 360
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 29.5,
+         "price": -210
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 29.5,
+         "price": 155
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 19.5,
+         "price": -590
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 19.5,
+         "price": 350
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 49.5,
+         "price": 188
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 49.5,
+         "price": -275
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -157
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 118
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 29.5,
+         "price": -715
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 29.5,
+         "price": 400
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 59.5,
+         "price": 340
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 59.5,
+         "price": -560
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 69.5,
+         "price": 310
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 69.5,
+         "price": -500
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 360
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -625
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 39.5,
+         "price": -245
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 39.5,
+         "price": 175
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 69.5,
+         "price": 300
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 69.5,
+         "price": -480
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -345
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 230
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 210
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -305
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 59.5,
+         "price": 170
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 59.5,
+         "price": -240
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 37.5,
+         "price": -113
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 19.5,
+         "price": -159
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 19.5,
+         "price": 138
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 19.5,
+         "price": -186
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 29.5,
+         "price": 300
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 16.5,
+         "price": -112
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 29.5,
+         "price": 320
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 29.5,
+         "price": -530
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 14.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-11-26T22:15:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T22:15:29Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 233.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T22:15:29Z",
+       "outcomes": [
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 50.5,
+         "price": -105
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -105
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 45.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 40.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 40.5,
+         "price": -105
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 15.5,
+         "price": 100
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 16.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 14.5,
+         "price": -130
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 14.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-26T22:14:05Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T22:12:00Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-26T22:15:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T22:13:05Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 252.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 252.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 233.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 233.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T22:13:05Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 48.5,
+         "price": -130
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 16.5,
+         "price": -130
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 41.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 41.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-27T01:20:00Z",
+   "home_team": "Los Angeles Chargers",
+   "id": "eb77c9dad13ef82ba5ff4dcf439d3bab",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-26T22:20:39Z",
+  "previous_timestamp": "2023-11-26T22:10:39Z",
+  "timestamp": "2023-11-26T22:15:38Z"
+ }
+}

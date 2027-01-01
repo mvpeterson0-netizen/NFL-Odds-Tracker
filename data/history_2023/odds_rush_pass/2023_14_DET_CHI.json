@@ -1,0 +1,1389 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:15Z",
+ "event_id": "003f1b5d02fe699b7efae4b3af1df39c",
+ "game_id": "2023_14_DET_CHI",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-10T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Detroit Lions",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-10T14:52:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:54:06Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 237.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 237.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 197.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 197.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:54:06Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-10T14:53:54Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:55:12Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 244.5,
+         "price": 100
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 244.5,
+         "price": -130
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 195.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 195.5,
+         "price": -105
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:55:12Z",
+       "outcomes": [
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 30.5,
+         "price": -125
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 30.5,
+         "price": -105
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 61.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 64.5,
+         "price": -105
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-10T14:53:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 244.5,
+         "price": 104
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 244.5,
+         "price": -142
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 195.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 195.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -127
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -108
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 61.5,
+         "price": -108
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 61.5,
+         "price": -127
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 64.5,
+         "price": -133
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 64.5,
+         "price": -103
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 30.5,
+         "price": -104
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 30.5,
+         "price": -131
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -119
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -121
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -113
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 20.5,
+         "price": -101
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 20.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-10T14:53:57Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:53:05Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 237.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 237.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 197.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 197.5,
+         "price": -113
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 274.5,
+         "price": 225
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 274.5,
+         "price": -335
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 149.5,
+         "price": -590
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 149.5,
+         "price": 350
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 224.5,
+         "price": -165
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 224.5,
+         "price": 125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 199.5,
+         "price": -108
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 199.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 249.5,
+         "price": 350
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 249.5,
+         "price": -590
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 224.5,
+         "price": 180
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 224.5,
+         "price": -250
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 249.5,
+         "price": 120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 249.5,
+         "price": -159
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 199.5,
+         "price": -375
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 199.5,
+         "price": 245
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 299.5,
+         "price": 430
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 299.5,
+         "price": -770
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 174.5,
+         "price": -235
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 174.5,
+         "price": 170
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:05Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 37.5,
+         "price": -113
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": 100
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -129
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 59.5,
+         "price": -109
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 20.5,
+         "price": -118
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 29.5,
+         "price": -117
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 29.5,
+         "price": -112
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 58.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 59.5,
+         "price": -139
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 59.5,
+         "price": 107
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 49.5,
+         "price": 400
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 49.5,
+         "price": -715
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 19.5,
+         "price": -124
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 19.5,
+         "price": -106
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 310
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -500
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 49.5,
+         "price": -265
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 49.5,
+         "price": 180
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 39.5,
+         "price": -435
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 39.5,
+         "price": 275
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 69.5,
+         "price": 120
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 69.5,
+         "price": -159
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 39.5,
+         "price": -560
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 39.5,
+         "price": 330
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 69.5,
+         "price": 155
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 69.5,
+         "price": -215
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 39.5,
+         "price": 190
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 39.5,
+         "price": -278
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 79.5,
+         "price": 255
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 79.5,
+         "price": -385
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 29.5,
+         "price": -215
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 29.5,
+         "price": 155
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 79.5,
+         "price": 190
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 79.5,
+         "price": -275
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 19.5,
+         "price": -345
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 19.5,
+         "price": 235
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 89.5,
+         "price": 425
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 89.5,
+         "price": -770
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 29.5,
+         "price": 220
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 89.5,
+         "price": 295
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 89.5,
+         "price": -480
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": 180
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -250
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -560
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": 340
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 63.5,
+         "price": -112
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 63.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-10T14:54:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:53:02Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 195.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 195.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:02Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 63.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 65.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 62.5,
+         "price": -120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 41.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -105
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 29.5,
+         "price": -105
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 21.5,
+         "price": -105
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 20.5,
+         "price": 100
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 0.5,
+         "price": -150
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 0.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-10T14:54:50Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:42Z",
+       "outcomes": [
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 61.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-10T14:53:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:52:04Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 244.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 244.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 195.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 195.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:52:04Z",
+       "outcomes": [
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 30.5,
+         "price": -125
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 30.5,
+         "price": -130
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 61.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 61.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 40.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 40.5,
+         "price": -130
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-10T18:03:00Z",
+   "home_team": "Chicago Bears",
+   "id": "003f1b5d02fe699b7efae4b3af1df39c",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-10T15:00:39Z",
+  "previous_timestamp": "2023-12-10T14:50:38Z",
+  "timestamp": "2023-12-10T14:55:39Z"
+ }
+}

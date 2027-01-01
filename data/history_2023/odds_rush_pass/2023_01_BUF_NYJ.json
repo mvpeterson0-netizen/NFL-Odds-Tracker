@@ -1,0 +1,973 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:21Z",
+ "event_id": "87ca05f061855f8497a3a81d9942b5d1",
+ "game_id": "2023_01_BUF_NYJ",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-11T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Buffalo Bills",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-11T21:09:20Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-11T21:08:21Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 249.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 249.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 234.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 234.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-11T21:08:21Z",
+       "outcomes": [
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-11T21:10:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-11T21:09:23Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 250.5,
+         "price": -117
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 250.5,
+         "price": -117
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 233.5,
+         "price": -117
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 233.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-11T21:09:23Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -108
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -127
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 42.5,
+         "price": -104
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 42.5,
+         "price": -131
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 35.5,
+         "price": -104
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 35.5,
+         "price": -131
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 48.5,
+         "price": -106
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 48.5,
+         "price": -129
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 37.5,
+         "price": -131
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 37.5,
+         "price": -104
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 24.5,
+         "price": -117
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 24.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-11T21:10:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-11T21:06:01Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 246.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 246.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 249.5,
+         "price": -107
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 249.5,
+         "price": -122
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 232.5,
+         "price": -113
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 249.5,
+         "price": 135
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 249.5,
+         "price": -182
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 274.5,
+         "price": 175
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 274.5,
+         "price": -245
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 224.5,
+         "price": -143
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 224.5,
+         "price": 110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 224.5,
+         "price": -220
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 224.5,
+         "price": 160
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 174.5,
+         "price": -835
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 174.5,
+         "price": 450
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 199.5,
+         "price": -315
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 199.5,
+         "price": 215
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 199.5,
+         "price": -500
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 199.5,
+         "price": 310
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 299.5,
+         "price": 325
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 299.5,
+         "price": -530
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 274.5,
+         "price": 255
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 274.5,
+         "price": -385
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-11T21:06:01Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 35.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 35.5,
+         "price": -113
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 39.5,
+         "price": -124
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 39.5,
+         "price": -105
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 47.5,
+         "price": -117
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 39.5,
+         "price": 128
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 39.5,
+         "price": -167
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 29.5,
+         "price": -295
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 29.5,
+         "price": 205
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 19.5,
+         "price": -141
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 19.5,
+         "price": 108
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 49.5,
+         "price": 235
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 49.5,
+         "price": -345
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 69.5,
+         "price": 325
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 39.5,
+         "price": 114
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 39.5,
+         "price": -148
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 19.5,
+         "price": -435
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 19.5,
+         "price": 275
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 49.5,
+         "price": 200
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 49.5,
+         "price": -286
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 29.5,
+         "price": 188
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 29.5,
+         "price": -275
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 19.5,
+         "price": -455
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 19.5,
+         "price": 285
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 39.5,
+         "price": -215
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 39.5,
+         "price": 155
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 29.5,
+         "price": -162
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 29.5,
+         "price": 123
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": 180
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -250
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 49.5,
+         "price": -103
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 49.5,
+         "price": -127
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": 290
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -455
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 49.5,
+         "price": 160
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 49.5,
+         "price": -220
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 29.5,
+         "price": 330
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 39.5,
+         "price": 440
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 39.5,
+         "price": -835
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 59.5,
+         "price": 350
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 59.5,
+         "price": -590
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 29.5,
+         "price": -182
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 29.5,
+         "price": 135
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 59.5,
+         "price": 425
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 59.5,
+         "price": -770
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 2.5,
+         "price": -112
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 34.5,
+         "price": -118
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 40.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-11T21:08:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-11T21:03:55Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 250.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-11T21:03:55Z",
+       "outcomes": [
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-11T21:10:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-11T21:11:06Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 233.5,
+         "price": -130
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 233.5,
+         "price": 100
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 250.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 250.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-11T21:11:06Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Dalvin Cook",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 24.5,
+         "price": 100
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 24.5,
+         "price": -130
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 37.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    }
+   ],
+   "commence_time": "2023-09-12T00:15:00Z",
+   "home_team": "New York Jets",
+   "id": "87ca05f061855f8497a3a81d9942b5d1",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-11T21:15:42Z",
+  "previous_timestamp": "2023-09-11T21:05:42Z",
+  "timestamp": "2023-09-11T21:10:41Z"
+ }
+}

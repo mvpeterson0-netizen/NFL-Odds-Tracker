@@ -1,0 +1,860 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:31Z",
+ "event_id": "679ec2fdc4a6bc423cdc77759cc226b7",
+ "game_id": "2023_04_ATL_JAX",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-01T10:30:00Z",
+ "response": {
+  "data": {
+   "away_team": "Atlanta Falcons",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-01T10:24:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T10:26:18Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 234.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 234.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 185.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 185.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T10:26:18Z",
+       "outcomes": [
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 67.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 67.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-01T10:24:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T10:25:53Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 184.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 184.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 240.5,
+         "price": 100
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 240.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T10:25:53Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 65.5,
+         "price": -130
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 65.5,
+         "price": 100
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-01T10:25:36Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T10:23:14Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 240.5,
+         "price": -117
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 240.5,
+         "price": -117
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 184.5,
+         "price": -117
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 184.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T10:23:14Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 65.5,
+         "price": -119
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -119
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 15.5,
+         "price": -108
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 15.5,
+         "price": -127
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -129
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -106
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-01T10:24:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T10:21:33Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 180.5,
+         "price": -114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 180.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": 133
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": -180
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 149.5,
+         "price": -335
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 149.5,
+         "price": 220
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 274.5,
+         "price": 255
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 274.5,
+         "price": -385
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 224.5,
+         "price": -148
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 224.5,
+         "price": 114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 224.5,
+         "price": 295
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 224.5,
+         "price": -480
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 174.5,
+         "price": -139
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 174.5,
+         "price": 107
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 199.5,
+         "price": 150
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 199.5,
+         "price": -205
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 199.5,
+         "price": -335
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 199.5,
+         "price": 220
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 233.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 233.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T10:21:33Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 66.5,
+         "price": -113
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 66.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 68.5,
+         "price": -112
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 68.5,
+         "price": -117
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 39.5,
+         "price": 110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 39.5,
+         "price": -143
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 15.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 15.5,
+         "price": -114
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 69.5,
+         "price": -106
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 69.5,
+         "price": -124
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -114
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -114
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 59.5,
+         "price": 390
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 59.5,
+         "price": -670
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 99.5,
+         "price": 390
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 99.5,
+         "price": -670
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -175
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": 130
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 49.5,
+         "price": 210
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 49.5,
+         "price": -305
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 29.5,
+         "price": 295
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 105
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -136
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 79.5,
+         "price": 175
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -245
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 29.5,
+         "price": 270
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 29.5,
+         "price": -420
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 79.5,
+         "price": 155
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 79.5,
+         "price": -215
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 49.5,
+         "price": -360
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 49.5,
+         "price": 235
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 19.5,
+         "price": 130
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 19.5,
+         "price": -175
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 89.5,
+         "price": 285
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 89.5,
+         "price": -455
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 39.5,
+         "price": -835
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 39.5,
+         "price": 450
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 19.5,
+         "price": -625
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 19.5,
+         "price": 360
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 19.5,
+         "price": 125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 19.5,
+         "price": -167
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -360
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 49.5,
+         "price": 235
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 29.5,
+         "price": -205
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 29.5,
+         "price": 150
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 89.5,
+         "price": 245
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 89.5,
+         "price": -375
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 59.5,
+         "price": -182
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 59.5,
+         "price": 135
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-01T10:24:50Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T10:25:22Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 184.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 184.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-01T10:24:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T10:25:38Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 184.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 184.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 240.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 240.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-01T13:33:00Z",
+   "home_team": "Jacksonville Jaguars",
+   "id": "679ec2fdc4a6bc423cdc77759cc226b7",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-01T10:30:40Z",
+  "previous_timestamp": "2023-10-01T10:20:40Z",
+  "timestamp": "2023-10-01T10:25:40Z"
+ }
+}

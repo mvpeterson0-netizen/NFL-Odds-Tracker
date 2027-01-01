@@ -1,0 +1,710 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:39Z",
+ "event_id": "353b0556f31bd97a30c0a55212c1617f",
+ "game_id": "2023_05_GB_LV",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-09T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Green Bay Packers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-09T21:09:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-09T21:06:06Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 235.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 235.5,
+         "price": -110
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 239.5,
+         "price": -110
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 239.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-09T21:06:06Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 3.5,
+         "price": -122
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 73.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-09T21:09:19Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-09T21:07:24Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 236.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 236.5,
+         "price": -105
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-09T21:07:24Z",
+       "outcomes": [
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 48.5,
+         "price": 114
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 48.5,
+         "price": -145
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 75.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 75.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-09T21:10:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-09T21:02:28Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 238.5,
+         "price": -113
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 238.5,
+         "price": -121
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 236.5,
+         "price": -117
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 236.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-09T21:02:28Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 4.5,
+         "price": -104
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 4.5,
+         "price": -131
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 15.5,
+         "price": -121
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 75.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 75.5,
+         "price": -119
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 48.5,
+         "price": 102
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 48.5,
+         "price": -139
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-09T21:09:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-09T21:07:48Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 238.5,
+         "price": -113
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 199.5,
+         "price": -345
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 199.5,
+         "price": 235
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 249.5,
+         "price": 125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 249.5,
+         "price": -167
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 299.5,
+         "price": 430
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 299.5,
+         "price": -770
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 224.5,
+         "price": -167
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 224.5,
+         "price": 128
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 224.5,
+         "price": -159
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 224.5,
+         "price": 120
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 199.5,
+         "price": -385
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 199.5,
+         "price": 250
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 249.5,
+         "price": 120
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 249.5,
+         "price": -157
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 274.5,
+         "price": 220
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 274.5,
+         "price": -335
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 274.5,
+         "price": 230
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 274.5,
+         "price": -345
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 299.5,
+         "price": 440
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 299.5,
+         "price": -835
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 236.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 236.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-09T21:07:48Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 73.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 73.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 69.5,
+         "price": -141
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 69.5,
+         "price": 108
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 89.5,
+         "price": 188
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 89.5,
+         "price": -275
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 99.5,
+         "price": 300
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 99.5,
+         "price": -480
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 79.5,
+         "price": 120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 79.5,
+         "price": -157
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 59.5,
+         "price": -250
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 59.5,
+         "price": 180
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 49.5,
+         "price": 108
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 49.5,
+         "price": -139
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 46.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -121
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -108
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-09T21:08:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-09T21:07:41Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 236.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 236.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-09T21:07:41Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 75.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 75.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-09T21:09:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-09T21:07:13Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 238.5,
+         "price": -120
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 238.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 236.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 236.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-10T00:18:00Z",
+   "home_team": "Las Vegas Raiders",
+   "id": "353b0556f31bd97a30c0a55212c1617f",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-09T21:15:40Z",
+  "previous_timestamp": "2023-10-09T21:05:39Z",
+  "timestamp": "2023-10-09T21:10:40Z"
+ }
+}

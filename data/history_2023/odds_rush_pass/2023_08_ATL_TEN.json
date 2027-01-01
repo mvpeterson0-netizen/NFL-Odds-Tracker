@@ -1,0 +1,860 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:48Z",
+ "event_id": "97819f71c474956d24e436f0465f1591",
+ "game_id": "2023_08_ATL_TEN",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-29T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Atlanta Falcons",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-29T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:53:54Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 218.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 218.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 155.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 155.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:53:54Z",
+       "outcomes": [
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 64.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-29T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:30Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 220.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 220.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 155.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 155.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:30Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 67.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 67.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-29T13:54:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:56:06Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 220.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 220.5,
+         "price": -119
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 155.5,
+         "price": -119
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 155.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:56:06Z",
+       "outcomes": [
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": 104
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -142
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 11.5,
+         "price": -123
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 11.5,
+         "price": -111
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -123
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -111
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 67.5,
+         "price": -117
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 67.5,
+         "price": -117
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -142
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": 104
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-29T13:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:52:22Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 215.5,
+         "price": -114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 215.5,
+         "price": -114
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 156.5,
+         "price": -114
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 156.5,
+         "price": -114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 199.5,
+         "price": -182
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 199.5,
+         "price": 135
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 149.5,
+         "price": -143
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 149.5,
+         "price": 110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 174.5,
+         "price": 150
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 174.5,
+         "price": -205
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 199.5,
+         "price": 300
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 199.5,
+         "price": -500
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 249.5,
+         "price": 210
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 249.5,
+         "price": -305
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 174.5,
+         "price": -420
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 174.5,
+         "price": 270
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 224.5,
+         "price": 112
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 224.5,
+         "price": -148
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 274.5,
+         "price": 400
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 274.5,
+         "price": -715
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:52:22Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -118
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -104
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 67.5,
+         "price": -113
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 67.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 59.5,
+         "price": -177
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 59.5,
+         "price": 132
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": -835
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": 440
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 175
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -245
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 69.5,
+         "price": -103
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 69.5,
+         "price": -129
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 89.5,
+         "price": 245
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 89.5,
+         "price": -375
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 300
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -480
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 99.5,
+         "price": 380
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 99.5,
+         "price": -670
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -335
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": 225
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 79.5,
+         "price": 155
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 79.5,
+         "price": -220
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": 102
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -132
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 27.5,
+         "price": -117
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-29T13:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:52:54Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 220.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 220.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 155.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 155.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:52:54Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-29T13:54:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:32Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 220.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 220.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 155.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 155.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:32Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 67.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 67.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -125
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-29T17:03:00Z",
+   "home_team": "Tennessee Titans",
+   "id": "97819f71c474956d24e436f0465f1591",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-29T14:00:41Z",
+  "previous_timestamp": "2023-10-29T13:50:40Z",
+  "timestamp": "2023-10-29T13:55:40Z"
+ }
+}

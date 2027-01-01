@@ -1,0 +1,1324 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:21Z",
+ "event_id": "abf4a23e7c6b9dd94d13a3070a32a65f",
+ "game_id": "2023_15_CHI_CLE",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-17T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Chicago Bears",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-17T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:18Z",
+       "outcomes": [
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 228.5,
+         "price": -105
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 228.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 181.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 181.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:18Z",
+       "outcomes": [
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-17T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:52:01Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 178.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 178.5,
+         "price": -110
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 225.5,
+         "price": -110
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 225.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:52:01Z",
+       "outcomes": [
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-17T14:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:55:10Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 181.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 181.5,
+         "price": -117
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 228.5,
+         "price": -121
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 228.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:55:10Z",
+       "outcomes": [
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 12.5,
+         "price": -121
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 12.5,
+         "price": -113
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 42.5,
+         "price": -119
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 57.5,
+         "price": -109
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -119
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 43.5,
+         "price": -117
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 43.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:24Z",
+       "outcomes": [
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 222.5,
+         "price": -113
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 224.5,
+         "price": -109
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 224.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 180.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 180.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 199.5,
+         "price": -225
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 199.5,
+         "price": 160
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 249.5,
+         "price": 170
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 249.5,
+         "price": -235
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 149.5,
+         "price": -315
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 149.5,
+         "price": 215
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 174.5,
+         "price": -136
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 174.5,
+         "price": 104
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 274.5,
+         "price": 310
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 274.5,
+         "price": -500
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 199.5,
+         "price": 150
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 199.5,
+         "price": -210
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 224.5,
+         "price": 295
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 224.5,
+         "price": -480
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 174.5,
+         "price": -530
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 174.5,
+         "price": 320
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:24Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 59.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 59.5,
+         "price": -112
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 39.5,
+         "price": -139
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 39.5,
+         "price": 107
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 41.5,
+         "price": -117
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 41.5,
+         "price": -112
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 43.5,
+         "price": -117
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 43.5,
+         "price": -112
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -112
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -117
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 49.5,
+         "price": 123
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 49.5,
+         "price": -162
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 29.5,
+         "price": -155
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 29.5,
+         "price": 118
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 69.5,
+         "price": 138
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 69.5,
+         "price": -186
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 89.5,
+         "price": 325
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 89.5,
+         "price": -530
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 39.5,
+         "price": -152
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 39.5,
+         "price": 115
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 39.5,
+         "price": 138
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 39.5,
+         "price": -186
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 59.5,
+         "price": 310
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 59.5,
+         "price": -500
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 29.5,
+         "price": -375
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 29.5,
+         "price": 245
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 69.5,
+         "price": 335
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 69.5,
+         "price": -560
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 49.5,
+         "price": 155
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 49.5,
+         "price": -215
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 39.5,
+         "price": -385
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 39.5,
+         "price": 255
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 59.5,
+         "price": 205
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 59.5,
+         "price": -295
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 49.5,
+         "price": 260
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 49.5,
+         "price": -400
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 29.5,
+         "price": 215
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 79.5,
+         "price": 215
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 79.5,
+         "price": -315
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:42Z",
+       "outcomes": [
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 228.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 228.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 181.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 181.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:42Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 58.5,
+         "price": -120
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 42.5,
+         "price": -125
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 42.5,
+         "price": -105
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 43.5,
+         "price": -120
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 41.5,
+         "price": -125
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 41.5,
+         "price": -105
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 34.5,
+         "price": -110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 34.5,
+         "price": -120
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 32.5,
+         "price": -125
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 32.5,
+         "price": -105
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 11.5,
+         "price": 100
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -135
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 8.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-17T14:54:51Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:55:46Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 43.5,
+         "price": -120
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 43.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-17T14:54:03Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 228.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 228.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 181.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 181.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:55:39Z",
+       "outcomes": [
+        {
+         "description": "Joe Flacco",
+         "name": "Under",
+         "point": 228.5,
+         "price": -125
+        },
+        {
+         "description": "Joe Flacco",
+         "name": "Over",
+         "point": 228.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 181.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 181.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:55:39Z",
+       "outcomes": [
+        {
+         "description": "D'Onta Foreman",
+         "name": "Under",
+         "point": 42.5,
+         "price": -125
+        },
+        {
+         "description": "D'Onta Foreman",
+         "name": "Over",
+         "point": 42.5,
+         "price": -130
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 43.5,
+         "price": -130
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 57.5,
+         "price": -125
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 33.5,
+         "price": -125
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 33.5,
+         "price": -130
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 9.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-17T18:03:00Z",
+   "home_team": "Cleveland Browns",
+   "id": "abf4a23e7c6b9dd94d13a3070a32a65f",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-17T15:00:39Z",
+  "previous_timestamp": "2023-12-17T14:50:38Z",
+  "timestamp": "2023-12-17T14:55:38Z"
+ }
+}

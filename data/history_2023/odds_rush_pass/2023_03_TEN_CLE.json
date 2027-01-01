@@ -1,0 +1,553 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:29Z",
+ "event_id": "f72ef9b6be34818391c726a0cd690f48",
+ "game_id": "2023_03_TEN_CLE",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-24T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tennessee Titans",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-24T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:55:19Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 233.5,
+         "price": -105
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 233.5,
+         "price": -125
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 193.5,
+         "price": -115
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 193.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:55:19Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 45.5,
+         "price": -105
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-24T13:54:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:56:31Z",
+       "outcomes": [
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 193.5,
+         "price": 102
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 193.5,
+         "price": -139
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 233.5,
+         "price": -117
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 233.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:56:31Z",
+       "outcomes": [
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -117
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -117
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 26.5,
+         "price": -121
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 26.5,
+         "price": -113
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 45.5,
+         "price": -119
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 72.5,
+         "price": -119
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -117
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -117
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 16.5,
+         "price": -117
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 16.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-24T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:54:03Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 227.5,
+         "price": -110
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 227.5,
+         "price": -110
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 195.5,
+         "price": -110
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 195.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:54:03Z",
+       "outcomes": [
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-24T13:55:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:53:20Z",
+       "outcomes": [
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 193.5,
+         "price": -114
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 193.5,
+         "price": -114
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 231.5,
+         "price": -114
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 231.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:53:20Z",
+       "outcomes": [
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 45.5,
+         "price": -113
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 71.5,
+         "price": -113
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 9.5,
+         "price": -113
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-24T13:54:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:51:13Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 233.5,
+         "price": -115
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 193.5,
+         "price": -115
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 193.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:51:13Z",
+       "outcomes": [
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 72.5,
+         "price": -120
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Over",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Jerome Ford",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Kareem Hunt",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-24T17:01:00Z",
+   "home_team": "Cleveland Browns",
+   "id": "f72ef9b6be34818391c726a0cd690f48",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-24T14:00:41Z",
+  "previous_timestamp": "2023-09-24T13:50:41Z",
+  "timestamp": "2023-09-24T13:55:40Z"
+ }
+}

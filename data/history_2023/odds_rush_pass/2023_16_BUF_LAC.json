@@ -1,0 +1,1228 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:25Z",
+ "event_id": "cf855efaf0c22025c0ad8d8a605679a1",
+ "game_id": "2023_16_BUF_LAC",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-23T22:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Buffalo Bills",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-23T21:54:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-23T21:51:15Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 208.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 208.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:51:15Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 28.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-23T21:55:02Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-23T21:52:43Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 206.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 206.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -135
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": 105
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:52:43Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-23T21:55:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-23T21:55:03Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -119
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 206.5,
+         "price": -119
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 206.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:55:03Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -117
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 38.5,
+         "price": -109
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -113
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -121
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 10.5,
+         "price": -123
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 10.5,
+         "price": -111
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 27.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 27.5,
+         "price": -121
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 65.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-23T21:55:00Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-23T21:51:32Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 205.5,
+         "price": -114
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 205.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 247.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 247.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 224.5,
+         "price": -220
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 224.5,
+         "price": 160
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 274.5,
+         "price": 170
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 274.5,
+         "price": -240
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 249.5,
+         "price": 270
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 249.5,
+         "price": -420
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 224.5,
+         "price": 143
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 224.5,
+         "price": -195
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 249.5,
+         "price": -108
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 249.5,
+         "price": -121
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 199.5,
+         "price": -136
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 199.5,
+         "price": 104
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 174.5,
+         "price": -286
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 174.5,
+         "price": 200
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:51:32Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 39.5,
+         "price": 110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 39.5,
+         "price": -141
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 36.5,
+         "price": -117
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 36.5,
+         "price": -112
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 69.5,
+         "price": -105
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 69.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 28.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 28.5,
+         "price": -114
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 29.5,
+         "price": -106
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 29.5,
+         "price": -122
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 39.5,
+         "price": 188
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": 215
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -315
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 79.5,
+         "price": 165
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 79.5,
+         "price": -235
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 19.5,
+         "price": 128
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 19.5,
+         "price": -175
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 19.5,
+         "price": -250
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 19.5,
+         "price": 180
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": -195
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": 143
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 29.5,
+         "price": 160
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 67.5,
+         "price": -118
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 67.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-23T21:55:26Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:51:41Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-23T21:55:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-23T21:51:01Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 206.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 206.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:51:01Z",
+       "outcomes": [
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 66.5,
+         "price": -120
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 64.5,
+         "price": -105
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 36.5,
+         "price": -125
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 36.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 28.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 28.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 26.5,
+         "price": -105
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Over",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Over",
+         "point": 17.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Under",
+         "point": 17.5,
+         "price": 100
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 16.5,
+         "price": -125
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 14.5,
+         "price": -105
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 9.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-23T21:54:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-23T21:55:19Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 206.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 206.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:55:19Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-23T21:55:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-23T21:52:21Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 206.5,
+         "price": -125
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 206.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-23T21:52:21Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 38.5,
+         "price": -130
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 38.5,
+         "price": -120
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Isaiah Spiller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 27.5,
+         "price": -130
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 10.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-24T01:01:00Z",
+   "home_team": "Los Angeles Chargers",
+   "id": "cf855efaf0c22025c0ad8d8a605679a1",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-23T22:00:38Z",
+  "previous_timestamp": "2023-12-23T21:50:38Z",
+  "timestamp": "2023-12-23T21:55:38Z"
+ }
+}

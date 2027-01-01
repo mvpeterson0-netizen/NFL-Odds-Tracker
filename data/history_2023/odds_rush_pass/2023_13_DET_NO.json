@@ -1,0 +1,1120 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:12Z",
+ "event_id": "41c4d77b6a910a6b2364fbeb51dba059",
+ "game_id": "2023_13_DET_NO",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-03T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Detroit Lions",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-03T14:55:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:54:59Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 234.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 234.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 256.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 256.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:54:59Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 50.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-03T14:55:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:52:42Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 259.5,
+         "price": 105
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 259.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:52:42Z",
+       "outcomes": [
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 44.5,
+         "price": -135
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 44.5,
+         "price": 105
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-03T14:55:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:55:09Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 259.5,
+         "price": -106
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 259.5,
+         "price": -129
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:55:09Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": 106
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -145
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -121
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -113
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 21.5,
+         "price": -119
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 44.5,
+         "price": -135
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 44.5,
+         "price": -101
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -113
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -121
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-03T14:55:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:54:08Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 261.5,
+         "price": -113
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 261.5,
+         "price": -114
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 199.5,
+         "price": -770
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 199.5,
+         "price": 430
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 224.5,
+         "price": -315
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 224.5,
+         "price": 220
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 324.5,
+         "price": 400
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 324.5,
+         "price": -715
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 274.5,
+         "price": 123
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 274.5,
+         "price": -162
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 299.5,
+         "price": 220
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 299.5,
+         "price": -335
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 249.5,
+         "price": -157
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 249.5,
+         "price": 118
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:54:08Z",
+       "outcomes": [
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 24.5,
+         "price": -112
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 24.5,
+         "price": -117
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 49.5,
+         "price": -295
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 49.5,
+         "price": 205
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 190
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -275
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -117
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 29.5,
+         "price": 135
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 29.5,
+         "price": -182
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 39.5,
+         "price": 275
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 39.5,
+         "price": -435
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": 114
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -150
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 39.5,
+         "price": -670
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 39.5,
+         "price": 390
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 39.5,
+         "price": -235
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 39.5,
+         "price": 170
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -165
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": 125
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 29.5,
+         "price": -625
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 29.5,
+         "price": 370
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 69.5,
+         "price": 114
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 69.5,
+         "price": -148
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 69.5,
+         "price": 320
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 69.5,
+         "price": 290
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 69.5,
+         "price": -455
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 29.5,
+         "price": -360
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 29.5,
+         "price": 240
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 79.5,
+         "price": 180
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 79.5,
+         "price": -265
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 89.5,
+         "price": 295
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 89.5,
+         "price": -480
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 59.5,
+         "price": -155
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 59.5,
+         "price": 118
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 19.5,
+         "price": -180
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 19.5,
+         "price": 135
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 59.5,
+         "price": 165
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 59.5,
+         "price": -235
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -117
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -112
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 45.5,
+         "price": -112
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 45.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-03T14:55:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:55:23Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:55:23Z",
+       "outcomes": [
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 65.5,
+         "price": -120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 63.5,
+         "price": -105
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 48.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 45.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 43.5,
+         "price": -105
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 4.5,
+         "price": 100
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 4.5,
+         "price": -130
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 2.5,
+         "price": -160
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 2.5,
+         "price": 120
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-03T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:53:38Z",
+       "outcomes": [
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-03T14:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:52:14Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:52:14Z",
+       "outcomes": [
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-03T14:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:54:26Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 259.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 259.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:54:26Z",
+       "outcomes": [
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -130
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 64.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 44.5,
+         "price": -130
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 21.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-03T18:01:00Z",
+   "home_team": "New Orleans Saints",
+   "id": "41c4d77b6a910a6b2364fbeb51dba059",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-03T15:00:38Z",
+  "previous_timestamp": "2023-12-03T14:50:38Z",
+  "timestamp": "2023-12-03T14:55:38Z"
+ }
+}

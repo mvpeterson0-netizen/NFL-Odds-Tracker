@@ -1,0 +1,907 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:17Z",
+ "event_id": "42db668449664943833b5c04a583328a",
+ "game_id": "2023_01_DET_KC",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-07T21:20:00Z",
+ "response": {
+  "data": {
+   "away_team": "Detroit Lions",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-07T21:14:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-07T21:11:35Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 255.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 255.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 287.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 287.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-07T21:11:35Z",
+       "outcomes": [
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-07T21:14:50Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-07T21:11:21Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 262.5,
+         "price": -117
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 262.5,
+         "price": -117
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 286.5,
+         "price": -117
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 286.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-07T21:11:21Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -131
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": -104
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 18.5,
+         "price": -101
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 18.5,
+         "price": -135
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -123
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -111
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-07T21:15:05Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-07T21:15:28Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 299.5,
+         "price": 120
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 299.5,
+         "price": -159
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 257.5,
+         "price": -113
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 257.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 349.5,
+         "price": 420
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 349.5,
+         "price": -770
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 299.5,
+         "price": 250
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 299.5,
+         "price": -385
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 249.5,
+         "price": -335
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 249.5,
+         "price": 230
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 274.5,
+         "price": 138
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 274.5,
+         "price": -186
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 324.5,
+         "price": 225
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 324.5,
+         "price": -335
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 274.5,
+         "price": -162
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 274.5,
+         "price": 123
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 249.5,
+         "price": -141
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 249.5,
+         "price": 110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 224.5,
+         "price": -295
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 224.5,
+         "price": 205
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 199.5,
+         "price": -770
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 199.5,
+         "price": 410
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 287.5,
+         "price": -113
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 287.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-07T21:15:28Z",
+       "outcomes": [
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 49.5,
+         "price": -150
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 49.5,
+         "price": 114
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -113
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 49.5,
+         "price": -132
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 49.5,
+         "price": 102
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 290
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -455
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 59.5,
+         "price": 145
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 59.5,
+         "price": -200
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 29.5,
+         "price": 295
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": 165
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -230
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 39.5,
+         "price": -295
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 39.5,
+         "price": 200
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 59.5,
+         "price": 125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 59.5,
+         "price": -167
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 39.5,
+         "price": -315
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 39.5,
+         "price": 215
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 19.5,
+         "price": 123
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 19.5,
+         "price": -162
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 29.5,
+         "price": -245
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 29.5,
+         "price": 175
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 29.5,
+         "price": 220
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 29.5,
+         "price": -315
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 29.5,
+         "price": 450
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 69.5,
+         "price": 215
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 69.5,
+         "price": -315
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 69.5,
+         "price": 260
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 69.5,
+         "price": -400
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -715
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": 390
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 16.5,
+         "price": -112
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 16.5,
+         "price": -117
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 79.5,
+         "price": 360
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 79.5,
+         "price": -625
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 51.5,
+         "price": -114
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 51.5,
+         "price": -114
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -109
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": -118
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 39.5,
+         "price": 450
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 39.5,
+         "price": -835
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 4.5,
+         "price": -104
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-07T21:15:08Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-07T21:14:12Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 258.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 258.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 286.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 286.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-07T21:14:12Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 54.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-07T21:14:53Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-07T21:12:56Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 258.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 286.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 286.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-07T21:12:56Z",
+       "outcomes": [
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 50.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 18.5,
+         "price": -135
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 18.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    }
+   ],
+   "commence_time": "2023-09-08T00:20:00Z",
+   "home_team": "Kansas City Chiefs",
+   "id": "42db668449664943833b5c04a583328a",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-07T21:20:42Z",
+  "previous_timestamp": "2023-09-07T21:10:41Z",
+  "timestamp": "2023-09-07T21:15:42Z"
+ }
+}

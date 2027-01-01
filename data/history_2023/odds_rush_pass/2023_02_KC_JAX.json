@@ -1,0 +1,877 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:23Z",
+ "event_id": "450d0600bc30565494c6df8096e04976",
+ "game_id": "2023_02_KC_JAX",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-17T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Kansas City Chiefs",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-17T13:53:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-17T13:53:05Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 292.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 292.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 262.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 262.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-17T13:53:05Z",
+       "outcomes": [
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Tank Bigsby",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tank Bigsby",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-17T13:53:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-17T13:53:18Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 262.5,
+         "price": -133
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 262.5,
+         "price": -103
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 292.5,
+         "price": -119
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 292.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-17T13:53:18Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -119
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -119
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -119
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 62.5,
+         "price": -133
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 62.5,
+         "price": -103
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 46.5,
+         "price": -142
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 46.5,
+         "price": 104
+        },
+        {
+         "description": "Tank Bigsby",
+         "name": "Over",
+         "point": 18.5,
+         "price": -111
+        },
+        {
+         "description": "Tank Bigsby",
+         "name": "Under",
+         "point": 18.5,
+         "price": -123
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-17T13:53:40Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-17T13:52:29Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 262.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 262.5,
+         "price": -113
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 299.5,
+         "price": -104
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 299.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 296.5,
+         "price": -113
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 296.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 349.5,
+         "price": 320
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 349.5,
+         "price": -530
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 249.5,
+         "price": -455
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 249.5,
+         "price": 290
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": -165
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": 125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 224.5,
+         "price": -360
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 224.5,
+         "price": 235
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 324.5,
+         "price": 400
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 324.5,
+         "price": -715
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 299.5,
+         "price": 220
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 299.5,
+         "price": -315
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 274.5,
+         "price": -210
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 274.5,
+         "price": 150
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 274.5,
+         "price": 120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 274.5,
+         "price": -157
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 324.5,
+         "price": 175
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 324.5,
+         "price": -250
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-17T13:52:29Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 60.5,
+         "price": -117
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 60.5,
+         "price": -112
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 16.5,
+         "price": -118
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 59.5,
+         "price": -122
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 59.5,
+         "price": -106
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 44.5,
+         "price": -114
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 44.5,
+         "price": -114
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -114
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -114
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 79.5,
+         "price": 220
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 79.5,
+         "price": -335
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 29.5,
+         "price": 160
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 49.5,
+         "price": 123
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 49.5,
+         "price": -162
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 19.5,
+         "price": -159
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 39.5,
+         "price": -500
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 39.5,
+         "price": 310
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 39.5,
+         "price": -162
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 39.5,
+         "price": 123
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 29.5,
+         "price": 265
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 29.5,
+         "price": -420
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 19.5,
+         "price": 260
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 69.5,
+         "price": 138
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 69.5,
+         "price": -186
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 19.5,
+         "price": -136
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 19.5,
+         "price": 105
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 29.5,
+         "price": -385
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 29.5,
+         "price": 250
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 69.5,
+         "price": 380
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 69.5,
+         "price": -670
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 39.5,
+         "price": 310
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 39.5,
+         "price": -500
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 49.5,
+         "price": -230
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 49.5,
+         "price": 165
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 89.5,
+         "price": 350
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 89.5,
+         "price": -590
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 59.5,
+         "price": 215
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 59.5,
+         "price": -315
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-17T13:53:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-17T13:54:46Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 301.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 301.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 257.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 257.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-17T13:54:46Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 61.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-17T13:54:54Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-17T13:53:55Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 292.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 292.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 262.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 262.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-17T13:53:55Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Tank Bigsby",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tank Bigsby",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-17T17:01:00Z",
+   "home_team": "Jacksonville Jaguars",
+   "id": "450d0600bc30565494c6df8096e04976",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-17T14:00:41Z",
+  "previous_timestamp": "2023-09-17T13:50:42Z",
+  "timestamp": "2023-09-17T13:55:42Z"
+ }
+}

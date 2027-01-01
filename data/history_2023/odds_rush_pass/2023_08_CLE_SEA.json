@@ -1,0 +1,638 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:51Z",
+ "event_id": "787552bac1bf53711f90ae8de5c55aef",
+ "game_id": "2023_08_CLE_SEA",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-29T17:05:00Z",
+ "response": {
+  "data": {
+   "away_team": "Cleveland Browns",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-29T16:59:50Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T16:58:50Z",
+       "outcomes": [
+        {
+         "description": "P.J. Walker",
+         "name": "Over",
+         "point": 192.5,
+         "price": -110
+        },
+        {
+         "description": "P.J. Walker",
+         "name": "Under",
+         "point": 192.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 219.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 219.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T16:58:50Z",
+       "outcomes": [
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-29T16:59:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T17:00:08Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 221.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 221.5,
+         "price": -115
+        },
+        {
+         "description": "P.J. Walker",
+         "name": "Over",
+         "point": 198.5,
+         "price": -105
+        },
+        {
+         "description": "P.J. Walker",
+         "name": "Under",
+         "point": 198.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T17:00:08Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 67.5,
+         "price": -105
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 67.5,
+         "price": -125
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 20.5,
+         "price": 100
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-29T16:59:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T17:01:25Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 221.5,
+         "price": -117
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 221.5,
+         "price": -117
+        },
+        {
+         "description": "P.J. Walker",
+         "name": "Over",
+         "point": 198.5,
+         "price": -103
+        },
+        {
+         "description": "P.J. Walker",
+         "name": "Under",
+         "point": 198.5,
+         "price": -133
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T17:01:25Z",
+       "outcomes": [
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 20.5,
+         "price": -121
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 10.5,
+         "price": -119
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 67.5,
+         "price": -108
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 67.5,
+         "price": -127
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-29T16:59:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T16:59:29Z",
+       "outcomes": [
+        {
+         "description": "Phillip Walker",
+         "name": "Over",
+         "point": 196.5,
+         "price": -113
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Under",
+         "point": 196.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 223.5,
+         "price": -114
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 223.5,
+         "price": -114
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 274.5,
+         "price": 310
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 274.5,
+         "price": -500
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 199.5,
+         "price": -225
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 199.5,
+         "price": 163
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Over",
+         "point": 249.5,
+         "price": 360
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Under",
+         "point": 249.5,
+         "price": -625
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 224.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 224.5,
+         "price": -118
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Over",
+         "point": 149.5,
+         "price": -560
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Under",
+         "point": 149.5,
+         "price": 335
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Over",
+         "point": 199.5,
+         "price": -103
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Under",
+         "point": 199.5,
+         "price": -127
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 174.5,
+         "price": -530
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 174.5,
+         "price": 320
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Over",
+         "point": 224.5,
+         "price": 185
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Under",
+         "point": 224.5,
+         "price": -265
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 249.5,
+         "price": 165
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 249.5,
+         "price": -235
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Over",
+         "point": 174.5,
+         "price": -225
+        },
+        {
+         "description": "Phillip Walker",
+         "name": "Under",
+         "point": 174.5,
+         "price": 160
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T16:59:29Z",
+       "outcomes": [
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 39.5,
+         "price": -835
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 39.5,
+         "price": 450
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 79.5,
+         "price": 148
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 79.5,
+         "price": -200
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 49.5,
+         "price": -360
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 49.5,
+         "price": 240
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 99.5,
+         "price": 360
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 99.5,
+         "price": -625
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 89.5,
+         "price": 230
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 89.5,
+         "price": -345
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 69.5,
+         "price": -109
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 69.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 59.5,
+         "price": -190
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 59.5,
+         "price": 140
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 11.5,
+         "price": -108
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 11.5,
+         "price": -121
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 68.5,
+         "price": -114
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 68.5,
+         "price": -114
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-29T16:58:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T16:56:44Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 221.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 221.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-29T16:59:51Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T16:59:23Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 221.5,
+         "price": -120
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 221.5,
+         "price": -120
+        },
+        {
+         "description": "P.J. Walker",
+         "name": "Under",
+         "point": 198.5,
+         "price": -120
+        },
+        {
+         "description": "P.J. Walker",
+         "name": "Over",
+         "point": 198.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T16:59:23Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 67.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 67.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 20.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-29T20:06:00Z",
+   "home_team": "Seattle Seahawks",
+   "id": "787552bac1bf53711f90ae8de5c55aef",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-29T17:05:40Z",
+  "previous_timestamp": "2023-10-29T16:55:40Z",
+  "timestamp": "2023-10-29T17:00:40Z"
+ }
+}

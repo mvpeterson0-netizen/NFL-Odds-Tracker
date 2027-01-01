@@ -1,0 +1,914 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:44Z",
+ "event_id": "3080378924a7a8fa778d90243a1f4d54",
+ "game_id": "2023_07_BUF_NE",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-22T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Buffalo Bills",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:56:26Z",
+       "outcomes": [
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 181.5,
+         "price": -110
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 181.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:56:26Z",
+       "outcomes": [
+        {
+         "description": "Latavius Murray",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Latavius Murray",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 52.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T13:53:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:55:06Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 181.5,
+         "price": -115
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 181.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:55:06Z",
+       "outcomes": [
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 27.5,
+         "price": -105
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 52.5,
+         "price": -105
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 52.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Latavius Murray",
+         "name": "Over",
+         "point": 29.5,
+         "price": -125
+        },
+        {
+         "description": "Latavius Murray",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:52:05Z",
+       "outcomes": [
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 181.5,
+         "price": -129
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 181.5,
+         "price": -106
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 250.5,
+         "price": -103
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 250.5,
+         "price": -133
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:52:05Z",
+       "outcomes": [
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 4.5,
+         "price": -106
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 4.5,
+         "price": -129
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -119
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 20.5,
+         "price": -121
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 27.5,
+         "price": -123
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 27.5,
+         "price": -111
+        },
+        {
+         "description": "Latavius Murray",
+         "name": "Over",
+         "point": 29.5,
+         "price": -119
+        },
+        {
+         "description": "Latavius Murray",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 52.5,
+         "price": -119
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T13:53:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:54:42Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 249.5,
+         "price": 104
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 249.5,
+         "price": -136
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 182.5,
+         "price": -113
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 182.5,
+         "price": -115
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 224.5,
+         "price": 270
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 224.5,
+         "price": -420
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 199.5,
+         "price": 140
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 199.5,
+         "price": -195
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 174.5,
+         "price": -143
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 174.5,
+         "price": 112
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 299.5,
+         "price": 350
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 299.5,
+         "price": -590
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 274.5,
+         "price": 190
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 274.5,
+         "price": -275
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 199.5,
+         "price": -435
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 199.5,
+         "price": 275
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 224.5,
+         "price": -195
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 224.5,
+         "price": 143
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 149.5,
+         "price": -335
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 149.5,
+         "price": 225
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 243.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 243.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:54:42Z",
+       "outcomes": [
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 4.5,
+         "price": -109
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 29.5,
+         "price": -113
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 29.5,
+         "price": -115
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 45.5,
+         "price": -113
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 20.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 20.5,
+         "price": -113
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 53.5,
+         "price": -112
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 53.5,
+         "price": -117
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 220
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -315
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 39.5,
+         "price": 325
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 39.5,
+         "price": -530
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 69.5,
+         "price": 220
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 69.5,
+         "price": -335
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 49.5,
+         "price": 380
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 49.5,
+         "price": -670
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 39.5,
+         "price": -305
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 39.5,
+         "price": 205
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 300
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 39.5,
+         "price": 190
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 39.5,
+         "price": -275
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 19.5,
+         "price": -104
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 19.5,
+         "price": 430
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 19.5,
+         "price": -770
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 29.5,
+         "price": 430
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 118
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -155
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 19.5,
+         "price": 210
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 49.5,
+         "price": -143
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 49.5,
+         "price": 112
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 79.5,
+         "price": 380
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 79.5,
+         "price": -670
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": 128
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -175
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -182
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 135
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 400
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -715
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 29.5,
+         "price": 170
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 29.5,
+         "price": -235
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:55:34Z",
+       "outcomes": [
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 181.5,
+         "price": -115
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 181.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 250.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:55:34Z",
+       "outcomes": [
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Over",
+         "point": 43.5,
+         "price": -120
+        },
+        {
+         "description": "Rhamondre Stevenson",
+         "name": "Under",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Latavius Murray",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Latavius Murray",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:53:28Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 250.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 250.5,
+         "price": -120
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Under",
+         "point": 181.5,
+         "price": -120
+        },
+        {
+         "description": "Mac Jones",
+         "name": "Over",
+         "point": 181.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-22T17:01:00Z",
+   "home_team": "New England Patriots",
+   "id": "3080378924a7a8fa778d90243a1f4d54",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T14:00:41Z",
+  "previous_timestamp": "2023-10-22T13:50:41Z",
+  "timestamp": "2023-10-22T13:55:40Z"
+ }
+}

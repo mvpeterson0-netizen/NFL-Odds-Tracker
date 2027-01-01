@@ -1,0 +1,854 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:44Z",
+ "event_id": "818b323e8a88e6a5701ea3f725f51d3c",
+ "game_id": "2023_06_DAL_LAC",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-16T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Dallas Cowboys",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-16T21:10:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-16T21:09:44Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 274.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 274.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-16T21:09:44Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-16T21:10:22Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-16T21:04:12Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 277.5,
+         "price": 100
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 277.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-16T21:04:12Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 29.5,
+         "price": 110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 29.5,
+         "price": -140
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 67.5,
+         "price": -125
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 67.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-16T21:09:40Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-16T21:09:54Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 256.5,
+         "price": -119
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 277.5,
+         "price": -109
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 277.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-16T21:09:54Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 50.5,
+         "price": -131
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 50.5,
+         "price": -104
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 29.5,
+         "price": -104
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 29.5,
+         "price": -131
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 67.5,
+         "price": -131
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 67.5,
+         "price": -104
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 11.5,
+         "price": -111
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 11.5,
+         "price": -123
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-16T21:09:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-16T21:11:00Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 274.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 274.5,
+         "price": -118
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 249.5,
+         "price": -132
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 249.5,
+         "price": 102
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 324.5,
+         "price": 310
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 324.5,
+         "price": -500
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 224.5,
+         "price": -500
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 224.5,
+         "price": 310
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 299.5,
+         "price": 265
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 299.5,
+         "price": -420
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 224.5,
+         "price": -278
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 224.5,
+         "price": 195
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 299.5,
+         "price": 165
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 299.5,
+         "price": -235
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 274.5,
+         "price": 143
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 274.5,
+         "price": -195
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 249.5,
+         "price": -225
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 249.5,
+         "price": 160
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 199.5,
+         "price": -715
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 199.5,
+         "price": 390
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 254.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 254.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 273.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 273.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-16T21:11:00Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 50.5,
+         "price": -114
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 50.5,
+         "price": -114
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -122
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -106
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 10.5,
+         "price": -113
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 11.5,
+         "price": -108
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 11.5,
+         "price": -121
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 89.5,
+         "price": 240
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 89.5,
+         "price": -360
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 59.5,
+         "price": 150
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 59.5,
+         "price": -205
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 59.5,
+         "price": -215
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 59.5,
+         "price": 155
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 19.5,
+         "price": 210
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 79.5,
+         "price": 145
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 79.5,
+         "price": -200
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 69.5,
+         "price": 255
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 19.5,
+         "price": 225
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 29.5,
+         "price": -715
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 29.5,
+         "price": 400
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 69.5,
+         "price": -113
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 79.5,
+         "price": 440
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 79.5,
+         "price": -835
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 29.5,
+         "price": -127
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 39.5,
+         "price": 195
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 39.5,
+         "price": -278
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 19.5,
+         "price": -245
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 19.5,
+         "price": 175
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 49.5,
+         "price": 360
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 49.5,
+         "price": -625
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 28.5,
+         "price": -118
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-16T21:09:19Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-16T21:06:55Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 256.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-16T21:06:55Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 67.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 67.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Kelley",
+         "name": "Under",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 13.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-16T21:09:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-16T21:11:06Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 256.5,
+         "price": -120
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 256.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 277.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 277.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-17T00:15:00Z",
+   "home_team": "Los Angeles Chargers",
+   "id": "818b323e8a88e6a5701ea3f725f51d3c",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-16T21:15:42Z",
+  "previous_timestamp": "2023-10-16T21:05:41Z",
+  "timestamp": "2023-10-16T21:10:42Z"
+ }
+}

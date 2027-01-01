@@ -1,0 +1,1113 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:04Z",
+ "event_id": "14322e4bcc697089c189622915db1a04",
+ "game_id": "2023_11_TEN_JAX",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-19T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tennessee Titans",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-19T14:55:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-19T14:51:37Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 212.5,
+         "price": -114
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 212.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 242.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 242.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-19T14:51:37Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 66.5,
+         "price": -114
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 66.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 11.5,
+         "price": -106
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -114
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -114
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 58.5,
+         "price": -114
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 58.5,
+         "price": -114
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -114
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -114
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-19T14:55:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-19T14:56:06Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 218.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 218.5,
+         "price": -105
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-19T14:56:06Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 14.5,
+         "price": 100
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 14.5,
+         "price": -130
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-19T14:55:31Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-19T14:54:40Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 244.5,
+         "price": 100
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 244.5,
+         "price": -137
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 218.5,
+         "price": -117
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 218.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-19T14:54:40Z",
+       "outcomes": [
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 20.5,
+         "price": -117
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 20.5,
+         "price": -117
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -117
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -117
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -109
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -139
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": 102
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 14.5,
+         "price": 123
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 14.5,
+         "price": -169
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-19T14:54:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-19T14:51:46Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 199.5,
+         "price": -157
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 199.5,
+         "price": 118
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": 120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": -159
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 174.5,
+         "price": -345
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 174.5,
+         "price": 230
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 299.5,
+         "price": 410
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 299.5,
+         "price": -715
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 224.5,
+         "price": -165
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 224.5,
+         "price": 123
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 224.5,
+         "price": 125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 224.5,
+         "price": -167
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 249.5,
+         "price": 230
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 249.5,
+         "price": -345
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 199.5,
+         "price": -360
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 199.5,
+         "price": 235
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 274.5,
+         "price": 220
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 274.5,
+         "price": -335
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 274.5,
+         "price": 430
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 274.5,
+         "price": -835
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 237.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 237.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 210.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 210.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-19T14:51:46Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -113
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 56.5,
+         "price": -114
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 56.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 11.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 69.5,
+         "price": 175
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 69.5,
+         "price": -245
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": -375
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": 245
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -715
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 390
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 19.5,
+         "price": 260
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 79.5,
+         "price": 280
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 79.5,
+         "price": -435
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 185
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -265
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 112
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -148
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -305
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 210
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 59.5,
+         "price": 105
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 59.5,
+         "price": -136
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 19.5,
+         "price": 200
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 19.5,
+         "price": -286
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -157
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": 118
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 300
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -480
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -177
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": 130
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -117
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -112
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 89.5,
+         "price": 450
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 89.5,
+         "price": -835
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-19T14:54:19Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-19T14:54:52Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 14.5,
+         "price": 110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 14.5,
+         "price": -145
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-19T14:55:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-19T14:51:56Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 244.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 244.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 218.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 218.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-19T14:51:56Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -130
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 14.5,
+         "price": -130
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-11-19T14:55:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-19T14:53:13Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 218.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-19T14:53:13Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 66.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 53.5,
+         "price": -105
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -105
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": 100
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 13.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 13.5,
+         "price": -105
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 15.5,
+         "price": 100
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 10.5,
+         "price": 105
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 10.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    }
+   ],
+   "commence_time": "2023-11-19T18:01:00Z",
+   "home_team": "Jacksonville Jaguars",
+   "id": "14322e4bcc697089c189622915db1a04",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-19T15:00:40Z",
+  "previous_timestamp": "2023-11-19T14:50:41Z",
+  "timestamp": "2023-11-19T14:55:42Z"
+ }
+}

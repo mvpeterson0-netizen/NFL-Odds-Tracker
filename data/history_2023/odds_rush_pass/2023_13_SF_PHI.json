@@ -1,0 +1,1432 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:14Z",
+ "event_id": "01d2c501c2836b50ef978f04c4673c6f",
+ "game_id": "2023_13_SF_PHI",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-03T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "San Francisco 49ers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-03T18:20:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T18:19:46Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 239.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 239.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 258.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 258.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:19:46Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 41.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -105
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 52.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-03T18:20:19Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T18:20:04Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 251.5,
+         "price": -135
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 251.5,
+         "price": 105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 240.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:20:04Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": 100
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-03T18:20:20Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T18:19:45Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 240.5,
+         "price": -117
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 240.5,
+         "price": -117
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 251.5,
+         "price": -145
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 251.5,
+         "price": 106
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:19:45Z",
+       "outcomes": [
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 53.5,
+         "price": -117
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 53.5,
+         "price": -117
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -103
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -133
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -142
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": 104
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -121
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -119
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 71.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-03T18:20:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T18:19:36Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 240.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:19:36Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 72.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 73.5,
+         "price": -105
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 73.5,
+         "price": -125
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 52.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 54.5,
+         "price": -105
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 45.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 43.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 9.5,
+         "price": 105
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 12.5,
+         "price": 105
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 12.5,
+         "price": -135
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 9.5,
+         "price": 100
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -135
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-03T18:20:20Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T18:16:43Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": -118
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 299.5,
+         "price": 400
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 299.5,
+         "price": -715
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 199.5,
+         "price": -590
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 199.5,
+         "price": 340
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 299.5,
+         "price": 295
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 299.5,
+         "price": -480
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 274.5,
+         "price": 160
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 274.5,
+         "price": -220
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": 115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -152
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 224.5,
+         "price": -245
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 224.5,
+         "price": 175
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 224.5,
+         "price": -175
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 224.5,
+         "price": 130
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 274.5,
+         "price": 215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 274.5,
+         "price": -315
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -385
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 250
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 239.5,
+         "price": -114
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 239.5,
+         "price": -114
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 250.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:16:43Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 41.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -118
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 72.5,
+         "price": -114
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 72.5,
+         "price": -114
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -114
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -114
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -106
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -124
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 29.5,
+         "price": -278
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 29.5,
+         "price": 195
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 79.5,
+         "price": 125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 79.5,
+         "price": -167
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 19.5,
+         "price": 265
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 69.5,
+         "price": 255
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -129
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": 100
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 69.5,
+         "price": -134
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 69.5,
+         "price": 104
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 49.5,
+         "price": -500
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 49.5,
+         "price": 300
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 19.5,
+         "price": 180
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 19.5,
+         "price": -265
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 59.5,
+         "price": 145
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 59.5,
+         "price": -200
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 69.5,
+         "price": 450
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 69.5,
+         "price": -835
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 59.5,
+         "price": -240
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 59.5,
+         "price": 170
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 39.5,
+         "price": -275
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 39.5,
+         "price": 190
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 49.5,
+         "price": 145
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 99.5,
+         "price": 320
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 99.5,
+         "price": -530
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 59.5,
+         "price": 255
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 59.5,
+         "price": -400
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 29.5,
+         "price": 450
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 49.5,
+         "price": -127
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 49.5,
+         "price": -103
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 79.5,
+         "price": 440
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 79.5,
+         "price": -835
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 89.5,
+         "price": 200
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 89.5,
+         "price": -295
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 51.5,
+         "price": -112
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 29.5,
+         "price": -770
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 29.5,
+         "price": 425
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 19.5,
+         "price": -835
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 19.5,
+         "price": 450
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-03T18:20:21Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:17:13Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-03T18:20:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T18:17:27Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 251.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:17:27Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-03T18:20:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T18:18:46Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 251.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 251.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 240.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 240.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T18:18:46Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 71.5,
+         "price": -130
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 53.5,
+         "price": -130
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -135
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": -130
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-03T21:26:00Z",
+   "home_team": "Philadelphia Eagles",
+   "id": "01d2c501c2836b50ef978f04c4673c6f",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-03T18:25:38Z",
+  "previous_timestamp": "2023-12-03T18:15:38Z",
+  "timestamp": "2023-12-03T18:20:38Z"
+ }
+}

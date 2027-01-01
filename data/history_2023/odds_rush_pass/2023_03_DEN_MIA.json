@@ -1,0 +1,529 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:27Z",
+ "event_id": "2ff30bbaf02729644dc5dd83dd02ab12",
+ "game_id": "2023_03_DEN_MIA",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-24T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Denver Broncos",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-24T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:55:17Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 261.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:55:17Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 48.5,
+         "price": -130
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 48.5,
+         "price": 100
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 20.5,
+         "price": 100
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-24T13:54:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:56:24Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -117
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -117
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 261.5,
+         "price": -131
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 261.5,
+         "price": -104
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:56:24Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 64.5,
+         "price": -117
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 64.5,
+         "price": -117
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 20.5,
+         "price": -119
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 20.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -121
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -113
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 15.5,
+         "price": -145
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 15.5,
+         "price": 106
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-24T13:55:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:56:33Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 262.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 262.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 227.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 227.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:56:33Z",
+       "outcomes": [
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -122
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 16.5,
+         "price": 100
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 51.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-24T13:55:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:53:19Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 229.5,
+         "price": -113
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 229.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 259.5,
+         "price": -113
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:53:19Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -124
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 60.5,
+         "price": -117
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 60.5,
+         "price": -112
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 16.5,
+         "price": -118
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 20.5,
+         "price": -112
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 20.5,
+         "price": -117
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 48.5,
+         "price": -112
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-24T13:54:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-24T13:56:09Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 261.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-24T13:56:09Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 64.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-24T17:04:00Z",
+   "home_team": "Miami Dolphins",
+   "id": "2ff30bbaf02729644dc5dd83dd02ab12",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-24T14:00:41Z",
+  "previous_timestamp": "2023-09-24T13:50:41Z",
+  "timestamp": "2023-09-24T13:55:40Z"
+ }
+}

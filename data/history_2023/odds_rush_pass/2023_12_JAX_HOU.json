@@ -1,0 +1,1161 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:07Z",
+ "event_id": "e5dae7f38f74481f9ca66ff314785ba7",
+ "game_id": "2023_12_JAX_HOU",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-26T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Jacksonville Jaguars",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-26T14:54:42Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T14:50:42Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 255.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 255.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 272.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 272.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T14:50:42Z",
+       "outcomes": [
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 27.5,
+         "price": -113
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 27.5,
+         "price": -113
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 45.5,
+         "price": -113
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 45.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 5.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 67.5,
+         "price": -113
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 67.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-26T14:54:40Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T14:53:25Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T14:53:25Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 47.5,
+         "price": 105
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 47.5,
+         "price": -135
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-26T14:54:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T14:54:20Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 259.5,
+         "price": -133
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 259.5,
+         "price": -103
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": -117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T14:54:20Z",
+       "outcomes": [
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 27.5,
+         "price": -121
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 27.5,
+         "price": -113
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 47.5,
+         "price": -106
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 47.5,
+         "price": -129
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -119
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -117
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -117
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 18.5,
+         "price": -117
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 18.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-26T14:53:31Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T14:52:16Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 324.5,
+         "price": 310
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 324.5,
+         "price": -500
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": -139
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": 107
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": -215
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": 155
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": -107
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -121
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 224.5,
+         "price": -295
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 224.5,
+         "price": 205
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 299.5,
+         "price": 170
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 299.5,
+         "price": -240
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 199.5,
+         "price": -770
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 199.5,
+         "price": 420
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 274.5,
+         "price": 140
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 274.5,
+         "price": -190
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 224.5,
+         "price": -500
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 224.5,
+         "price": 300
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 299.5,
+         "price": 260
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 299.5,
+         "price": -400
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 272.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 272.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 256.5,
+         "price": -114
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 256.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T14:52:16Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 5.5,
+         "price": -117
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 28.5,
+         "price": -112
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 28.5,
+         "price": -117
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 14.5,
+         "price": -118
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 45.5,
+         "price": -117
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 45.5,
+         "price": -112
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -770
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 420
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 69.5,
+         "price": 360
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 69.5,
+         "price": -625
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 29.5,
+         "price": -455
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 29.5,
+         "price": 285
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": -127
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -315
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 215
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 49.5,
+         "price": 370
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 49.5,
+         "price": -625
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 19.5,
+         "price": -250
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 19.5,
+         "price": 180
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 180
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -250
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 39.5,
+         "price": -182
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 39.5,
+         "price": 135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 19.5,
+         "price": 440
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 19.5,
+         "price": -835
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 59.5,
+         "price": 200
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 59.5,
+         "price": -295
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 19.5,
+         "price": 135
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 19.5,
+         "price": -182
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 39.5,
+         "price": 195
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 39.5,
+         "price": -278
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 110
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -143
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 49.5,
+         "price": 112
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 49.5,
+         "price": -148
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -162
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": 123
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 295
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -480
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -114
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -114
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-11-26T14:53:32Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T14:55:02Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T14:55:02Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 66.5,
+         "price": -105
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 66.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 46.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 46.5,
+         "price": -105
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 28.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -105
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 16.5,
+         "price": -130
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 16.5,
+         "price": 100
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 5.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 7.5,
+         "price": 105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 7.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-26T14:51:17Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T14:55:42Z",
+       "outcomes": [
+        {
+         "description": "CJ Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "CJ Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-26T14:53:31Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-26T14:54:23Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 259.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 259.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-26T14:54:23Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 27.5,
+         "price": -130
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 47.5,
+         "price": -130
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 18.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-26T18:03:00Z",
+   "home_team": "Houston Texans",
+   "id": "e5dae7f38f74481f9ca66ff314785ba7",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-26T15:00:38Z",
+  "previous_timestamp": "2023-11-26T14:50:38Z",
+  "timestamp": "2023-11-26T14:55:38Z"
+ }
+}

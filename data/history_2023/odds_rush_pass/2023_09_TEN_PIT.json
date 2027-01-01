@@ -1,0 +1,956 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:53Z",
+ "event_id": "32af8c89aaa69de55f0267103f5cc765",
+ "game_id": "2023_09_TEN_PIT",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-02T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tennessee Titans",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-02T21:09:58Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-02T21:08:12Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 213.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 213.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 201.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 201.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-02T21:08:12Z",
+       "outcomes": [
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 10.5,
+         "price": -118
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 10.5,
+         "price": -104
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-02T21:09:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-02T21:08:32Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 201.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-02T21:08:32Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 24.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 45.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-02T21:09:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-02T21:08:07Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 201.5,
+         "price": -117
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 201.5,
+         "price": -117
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 216.5,
+         "price": -109
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 216.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-02T21:08:07Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 9.5,
+         "price": -108
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 9.5,
+         "price": -127
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 73.5,
+         "price": -127
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 73.5,
+         "price": -108
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 45.5,
+         "price": -101
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 45.5,
+         "price": -135
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -121
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 11.5,
+         "price": -121
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 11.5,
+         "price": -113
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 24.5,
+         "price": -121
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 24.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-02T21:09:57Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-02T21:08:50Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 195.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 195.5,
+         "price": -113
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 210.5,
+         "price": -114
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 210.5,
+         "price": -114
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 199.5,
+         "price": -103
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 199.5,
+         "price": -127
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 149.5,
+         "price": -560
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 149.5,
+         "price": 330
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 224.5,
+         "price": 128
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 224.5,
+         "price": -175
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 249.5,
+         "price": 240
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 249.5,
+         "price": -375
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 174.5,
+         "price": -360
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 174.5,
+         "price": 235
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 199.5,
+         "price": -155
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 199.5,
+         "price": 118
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 174.5,
+         "price": -220
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 174.5,
+         "price": 160
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 224.5,
+         "price": 188
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 224.5,
+         "price": -275
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 249.5,
+         "price": 360
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 249.5,
+         "price": -625
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-02T21:08:50Z",
+       "outcomes": [
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": 102
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -134
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -108
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -121
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 69.5,
+         "price": -108
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 69.5,
+         "price": -121
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 49.5,
+         "price": 104
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 49.5,
+         "price": -134
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 19.5,
+         "price": 265
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 39.5,
+         "price": -205
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 39.5,
+         "price": 150
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 59.5,
+         "price": -190
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 59.5,
+         "price": 140
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": 230
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -345
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 19.5,
+         "price": -240
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 19.5,
+         "price": 170
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 39.5,
+         "price": 215
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 39.5,
+         "price": -315
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 69.5,
+         "price": 335
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 69.5,
+         "price": -560
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 59.5,
+         "price": 188
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 59.5,
+         "price": -275
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 29.5,
+         "price": 106
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 29.5,
+         "price": -137
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 89.5,
+         "price": 235
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 89.5,
+         "price": -360
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 79.5,
+         "price": 150
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 79.5,
+         "price": -210
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -375
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": 250
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 68.5,
+         "price": -114
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 68.5,
+         "price": -114
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 17.5,
+         "price": -118
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 49.5,
+         "price": 410
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 49.5,
+         "price": -770
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 47.5,
+         "price": -112
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 47.5,
+         "price": -117
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 27.5,
+         "price": -113
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 27.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-02T21:10:00Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-02T21:06:26Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 216.5,
+         "price": -125
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 216.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 201.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 201.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-02T21:06:26Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 73.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 73.5,
+         "price": -125
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 24.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 24.5,
+         "price": -130
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-02T21:09:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-02T21:08:59Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-02T21:08:59Z",
+       "outcomes": [
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-11-03T00:15:00Z",
+   "home_team": "Pittsburgh Steelers",
+   "id": "32af8c89aaa69de55f0267103f5cc765",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-02T21:15:44Z",
+  "previous_timestamp": "2023-11-02T21:05:43Z",
+  "timestamp": "2023-11-02T21:10:43Z"
+ }
+}

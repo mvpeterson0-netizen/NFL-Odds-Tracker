@@ -1,0 +1,902 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:59Z",
+ "event_id": "07fc4a3bb61dceee5482086876af7ca0",
+ "game_id": "2023_10_TEN_TB",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-12T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tennessee Titans",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-12T14:55:05Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:55:46Z",
+       "outcomes": [
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 222.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 222.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 241.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 241.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:55:46Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 8.5,
+         "price": -118
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 8.5,
+         "price": -104
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-12T14:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:54:12Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 222.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:54:12Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-12T14:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:53:10Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 240.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 240.5,
+         "price": -119
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 222.5,
+         "price": -129
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 222.5,
+         "price": -106
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:53:10Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 65.5,
+         "price": -117
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 65.5,
+         "price": -117
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -123
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -111
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -113
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 51.5,
+         "price": -119
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -117
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-12T14:55:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:55:06Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 242.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 242.5,
+         "price": -113
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 220.5,
+         "price": -114
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 220.5,
+         "price": -114
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 224.5,
+         "price": -190
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 224.5,
+         "price": 140
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 299.5,
+         "price": 360
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 299.5,
+         "price": -625
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 174.5,
+         "price": -500
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 174.5,
+         "price": 300
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 274.5,
+         "price": 350
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 274.5,
+         "price": -590
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 224.5,
+         "price": -103
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 224.5,
+         "price": -129
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 249.5,
+         "price": 185
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 249.5,
+         "price": -265
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 274.5,
+         "price": 195
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 274.5,
+         "price": -278
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 199.5,
+         "price": -420
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 199.5,
+         "price": 275
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 199.5,
+         "price": -210
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 199.5,
+         "price": 150
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 249.5,
+         "price": 106
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 249.5,
+         "price": -137
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:55:06Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 51.5,
+         "price": -112
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -113
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 12.5,
+         "price": -108
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 12.5,
+         "price": -121
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 69.5,
+         "price": 250
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 29.5,
+         "price": -715
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 29.5,
+         "price": 400
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 39.5,
+         "price": 410
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 39.5,
+         "price": -770
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 89.5,
+         "price": 290
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 89.5,
+         "price": -455
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 39.5,
+         "price": 185
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 99.5,
+         "price": 450
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 99.5,
+         "price": -835
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 59.5,
+         "price": 145
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 59.5,
+         "price": -195
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": -590
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": 350
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 69.5,
+         "price": 117
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 69.5,
+         "price": -155
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 79.5,
+         "price": 440
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 79.5,
+         "price": -835
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 29.5,
+         "price": 430
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 29.5,
+         "price": -770
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 19.5,
+         "price": 185
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 19.5,
+         "price": -265
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -275
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": 190
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 29.5,
+         "price": 200
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 29.5,
+         "price": -286
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 49.5,
+         "price": -127
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 49.5,
+         "price": -103
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 79.5,
+         "price": 185
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 79.5,
+         "price": -265
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-12T14:55:05Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:48:08Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 65.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-12T14:55:07Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:53:49Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 240.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 240.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 222.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 222.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:53:49Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -135
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 65.5,
+         "price": -125
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 51.5,
+         "price": -130
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 51.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Tyjae Spears",
+         "name": "Over",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "Will Levis",
+         "name": "Over",
+         "point": 9.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-12T18:03:00Z",
+   "home_team": "Tampa Bay Buccaneers",
+   "id": "07fc4a3bb61dceee5482086876af7ca0",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-12T15:00:40Z",
+  "previous_timestamp": "2023-11-12T14:50:40Z",
+  "timestamp": "2023-11-12T14:55:40Z"
+ }
+}

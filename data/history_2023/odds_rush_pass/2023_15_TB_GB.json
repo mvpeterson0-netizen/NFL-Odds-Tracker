@@ -1,0 +1,916 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:22Z",
+ "event_id": "3c35ab18ec14298b28d7881f50bb503d",
+ "game_id": "2023_15_TB_GB",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-17T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Tampa Bay Buccaneers",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-17T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:33Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 218.5,
+         "price": 100
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 218.5,
+         "price": -130
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 248.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 248.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:33Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-17T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:52:40Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 212.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 212.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 246.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 246.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:52:40Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 11.5,
+         "price": -108
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 11.5,
+         "price": -112
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-17T14:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:55:29Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 248.5,
+         "price": -117
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 248.5,
+         "price": -117
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 218.5,
+         "price": -113
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 218.5,
+         "price": -121
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:55:29Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -103
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -133
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 70.5,
+         "price": -101
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 70.5,
+         "price": -135
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 10.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-17T14:54:03Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:54:02Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 248.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 248.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 218.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:54:02Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 70.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:28Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 212.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 212.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 244.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 249.5,
+         "price": -103
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 249.5,
+         "price": -129
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 274.5,
+         "price": 430
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 274.5,
+         "price": -770
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 249.5,
+         "price": 225
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 249.5,
+         "price": -335
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 224.5,
+         "price": -200
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 224.5,
+         "price": 145
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 224.5,
+         "price": 120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 224.5,
+         "price": -159
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 274.5,
+         "price": 175
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 274.5,
+         "price": -250
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 174.5,
+         "price": -385
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 174.5,
+         "price": 250
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 199.5,
+         "price": -435
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 199.5,
+         "price": 275
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 199.5,
+         "price": -167
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 199.5,
+         "price": 125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 299.5,
+         "price": 320
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 299.5,
+         "price": -530
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:28Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 79.5,
+         "price": 125
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 79.5,
+         "price": -167
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 10.5,
+         "price": -118
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -114
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -114
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 10.5,
+         "price": -109
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 99.5,
+         "price": 310
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 99.5,
+         "price": -500
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 19.5,
+         "price": 210
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 59.5,
+         "price": -245
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 59.5,
+         "price": 175
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 89.5,
+         "price": 195
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 89.5,
+         "price": -286
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 19.5,
+         "price": 215
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 69.5,
+         "price": -134
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 69.5,
+         "price": 104
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 49.5,
+         "price": -530
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 49.5,
+         "price": 325
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:52:59Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 248.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 248.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 218.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:52:59Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -105
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 12.5,
+         "price": 100
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 9.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-17T14:54:51Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:51:37Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 218.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 218.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 248.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 248.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:51:37Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 10.5,
+         "price": -135
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 70.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-17T18:03:00Z",
+   "home_team": "Green Bay Packers",
+   "id": "3c35ab18ec14298b28d7881f50bb503d",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-17T15:00:39Z",
+  "previous_timestamp": "2023-12-17T14:50:38Z",
+  "timestamp": "2023-12-17T14:55:38Z"
+ }
+}

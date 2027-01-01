@@ -1,0 +1,842 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:56Z",
+ "event_id": "d882b26f19332ec0aa9397de2285e457",
+ "game_id": "2023_09_NYG_LV",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-05T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Giants",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-05T18:19:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T18:17:46Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 209.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 209.5,
+         "price": -110
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 190.5,
+         "price": -110
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 190.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T18:17:46Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 78.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 78.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 72.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-05T18:20:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T18:20:41Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 213.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 213.5,
+         "price": -115
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 189.5,
+         "price": -115
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 189.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T18:20:41Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 74.5,
+         "price": -115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 77.5,
+         "price": -125
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 77.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-05T18:19:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T18:18:06Z",
+       "outcomes": [
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 189.5,
+         "price": -117
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 189.5,
+         "price": -117
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 214.5,
+         "price": -123
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 214.5,
+         "price": -111
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T18:18:06Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -119
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 77.5,
+         "price": -125
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 77.5,
+         "price": -109
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 74.5,
+         "price": 100
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 74.5,
+         "price": -137
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 31.5,
+         "price": -119
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 31.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-05T18:20:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T18:20:57Z",
+       "outcomes": [
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 190.5,
+         "price": -113
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 190.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 213.5,
+         "price": -114
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 213.5,
+         "price": -114
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 149.5,
+         "price": -455
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 149.5,
+         "price": 290
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 249.5,
+         "price": 430
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 249.5,
+         "price": -770
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 199.5,
+         "price": 114
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 199.5,
+         "price": -150
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 224.5,
+         "price": 118
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 224.5,
+         "price": -157
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 174.5,
+         "price": -385
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 174.5,
+         "price": 255
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 274.5,
+         "price": 425
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 274.5,
+         "price": -770
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 220
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -335
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -175
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 128
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 174.5,
+         "price": -186
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 174.5,
+         "price": 138
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 224.5,
+         "price": 220
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 224.5,
+         "price": -335
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T18:20:57Z",
+       "outcomes": [
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 82.5,
+         "price": -112
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 82.5,
+         "price": -117
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 79.5,
+         "price": -129
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 79.5,
+         "price": 100
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 49.5,
+         "price": 245
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 49.5,
+         "price": -375
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 69.5,
+         "price": -215
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 69.5,
+         "price": 155
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 59.5,
+         "price": -278
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 59.5,
+         "price": 195
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 89.5,
+         "price": 160
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 89.5,
+         "price": -220
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 79.5,
+         "price": 104
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 79.5,
+         "price": -134
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 109.5,
+         "price": 270
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 109.5,
+         "price": -420
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 39.5,
+         "price": 135
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 39.5,
+         "price": -182
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -590
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 49.5,
+         "price": 340
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 99.5,
+         "price": 240
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 99.5,
+         "price": -360
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 29.5,
+         "price": -148
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 29.5,
+         "price": 112
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 99.5,
+         "price": 180
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 99.5,
+         "price": -250
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 69.5,
+         "price": -159
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 69.5,
+         "price": 120
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 89.5,
+         "price": 120
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 89.5,
+         "price": -159
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 19.5,
+         "price": -345
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 19.5,
+         "price": 235
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 59.5,
+         "price": -400
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 59.5,
+         "price": 260
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 109.5,
+         "price": 370
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 109.5,
+         "price": -625
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 59.5,
+         "price": 425
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 59.5,
+         "price": -770
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 119.5,
+         "price": 410
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 119.5,
+         "price": -715
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 32.5,
+         "price": -117
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 32.5,
+         "price": -112
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 76.5,
+         "price": -112
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 76.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-05T18:19:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T18:19:43Z",
+       "outcomes": [
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 189.5,
+         "price": -115
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 189.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 214.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 214.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-05T18:19:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T18:17:07Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 214.5,
+         "price": -125
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 214.5,
+         "price": -125
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 189.5,
+         "price": -125
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 189.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T18:17:07Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Under",
+         "point": 31.5,
+         "price": -130
+        },
+        {
+         "description": "Daniel Jones",
+         "name": "Over",
+         "point": 31.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 74.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 74.5,
+         "price": -130
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 77.5,
+         "price": -125
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 77.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-05T21:28:00Z",
+   "home_team": "Las Vegas Raiders",
+   "id": "d882b26f19332ec0aa9397de2285e457",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-05T18:25:40Z",
+  "previous_timestamp": "2023-11-05T18:15:40Z",
+  "timestamp": "2023-11-05T18:20:40Z"
+ }
+}

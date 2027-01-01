@@ -1,0 +1,830 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:47Z",
+ "event_id": "c992a4e4d0046cd4926bf3524e35ff79",
+ "game_id": "2023_07_LAC_KC",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-22T17:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Chargers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T17:19:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:21:11Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 284.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 284.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 259.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 259.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:21:11Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 24.5,
+         "price": -105
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 64.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T17:19:40Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:20:38Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 279.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 279.5,
+         "price": -105
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:20:38Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 63.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T17:19:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:20:59Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 268.5,
+         "price": -106
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 268.5,
+         "price": -129
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 279.5,
+         "price": -133
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 279.5,
+         "price": -103
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:20:59Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -117
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -117
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 25.5,
+         "price": -119
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 63.5,
+         "price": -119
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 16.5,
+         "price": -121
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T17:19:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:18:00Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 274.5,
+         "price": -118
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 274.5,
+         "price": -109
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 276.5,
+         "price": -113
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 276.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 224.5,
+         "price": -560
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 224.5,
+         "price": 330
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 249.5,
+         "price": -240
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 249.5,
+         "price": 170
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 324.5,
+         "price": 280
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 324.5,
+         "price": -435
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 299.5,
+         "price": 240
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 299.5,
+         "price": -360
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 299.5,
+         "price": 155
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 299.5,
+         "price": -215
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 274.5,
+         "price": 133
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 274.5,
+         "price": -180
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 249.5,
+         "price": -141
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 249.5,
+         "price": 110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 224.5,
+         "price": -295
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 224.5,
+         "price": 205
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 324.5,
+         "price": 440
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 324.5,
+         "price": -835
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 199.5,
+         "price": -715
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 199.5,
+         "price": 400
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 257.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 257.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:18:00Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -117
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -112
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 25.5,
+         "price": -118
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 15.5,
+         "price": -109
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 63.5,
+         "price": -113
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 59.5,
+         "price": -143
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 59.5,
+         "price": 110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 69.5,
+         "price": 260
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 69.5,
+         "price": -400
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 89.5,
+         "price": 325
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 89.5,
+         "price": -530
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 19.5,
+         "price": -200
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 19.5,
+         "price": 148
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 39.5,
+         "price": -240
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 39.5,
+         "price": 170
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 29.5,
+         "price": 300
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 19.5,
+         "price": 135
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 19.5,
+         "price": -180
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 79.5,
+         "price": 200
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 79.5,
+         "price": -286
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 29.5,
+         "price": -590
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 29.5,
+         "price": 350
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 39.5,
+         "price": 225
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 59.5,
+         "price": 155
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 59.5,
+         "price": -210
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 49.5,
+         "price": -275
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 49.5,
+         "price": 190
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 29.5,
+         "price": 116
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 29.5,
+         "price": -152
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 79.5,
+         "price": 430
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 79.5,
+         "price": -770
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 39.5,
+         "price": -590
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 39.5,
+         "price": 360
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 69.5,
+         "price": 123
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 69.5,
+         "price": -162
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 49.5,
+         "price": 425
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 49.5,
+         "price": -770
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T17:18:20Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:18:22Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 279.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 279.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T17:18:22Z",
+       "outcomes": [
+        {
+         "description": "Isiah Pacheco",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Isiah Pacheco",
+         "name": "Under",
+         "point": 63.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T17:19:42Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T17:18:39Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 268.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 268.5,
+         "price": -120
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 279.5,
+         "price": -120
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 279.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-22T20:26:00Z",
+   "home_team": "Kansas City Chiefs",
+   "id": "c992a4e4d0046cd4926bf3524e35ff79",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T17:25:42Z",
+  "previous_timestamp": "2023-10-22T17:15:41Z",
+  "timestamp": "2023-10-22T17:20:42Z"
+ }
+}

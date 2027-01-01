@@ -1,0 +1,968 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:49Z",
+ "event_id": "93991757289dd5b650742a6e18184271",
+ "game_id": "2023_08_MIN_GB",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-29T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Minnesota Vikings",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-29T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:54:28Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 219.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 219.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:54:28Z",
+       "outcomes": [
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 13.5,
+         "price": -105
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 42.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-29T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:53:20Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 219.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 219.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 251.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:53:20Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 44.5,
+         "price": 100
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 44.5,
+         "price": -130
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-29T13:54:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:48Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 251.5,
+         "price": -117
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 251.5,
+         "price": -117
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 219.5,
+         "price": -117
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 219.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:48Z",
+       "outcomes": [
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -117
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -117
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 30.5,
+         "price": -119
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 36.5,
+         "price": -121
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 36.5,
+         "price": -113
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -119
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 44.5,
+         "price": -101
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 44.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-29T13:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:27Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 247.5,
+         "price": -114
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 247.5,
+         "price": -114
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 221.5,
+         "price": -114
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 221.5,
+         "price": -114
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 199.5,
+         "price": -500
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 199.5,
+         "price": 310
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 299.5,
+         "price": 320
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 299.5,
+         "price": -530
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 274.5,
+         "price": 170
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 274.5,
+         "price": -240
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 199.5,
+         "price": -220
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 199.5,
+         "price": 155
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 274.5,
+         "price": 350
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 274.5,
+         "price": -590
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 249.5,
+         "price": 180
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 249.5,
+         "price": -250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": -108
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": -121
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 174.5,
+         "price": -530
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 174.5,
+         "price": 320
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 224.5,
+         "price": -225
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 224.5,
+         "price": 160
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 224.5,
+         "price": -105
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 224.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:27Z",
+       "outcomes": [
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 29.5,
+         "price": -122
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 29.5,
+         "price": -107
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 45.5,
+         "price": -112
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 45.5,
+         "price": -117
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -117
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -112
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 36.5,
+         "price": -112
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 36.5,
+         "price": -117
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 43.5,
+         "price": -118
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 30.5,
+         "price": -113
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 39.5,
+         "price": -159
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 39.5,
+         "price": 120
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 19.5,
+         "price": -305
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 19.5,
+         "price": 210
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 49.5,
+         "price": 210
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 49.5,
+         "price": -305
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 19.5,
+         "price": 140
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 19.5,
+         "price": -190
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 19.5,
+         "price": -560
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 19.5,
+         "price": 335
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 49.5,
+         "price": 117
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 49.5,
+         "price": -155
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 39.5,
+         "price": 112
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 39.5,
+         "price": -148
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 29.5,
+         "price": -195
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 29.5,
+         "price": 143
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 59.5,
+         "price": 230
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 59.5,
+         "price": -345
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 39.5,
+         "price": 165
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 39.5,
+         "price": -230
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 49.5,
+         "price": 310
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 49.5,
+         "price": -500
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 69.5,
+         "price": 360
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 69.5,
+         "price": -625
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 29.5,
+         "price": -375
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 29.5,
+         "price": 245
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 49.5,
+         "price": 128
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 49.5,
+         "price": -175
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Over",
+         "point": 69.5,
+         "price": 420
+        },
+        {
+         "description": "A.J. Dillon",
+         "name": "Under",
+         "point": 69.5,
+         "price": -770
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 39.5,
+         "price": -167
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 39.5,
+         "price": 128
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 59.5,
+         "price": 380
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 59.5,
+         "price": -670
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 59.5,
+         "price": 210
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 59.5,
+         "price": -305
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 29.5,
+         "price": -400
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 29.5,
+         "price": 260
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-29T13:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:52Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 219.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 219.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:52Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-29T13:54:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:53:14Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 219.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 219.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 251.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 251.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:53:14Z",
+       "outcomes": [
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 36.5,
+         "price": -125
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Under",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Cam Akers",
+         "name": "Over",
+         "point": 30.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-29T17:01:00Z",
+   "home_team": "Green Bay Packers",
+   "id": "93991757289dd5b650742a6e18184271",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-29T14:00:41Z",
+  "previous_timestamp": "2023-10-29T13:50:40Z",
+  "timestamp": "2023-10-29T13:55:40Z"
+ }
+}

@@ -1,0 +1,926 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:41Z",
+ "event_id": "c6e270f707e1122b6e6431cfbf1124fa",
+ "game_id": "2023_06_NO_HOU",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-15T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "New Orleans Saints",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-15T13:54:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:52:03Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 222.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 222.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 223.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 223.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:52:03Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 57.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-15T13:55:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:55:01Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": 100
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:55:01Z",
+       "outcomes": [
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-15T13:55:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:51:33Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 230.5,
+         "price": -127
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 230.5,
+         "price": -108
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -127
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": -108
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:51:33Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": -117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -117
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 14.5,
+         "price": -121
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 14.5,
+         "price": -113
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 60.5,
+         "price": -103
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 60.5,
+         "price": -133
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 16.5,
+         "price": -121
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 16.5,
+         "price": -113
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 57.5,
+         "price": -129
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 57.5,
+         "price": -106
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -117
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-15T13:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:54:24Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 224.5,
+         "price": -109
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 224.5,
+         "price": -120
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 222.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -114
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": -114
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 274.5,
+         "price": 350
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 274.5,
+         "price": -590
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -210
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 150
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 224.5,
+         "price": 102
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 224.5,
+         "price": -132
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 199.5,
+         "price": -235
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 199.5,
+         "price": 165
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": 190
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": -278
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 174.5,
+         "price": -500
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 174.5,
+         "price": 310
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 174.5,
+         "price": -590
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 174.5,
+         "price": 340
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": 370
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -625
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 249.5,
+         "price": 180
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 249.5,
+         "price": -250
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:54:24Z",
+       "outcomes": [
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 55.5,
+         "price": -118
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 2.5,
+         "price": -117
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 2.5,
+         "price": -112
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 10.5,
+         "price": -118
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Over",
+         "point": 19.5,
+         "price": -104
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Under",
+         "point": 19.5,
+         "price": -125
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -114
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -114
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 15.5,
+         "price": -118
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 60.5,
+         "price": -114
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 60.5,
+         "price": -114
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 69.5,
+         "price": 210
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 69.5,
+         "price": -305
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 69.5,
+         "price": 145
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 69.5,
+         "price": -200
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 79.5,
+         "price": 245
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 79.5,
+         "price": -375
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 79.5,
+         "price": 370
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 79.5,
+         "price": -625
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 59.5,
+         "price": 117
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 59.5,
+         "price": -155
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 49.5,
+         "price": -167
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 49.5,
+         "price": 125
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -230
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": 165
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 19.5,
+         "price": 235
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 19.5,
+         "price": -345
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 19.5,
+         "price": 133
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 19.5,
+         "price": -180
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 59.5,
+         "price": -121
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 59.5,
+         "price": -108
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 39.5,
+         "price": -385
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 39.5,
+         "price": 255
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-15T13:55:00Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:53:39Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:53:39Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Kendre Miller",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 57.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 16.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 16.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-15T13:54:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:51:45Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -120
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 230.5,
+         "price": -120
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 230.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-15T17:03:00Z",
+   "home_team": "Houston Texans",
+   "id": "c6e270f707e1122b6e6431cfbf1124fa",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-15T14:00:40Z",
+  "previous_timestamp": "2023-10-15T13:50:40Z",
+  "timestamp": "2023-10-15T13:55:41Z"
+ }
+}

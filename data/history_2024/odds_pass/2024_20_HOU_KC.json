@@ -1,0 +1,635 @@
+{
+ "downloaded_utc": "2027-01-01T13:45:33Z",
+ "event_id": "8e69ba9c62b475e7c9dda2260f7e5a87",
+ "game_id": "2024_20_HOU_KC",
+ "game_type": "DIV",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2025-01-18T18:30:00Z",
+ "response": {
+  "data": {
+   "away_team": "Houston Texans",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2025-01-18T18:24:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:26:19Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 223.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 223.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 255.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 255.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2025-01-18T18:23:43Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:23:32Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 250.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 250.5,
+         "price": -109
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 221.5,
+         "price": -103
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 221.5,
+         "price": -133
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2025-01-18T18:24:51Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:25:48Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 254.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 254.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 222.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 222.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2025-01-18T18:24:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:25:57Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 254.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 254.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 225.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 225.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2025-01-18T18:24:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:26:14Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 220.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 220.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": -109
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 259.5,
+         "price": 110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 259.5,
+         "price": -141
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 239.5,
+         "price": 145
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 239.5,
+         "price": -200
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -220
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 160
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 239.5,
+         "price": -162
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 239.5,
+         "price": 123
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 259.5,
+         "price": 245
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 259.5,
+         "price": -375
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 279.5,
+         "price": 180
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 279.5,
+         "price": -250
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 219.5,
+         "price": -305
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 219.5,
+         "price": 205
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 179.5,
+         "price": -435
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 179.5,
+         "price": 280
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 299.5,
+         "price": 300
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 299.5,
+         "price": -480
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 251.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2025-01-18T18:24:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:25:51Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 220.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 220.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": -109
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 259.5,
+         "price": 110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 259.5,
+         "price": -141
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 239.5,
+         "price": 145
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 239.5,
+         "price": -200
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -220
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 160
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 239.5,
+         "price": -162
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 239.5,
+         "price": 123
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 259.5,
+         "price": 245
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 259.5,
+         "price": -375
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 279.5,
+         "price": 180
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 279.5,
+         "price": -250
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 219.5,
+         "price": -305
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 219.5,
+         "price": 205
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 179.5,
+         "price": -435
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 179.5,
+         "price": 280
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 299.5,
+         "price": 300
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 299.5,
+         "price": -480
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 251.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 251.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2025-01-18T18:24:53Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:26:00Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 249.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 249.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 224.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 224.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fanatics",
+     "last_update": "2025-01-18T18:24:53Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:25:52Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 225.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Fanatics"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2025-01-18T18:24:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:25:35Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 225.5,
+         "price": 100
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 225.5,
+         "price": -130
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 254.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 254.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2025-01-18T18:24:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2025-01-18T18:25:40Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 254.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 254.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2025-01-18T21:30:00Z",
+   "home_team": "Kansas City Chiefs",
+   "id": "8e69ba9c62b475e7c9dda2260f7e5a87",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2025-01-18T18:30:38Z",
+  "previous_timestamp": "2025-01-18T18:20:38Z",
+  "timestamp": "2025-01-18T18:25:38Z"
+ }
+}

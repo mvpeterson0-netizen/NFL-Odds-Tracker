@@ -1,0 +1,1156 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:32Z",
+ "event_id": "4b3400a92d27954eba760f003c253ddb",
+ "game_id": "2023_17_SF_WAS",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-31T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "San Francisco 49ers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-31T14:54:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:55:44Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 271.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 271.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:55:44Z",
+       "outcomes": [
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 88.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 88.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 6.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-31T14:54:47Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:59Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 263.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 263.5,
+         "price": 100
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 234.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:59Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 86.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 86.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-31T14:54:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:44Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 263.5,
+         "price": -135
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 263.5,
+         "price": -101
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 234.5,
+         "price": -117
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 234.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:44Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -109
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -111
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": -123
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -119
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 86.5,
+         "price": -133
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 86.5,
+         "price": -103
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 41.5,
+         "price": -113
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 41.5,
+         "price": -121
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -117
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-31T14:54:36Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:21Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 299.5,
+         "price": 205
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 299.5,
+         "price": -295
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": -180
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": 133
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 224.5,
+         "price": -385
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 224.5,
+         "price": 255
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 274.5,
+         "price": 112
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 274.5,
+         "price": -143
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -375
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 245
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 274.5,
+         "price": 200
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 274.5,
+         "price": -286
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 224.5,
+         "price": -175
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 224.5,
+         "price": 130
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 112
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -148
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 265.5,
+         "price": -114
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 265.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 240.5,
+         "price": -113
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 240.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:21Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 89.5,
+         "price": -124
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 89.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 11.5,
+         "price": -118
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -113
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 69.5,
+         "price": -375
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 69.5,
+         "price": 245
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 99.5,
+         "price": 128
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 99.5,
+         "price": -175
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": 163
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": -230
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 79.5,
+         "price": -210
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 79.5,
+         "price": 155
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 109.5,
+         "price": 195
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 109.5,
+         "price": -286
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 29.5,
+         "price": -286
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 29.5,
+         "price": 200
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 40.5,
+         "price": -112
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 40.5,
+         "price": -117
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 91.5,
+         "price": -113
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 91.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-31T14:55:19Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:51:22Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 85.5,
+         "price": -130
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 85.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Over",
+         "point": 41.5,
+         "price": -120
+        },
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Under",
+         "point": 41.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-31T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:37Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 263.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 263.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 234.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:37Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 86.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 86.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 87.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 87.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 85.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 85.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 42.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 40.5,
+         "price": -125
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 40.5,
+         "price": -105
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Over",
+         "point": 16.5,
+         "price": -125
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Under",
+         "point": 16.5,
+         "price": -105
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Over",
+         "point": 18.5,
+         "price": 100
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Under",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 13.5,
+         "price": 105
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 13.5,
+         "price": -135
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": 105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:55:00Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 263.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 263.5,
+         "price": -125
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 234.5,
+         "price": -125
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 234.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:55:00Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 41.5,
+         "price": -125
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 41.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -135
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 86.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 86.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -130
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": -135
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:51:55Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 263.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 263.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 234.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:51:55Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 85.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 85.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 41.5,
+         "price": -115
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Elijah Mitchell",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2023-12-31T18:01:00Z",
+   "home_team": "Washington Commanders",
+   "id": "4b3400a92d27954eba760f003c253ddb",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-31T15:00:38Z",
+  "previous_timestamp": "2023-12-31T14:50:38Z",
+  "timestamp": "2023-12-31T14:55:38Z"
+ }
+}

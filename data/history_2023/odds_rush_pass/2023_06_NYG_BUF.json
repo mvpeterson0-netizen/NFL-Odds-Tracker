@@ -1,0 +1,758 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:43Z",
+ "event_id": "68b7be06e7590bd403fd52db5c1d1c35",
+ "game_id": "2023_06_NYG_BUF",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-15T21:20:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Giants",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-15T21:15:22Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T21:14:27Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 260.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 260.5,
+         "price": -110
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 179.5,
+         "price": -110
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 179.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T21:14:27Z",
+       "outcomes": [
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-15T21:14:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T21:14:13Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 264.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 264.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 181.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 181.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T21:14:13Z",
+       "outcomes": [
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 29.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-15T21:15:20Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T21:13:56Z",
+       "outcomes": [
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 181.5,
+         "price": -129
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 181.5,
+         "price": -106
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 264.5,
+         "price": -117
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 264.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T21:13:56Z",
+       "outcomes": [
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 18.5,
+         "price": -113
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 18.5,
+         "price": -121
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 23.5,
+         "price": -121
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 23.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 29.5,
+         "price": -117
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 29.5,
+         "price": -117
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-15T21:15:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T21:12:12Z",
+       "outcomes": [
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 177.5,
+         "price": -114
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 177.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 261.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 324.5,
+         "price": 400
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 324.5,
+         "price": -715
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 274.5,
+         "price": 123
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 274.5,
+         "price": -162
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 199.5,
+         "price": 155
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 199.5,
+         "price": -220
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 224.5,
+         "price": 300
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 224.5,
+         "price": -480
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 299.5,
+         "price": 220
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 299.5,
+         "price": -315
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 224.5,
+         "price": -335
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 224.5,
+         "price": 220
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 199.5,
+         "price": -835
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 199.5,
+         "price": 450
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 149.5,
+         "price": -275
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 149.5,
+         "price": 190
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 174.5,
+         "price": -124
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 174.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 249.5,
+         "price": -157
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 249.5,
+         "price": 118
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T21:12:12Z",
+       "outcomes": [
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": -122
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -107
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 49.5,
+         "price": 330
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 49.5,
+         "price": -560
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 39.5,
+         "price": 185
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 69.5,
+         "price": 145
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 69.5,
+         "price": -200
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 49.5,
+         "price": -245
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 49.5,
+         "price": 175
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 19.5,
+         "price": -230
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 19.5,
+         "price": 163
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 79.5,
+         "price": 250
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 79.5,
+         "price": -375
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 29.5,
+         "price": -127
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 19.5,
+         "price": -159
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 28.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 28.5,
+         "price": -118
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 29.5,
+         "price": 290
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 29.5,
+         "price": -455
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 23.5,
+         "price": -112
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 23.5,
+         "price": -117
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 29.5,
+         "price": 145
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 29.5,
+         "price": -195
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 39.5,
+         "price": 290
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 39.5,
+         "price": -455
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 18.5,
+         "price": -114
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 18.5,
+         "price": -114
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-15T21:14:56Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T21:15:28Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 264.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 264.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 181.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 181.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T21:15:28Z",
+       "outcomes": [
+        {
+         "description": "Damien Harris",
+         "name": "Over",
+         "point": 18.5,
+         "price": -115
+        },
+        {
+         "description": "Damien Harris",
+         "name": "Under",
+         "point": 18.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-15T21:15:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T21:11:28Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 264.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 264.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 181.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 181.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-16T00:23:00Z",
+   "home_team": "Buffalo Bills",
+   "id": "68b7be06e7590bd403fd52db5c1d1c35",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-15T21:20:41Z",
+  "previous_timestamp": "2023-10-15T21:10:41Z",
+  "timestamp": "2023-10-15T21:15:40Z"
+ }
+}

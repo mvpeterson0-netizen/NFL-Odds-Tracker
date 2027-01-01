@@ -1,0 +1,878 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:40Z",
+ "event_id": "4580cdc2486bd4dbb44cde4fd680e832",
+ "game_id": "2023_06_IND_JAX",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-15T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Indianapolis Colts",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-15T13:54:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:51:39Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 233.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 233.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 254.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 254.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:51:39Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 40.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-15T13:55:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:55:02Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 229.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 229.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 255.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:55:02Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 72.5,
+         "price": -105
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 72.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-15T13:55:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:51:39Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 229.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 229.5,
+         "price": -109
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 255.5,
+         "price": -117
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 255.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:51:39Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 10.5,
+         "price": -111
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 10.5,
+         "price": -123
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 43.5,
+         "price": -119
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 42.5,
+         "price": -108
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 42.5,
+         "price": -127
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 72.5,
+         "price": -119
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 17.5,
+         "price": -127
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 17.5,
+         "price": -108
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-15T13:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:55:31Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 224.5,
+         "price": -143
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 224.5,
+         "price": 110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": -134
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": 102
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 232.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 255.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 224.5,
+         "price": -278
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 224.5,
+         "price": 190
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 199.5,
+         "price": -315
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 199.5,
+         "price": 215
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 274.5,
+         "price": 143
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 274.5,
+         "price": -195
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 274.5,
+         "price": 255
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 274.5,
+         "price": -400
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 249.5,
+         "price": 138
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 249.5,
+         "price": -186
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 174.5,
+         "price": -835
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 174.5,
+         "price": 450
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 199.5,
+         "price": -670
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 199.5,
+         "price": 380
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 299.5,
+         "price": 260
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 299.5,
+         "price": -400
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:55:31Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 16.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 16.5,
+         "price": -118
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": -106
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -124
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 67.5,
+         "price": -117
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 67.5,
+         "price": -112
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 44.5,
+         "price": -113
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 42.5,
+         "price": -113
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 49.5,
+         "price": 135
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 49.5,
+         "price": -182
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 99.5,
+         "price": 370
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 99.5,
+         "price": -625
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 29.5,
+         "price": 280
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 29.5,
+         "price": -435
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -770
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 410
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 69.5,
+         "price": 430
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 69.5,
+         "price": -835
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 49.5,
+         "price": 123
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 49.5,
+         "price": -165
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -335
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 225
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 19.5,
+         "price": -162
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 150
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -205
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 39.5,
+         "price": -162
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 39.5,
+         "price": 123
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 69.5,
+         "price": 400
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 69.5,
+         "price": -715
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 39.5,
+         "price": -143
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 39.5,
+         "price": 110
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 59.5,
+         "price": 245
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 59.5,
+         "price": -375
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 29.5,
+         "price": -400
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 29.5,
+         "price": 260
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 235
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -360
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 29.5,
+         "price": -335
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 29.5,
+         "price": 220
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -180
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": 135
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 59.5,
+         "price": 225
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 59.5,
+         "price": -335
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-15T13:55:00Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:53:40Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 229.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 229.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-15T13:53:40Z",
+       "outcomes": [
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 43.5,
+         "price": -115
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Over",
+         "point": 42.5,
+         "price": -120
+        },
+        {
+         "description": "Zack Moss",
+         "name": "Under",
+         "point": 42.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-15T13:54:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-15T13:55:58Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 229.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 229.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 255.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 255.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-15T17:03:00Z",
+   "home_team": "Jacksonville Jaguars",
+   "id": "4580cdc2486bd4dbb44cde4fd680e832",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-15T14:00:40Z",
+  "previous_timestamp": "2023-10-15T13:50:40Z",
+  "timestamp": "2023-10-15T13:55:41Z"
+ }
+}
