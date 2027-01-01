@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 1:22 PM Central
+**Last updated:** Fri 1:27 PM Central
 
 **Status:** Working  
-**Current coach:** Robert Saleh (Tennessee Titans)  
-**Videos done:** 3,271  
-**Videos left:** 10  
-**Estimated finish:** Fri 1:31 PM Central
+**Current coach:** Kellen Moore (New Orleans Saints)  
+**Videos done:** 3,274  
+**Videos left:** 7  
+**Estimated finish:** Fri 1:34 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -19,14 +19,14 @@ HC = head coach, OC = offensive coordinator.
 | Atlanta Falcons | 81 | 0 | 0 | 0 |
 | Baltimore Ravens | 97 | 0 | 2 | 0 |
 | Buffalo Bills | 73 | 0 | 18 | 0 |
-| Carolina Panthers | 113 | 1 | 1 | 0 |
+| Carolina Panthers | 114 | 0 | 1 | 0 |
 | Chicago Bears | 84 | 0 | 3 | 0 |
 | Cincinnati Bengals | 55 | 0 | 0 | 0 |
 | Cleveland Browns | 151 | 0 | 30 | 0 |
 | Dallas Cowboys | 95 | 0 | 15 | 0 |
 | Denver Broncos | 79 | 0 | 2 | 0 |
 | Detroit Lions | 99 | 0 | 2 | 0 |
-| Green Bay Packers | 198 | 1 | 18 | 0 |
+| Green Bay Packers | 199 | 0 | 18 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
 | Indianapolis Colts | 81 | 0 | 18 | 0 |
 | Jacksonville Jaguars | 93 | 0 | 0 | 0 |
@@ -37,7 +37,7 @@ HC = head coach, OC = offensive coordinator.
 | Miami Dolphins | 98 | 1 | 19 | 0 |
 | Minnesota Vikings | 54 | 0 | 14 | 0 |
 | New England Patriots | 74 | 0 | 14 | 0 |
-| New Orleans Saints | 148 | 1 | 15 | 0 |
+| New Orleans Saints | 149 | 0 | 15 | 0 |
 | New York Giants | 135 | 0 | 15 | 0 |
 | New York Jets | 84 | 2 | 0 | 0 |
 | Philadelphia Eagles | 66 | 1 | 20 | 0 |
