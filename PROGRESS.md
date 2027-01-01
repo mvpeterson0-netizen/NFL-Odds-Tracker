@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 4:20 PM Central
+**Last updated:** Fri 4:26 PM Central
 
-**Status:** Working  
-**Current coach:** Kyle Shanahan (San Francisco 49ers)  
-**Videos done:** 3,284  
-**Videos left:** 7  
-**Estimated finish:** Fri 4:27 PM Central
+**Status:** Waiting for the next scheduled run  
+**Current coach:** Mike Macdonald (Seattle Seahawks)  
+**Videos done:** 3,286  
+**Videos left:** 5  
+**Estimated finish:** Fri 11:20 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -42,7 +42,7 @@ HC = head coach, OC = offensive coordinator.
 | New York Jets | 84 | 2 | 0 | 0 |
 | Philadelphia Eagles | 67 | 0 | 20 | 0 |
 | Pittsburgh Steelers | 99 | 0 | 0 | 0 |
-| San Francisco 49ers | 94 | 2 | 6 | 0 |
-| Seattle Seahawks | 70 | 1 | 17 | 0 |
+| San Francisco 49ers | 95 | 1 | 6 | 0 |
+| Seattle Seahawks | 71 | 0 | 17 | 0 |
 | Tampa Bay Buccaneers | 105 | 0 | 18 | 0 |
 | Washington Commanders | 94 | 0 | 14 | 0 |
