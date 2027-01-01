@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 11:30 AM Central
+**Last updated:** Fri 11:34 AM Central
 
-**Status:** Working  
-**Current coach:** Matt LaFleur (Green Bay Packers)  
-**Videos done:** 3,263  
-**Videos left:** 7  
-**Estimated finish:** Fri 11:36 AM Central
+**Status:** Waiting for the next scheduled run  
+**Current coach:** Nick Sirianni (Philadelphia Eagles)  
+**Videos done:** 3,264  
+**Videos left:** 6  
+**Estimated finish:** Fri 11:56 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -40,7 +40,7 @@ HC = head coach, OC = offensive coordinator.
 | New Orleans Saints | 148 | 1 | 15 | 0 |
 | New York Giants | 133 | 0 | 15 | 0 |
 | New York Jets | 84 | 2 | 0 | 0 |
-| Philadelphia Eagles | 65 | 1 | 20 | 0 |
+| Philadelphia Eagles | 66 | 0 | 20 | 0 |
 | Pittsburgh Steelers | 99 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 6 | 0 |
 | Seattle Seahawks | 70 | 0 | 17 | 0 |
