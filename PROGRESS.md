@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 9:20 AM Central
+**Last updated:** Fri 10:26 AM Central
 
-**Status:** Waiting for the next scheduled run  
-**Current coach:** Jesse Minter (Baltimore Ravens)  
-**Videos done:** 3,260  
-**Videos left:** 6  
-**Estimated finish:** Fri 9:42 AM Central
+**Status:** Working  
+**Current coach:** Jeff Hafley (Miami Dolphins)  
+**Videos done:** 3,261  
+**Videos left:** 7  
+**Estimated finish:** Fri 10:31 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -34,10 +34,10 @@ HC = head coach, OC = offensive coordinator.
 | Las Vegas Raiders | 93 | 0 | 0 | 0 |
 | Los Angeles Chargers | 69 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
-| Miami Dolphins | 97 | 1 | 19 | 0 |
+| Miami Dolphins | 98 | 1 | 19 | 0 |
 | Minnesota Vikings | 54 | 0 | 14 | 0 |
 | New England Patriots | 74 | 0 | 14 | 0 |
-| New Orleans Saints | 148 | 0 | 15 | 0 |
+| New Orleans Saints | 148 | 1 | 15 | 0 |
 | New York Giants | 133 | 0 | 15 | 0 |
 | New York Jets | 83 | 3 | 0 | 0 |
 | Philadelphia Eagles | 65 | 0 | 20 | 0 |
