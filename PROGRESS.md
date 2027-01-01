@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 10:36 AM Central
+**Last updated:** Fri 10:40 AM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Aaron Glenn (New York Jets)  
 **Videos done:** 3,262  
 **Videos left:** 6  
-**Estimated finish:** Fri 10:41 AM Central
+**Estimated finish:** Fri 11:02 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
