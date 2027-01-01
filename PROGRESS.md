@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 6:21 AM Central
+**Last updated:** Fri 6:26 AM Central
 
 **Status:** Working  
-**Current coach:** Zac Taylor (Cincinnati Bengals)  
-**Videos done:** 3,221  
-**Videos left:** 42  
-**Estimated finish:** Fri 6:51 AM Central
+**Current coach:** Klayton Adams (Dallas Cowboys)  
+**Videos done:** 3,231  
+**Videos left:** 32  
+**Estimated finish:** Fri 6:49 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -15,15 +15,15 @@ HC = head coach, OC = offensive coordinator.
 | Team | HC done | HC left | OC done | OC left |
 |---|---:|---:|---:|---:|
 | Tennessee Titans | 83 | 0 | 0 | 0 |
-| Arizona Cardinals | 79 | 1 | 14 | 1 |
+| Arizona Cardinals | 79 | 1 | 15 | 0 |
 | Atlanta Falcons | 80 | 0 | 0 | 0 |
-| Baltimore Ravens | 96 | 0 | 1 | 1 |
-| Buffalo Bills | 73 | 0 | 16 | 2 |
-| Carolina Panthers | 113 | 0 | 0 | 1 |
-| Chicago Bears | 83 | 0 | 1 | 2 |
+| Baltimore Ravens | 96 | 0 | 2 | 0 |
+| Buffalo Bills | 73 | 0 | 18 | 0 |
+| Carolina Panthers | 113 | 0 | 1 | 0 |
+| Chicago Bears | 83 | 0 | 3 | 0 |
 | Cincinnati Bengals | 55 | 0 | 0 | 0 |
-| Cleveland Browns | 151 | 0 | 29 | 1 |
-| Dallas Cowboys | 95 | 0 | 13 | 2 |
+| Cleveland Browns | 151 | 0 | 30 | 0 |
+| Dallas Cowboys | 95 | 0 | 15 | 0 |
 | Denver Broncos | 79 | 0 | 0 | 2 |
 | Detroit Lions | 98 | 0 | 0 | 2 |
 | Green Bay Packers | 197 | 0 | 16 | 2 |
