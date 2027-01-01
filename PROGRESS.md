@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 2:40 PM Central
+**Last updated:** Fri 3:22 PM Central
 
-**Status:** Waiting for the next scheduled run  
-**Current coach:** John Harbaugh (New York Giants)  
-**Videos done:** 3,281  
-**Videos left:** 7  
-**Estimated finish:** Fri 3:03 PM Central
+**Status:** Working  
+**Current coach:** Sean McVay (Los Angeles Rams)  
+**Videos done:** 3,282  
+**Videos left:** 8  
+**Estimated finish:** Fri 3:30 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -33,11 +33,11 @@ HC = head coach, OC = offensive coordinator.
 | Kansas City Chiefs | 65 | 0 | 0 | 0 |
 | Las Vegas Raiders | 94 | 0 | 0 | 0 |
 | Los Angeles Chargers | 69 | 0 | 0 | 0 |
-| Los Angeles Rams | 88 | 0 | 0 | 0 |
+| Los Angeles Rams | 89 | 0 | 0 | 0 |
 | Miami Dolphins | 98 | 1 | 19 | 0 |
 | Minnesota Vikings | 54 | 0 | 14 | 0 |
 | New England Patriots | 75 | 0 | 14 | 0 |
-| New Orleans Saints | 149 | 0 | 15 | 0 |
+| New Orleans Saints | 149 | 1 | 15 | 0 |
 | New York Giants | 136 | 0 | 15 | 0 |
 | New York Jets | 84 | 2 | 0 | 0 |
 | Philadelphia Eagles | 67 | 0 | 20 | 0 |
