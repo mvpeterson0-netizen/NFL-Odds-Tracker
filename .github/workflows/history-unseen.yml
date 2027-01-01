@@ -1,0 +1,37 @@
+# One-off purchase of historical lines (Michael, 2027-01-01). Runs only on its own branch; delete after the run.
+name: history-unseen
+on:
+  push:
+    branches: [claude/project-thread-9d7qcx]
+    paths: [research/history_unseen/fetch.py, .github/workflows/history-unseen.yml]
+permissions:
+  contents: write
+concurrency:
+  group: history-unseen
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buy the lines
+        env:
+          ODDS_API_KEY_20K: ${{ secrets.ODDS_API_KEY_20K }}
+        run: python -u -m research.history_unseen.fetch
+      - name: Commit whatever was downloaded
+        if: always()
+        run: |
+          git config user.name "prop-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history_2023 data/history_2024
+          git diff --cached --quiet && exit 0
+          git commit -q -m "data: 2023 rushing/passing and 2024 passing lines"
+          for i in 1 2 3; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          exit 1
