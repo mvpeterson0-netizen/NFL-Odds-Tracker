@@ -1,0 +1,790 @@
+{
+ "downloaded_utc": "2027-01-01T13:44:30Z",
+ "event_id": "db18946165af62532b19d4c509d7ba56",
+ "game_id": "2024_09_DAL_ATL",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-11-03T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Dallas Cowboys",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-11-03T14:53:40Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:34Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 269.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 269.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 252.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-11-03T14:42:05Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:43:08Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 252.5,
+         "price": -119
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 268.5,
+         "price": -119
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-11-03T14:54:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:30Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 252.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 252.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 269.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 269.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-11-03T14:54:46Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:21Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": -134
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": 104
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 309.5,
+         "price": 250
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 309.5,
+         "price": -385
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 269.5,
+         "price": -112
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 269.5,
+         "price": -117
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 299.5,
+         "price": 195
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 299.5,
+         "price": -278
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 289.5,
+         "price": 220
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 289.5,
+         "price": -315
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 259.5,
+         "price": 100
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 259.5,
+         "price": -130
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 239.5,
+         "price": -182
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 239.5,
+         "price": 135
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 249.5,
+         "price": -200
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 249.5,
+         "price": 145
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 279.5,
+         "price": 118
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 279.5,
+         "price": -157
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 299.5,
+         "price": 285
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 299.5,
+         "price": -455
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 239.5,
+         "price": -275
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 239.5,
+         "price": 190
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 289.5,
+         "price": 150
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 289.5,
+         "price": -210
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 269.5,
+         "price": 130
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 269.5,
+         "price": -175
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 229.5,
+         "price": -250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 229.5,
+         "price": 175
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 279.5,
+         "price": 170
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 279.5,
+         "price": -235
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 259.5,
+         "price": -148
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 259.5,
+         "price": 112
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 229.5,
+         "price": -385
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 229.5,
+         "price": 250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 219.5,
+         "price": -345
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 219.5,
+         "price": 235
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 268.5,
+         "price": -114
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 268.5,
+         "price": -114
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 254.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 254.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-11-03T14:54:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:45Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": -134
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": 104
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 309.5,
+         "price": 250
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 309.5,
+         "price": -385
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 269.5,
+         "price": -112
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 269.5,
+         "price": -117
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 299.5,
+         "price": 195
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 299.5,
+         "price": -278
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 289.5,
+         "price": 220
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 289.5,
+         "price": -315
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 259.5,
+         "price": 100
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 259.5,
+         "price": -130
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 239.5,
+         "price": -182
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 239.5,
+         "price": 135
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 249.5,
+         "price": -200
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 249.5,
+         "price": 145
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 279.5,
+         "price": 118
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 279.5,
+         "price": -157
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 299.5,
+         "price": 285
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 299.5,
+         "price": -455
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 239.5,
+         "price": -275
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 239.5,
+         "price": 190
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 289.5,
+         "price": 150
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 289.5,
+         "price": -210
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 269.5,
+         "price": 130
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 269.5,
+         "price": -175
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 229.5,
+         "price": -250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 229.5,
+         "price": 175
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 279.5,
+         "price": 170
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 279.5,
+         "price": -235
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 259.5,
+         "price": -148
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 259.5,
+         "price": 112
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 229.5,
+         "price": -385
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 229.5,
+         "price": 250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 219.5,
+         "price": -345
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 219.5,
+         "price": 235
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 268.5,
+         "price": -114
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 268.5,
+         "price": -114
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 254.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 254.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-11-03T14:54:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:53Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 268.5,
+         "price": -120
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 268.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 252.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 252.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-11-03T14:54:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:28Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-11-03T14:54:46Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:35Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-11-03T14:54:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T14:55:34Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": -125
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": -105
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 274.5,
+         "price": 110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 274.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    }
+   ],
+   "commence_time": "2024-11-03T18:00:00Z",
+   "home_team": "Atlanta Falcons",
+   "id": "db18946165af62532b19d4c509d7ba56",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-11-03T15:00:38Z",
+  "previous_timestamp": "2024-11-03T14:50:38Z",
+  "timestamp": "2024-11-03T14:55:39Z"
+ }
+}

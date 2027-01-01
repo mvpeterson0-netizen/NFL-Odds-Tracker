@@ -1,0 +1,877 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:17Z",
+ "event_id": "6c2d3077c50eece8e6a37742d1ac5756",
+ "game_id": "2023_01_CAR_ATL",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-10T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Carolina Panthers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-10T13:55:09Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:54:53Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 195.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 195.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 193.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 193.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:54:53Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 12.5,
+         "price": -105
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 13.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-10T13:55:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:54:58Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 203.5,
+         "price": -103
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 203.5,
+         "price": -133
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 198.5,
+         "price": -108
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 198.5,
+         "price": -127
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:54:58Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 13.5,
+         "price": -113
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 13.5,
+         "price": -121
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 25.5,
+         "price": -117
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 25.5,
+         "price": -117
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 14.5,
+         "price": -129
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 14.5,
+         "price": -106
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 59.5,
+         "price": -104
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 59.5,
+         "price": -131
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 32.5,
+         "price": -109
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 32.5,
+         "price": -125
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 71.5,
+         "price": -125
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 71.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-10T13:54:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:54:53Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 202.5,
+         "price": -113
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 202.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 196.5,
+         "price": -114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 196.5,
+         "price": -114
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 199.5,
+         "price": -122
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 199.5,
+         "price": -106
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 249.5,
+         "price": 310
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 249.5,
+         "price": -500
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 174.5,
+         "price": -230
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 174.5,
+         "price": 165
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 199.5,
+         "price": -105
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 199.5,
+         "price": -124
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 224.5,
+         "price": 188
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 224.5,
+         "price": -275
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 224.5,
+         "price": 160
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 224.5,
+         "price": -220
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 174.5,
+         "price": -275
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 174.5,
+         "price": 190
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 149.5,
+         "price": -715
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 149.5,
+         "price": 400
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 149.5,
+         "price": -590
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 149.5,
+         "price": 350
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 249.5,
+         "price": 375
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 249.5,
+         "price": -670
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:54:53Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 69.5,
+         "price": -121
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -108
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 70.5,
+         "price": -114
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 70.5,
+         "price": -114
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 58.5,
+         "price": -117
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 58.5,
+         "price": -112
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 13.5,
+         "price": -117
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 13.5,
+         "price": -112
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 89.5,
+         "price": 430
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 89.5,
+         "price": -770
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 19.5,
+         "price": 155
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 19.5,
+         "price": -215
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 49.5,
+         "price": -210
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 49.5,
+         "price": 150
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 19.5,
+         "price": 132
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 19.5,
+         "price": -177
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 59.5,
+         "price": -109
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 59.5,
+         "price": -118
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 39.5,
+         "price": -480
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 39.5,
+         "price": 295
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 79.5,
+         "price": 260
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 79.5,
+         "price": -400
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 29.5,
+         "price": 310
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 69.5,
+         "price": 155
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 69.5,
+         "price": -220
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 99.5,
+         "price": 360
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 99.5,
+         "price": -625
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 29.5,
+         "price": 370
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 29.5,
+         "price": -625
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -225
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": 160
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 79.5,
+         "price": 138
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -190
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 89.5,
+         "price": 225
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 89.5,
+         "price": -335
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-10T13:55:03Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:52:23Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 198.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 198.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 203.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:52:23Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 32.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-10T13:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-10T13:53:36Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 203.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 203.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 198.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 198.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-10T13:53:36Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 25.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 32.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    }
+   ],
+   "commence_time": "2023-09-10T17:00:00Z",
+   "home_team": "Atlanta Falcons",
+   "id": "6c2d3077c50eece8e6a37742d1ac5756",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-10T14:00:42Z",
+  "previous_timestamp": "2023-09-10T13:50:41Z",
+  "timestamp": "2023-09-10T13:55:42Z"
+ }
+}

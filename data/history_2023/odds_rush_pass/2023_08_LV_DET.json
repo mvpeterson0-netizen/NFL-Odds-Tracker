@@ -1,0 +1,830 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:52Z",
+ "event_id": "8b59fe43939a2e45652c93373a06fa05",
+ "game_id": "2023_08_LV_DET",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-30T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Las Vegas Raiders",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-30T21:10:11Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-30T21:06:23Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 262.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 262.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-30T21:06:23Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Craig Reynolds",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Craig Reynolds",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 71.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-30T21:10:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-30T21:08:57Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 269.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 269.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 253.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 253.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-30T21:08:57Z",
+       "outcomes": [
+        {
+         "description": "Craig Reynolds",
+         "name": "Over",
+         "point": 20.5,
+         "price": -115
+        },
+        {
+         "description": "Craig Reynolds",
+         "name": "Under",
+         "point": 20.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 69.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -105
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 58.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-30T21:09:02Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-30T21:08:27Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 269.5,
+         "price": -117
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 269.5,
+         "price": -117
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 253.5,
+         "price": -117
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 253.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-30T21:08:27Z",
+       "outcomes": [
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 69.5,
+         "price": -139
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 69.5,
+         "price": 102
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -119
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 58.5,
+         "price": 110
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 58.5,
+         "price": -151
+        },
+        {
+         "description": "Craig Reynolds",
+         "name": "Over",
+         "point": 20.5,
+         "price": -121
+        },
+        {
+         "description": "Craig Reynolds",
+         "name": "Under",
+         "point": 20.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-30T21:10:11Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-30T21:08:41Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 261.5,
+         "price": -114
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 261.5,
+         "price": -114
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 274.5,
+         "price": 155
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 274.5,
+         "price": -215
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 199.5,
+         "price": -560
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 199.5,
+         "price": 340
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 249.5,
+         "price": -120
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 249.5,
+         "price": -108
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 224.5,
+         "price": -245
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 224.5,
+         "price": 175
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 249.5,
+         "price": -159
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 249.5,
+         "price": 120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 274.5,
+         "price": 123
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 274.5,
+         "price": -162
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 299.5,
+         "price": 285
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 299.5,
+         "price": -435
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 324.5,
+         "price": 420
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 324.5,
+         "price": -770
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 299.5,
+         "price": 225
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 299.5,
+         "price": -335
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 224.5,
+         "price": -345
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 224.5,
+         "price": 230
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 251.5,
+         "price": -114
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 251.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-30T21:08:41Z",
+       "outcomes": [
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 104
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -136
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 69.5,
+         "price": -124
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -106
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 70.5,
+         "price": -117
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 70.5,
+         "price": -112
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 59.5,
+         "price": -220
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 59.5,
+         "price": 160
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 89.5,
+         "price": 210
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 89.5,
+         "price": -315
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 99.5,
+         "price": 340
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 99.5,
+         "price": -560
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -182
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 49.5,
+         "price": 135
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 79.5,
+         "price": 290
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 79.5,
+         "price": -455
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 79.5,
+         "price": 133
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 79.5,
+         "price": -180
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -435
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": 275
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -400
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 39.5,
+         "price": 260
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 69.5,
+         "price": 175
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -250
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -121
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -108
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 19.5,
+         "price": 420
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 19.5,
+         "price": -770
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 56.5,
+         "price": -117
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 56.5,
+         "price": -112
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 2.5,
+         "price": -118
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-30T21:07:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-30T21:09:06Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 269.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 269.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 253.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 253.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-30T21:10:11Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-30T21:09:57Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 269.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 269.5,
+         "price": -120
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 253.5,
+         "price": -120
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 253.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-30T21:09:57Z",
+       "outcomes": [
+        {
+         "description": "Craig Reynolds",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Craig Reynolds",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 69.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Under",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Jimmy Garoppolo",
+         "name": "Over",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Under",
+         "point": 58.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Jacobs",
+         "name": "Over",
+         "point": 58.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-31T00:15:00Z",
+   "home_team": "Detroit Lions",
+   "id": "8b59fe43939a2e45652c93373a06fa05",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-30T21:15:43Z",
+  "previous_timestamp": "2023-10-30T21:05:41Z",
+  "timestamp": "2023-10-30T21:10:41Z"
+ }
+}

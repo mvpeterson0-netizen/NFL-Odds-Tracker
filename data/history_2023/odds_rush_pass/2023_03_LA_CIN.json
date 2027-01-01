@@ -1,0 +1,613 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:31Z",
+ "event_id": "8251607b68015d2972e7f4b773149cb2",
+ "game_id": "2023_03_LA_CIN",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-25T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Rams",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-25T21:10:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-25T21:10:05Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 256.5,
+         "price": -105
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 256.5,
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 252.5,
+         "price": 100
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 252.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-25T21:10:05Z",
+       "outcomes": [
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-25T21:10:32Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-25T21:07:53Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 252.5,
+         "price": 104
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 252.5,
+         "price": -142
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 256.5,
+         "price": 100
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 256.5,
+         "price": -137
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-25T21:07:53Z",
+       "outcomes": [
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": -117
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -117
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 63.5,
+         "price": -121
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 63.5,
+         "price": -113
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 3.5,
+         "price": -109
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 3.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-25T21:09:51Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-25T21:08:55Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 247.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 247.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-25T21:08:55Z",
+       "outcomes": [
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 3.5,
+         "price": -122
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-25T21:10:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-25T21:10:18Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 249.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 249.5,
+         "price": -118
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 274.5,
+         "price": 170
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 274.5,
+         "price": -240
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 299.5,
+         "price": 310
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 299.5,
+         "price": -500
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 199.5,
+         "price": -530
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 199.5,
+         "price": 320
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 224.5,
+         "price": -225
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 224.5,
+         "price": 160
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 248.5,
+         "price": -113
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 248.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 249.5,
+         "price": -120
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 249.5,
+         "price": -109
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 224.5,
+         "price": -250
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 224.5,
+         "price": 175
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 274.5,
+         "price": 160
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 274.5,
+         "price": -225
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 299.5,
+         "price": 295
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 299.5,
+         "price": -480
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 199.5,
+         "price": -590
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 199.5,
+         "price": 350
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 250.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-25T21:10:18Z",
+       "outcomes": [
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 59.5,
+         "price": -139
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 59.5,
+         "price": 108
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 89.5,
+         "price": 320
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 89.5,
+         "price": -530
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 79.5,
+         "price": 200
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 79.5,
+         "price": -286
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 69.5,
+         "price": 123
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 69.5,
+         "price": -165
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 49.5,
+         "price": -265
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 49.5,
+         "price": 188
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 79.5,
+         "price": 220
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 79.5,
+         "price": -335
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 89.5,
+         "price": 360
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 89.5,
+         "price": -625
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -125
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -104
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": 135
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -182
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 49.5,
+         "price": -240
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 3.5,
+         "price": -108
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 3.5,
+         "price": -121
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 63.5,
+         "price": -112
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 63.5,
+         "price": -117
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 61.5,
+         "price": -113
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 61.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-25T21:10:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-25T21:09:09Z",
+       "outcomes": [
+        {
+         "description": "Joe Burrow",
+         "name": "Over",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Burrow",
+         "name": "Under",
+         "point": 256.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-25T21:09:09Z",
+       "outcomes": [
+        {
+         "description": "Joe Mixon",
+         "name": "Over",
+         "point": 64.5,
+         "price": -115
+        },
+        {
+         "description": "Joe Mixon",
+         "name": "Under",
+         "point": 64.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-26T00:15:00Z",
+   "home_team": "Cincinnati Bengals",
+   "id": "8251607b68015d2972e7f4b773149cb2",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-25T21:15:41Z",
+  "previous_timestamp": "2023-09-25T21:05:41Z",
+  "timestamp": "2023-09-25T21:10:41Z"
+ }
+}

@@ -1,0 +1,814 @@
+{
+ "downloaded_utc": "2027-01-01T13:45:00Z",
+ "event_id": "c14dd2e8bf469a6736f73be3c28706e8",
+ "game_id": "2024_14_ATL_MIN",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-12-08T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Atlanta Falcons",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:55:41Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 244.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 244.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 256.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 256.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-12-08T14:53:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:53:22Z",
+       "outcomes": [
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 255.5,
+         "price": -129
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 255.5,
+         "price": -106
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 244.5,
+         "price": -109
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 244.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:56:06Z",
+       "outcomes": [
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 253.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 242.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 242.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:55:55Z",
+       "outcomes": [
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 249.5,
+         "price": -136
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 249.5,
+         "price": 104
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": -105
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": -124
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 255.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 255.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 269.5,
+         "price": 125
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 269.5,
+         "price": -167
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 229.5,
+         "price": -186
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 229.5,
+         "price": 138
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 279.5,
+         "price": 205
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 279.5,
+         "price": -305
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 219.5,
+         "price": -335
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 219.5,
+         "price": 225
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 259.5,
+         "price": -103
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 259.5,
+         "price": -127
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 239.5,
+         "price": -139
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 239.5,
+         "price": 107
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 269.5,
+         "price": 160
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 269.5,
+         "price": -225
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 229.5,
+         "price": -245
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 229.5,
+         "price": 170
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 289.5,
+         "price": 210
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 289.5,
+         "price": -305
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 209.5,
+         "price": -360
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 209.5,
+         "price": 235
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 299.5,
+         "price": 270
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 299.5,
+         "price": -420
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 289.5,
+         "price": 265
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 289.5,
+         "price": -420
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 259.5,
+         "price": 125
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 259.5,
+         "price": -165
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 279.5,
+         "price": 163
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 279.5,
+         "price": -225
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 209.5,
+         "price": -480
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 209.5,
+         "price": 300
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 239.5,
+         "price": -180
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 239.5,
+         "price": 133
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 219.5,
+         "price": -250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 219.5,
+         "price": 180
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 246.5,
+         "price": -114
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 246.5,
+         "price": -114
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:55:52Z",
+       "outcomes": [
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 249.5,
+         "price": -136
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 249.5,
+         "price": 104
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": -105
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": -124
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 255.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 255.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 269.5,
+         "price": 125
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 269.5,
+         "price": -167
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 229.5,
+         "price": -186
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 229.5,
+         "price": 138
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 279.5,
+         "price": 205
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 279.5,
+         "price": -305
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 219.5,
+         "price": -335
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 219.5,
+         "price": 225
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 259.5,
+         "price": -103
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 259.5,
+         "price": -127
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 239.5,
+         "price": -139
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 239.5,
+         "price": 107
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 269.5,
+         "price": 160
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 269.5,
+         "price": -225
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 229.5,
+         "price": -245
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 229.5,
+         "price": 170
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 289.5,
+         "price": 210
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 289.5,
+         "price": -305
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 209.5,
+         "price": -360
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 209.5,
+         "price": 235
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 299.5,
+         "price": 270
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 299.5,
+         "price": -420
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 289.5,
+         "price": 265
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 289.5,
+         "price": -420
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 259.5,
+         "price": 125
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 259.5,
+         "price": -165
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 279.5,
+         "price": 163
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 279.5,
+         "price": -225
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 209.5,
+         "price": -480
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 209.5,
+         "price": 300
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 239.5,
+         "price": -180
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 239.5,
+         "price": 133
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 219.5,
+         "price": -250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 219.5,
+         "price": 180
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 246.5,
+         "price": -114
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 246.5,
+         "price": -114
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:55:28Z",
+       "outcomes": [
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 257.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 257.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 243.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 243.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-12-08T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:55:37Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 243.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 243.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 257.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 257.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-12-08T14:55:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:55:57Z",
+       "outcomes": [
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 249.5,
+         "price": -135
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 249.5,
+         "price": 105
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": 100
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-12-08T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-08T14:55:54Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 243.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 243.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Over",
+         "point": 257.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Darnold",
+         "name": "Under",
+         "point": 257.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2024-12-08T18:00:00Z",
+   "home_team": "Minnesota Vikings",
+   "id": "c14dd2e8bf469a6736f73be3c28706e8",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-12-08T15:00:38Z",
+  "previous_timestamp": "2024-12-08T14:50:38Z",
+  "timestamp": "2024-12-08T14:55:38Z"
+ }
+}

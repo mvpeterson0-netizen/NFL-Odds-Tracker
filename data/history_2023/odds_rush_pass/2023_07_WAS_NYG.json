@@ -1,0 +1,746 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:46Z",
+ "event_id": "50bd8049327bddb2433b90e98994d98b",
+ "game_id": "2023_07_WAS_NYG",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-22T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Washington Commanders",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:54:42Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 224.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 224.5,
+         "price": -110
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 180.5,
+         "price": -110
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 180.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:54:42Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T13:53:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:53:31Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 230.5,
+         "price": 100
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 230.5,
+         "price": -130
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 191.5,
+         "price": 100
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 191.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:53:31Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 22.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:53:09Z",
+       "outcomes": [
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 191.5,
+         "price": -123
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 191.5,
+         "price": -111
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 230.5,
+         "price": -101
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 230.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:53:09Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -123
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -111
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 62.5,
+         "price": -131
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 62.5,
+         "price": -104
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 22.5,
+         "price": -121
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 22.5,
+         "price": -113
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 69.5,
+         "price": -117
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 69.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T13:53:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:55:08Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 224.5,
+         "price": -109
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 224.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 186.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 186.5,
+         "price": -113
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 274.5,
+         "price": 335
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 274.5,
+         "price": -560
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -230
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 163
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 224.5,
+         "price": 245
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 224.5,
+         "price": -375
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 149.5,
+         "price": -400
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 149.5,
+         "price": 260
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 175
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -250
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 174.5,
+         "price": -560
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 174.5,
+         "price": 335
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 174.5,
+         "price": -165
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 174.5,
+         "price": 125
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 199.5,
+         "price": 125
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 199.5,
+         "price": -167
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 222.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 222.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:55:08Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -235
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -117
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -112
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 61.5,
+         "price": -117
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 61.5,
+         "price": -112
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -130
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": 100
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 19.5,
+         "price": 140
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 19.5,
+         "price": -190
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 99.5,
+         "price": 350
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 99.5,
+         "price": -590
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 89.5,
+         "price": 225
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 89.5,
+         "price": -335
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 79.5,
+         "price": 145
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 79.5,
+         "price": -195
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 205
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -295
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 330
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 320
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -530
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 59.5,
+         "price": -200
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 59.5,
+         "price": 148
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 69.5,
+         "price": -113
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 49.5,
+         "price": -385
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 49.5,
+         "price": 255
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -500
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 310
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 128
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -175
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:55:34Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 191.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 191.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:55:34Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Over",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Saquon Barkley",
+         "name": "Under",
+         "point": 69.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 22.5,
+         "price": -115
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 22.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:56:28Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 230.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 230.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Under",
+         "point": 191.5,
+         "price": -120
+        },
+        {
+         "description": "Tyrod Taylor",
+         "name": "Over",
+         "point": 191.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-22T17:01:00Z",
+   "home_team": "New York Giants",
+   "id": "50bd8049327bddb2433b90e98994d98b",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T14:00:41Z",
+  "previous_timestamp": "2023-10-22T13:50:41Z",
+  "timestamp": "2023-10-22T13:55:40Z"
+ }
+}

@@ -1,0 +1,1564 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:42Z",
+ "event_id": "a37cd2c4037d3d5a79c0d014ff6357ee",
+ "game_id": "2023_21_DET_SF",
+ "game_type": "CON",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-01-28T20:30:00Z",
+ "response": {
+  "data": {
+   "away_team": "Detroit Lions",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-28T20:23:31Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-28T20:22:21Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 256.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 256.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 277.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 277.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:22:21Z",
+       "outcomes": [
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 86.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 86.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": 100
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -122
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-28T20:25:19Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-28T20:25:02Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 259.5,
+         "price": -109
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 259.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 257.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 257.5,
+         "price": -113
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 249.5,
+         "price": -143
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 249.5,
+         "price": 110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 299.5,
+         "price": 245
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 299.5,
+         "price": -375
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": -235
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": 165
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 299.5,
+         "price": 155
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 299.5,
+         "price": -210
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 276.5,
+         "price": -113
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 276.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 319.5,
+         "price": 245
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 319.5,
+         "price": -375
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -315
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": 215
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 279.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 279.5,
+         "price": -124
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 289.5,
+         "price": 190
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 289.5,
+         "price": -278
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 269.5,
+         "price": -136
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 269.5,
+         "price": 104
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 229.5,
+         "price": -265
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 229.5,
+         "price": 180
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 279.5,
+         "price": 150
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 279.5,
+         "price": -210
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -177
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": 132
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 239.5,
+         "price": -195
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 239.5,
+         "price": 140
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 269.5,
+         "price": 118
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 269.5,
+         "price": -157
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 309.5,
+         "price": 195
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 309.5,
+         "price": -278
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 219.5,
+         "price": -360
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 219.5,
+         "price": 235
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 289.5,
+         "price": 123
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 289.5,
+         "price": -162
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:25:02Z",
+       "outcomes": [
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": -220
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": 160
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -117
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -112
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 39.5,
+         "price": -150
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 39.5,
+         "price": 114
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -124
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -106
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 44.5,
+         "price": -155
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 44.5,
+         "price": 117
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 86.5,
+         "price": -113
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 86.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 44.5,
+         "price": -103
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 44.5,
+         "price": -127
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -118
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -109
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 99.5,
+         "price": 160
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 99.5,
+         "price": -220
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 89.5,
+         "price": 104
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 89.5,
+         "price": -134
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 109.5,
+         "price": 240
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 109.5,
+         "price": -360
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 59.5,
+         "price": 155
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 59.5,
+         "price": -220
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 79.5,
+         "price": -159
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 79.5,
+         "price": 120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 59.5,
+         "price": 250
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 59.5,
+         "price": -385
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 49.5,
+         "price": 135
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 49.5,
+         "price": -182
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 69.5,
+         "price": -275
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 69.5,
+         "price": 190
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -112
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -117
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 29.5,
+         "price": -375
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 29.5,
+         "price": 240
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 43.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 43.5,
+         "price": -118
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 69.5,
+         "price": 265
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 69.5,
+         "price": -420
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 64.5,
+         "price": -375
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 64.5,
+         "price": 245
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 74.5,
+         "price": -205
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 74.5,
+         "price": 150
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 54.5,
+         "price": 120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 54.5,
+         "price": -159
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 104.5,
+         "price": 195
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 104.5,
+         "price": -278
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 54.5,
+         "price": 185
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 54.5,
+         "price": -265
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 34.5,
+         "price": -335
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 34.5,
+         "price": 220
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 94.5,
+         "price": 128
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 94.5,
+         "price": -175
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 34.5,
+         "price": -230
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 34.5,
+         "price": 163
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 64.5,
+         "price": 205
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 64.5,
+         "price": -295
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 9.5,
+         "price": -107
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 9.5,
+         "price": -122
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-28T20:25:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-28T20:24:54Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 278.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 278.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 258.5,
+         "price": -110
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 258.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:24:54Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-28T20:23:29Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:25:38Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-28T20:25:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-28T20:24:53Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 258.5,
+         "price": -106
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 258.5,
+         "price": -129
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 278.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 278.5,
+         "price": -119
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:24:53Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -111
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -123
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -123
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -111
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 8.5,
+         "price": -111
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 8.5,
+         "price": -123
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -109
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 44.5,
+         "price": -109
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-28T20:25:19Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-28T20:25:17Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 278.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 278.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 258.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 258.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:25:17Z",
+       "outcomes": [
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 85.5,
+         "price": -110
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 85.5,
+         "price": -120
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 83.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 83.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 48.5,
+         "price": -120
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 50.5,
+         "price": -105
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 45.5,
+         "price": -120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 43.5,
+         "price": -105
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 8.5,
+         "price": 100
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 6.5,
+         "price": 100
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 7.5,
+         "price": 100
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 9.5,
+         "price": 100
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 2.5,
+         "price": 118
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 2.5,
+         "price": -155
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 0.5,
+         "price": -160
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 0.5,
+         "price": 120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 3.5,
+         "price": 150
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 3.5,
+         "price": -215
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-28T20:25:19Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-28T20:24:56Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 258.5,
+         "price": -115
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 258.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 278.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 278.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:24:56Z",
+       "outcomes": [
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -115
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 8.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-28T20:22:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-28T20:25:41Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 278.5,
+         "price": -125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 278.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 258.5,
+         "price": -125
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 258.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-28T20:25:41Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Under",
+         "point": 84.5,
+         "price": -125
+        },
+        {
+         "description": "Christian McCaffrey",
+         "name": "Over",
+         "point": 84.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Under",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "David Montgomery",
+         "name": "Over",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Under",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Deebo Samuel",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -130
+        },
+        {
+         "description": "Jahmyr Gibbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Jared Goff",
+         "name": "Over",
+         "point": 1.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-28T23:31:00Z",
+   "home_team": "San Francisco 49ers",
+   "id": "a37cd2c4037d3d5a79c0d014ff6357ee",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-28T20:30:38Z",
+  "previous_timestamp": "2024-01-28T20:20:38Z",
+  "timestamp": "2024-01-28T20:25:37Z"
+ }
+}

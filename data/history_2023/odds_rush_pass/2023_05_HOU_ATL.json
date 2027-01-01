@@ -1,0 +1,890 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:37Z",
+ "event_id": "093f902b13a40cc6d60eb0a38e6d40e1",
+ "game_id": "2023_05_HOU_ATL",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-08T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Houston Texans",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-08T13:55:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-08T13:55:51Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 176.5,
+         "price": -105
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 176.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 247.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 247.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-08T13:55:51Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 13.5,
+         "price": -122
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 50.5,
+         "price": -105
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 80.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 80.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-08T13:55:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-08T13:56:01Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 246.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 246.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 179.5,
+         "price": 105
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 179.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-08T13:56:01Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 78.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 78.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 14.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 19.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-08T13:55:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-08T13:55:50Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 246.5,
+         "price": -109
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 246.5,
+         "price": -125
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 179.5,
+         "price": 104
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 179.5,
+         "price": -142
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-08T13:55:50Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 78.5,
+         "price": -123
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 78.5,
+         "price": -111
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 19.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 14.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 14.5,
+         "price": -121
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 8.5,
+         "price": -139
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 8.5,
+         "price": 102
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -104
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -131
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 51.5,
+         "price": -121
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 51.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-08T13:55:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-08T13:51:55Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 245.5,
+         "price": -114
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 245.5,
+         "price": -114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 178.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 178.5,
+         "price": -113
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 224.5,
+         "price": -200
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 224.5,
+         "price": 148
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -455
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 290
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 149.5,
+         "price": -305
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 149.5,
+         "price": 210
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 174.5,
+         "price": -130
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 174.5,
+         "price": 100
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": 185
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -265
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 199.5,
+         "price": 155
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 199.5,
+         "price": -220
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 224.5,
+         "price": 310
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 224.5,
+         "price": -500
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": -103
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": -127
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 299.5,
+         "price": 335
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 299.5,
+         "price": -560
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-08T13:51:55Z",
+       "outcomes": [
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 49.5,
+         "price": -104
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 79.5,
+         "price": -118
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 51.5,
+         "price": -112
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 13.5,
+         "price": -109
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 13.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 9.5,
+         "price": -109
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 9.5,
+         "price": -118
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -113
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 80.5,
+         "price": -112
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 80.5,
+         "price": -117
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 109.5,
+         "price": 330
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 109.5,
+         "price": -560
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 69.5,
+         "price": -200
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 69.5,
+         "price": 148
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 79.5,
+         "price": 420
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 79.5,
+         "price": -770
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": 380
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 19.5,
+         "price": -625
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 19.5,
+         "price": 360
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 49.5,
+         "price": 205
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 49.5,
+         "price": -295
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 59.5,
+         "price": 143
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 59.5,
+         "price": -195
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 19.5,
+         "price": 270
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 19.5,
+         "price": -420
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 89.5,
+         "price": 138
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 89.5,
+         "price": -186
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 69.5,
+         "price": 245
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 69.5,
+         "price": -375
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -385
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": 255
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 29.5,
+         "price": 370
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 29.5,
+         "price": -625
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 29.5,
+         "price": -210
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 29.5,
+         "price": 150
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 39.5,
+         "price": 185
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 99.5,
+         "price": 210
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 99.5,
+         "price": -315
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 59.5,
+         "price": 375
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 59.5,
+         "price": -625
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 19.5,
+         "price": 163
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 19.5,
+         "price": -230
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-08T13:55:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-08T13:54:26Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 179.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 179.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-08T13:54:26Z",
+       "outcomes": [
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-08T13:55:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-08T13:52:30Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 246.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 246.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 179.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 179.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-08T17:03:00Z",
+   "home_team": "Atlanta Falcons",
+   "id": "093f902b13a40cc6d60eb0a38e6d40e1",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-08T14:00:39Z",
+  "previous_timestamp": "2023-10-08T13:50:38Z",
+  "timestamp": "2023-10-08T13:55:39Z"
+ }
+}

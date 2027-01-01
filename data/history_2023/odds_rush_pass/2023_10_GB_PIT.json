@@ -1,0 +1,998 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:58Z",
+ "event_id": "598cba017220362c51b4e9436b864e55",
+ "game_id": "2023_10_GB_PIT",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-12T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Green Bay Packers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-12T14:55:05Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:54:55Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 203.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 203.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 216.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 216.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:54:55Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -114
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -106
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 31.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 31.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-12T14:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:54:12Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 211.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 211.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 206.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 206.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:54:12Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-12T14:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:53:09Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 211.5,
+         "price": -117
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 211.5,
+         "price": -117
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 206.5,
+         "price": -101
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 206.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:53:09Z",
+       "outcomes": [
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 53.5,
+         "price": -119
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 27.5,
+         "price": -113
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 27.5,
+         "price": -121
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -115
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -119
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -109
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 53.5,
+         "price": -119
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 33.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-12T14:55:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 209.5,
+         "price": -114
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 209.5,
+         "price": -114
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 149.5,
+         "price": -715
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 149.5,
+         "price": 410
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 224.5,
+         "price": 155
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 224.5,
+         "price": -215
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 249.5,
+         "price": 250
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 249.5,
+         "price": -375
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 199.5,
+         "price": -152
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 199.5,
+         "price": 116
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 174.5,
+         "price": -275
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 174.5,
+         "price": 190
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 249.5,
+         "price": 295
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 249.5,
+         "price": -480
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 174.5,
+         "price": -335
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 174.5,
+         "price": 230
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 199.5,
+         "price": -125
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 199.5,
+         "price": -104
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 224.5,
+         "price": 132
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 224.5,
+         "price": -177
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 202.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 202.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 12.5,
+         "price": -112
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 12.5,
+         "price": -117
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 33.5,
+         "price": -113
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 52.5,
+         "price": -113
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 49.5,
+         "price": -139
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 49.5,
+         "price": 107
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 19.5,
+         "price": 175
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 19.5,
+         "price": -245
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 29.5,
+         "price": 400
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 29.5,
+         "price": -715
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 19.5,
+         "price": 310
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 19.5,
+         "price": -500
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 39.5,
+         "price": 135
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 39.5,
+         "price": -182
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 39.5,
+         "price": -295
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 39.5,
+         "price": 205
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 39.5,
+         "price": 180
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 49.5,
+         "price": -124
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 49.5,
+         "price": -106
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 79.5,
+         "price": 420
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 79.5,
+         "price": -770
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 79.5,
+         "price": 420
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 79.5,
+         "price": -770
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 69.5,
+         "price": 250
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 19.5,
+         "price": 265
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 69.5,
+         "price": 235
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 69.5,
+         "price": -360
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 29.5,
+         "price": -155
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 29.5,
+         "price": 118
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 29.5,
+         "price": 380
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 59.5,
+         "price": 148
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 59.5,
+         "price": -200
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 49.5,
+         "price": 250
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 49.5,
+         "price": -385
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 59.5,
+         "price": 135
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 59.5,
+         "price": -182
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 7.5,
+         "price": -121
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 7.5,
+         "price": -107
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 29.5,
+         "price": 450
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 50.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-12T14:55:05Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:53:19Z",
+       "outcomes": [
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 27.5,
+         "price": -105
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-12T14:55:07Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:51:22Z",
+       "outcomes": [
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 211.5,
+         "price": -125
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 211.5,
+         "price": -125
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 206.5,
+         "price": -125
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 206.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:51:22Z",
+       "outcomes": [
+        {
+         "description": "AJ Dillon",
+         "name": "Under",
+         "point": 27.5,
+         "price": -130
+        },
+        {
+         "description": "AJ Dillon",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Under",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Jones",
+         "name": "Over",
+         "point": 53.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 33.5,
+         "price": -130
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Under",
+         "point": 14.5,
+         "price": -130
+        },
+        {
+         "description": "Jordan Love",
+         "name": "Over",
+         "point": 14.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 53.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-12T18:03:00Z",
+   "home_team": "Pittsburgh Steelers",
+   "id": "598cba017220362c51b4e9436b864e55",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-12T15:00:40Z",
+  "previous_timestamp": "2023-11-12T14:50:40Z",
+  "timestamp": "2023-11-12T14:55:40Z"
+ }
+}

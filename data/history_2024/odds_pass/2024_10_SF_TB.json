@@ -1,0 +1,814 @@
+{
+ "downloaded_utc": "2027-01-01T13:44:39Z",
+ "event_id": "853cc3b59ffe65a55a55d799789bc726",
+ "game_id": "2024_10_SF_TB",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-11-10T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "San Francisco 49ers",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-11-10T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:13Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-11-10T14:52:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:52:33Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -113
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -121
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 245.5,
+         "price": -119
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-11-10T14:55:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:50Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 243.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 243.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 260.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 260.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-11-10T14:55:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:37Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -108
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 243.5,
+         "price": -114
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 243.5,
+         "price": -114
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 261.5,
+         "price": -113
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -225
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": 160
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 239.5,
+         "price": -129
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 239.5,
+         "price": -103
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 279.5,
+         "price": 225
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 279.5,
+         "price": -335
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 289.5,
+         "price": 290
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 289.5,
+         "price": -455
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 289.5,
+         "price": 185
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 289.5,
+         "price": -265
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 199.5,
+         "price": -480
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 199.5,
+         "price": 300
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 229.5,
+         "price": -175
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 229.5,
+         "price": 130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 229.5,
+         "price": -305
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 229.5,
+         "price": 210
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 299.5,
+         "price": 240
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 299.5,
+         "price": -360
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 269.5,
+         "price": 110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 269.5,
+         "price": -143
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 269.5,
+         "price": 175
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 269.5,
+         "price": -245
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 259.5,
+         "price": 135
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 259.5,
+         "price": -182
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 209.5,
+         "price": -335
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 209.5,
+         "price": 220
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 249.5,
+         "price": 105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 249.5,
+         "price": -136
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 219.5,
+         "price": -235
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 219.5,
+         "price": 170
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 279.5,
+         "price": 143
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 279.5,
+         "price": -195
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": -162
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": 123
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 219.5,
+         "price": -435
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 219.5,
+         "price": 280
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-11-10T14:55:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:53Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -108
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 243.5,
+         "price": -114
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 243.5,
+         "price": -114
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 261.5,
+         "price": -113
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -225
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": 160
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 239.5,
+         "price": -129
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 239.5,
+         "price": -103
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 279.5,
+         "price": 225
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 279.5,
+         "price": -335
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 289.5,
+         "price": 290
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 289.5,
+         "price": -455
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 289.5,
+         "price": 185
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 289.5,
+         "price": -265
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 199.5,
+         "price": -480
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 199.5,
+         "price": 300
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 229.5,
+         "price": -175
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 229.5,
+         "price": 130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 229.5,
+         "price": -305
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 229.5,
+         "price": 210
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 299.5,
+         "price": 240
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 299.5,
+         "price": -360
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 269.5,
+         "price": 110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 269.5,
+         "price": -143
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 269.5,
+         "price": 175
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 269.5,
+         "price": -245
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 259.5,
+         "price": 135
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 259.5,
+         "price": -182
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 209.5,
+         "price": -335
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 209.5,
+         "price": 220
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 249.5,
+         "price": 105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 249.5,
+         "price": -136
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 219.5,
+         "price": -235
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 219.5,
+         "price": 170
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 279.5,
+         "price": 143
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 279.5,
+         "price": -195
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": -162
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": 123
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 219.5,
+         "price": -435
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 219.5,
+         "price": 280
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-11-10T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:10Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 245.5,
+         "price": -120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 245.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-11-10T14:55:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:46Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-11-10T14:55:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:54Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 249.5,
+         "price": 100
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 249.5,
+         "price": -130
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": -145
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": 115
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-11-10T14:54:53Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2024-11-10T18:00:00Z",
+   "home_team": "Tampa Bay Buccaneers",
+   "id": "853cc3b59ffe65a55a55d799789bc726",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-11-10T15:00:37Z",
+  "previous_timestamp": "2024-11-10T14:50:38Z",
+  "timestamp": "2024-11-10T14:55:37Z"
+ }
+}

@@ -1,0 +1,1108 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:31Z",
+ "event_id": "ca9b6b094079a726579f7cc265ce6c18",
+ "game_id": "2023_17_LV_IND",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-31T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Las Vegas Raiders",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-31T14:54:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 209.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 209.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 234.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 234.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 80.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 80.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 74.5,
+         "price": -110
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 74.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-31T14:54:47Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:43Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 238.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:43Z",
+       "outcomes": [
+        {
+         "description": "Ameer Abdullah",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 81.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 81.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Over",
+         "point": 8.5,
+         "price": 100
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-31T14:54:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:44Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 238.5,
+         "price": -117
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 238.5,
+         "price": -117
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 216.5,
+         "price": -106
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 216.5,
+         "price": -129
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:44Z",
+       "outcomes": [
+        {
+         "description": "Ameer Abdullah",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Under",
+         "point": 12.5,
+         "price": -119
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -111
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -123
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -113
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -121
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 3.5,
+         "price": -123
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 3.5,
+         "price": -111
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 81.5,
+         "price": -133
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 81.5,
+         "price": -103
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-31T14:54:36Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:22Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 232.5,
+         "price": -113
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 214.5,
+         "price": -114
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 214.5,
+         "price": -114
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -177
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 132
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 220
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -335
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 274.5,
+         "price": 265
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 274.5,
+         "price": -400
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 224.5,
+         "price": 116
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 224.5,
+         "price": -152
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 174.5,
+         "price": -400
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 174.5,
+         "price": 265
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 199.5,
+         "price": -315
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 199.5,
+         "price": 215
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 224.5,
+         "price": -143
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 224.5,
+         "price": 110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 249.5,
+         "price": 140
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 249.5,
+         "price": -190
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:22Z",
+       "outcomes": [
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 69.5,
+         "price": -150
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 69.5,
+         "price": 114
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 79.5,
+         "price": -114
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 79.5,
+         "price": -114
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 74.5,
+         "price": -114
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 74.5,
+         "price": -114
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 99.5,
+         "price": 270
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 99.5,
+         "price": -420
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 69.5,
+         "price": -195
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 69.5,
+         "price": 143
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 89.5,
+         "price": 175
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 89.5,
+         "price": -245
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 89.5,
+         "price": 140
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 89.5,
+         "price": -190
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 59.5,
+         "price": -360
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 59.5,
+         "price": 235
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 79.5,
+         "price": 112
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 79.5,
+         "price": -148
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 99.5,
+         "price": 215
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 99.5,
+         "price": -315
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-31T14:55:19Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:50:51Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 81.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 81.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-31T14:55:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:11Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:11Z",
+       "outcomes": [
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 81.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 81.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 82.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 82.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 80.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 80.5,
+         "price": -110
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 73.5,
+         "price": -120
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Over",
+         "point": 13.5,
+         "price": -105
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Under",
+         "point": 13.5,
+         "price": -125
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Over",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Under",
+         "point": 11.5,
+         "price": 100
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Under",
+         "point": 7.5,
+         "price": 100
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Over",
+         "point": 9.5,
+         "price": 110
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -140
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 5.5,
+         "price": 115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 5.5,
+         "price": -150
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -135
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 4.5,
+         "price": 105
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 4.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:52:03Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 216.5,
+         "price": -125
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 216.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 238.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 238.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:52:03Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -130
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Under",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Over",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 3.5,
+         "price": -135
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 81.5,
+         "price": -125
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 81.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -125
+        },
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-31T14:54:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T14:51:05Z",
+       "outcomes": [
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 238.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 238.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T14:51:05Z",
+       "outcomes": [
+        {
+         "description": "Zamir White",
+         "name": "Over",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Zamir White",
+         "name": "Under",
+         "point": 72.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 81.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 81.5,
+         "price": -115
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Ameer Abdullah",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Goodson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 3.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 3.5,
+         "price": -105
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Aidan O'Connell",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2023-12-31T18:01:00Z",
+   "home_team": "Indianapolis Colts",
+   "id": "ca9b6b094079a726579f7cc265ce6c18",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-31T15:00:38Z",
+  "previous_timestamp": "2023-12-31T14:50:38Z",
+  "timestamp": "2023-12-31T14:55:38Z"
+ }
+}

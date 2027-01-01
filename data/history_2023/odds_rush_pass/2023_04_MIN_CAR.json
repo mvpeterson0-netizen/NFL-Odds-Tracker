@@ -1,0 +1,746 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:33Z",
+ "event_id": "a1d0ade76d13bd11993b0e6f654ef787",
+ "game_id": "2023_04_MIN_CAR",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-01T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Minnesota Vikings",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-01T13:55:33Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T13:52:41Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 279.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 279.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 210.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 210.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T13:52:41Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-01T13:55:32Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T13:55:24Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 280.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 280.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T13:55:24Z",
+       "outcomes": [
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-01T13:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T13:55:02Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 215.5,
+         "price": -106
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 215.5,
+         "price": -129
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 280.5,
+         "price": -117
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 280.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T13:55:02Z",
+       "outcomes": [
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 56.5,
+         "price": -109
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 56.5,
+         "price": -125
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -123
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 2.5,
+         "price": -111
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 9.5,
+         "price": -131
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 9.5,
+         "price": -104
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-01T13:55:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T13:51:20Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 215.5,
+         "price": -113
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 324.5,
+         "price": 235
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 324.5,
+         "price": -360
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 249.5,
+         "price": 215
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 249.5,
+         "price": -315
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 199.5,
+         "price": -180
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 199.5,
+         "price": 133
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 299.5,
+         "price": 130
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 299.5,
+         "price": -175
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 274.5,
+         "price": 420
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 274.5,
+         "price": -770
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 274.5,
+         "price": -150
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 274.5,
+         "price": 114
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 174.5,
+         "price": -420
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 174.5,
+         "price": 265
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 224.5,
+         "price": 114
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 224.5,
+         "price": -150
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 224.5,
+         "price": -770
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 224.5,
+         "price": 420
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 249.5,
+         "price": -315
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 249.5,
+         "price": 210
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 349.5,
+         "price": 440
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 349.5,
+         "price": -835
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 284.5,
+         "price": -113
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 284.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T13:51:20Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -114
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 2.5,
+         "price": -114
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 49.5,
+         "price": -182
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 49.5,
+         "price": 135
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 57.5,
+         "price": -112
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 57.5,
+         "price": -117
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 59.5,
+         "price": 102
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 59.5,
+         "price": -132
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 56.5,
+         "price": -117
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 56.5,
+         "price": -112
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 9.5,
+         "price": -118
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 79.5,
+         "price": 285
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 79.5,
+         "price": -455
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 59.5,
+         "price": 102
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 59.5,
+         "price": -132
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 79.5,
+         "price": 310
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 79.5,
+         "price": -500
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 69.5,
+         "price": 170
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 69.5,
+         "price": -240
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 39.5,
+         "price": -385
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 39.5,
+         "price": 250
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 39.5,
+         "price": -435
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 39.5,
+         "price": 280
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 49.5,
+         "price": -195
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 49.5,
+         "price": 140
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 69.5,
+         "price": 175
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 69.5,
+         "price": -250
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 19.5,
+         "price": 460
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 19.5,
+         "price": -835
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-01T13:55:33Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T13:51:40Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 280.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 280.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-01T13:51:40Z",
+       "outcomes": [
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 2.5,
+         "price": -115
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 56.5,
+         "price": -120
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-01T13:55:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-01T13:55:50Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 215.5,
+         "price": -120
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 215.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Under",
+         "point": 280.5,
+         "price": -120
+        },
+        {
+         "description": "Kirk Cousins",
+         "name": "Over",
+         "point": 280.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-01T17:01:00Z",
+   "home_team": "Carolina Panthers",
+   "id": "a1d0ade76d13bd11993b0e6f654ef787",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-01T14:00:41Z",
+  "previous_timestamp": "2023-10-01T13:50:41Z",
+  "timestamp": "2023-10-01T13:55:41Z"
+ }
+}

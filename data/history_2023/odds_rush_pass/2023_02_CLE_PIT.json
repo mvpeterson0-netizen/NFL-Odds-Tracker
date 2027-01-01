@@ -1,0 +1,925 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:26Z",
+ "event_id": "7ea45f55c7bb922c581f809166c0fab3",
+ "game_id": "2023_02_CLE_PIT",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-18T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Cleveland Browns",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-18T21:09:31Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T21:10:08Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 207.5,
+         "price": -120
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 207.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 203.5,
+         "price": 105
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 203.5,
+         "price": -135
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T21:10:08Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 26.5,
+         "price": -105
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 81.5,
+         "price": -125
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 81.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-18T21:10:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T21:09:42Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 207.5,
+         "price": -108
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 207.5,
+         "price": -127
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 203.5,
+         "price": -103
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 203.5,
+         "price": -133
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T21:09:42Z",
+       "outcomes": [
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 81.5,
+         "price": -135
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 81.5,
+         "price": -101
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 13.5,
+         "price": -119
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 51.5,
+         "price": -101
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 51.5,
+         "price": -135
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 26.5,
+         "price": -123
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 26.5,
+         "price": -111
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 30.5,
+         "price": -115
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 30.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-18T21:10:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T21:10:04Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 203.5,
+         "price": -113
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 199.5,
+         "price": -137
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 199.5,
+         "price": 105
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 224.5,
+         "price": 145
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 224.5,
+         "price": -200
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 249.5,
+         "price": 280
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 249.5,
+         "price": -435
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -286
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 195
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 224.5,
+         "price": 155
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -215
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 149.5,
+         "price": -770
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 149.5,
+         "price": 420
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 300
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -480
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 174.5,
+         "price": -305
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 174.5,
+         "price": 210
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -127
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 199.5,
+         "price": -103
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 149.5,
+         "price": -835
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 149.5,
+         "price": 450
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 205.5,
+         "price": -114
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 205.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T21:10:04Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 12.5,
+         "price": -109
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 49.5,
+         "price": -124
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 49.5,
+         "price": -105
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 30.5,
+         "price": -117
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 30.5,
+         "price": -112
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 79.5,
+         "price": -136
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 79.5,
+         "price": 105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 29.5,
+         "price": 390
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 69.5,
+         "price": -230
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 69.5,
+         "price": 163
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -235
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 170
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 69.5,
+         "price": 260
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 69.5,
+         "price": -400
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 29.5,
+         "price": -127
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 29.5,
+         "price": -103
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 19.5,
+         "price": 165
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 19.5,
+         "price": -235
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 112
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -148
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 49.5,
+         "price": 295
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 49.5,
+         "price": -480
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 109.5,
+         "price": 255
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 109.5,
+         "price": -400
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 99.5,
+         "price": 175
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 99.5,
+         "price": -245
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 29.5,
+         "price": 380
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 39.5,
+         "price": 160
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 39.5,
+         "price": -220
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 39.5,
+         "price": -265
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 39.5,
+         "price": 185
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 59.5,
+         "price": 150
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 59.5,
+         "price": -205
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 19.5,
+         "price": -315
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 119.5,
+         "price": 380
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 119.5,
+         "price": -670
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 89.5,
+         "price": 116
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 89.5,
+         "price": -152
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 59.5,
+         "price": -420
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 59.5,
+         "price": 265
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 235
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -360
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 50.5,
+         "price": -113
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 83.5,
+         "price": -113
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 83.5,
+         "price": -115
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 79.5,
+         "price": 450
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 79.5,
+         "price": -835
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 26.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-18T21:09:44Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T21:09:39Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 202.5,
+         "price": -110
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 202.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 205.5,
+         "price": -110
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 205.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T21:09:39Z",
+       "outcomes": [
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 12.5,
+         "price": -105
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 29.5,
+         "price": -110
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 84.5,
+         "price": -110
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 84.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-18T21:09:22Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T21:06:22Z",
+       "outcomes": [
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 207.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 207.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 203.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T21:06:22Z",
+       "outcomes": [
+        {
+         "description": "Nick Chubb",
+         "name": "Over",
+         "point": 81.5,
+         "price": -130
+        },
+        {
+         "description": "Nick Chubb",
+         "name": "Under",
+         "point": 81.5,
+         "price": 100
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Over",
+         "point": 30.5,
+         "price": -120
+        },
+        {
+         "description": "Jaylen Warren",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Over",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Najee Harris",
+         "name": "Under",
+         "point": 51.5,
+         "price": -115
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Over",
+         "point": 26.5,
+         "price": -110
+        },
+        {
+         "description": "Deshaun Watson",
+         "name": "Under",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Over",
+         "point": 13.5,
+         "price": -115
+        },
+        {
+         "description": "Kenny Pickett",
+         "name": "Under",
+         "point": 13.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-19T00:16:00Z",
+   "home_team": "Pittsburgh Steelers",
+   "id": "7ea45f55c7bb922c581f809166c0fab3",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-18T21:15:42Z",
+  "previous_timestamp": "2023-09-18T21:05:43Z",
+  "timestamp": "2023-09-18T21:10:42Z"
+ }
+}

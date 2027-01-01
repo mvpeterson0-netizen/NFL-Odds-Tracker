@@ -1,0 +1,484 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:35Z",
+ "event_id": "77acb65d6a0314b676df5b4832ef45a3",
+ "game_id": "2023_18_JAX_TEN",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-01-07T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Jacksonville Jaguars",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-07T14:55:09Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T14:52:31Z",
+       "outcomes": [
+        {
+         "description": "Ryan Tannehill",
+         "name": "Over",
+         "point": 196.5,
+         "price": -110
+        },
+        {
+         "description": "Ryan Tannehill",
+         "name": "Under",
+         "point": 196.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:52:31Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-07T14:55:31Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:54:09Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 52.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 52.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-07T14:54:46Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:54:01Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 52.5,
+         "price": -137
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 52.5,
+         "price": 100
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 50.5,
+         "price": -131
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 50.5,
+         "price": -104
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-07T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:55:26Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -134
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": 102
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": 116
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": -152
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 39.5,
+         "price": -278
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 39.5,
+         "price": 195
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 69.5,
+         "price": 235
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 69.5,
+         "price": -345
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": -159
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": 120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 59.5,
+         "price": 138
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 59.5,
+         "price": -186
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 200
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -286
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": 225
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 51.5,
+         "price": -117
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 51.5,
+         "price": -112
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 54.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-07T14:54:24Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:53:25Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 51.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 51.5,
+         "price": -105
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 51.5,
+         "price": -105
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 51.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-07T14:54:37Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:53:36Z",
+       "outcomes": [
+        {
+         "description": "Travis Etienne",
+         "name": "Over",
+         "point": 52.5,
+         "price": -120
+        },
+        {
+         "description": "Travis Etienne",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 50.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-07T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:51:28Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 52.5,
+         "price": -110
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 52.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-07T14:54:13Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T14:54:11Z",
+       "outcomes": [
+        {
+         "description": "Derrick Henry",
+         "name": "Under",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "Derrick Henry",
+         "name": "Over",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Under",
+         "point": 52.5,
+         "price": -130
+        },
+        {
+         "description": "Travis Etienne Jr.",
+         "name": "Over",
+         "point": 52.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-07T18:01:00Z",
+   "home_team": "Tennessee Titans",
+   "id": "77acb65d6a0314b676df5b4832ef45a3",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-07T15:00:38Z",
+  "previous_timestamp": "2024-01-07T14:50:38Z",
+  "timestamp": "2024-01-07T14:55:38Z"
+ }
+}

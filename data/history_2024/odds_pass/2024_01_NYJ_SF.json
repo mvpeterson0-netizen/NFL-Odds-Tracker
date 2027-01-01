@@ -1,0 +1,573 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:48Z",
+ "event_id": "d94f808523ced7460f7c88c758c481f5",
+ "game_id": "2024_01_NYJ_SF",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-09-09T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Jets",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-09-09T21:10:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:10:34Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 231.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 231.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-09-09T21:10:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:10:18Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": 115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": -145
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 224.5,
+         "price": -140
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 224.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-09-09T21:09:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:10:06Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 240.5,
+         "price": -110
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 240.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 231.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 231.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-09-09T21:10:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:10:16Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 234.5,
+         "price": -113
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 199.5,
+         "price": -335
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 199.5,
+         "price": 225
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 239.5,
+         "price": 100
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 239.5,
+         "price": -129
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 209.5,
+         "price": -245
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 209.5,
+         "price": 175
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 259.5,
+         "price": 160
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 259.5,
+         "price": -225
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -104
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": -127
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 229.5,
+         "price": -132
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 229.5,
+         "price": 102
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 199.5,
+         "price": -335
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 199.5,
+         "price": 225
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 269.5,
+         "price": 205
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 269.5,
+         "price": -305
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 229.5,
+         "price": -136
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 229.5,
+         "price": 104
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 269.5,
+         "price": 205
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 269.5,
+         "price": -295
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 209.5,
+         "price": -240
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 209.5,
+         "price": 170
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 259.5,
+         "price": 163
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 259.5,
+         "price": -225
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 249.5,
+         "price": 128
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 249.5,
+         "price": -167
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 189.5,
+         "price": -480
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 189.5,
+         "price": 300
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 279.5,
+         "price": 265
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 279.5,
+         "price": -400
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 279.5,
+         "price": 260
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 279.5,
+         "price": -400
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 219.5,
+         "price": -180
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 219.5,
+         "price": 135
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 249.5,
+         "price": 125
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 249.5,
+         "price": -167
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 219.5,
+         "price": -177
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 219.5,
+         "price": 132
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 189.5,
+         "price": -480
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 189.5,
+         "price": 300
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 235.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-09-09T21:06:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:08:26Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 238.5,
+         "price": -113
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 238.5,
+         "price": -121
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-09-09T21:10:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:10:14Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 231.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 231.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-09-09T21:10:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:10:25Z",
+       "outcomes": [
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -115
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 231.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 231.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-09-09T21:10:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-09-09T21:10:21Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 231.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 231.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 234.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 234.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 234.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 234.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Over",
+         "point": 239.5,
+         "price": -120
+        },
+        {
+         "description": "Brock Purdy",
+         "name": "Under",
+         "point": 239.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-09-10T00:20:00Z",
+   "home_team": "San Francisco 49ers",
+   "id": "d94f808523ced7460f7c88c758c481f5",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-09-09T21:15:38Z",
+  "previous_timestamp": "2024-09-09T21:05:38Z",
+  "timestamp": "2024-09-09T21:10:38Z"
+ }
+}

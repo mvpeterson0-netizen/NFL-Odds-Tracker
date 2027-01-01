@@ -1,0 +1,1156 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:22Z",
+ "event_id": "8aea6316338b72fd46c714d6eb8fb3e7",
+ "game_id": "2023_15_KC_NE",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-17T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Kansas City Chiefs",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-17T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:44Z",
+       "outcomes": [
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 193.5,
+         "price": -115
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 193.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 255.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:44Z",
+       "outcomes": [
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 50.5,
+         "price": 105
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 50.5,
+         "price": -135
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-17T14:54:52Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:54:09Z",
+       "outcomes": [
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 188.5,
+         "price": -110
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 188.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 251.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 251.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:54:09Z",
+       "outcomes": [
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-17T14:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:49:53Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 255.5,
+         "price": -117
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 255.5,
+         "price": -117
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 193.5,
+         "price": -117
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 193.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:49:53Z",
+       "outcomes": [
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 50.5,
+         "price": -104
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 50.5,
+         "price": -131
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -113
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -121
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 6.5,
+         "price": -104
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 6.5,
+         "price": -131
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -119
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 59.5,
+         "price": -133
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 59.5,
+         "price": -103
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:36Z",
+       "outcomes": [
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 174.5,
+         "price": -186
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 174.5,
+         "price": 138
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 249.5,
+         "price": -114
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 249.5,
+         "price": -114
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 190.5,
+         "price": -114
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 190.5,
+         "price": -114
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 299.5,
+         "price": 285
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 299.5,
+         "price": -435
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 274.5,
+         "price": 160
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 274.5,
+         "price": -220
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 149.5,
+         "price": -455
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 149.5,
+         "price": 285
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 249.5,
+         "price": 420
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 249.5,
+         "price": -770
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 224.5,
+         "price": 215
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 224.5,
+         "price": -315
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 199.5,
+         "price": 114
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 199.5,
+         "price": -150
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 224.5,
+         "price": -225
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 224.5,
+         "price": 160
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 199.5,
+         "price": -500
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 199.5,
+         "price": 310
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:36Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 20.5,
+         "price": -112
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 20.5,
+         "price": -117
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 49.5,
+         "price": 102
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 49.5,
+         "price": -132
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 6.5,
+         "price": -107
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 6.5,
+         "price": -122
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 47.5,
+         "price": -113
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 39.5,
+         "price": 335
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 39.5,
+         "price": -560
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 69.5,
+         "price": 320
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 19.5,
+         "price": -107
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 29.5,
+         "price": -480
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 29.5,
+         "price": 295
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 39.5,
+         "price": -200
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 39.5,
+         "price": 148
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 79.5,
+         "price": 250
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 79.5,
+         "price": -385
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 49.5,
+         "price": -215
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 49.5,
+         "price": 155
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 59.5,
+         "price": 180
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 59.5,
+         "price": -250
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 29.5,
+         "price": 175
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 29.5,
+         "price": -245
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 69.5,
+         "price": 150
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 69.5,
+         "price": -210
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 89.5,
+         "price": 410
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 89.5,
+         "price": -715
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 39.5,
+         "price": -480
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 39.5,
+         "price": 295
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 19.5,
+         "price": 380
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 19.5,
+         "price": -670
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:54:46Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 193.5,
+         "price": -115
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 193.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:54:46Z",
+       "outcomes": [
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 58.5,
+         "price": -125
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 58.5,
+         "price": -105
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 51.5,
+         "price": -110
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 51.5,
+         "price": -120
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 49.5,
+         "price": -105
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 5.5,
+         "price": -130
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 5.5,
+         "price": 100
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 7.5,
+         "price": 110
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 7.5,
+         "price": -140
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 12.5,
+         "price": -105
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 10.5,
+         "price": -135
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 10.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-17T14:54:51Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:46:02Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 50.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-17T14:54:03Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:55:07Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 255.5,
+         "price": -115
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 193.5,
+         "price": -115
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 193.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:55:07Z",
+       "outcomes": [
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -120
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 6.5,
+         "price": -110
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 6.5,
+         "price": -120
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -120
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-17T14:54:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-17T14:53:51Z",
+       "outcomes": [
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 193.5,
+         "price": -125
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 193.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 255.5,
+         "price": -125
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 255.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-17T14:53:51Z",
+       "outcomes": [
+        {
+         "description": "Bailey Zappe",
+         "name": "Under",
+         "point": 6.5,
+         "price": -130
+        },
+        {
+         "description": "Bailey Zappe",
+         "name": "Over",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Under",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "Clyde Edwards-Helaire",
+         "name": "Over",
+         "point": 50.5,
+         "price": -125
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Under",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Ezekiel Elliott",
+         "name": "Over",
+         "point": 59.5,
+         "price": -130
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Under",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Jerick McKinnon",
+         "name": "Over",
+         "point": 11.5,
+         "price": -135
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Patrick Mahomes",
+         "name": "Over",
+         "point": 21.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-17T18:03:00Z",
+   "home_team": "New England Patriots",
+   "id": "8aea6316338b72fd46c714d6eb8fb3e7",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-17T15:00:39Z",
+  "previous_timestamp": "2023-12-17T14:50:38Z",
+  "timestamp": "2023-12-17T14:55:38Z"
+ }
+}

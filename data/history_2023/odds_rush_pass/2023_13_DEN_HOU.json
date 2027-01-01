@@ -1,0 +1,1492 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:12Z",
+ "event_id": "53c6da53a7ba5f06aae182ee5ce38616",
+ "game_id": "2023_13_DEN_HOU",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-03T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Denver Broncos",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-03T14:55:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:55:22Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 264.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 264.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 223.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 223.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:55:22Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 58.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 57.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 57.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-03T14:55:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:55:25Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 270.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 270.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -105
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:55:25Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -105
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-03T14:55:21Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:53:01Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -117
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 270.5,
+         "price": -117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 270.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:53:01Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -121
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -113
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 12.5,
+         "price": -119
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 56.5,
+         "price": -117
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 56.5,
+         "price": -117
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -119
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -127
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -108
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -119
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -123
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 1.5,
+         "price": -111
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-03T14:55:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:54:14Z",
+       "outcomes": [
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 224.5,
+         "price": 102
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -132
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 261.5,
+         "price": -114
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 261.5,
+         "price": -114
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 219.5,
+         "price": -114
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 219.5,
+         "price": -114
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 299.5,
+         "price": 220
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 299.5,
+         "price": -335
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": -157
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": 120
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 274.5,
+         "price": 370
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 274.5,
+         "price": -625
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 195
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -278
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": 123
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -162
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -500
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 310
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 324.5,
+         "price": 410
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 324.5,
+         "price": -715
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -835
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 440
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 224.5,
+         "price": -335
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 224.5,
+         "price": 225
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -205
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 150
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:54:14Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -106
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -124
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 25.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 25.5,
+         "price": -118
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -114
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -114
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 58.5,
+         "price": -113
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -113
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 12.5,
+         "price": -118
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 56.5,
+         "price": -113
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 19.5,
+         "price": 175
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 19.5,
+         "price": -245
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -190
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 140
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 59.5,
+         "price": 104
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 59.5,
+         "price": -136
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 39.5,
+         "price": 225
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 49.5,
+         "price": 425
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 49.5,
+         "price": -770
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 49.5,
+         "price": -220
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 49.5,
+         "price": 155
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 125
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -165
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 79.5,
+         "price": 300
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 79.5,
+         "price": -480
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 29.5,
+         "price": 420
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 29.5,
+         "price": -770
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 49.5,
+         "price": -182
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 49.5,
+         "price": 135
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": 170
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -240
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 19.5,
+         "price": -220
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 19.5,
+         "price": 160
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 79.5,
+         "price": 300
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 79.5,
+         "price": -480
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 250
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -375
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 69.5,
+         "price": 180
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 69.5,
+         "price": -250
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 19.5,
+         "price": 270
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 19.5,
+         "price": -420
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": 112
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": -148
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 39.5,
+         "price": -400
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 39.5,
+         "price": 260
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-03T14:55:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:55:30Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 270.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 270.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:55:30Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 61.5,
+         "price": -105
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 61.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 54.5,
+         "price": -105
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 25.5,
+         "price": -125
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 25.5,
+         "price": -105
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 27.5,
+         "price": -105
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 25.5,
+         "price": -105
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 25.5,
+         "price": -125
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 23.5,
+         "price": -125
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 23.5,
+         "price": -105
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 13.5,
+         "price": 105
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 13.5,
+         "price": -135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 7.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 7.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": 105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 2.5,
+         "price": -105
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 2.5,
+         "price": -125
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 0.5,
+         "price": -135
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 0.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-03T14:55:22Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:53:39Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -120
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "CJ Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "CJ Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 56.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-03T14:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:53:31Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 270.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 270.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:53:31Z",
+       "outcomes": [
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -115
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-03T14:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-03T14:51:55Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 270.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 270.5,
+         "price": -125
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 230.5,
+         "price": -125
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 230.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-03T14:51:55Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 26.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 56.5,
+         "price": -130
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 56.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -125
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Under",
+         "point": 24.5,
+         "price": -130
+        },
+        {
+         "description": "Russell Wilson",
+         "name": "Over",
+         "point": 24.5,
+         "price": -125
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Samaje Perine",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Under",
+         "point": 1.5,
+         "price": -115
+        },
+        {
+         "description": "Tank Dell",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-03T18:01:00Z",
+   "home_team": "Houston Texans",
+   "id": "53c6da53a7ba5f06aae182ee5ce38616",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-03T15:00:38Z",
+  "previous_timestamp": "2023-12-03T14:50:38Z",
+  "timestamp": "2023-12-03T14:55:38Z"
+ }
+}

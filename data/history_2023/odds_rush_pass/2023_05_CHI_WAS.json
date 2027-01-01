@@ -1,0 +1,962 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:36Z",
+ "event_id": "115303070d36ce1e366dc4a3091c53cd",
+ "game_id": "2023_05_CHI_WAS",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-05T21:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Chicago Bears",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-05T21:10:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-05T21:07:11Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 239.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 239.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 189.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 189.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-05T21:07:11Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 13.5,
+         "price": -132
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 13.5,
+         "price": 108
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson",
+         "name": "Over",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson",
+         "name": "Under",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-05T21:10:18Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-05T21:09:26Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 192.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 192.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 242.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 242.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-05T21:09:26Z",
+       "outcomes": [
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 18.5,
+         "price": 105
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 18.5,
+         "price": -135
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -135
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": 105
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 47.5,
+         "price": -130
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 47.5,
+         "price": 100
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -135
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-05T21:09:41Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-05T21:10:39Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 242.5,
+         "price": -117
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 242.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 192.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 192.5,
+         "price": -121
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-05T21:10:39Z",
+       "outcomes": [
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 47.5,
+         "price": -139
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 47.5,
+         "price": 102
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 47.5,
+         "price": -129
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 47.5,
+         "price": -106
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 12.5,
+         "price": -151
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 12.5,
+         "price": 110
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 64.5,
+         "price": -131
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 64.5,
+         "price": -104
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 18.5,
+         "price": -106
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 18.5,
+         "price": -129
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 22.5,
+         "price": -133
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 22.5,
+         "price": -103
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-05T21:09:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-05T21:06:53Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 239.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 239.5,
+         "price": -113
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 199.5,
+         "price": 112
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 199.5,
+         "price": -148
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 190.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 190.5,
+         "price": -113
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 224.5,
+         "price": -177
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 224.5,
+         "price": 132
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -400
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 260
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 224.5,
+         "price": 215
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 224.5,
+         "price": -315
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 149.5,
+         "price": -455
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 149.5,
+         "price": 285
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 249.5,
+         "price": 420
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 249.5,
+         "price": -770
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -150
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 274.5,
+         "price": 210
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 274.5,
+         "price": -315
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 174.5,
+         "price": -186
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 174.5,
+         "price": 138
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 299.5,
+         "price": 400
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 299.5,
+         "price": -715
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-05T21:06:53Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -117
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -112
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 39.5,
+         "price": -190
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 39.5,
+         "price": 140
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 39.5,
+         "price": -250
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 39.5,
+         "price": 175
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 47.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 47.5,
+         "price": -114
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 275
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -435
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 108
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -139
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 17.5,
+         "price": -118
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 49.5,
+         "price": 100
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 49.5,
+         "price": -129
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 69.5,
+         "price": 106
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 69.5,
+         "price": -137
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 49.5,
+         "price": -109
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 49.5,
+         "price": -118
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 79.5,
+         "price": 450
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 79.5,
+         "price": -835
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 69.5,
+         "price": 325
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 79.5,
+         "price": 175
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 79.5,
+         "price": -245
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 19.5,
+         "price": 138
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 19.5,
+         "price": -186
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 69.5,
+         "price": 275
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 69.5,
+         "price": -435
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 59.5,
+         "price": 170
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 59.5,
+         "price": -235
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 300
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -500
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 29.5,
+         "price": -420
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 29.5,
+         "price": 270
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 59.5,
+         "price": 175
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 59.5,
+         "price": -250
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 89.5,
+         "price": 290
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 89.5,
+         "price": -455
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": -175
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": 130
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 19.5,
+         "price": -148
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 19.5,
+         "price": 112
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 160
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 39.5,
+         "price": 320
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 39.5,
+         "price": -530
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Over",
+         "point": 48.5,
+         "price": -118
+        },
+        {
+         "description": "Khalil Herbert",
+         "name": "Under",
+         "point": 48.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 66.5,
+         "price": -113
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 66.5,
+         "price": -115
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Over",
+         "point": 22.5,
+         "price": -112
+        },
+        {
+         "description": "Roschon Johnson",
+         "name": "Under",
+         "point": 22.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-05T21:09:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-05T21:09:57Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 192.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 192.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 242.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 242.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-05T21:06:56Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-05T21:11:01Z",
+       "outcomes": [
+        {
+         "description": "Justin Fields",
+         "name": "Over",
+         "point": 192.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Fields",
+         "name": "Under",
+         "point": 192.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 242.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 242.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-05T21:11:01Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Over",
+         "point": 64.5,
+         "price": -135
+        },
+        {
+         "description": "Brian Robinson Jr",
+         "name": "Under",
+         "point": 64.5,
+         "price": 100
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Over",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Antonio Gibson",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-10-06T00:15:00Z",
+   "home_team": "Washington Commanders",
+   "id": "115303070d36ce1e366dc4a3091c53cd",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-05T21:15:42Z",
+  "previous_timestamp": "2023-10-05T21:05:42Z",
+  "timestamp": "2023-10-05T21:10:41Z"
+ }
+}

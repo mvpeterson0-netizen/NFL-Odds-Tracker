@@ -1,0 +1,790 @@
+{
+ "downloaded_utc": "2027-01-01T13:44:34Z",
+ "event_id": "ef026bf62bfb6cda42ee983680eda2d4",
+ "game_id": "2024_09_JAX_PHI",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-11-03T18:05:00Z",
+ "response": {
+  "data": {
+   "away_team": "Jacksonville Jaguars",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-11-03T18:00:00Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:21Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 212.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 212.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-11-03T17:59:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:39Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -119
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 213.5,
+         "price": -117
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 213.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-11-03T18:00:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:23Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 215.5,
+         "price": -110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 215.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-11-03T18:00:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:57Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 211.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 211.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 209.5,
+         "price": -122
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 209.5,
+         "price": -106
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 189.5,
+         "price": -278
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 189.5,
+         "price": 195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 229.5,
+         "price": 128
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 229.5,
+         "price": -175
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 239.5,
+         "price": 170
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 239.5,
+         "price": -235
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 179.5,
+         "price": -400
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 179.5,
+         "price": 265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -104
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 199.5,
+         "price": -165
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 199.5,
+         "price": 125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 229.5,
+         "price": 140
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 229.5,
+         "price": -190
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 169.5,
+         "price": -455
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 169.5,
+         "price": 290
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": 220
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -335
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 189.5,
+         "price": -230
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 189.5,
+         "price": 163
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 239.5,
+         "price": 180
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 239.5,
+         "price": -265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 209.5,
+         "price": -141
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 209.5,
+         "price": 108
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": 235
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": -360
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 179.5,
+         "price": -315
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 179.5,
+         "price": 215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 145
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 219.5,
+         "price": 110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 219.5,
+         "price": -141
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 216.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 259.5,
+         "price": 290
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 259.5,
+         "price": -455
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-11-03T18:00:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:43Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 211.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 211.5,
+         "price": -113
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 209.5,
+         "price": -122
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 209.5,
+         "price": -106
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 189.5,
+         "price": -278
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 189.5,
+         "price": 195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 229.5,
+         "price": 128
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 229.5,
+         "price": -175
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 239.5,
+         "price": 170
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 239.5,
+         "price": -235
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 179.5,
+         "price": -400
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 179.5,
+         "price": 265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -104
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 199.5,
+         "price": -165
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 199.5,
+         "price": 125
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 229.5,
+         "price": 140
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 229.5,
+         "price": -190
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 169.5,
+         "price": -455
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 169.5,
+         "price": 290
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": 220
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -335
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 189.5,
+         "price": -230
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 189.5,
+         "price": 163
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 239.5,
+         "price": 180
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 239.5,
+         "price": -265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 209.5,
+         "price": -141
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 209.5,
+         "price": 108
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 249.5,
+         "price": 235
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 249.5,
+         "price": -360
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 179.5,
+         "price": -315
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 179.5,
+         "price": 215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 145
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 219.5,
+         "price": 110
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 219.5,
+         "price": -141
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 216.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 259.5,
+         "price": 290
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 259.5,
+         "price": -455
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-11-03T18:00:01Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:55Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 216.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 216.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 212.5,
+         "price": -120
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 212.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-11-03T18:00:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:31Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 212.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 212.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-11-03T18:00:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:01:00Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 224.5,
+         "price": 115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 224.5,
+         "price": -145
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 224.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 224.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-11-03T17:59:11Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-03T18:00:33Z",
+       "outcomes": [
+        {
+         "description": "Trevor Lawrence",
+         "name": "Over",
+         "point": 212.5,
+         "price": -115
+        },
+        {
+         "description": "Trevor Lawrence",
+         "name": "Under",
+         "point": 212.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2024-11-03T21:05:00Z",
+   "home_team": "Philadelphia Eagles",
+   "id": "ef026bf62bfb6cda42ee983680eda2d4",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-11-03T18:05:38Z",
+  "previous_timestamp": "2024-11-03T17:55:37Z",
+  "timestamp": "2024-11-03T18:00:38Z"
+ }
+}

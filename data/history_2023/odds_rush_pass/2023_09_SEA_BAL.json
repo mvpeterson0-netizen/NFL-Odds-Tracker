@@ -1,0 +1,949 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:54Z",
+ "event_id": "6342c443837605582abb04112f1e1221",
+ "game_id": "2023_09_SEA_BAL",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-05T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Seattle Seahawks",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-05T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T14:50:22Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 226.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 226.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T14:50:22Z",
+       "outcomes": [
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 56.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 22.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-05T14:55:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T14:56:15Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 227.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 227.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T14:56:15Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 55.5,
+         "price": -115
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 20.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-05T14:55:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T14:55:04Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 234.5,
+         "price": -117
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 234.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 227.5,
+         "price": -106
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 227.5,
+         "price": -129
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T14:55:04Z",
+       "outcomes": [
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 18.5,
+         "price": 100
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 18.5,
+         "price": -137
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 53.5,
+         "price": -117
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 53.5,
+         "price": -117
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 20.5,
+         "price": -127
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 20.5,
+         "price": -108
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -142
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": 104
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 55.5,
+         "price": -127
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 55.5,
+         "price": -108
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -109
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-05T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T14:52:59Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 226.5,
+         "price": -113
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 226.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 225.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 225.5,
+         "price": -114
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 174.5,
+         "price": -625
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 174.5,
+         "price": 360
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 274.5,
+         "price": 295
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 274.5,
+         "price": -480
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -112
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -240
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 170
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 160
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -225
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 224.5,
+         "price": -120
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 224.5,
+         "price": -109
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 199.5,
+         "price": -250
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 199.5,
+         "price": 180
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 249.5,
+         "price": 160
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 249.5,
+         "price": -225
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -560
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 340
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 274.5,
+         "price": 295
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 274.5,
+         "price": -480
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T14:52:59Z",
+       "outcomes": [
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 53.5,
+         "price": -114
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 18.5,
+         "price": -108
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 18.5,
+         "price": -121
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -112
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 19.5,
+         "price": -121
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 19.5,
+         "price": -107
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 20.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 20.5,
+         "price": -118
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 58.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 58.5,
+         "price": -113
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -162
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 123
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": 115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -150
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 79.5,
+         "price": 380
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 79.5,
+         "price": -670
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 79.5,
+         "price": 275
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 79.5,
+         "price": -420
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 49.5,
+         "price": -210
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 49.5,
+         "price": 155
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 59.5,
+         "price": 128
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 59.5,
+         "price": -167
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 19.5,
+         "price": 300
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 19.5,
+         "price": -480
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 19.5,
+         "price": 105
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 19.5,
+         "price": -136
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 29.5,
+         "price": 180
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 29.5,
+         "price": -265
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 49.5,
+         "price": -150
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 49.5,
+         "price": 115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 69.5,
+         "price": 163
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 69.5,
+         "price": -225
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 310
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -500
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 39.5,
+         "price": 370
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 39.5,
+         "price": -625
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 69.5,
+         "price": 225
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 69.5,
+         "price": -335
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 39.5,
+         "price": 225
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 29.5,
+         "price": 270
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 29.5,
+         "price": -420
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -335
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 225
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 59.5,
+         "price": -108
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 190
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -275
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-05T14:55:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-05T14:55:39Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 234.5,
+         "price": -125
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 234.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 227.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 227.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-05T14:55:39Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Under",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "Justice Hill",
+         "name": "Over",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Under",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Walker III",
+         "name": "Over",
+         "point": 53.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 44.5,
+         "price": -130
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 20.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-05T18:03:00Z",
+   "home_team": "Baltimore Ravens",
+   "id": "6342c443837605582abb04112f1e1221",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-05T15:00:42Z",
+  "previous_timestamp": "2023-11-05T14:50:41Z",
+  "timestamp": "2023-11-05T14:55:40Z"
+ }
+}

@@ -1,0 +1,842 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:47Z",
+ "event_id": "029287f953eb89c62eb833591b639086",
+ "game_id": "2023_07_MIA_PHI",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-22T21:20:00Z",
+ "response": {
+  "data": {
+   "away_team": "Miami Dolphins",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T21:15:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T21:11:38Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 276.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 276.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 252.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 252.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T21:11:38Z",
+       "outcomes": [
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T21:15:12Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T21:14:05Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 262.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 262.5,
+         "price": -125
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 279.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 279.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T21:14:05Z",
+       "outcomes": [
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 62.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 52.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T21:15:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T21:13:24Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 279.5,
+         "price": -121
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 279.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 262.5,
+         "price": -111
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 262.5,
+         "price": -123
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T21:13:24Z",
+       "outcomes": [
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 62.5,
+         "price": -145
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 62.5,
+         "price": 106
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 10.5,
+         "price": -117
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 10.5,
+         "price": -117
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -117
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -117
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 52.5,
+         "price": -125
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 52.5,
+         "price": -109
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 46.5,
+         "price": -119
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T21:15:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T21:15:00Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": -124
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -105
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 274.5,
+         "price": -117
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 274.5,
+         "price": -112
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 252.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 252.5,
+         "price": -113
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 274.5,
+         "price": 155
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 274.5,
+         "price": -215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 224.5,
+         "price": -265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 224.5,
+         "price": 188
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 299.5,
+         "price": 290
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 299.5,
+         "price": -455
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 249.5,
+         "price": -240
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 249.5,
+         "price": 170
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 224.5,
+         "price": -560
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 224.5,
+         "price": 335
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 299.5,
+         "price": 160
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 299.5,
+         "price": -225
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -670
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 390
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 324.5,
+         "price": 295
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 324.5,
+         "price": -480
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 275.5,
+         "price": -114
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 275.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T21:15:00Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 46.5,
+         "price": -117
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 46.5,
+         "price": -112
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 63.5,
+         "price": -113
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": -109
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 59.5,
+         "price": 123
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 59.5,
+         "price": -162
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 49.5,
+         "price": 104
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 49.5,
+         "price": -136
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 69.5,
+         "price": 320
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 79.5,
+         "price": 350
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 79.5,
+         "price": -590
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 29.5,
+         "price": 450
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 49.5,
+         "price": -150
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 49.5,
+         "price": 114
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 89.5,
+         "price": 350
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 89.5,
+         "price": -590
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -190
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": 140
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 59.5,
+         "price": -143
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 59.5,
+         "price": 110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 69.5,
+         "price": 125
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 69.5,
+         "price": -167
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 29.5,
+         "price": -435
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 29.5,
+         "price": 275
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 49.5,
+         "price": -286
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 49.5,
+         "price": 200
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 69.5,
+         "price": 210
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 69.5,
+         "price": -305
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 39.5,
+         "price": -315
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 39.5,
+         "price": 210
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 59.5,
+         "price": 185
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 59.5,
+         "price": -265
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 79.5,
+         "price": 210
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 79.5,
+         "price": -305
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Over",
+         "point": 53.5,
+         "price": -115
+        },
+        {
+         "description": "Raheem Mostert",
+         "name": "Under",
+         "point": 53.5,
+         "price": -113
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 10.5,
+         "price": -122
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 10.5,
+         "price": -106
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T21:14:36Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T21:15:38Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 262.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 262.5,
+         "price": -125
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 279.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 279.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T21:15:38Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 46.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T21:14:46Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T21:15:38Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 262.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 262.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 279.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 279.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-23T00:21:00Z",
+   "home_team": "Philadelphia Eagles",
+   "id": "029287f953eb89c62eb833591b639086",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T21:20:40Z",
+  "previous_timestamp": "2023-10-22T21:10:40Z",
+  "timestamp": "2023-10-22T21:15:40Z"
+ }
+}

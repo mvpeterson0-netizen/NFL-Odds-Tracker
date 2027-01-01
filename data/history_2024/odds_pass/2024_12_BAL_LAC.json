@@ -1,0 +1,814 @@
+{
+ "downloaded_utc": "2027-01-01T13:44:52Z",
+ "event_id": "887b10368f0b3f33a8c47e955736da89",
+ "game_id": "2024_12_BAL_LAC",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-11-25T22:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Baltimore Ravens",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-11-25T22:09:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:10:44Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 263.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 263.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 236.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 236.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-11-25T22:09:23Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:07:49Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 237.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 237.5,
+         "price": -117
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 263.5,
+         "price": -125
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 263.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-11-25T22:09:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:10:35Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 262.5,
+         "price": -110
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 262.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 235.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 235.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-11-25T22:09:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:10:51Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 236.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 236.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 219.5,
+         "price": -420
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 219.5,
+         "price": 270
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 219.5,
+         "price": -195
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 219.5,
+         "price": 143
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 259.5,
+         "price": 163
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 259.5,
+         "price": -230
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 259.5,
+         "price": -122
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 259.5,
+         "price": -106
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 229.5,
+         "price": -305
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 229.5,
+         "price": 205
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 209.5,
+         "price": -275
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 209.5,
+         "price": 188
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 269.5,
+         "price": 108
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 269.5,
+         "price": -141
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 239.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 239.5,
+         "price": -124
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 269.5,
+         "price": 210
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 269.5,
+         "price": -305
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 299.5,
+         "price": 225
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 299.5,
+         "price": -335
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 289.5,
+         "price": 175
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 289.5,
+         "price": -250
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 239.5,
+         "price": -220
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 239.5,
+         "price": 160
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -385
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 250
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 229.5,
+         "price": -141
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 229.5,
+         "price": 110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 279.5,
+         "price": 275
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 279.5,
+         "price": -420
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -167
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 279.5,
+         "price": 138
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 279.5,
+         "price": -186
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 249.5,
+         "price": -165
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 249.5,
+         "price": 123
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 309.5,
+         "price": 295
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 309.5,
+         "price": -480
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 261.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-11-25T22:09:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:10:50Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 236.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 236.5,
+         "price": -114
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 219.5,
+         "price": -420
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 219.5,
+         "price": 270
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 219.5,
+         "price": -195
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 219.5,
+         "price": 143
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 259.5,
+         "price": 163
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 259.5,
+         "price": -230
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 259.5,
+         "price": -122
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 259.5,
+         "price": -106
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 229.5,
+         "price": -305
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 229.5,
+         "price": 205
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 209.5,
+         "price": -275
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 209.5,
+         "price": 188
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 269.5,
+         "price": 108
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 269.5,
+         "price": -141
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 239.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 239.5,
+         "price": -124
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 269.5,
+         "price": 210
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 269.5,
+         "price": -305
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 299.5,
+         "price": 225
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 299.5,
+         "price": -335
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 289.5,
+         "price": 175
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 289.5,
+         "price": -250
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 239.5,
+         "price": -220
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 239.5,
+         "price": 160
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -385
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 250
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 229.5,
+         "price": -141
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 229.5,
+         "price": 110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 279.5,
+         "price": 275
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 279.5,
+         "price": -420
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -167
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 279.5,
+         "price": 138
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 279.5,
+         "price": -186
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 249.5,
+         "price": -165
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 249.5,
+         "price": 123
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 309.5,
+         "price": 295
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 309.5,
+         "price": -480
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 261.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-11-25T22:09:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:09:00Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 261.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-11-25T22:09:48Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:09:54Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 261.5,
+         "price": -115
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 261.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-11-25T22:09:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:10:05Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 274.5,
+         "price": 125
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 274.5,
+         "price": -160
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-11-25T22:09:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-25T22:09:56Z",
+       "outcomes": [
+        {
+         "description": "Justin Herbert",
+         "name": "Over",
+         "point": 261.5,
+         "price": -120
+        },
+        {
+         "description": "Justin Herbert",
+         "name": "Under",
+         "point": 261.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 235.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 235.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-11-26T01:15:00Z",
+   "home_team": "Los Angeles Chargers",
+   "id": "887b10368f0b3f33a8c47e955736da89",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-11-25T22:15:39Z",
+  "previous_timestamp": "2024-11-25T22:05:38Z",
+  "timestamp": "2024-11-25T22:10:39Z"
+ }
+}

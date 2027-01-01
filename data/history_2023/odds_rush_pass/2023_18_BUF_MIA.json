@@ -1,0 +1,1072 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:38Z",
+ "event_id": "4ede93bcf0120eff85ceba01144694b9",
+ "game_id": "2023_18_BUF_MIA",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-01-07T22:20:00Z",
+ "response": {
+  "data": {
+   "away_team": "Buffalo Bills",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-07T22:14:58Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T22:13:02Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 262.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 262.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 243.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 243.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:13:02Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 62.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-07T22:15:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T22:15:52Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:15:52Z",
+       "outcomes": [
+        {
+         "description": "DeVon Achane",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "DeVon Achane",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -125
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -130
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 8.5,
+         "price": 100
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-07T22:15:07Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T22:15:28Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 268.5,
+         "price": -117
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 268.5,
+         "price": -117
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -131
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -104
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:15:28Z",
+       "outcomes": [
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 71.5,
+         "price": -113
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 71.5,
+         "price": -121
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 5.5,
+         "price": -109
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -119
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 36.5,
+         "price": -119
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-07T22:15:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T22:11:59Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 268.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 268.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:11:59Z",
+       "outcomes": [
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 5.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-07T22:14:58Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T22:11:44Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 249.5,
+         "price": 100
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 249.5,
+         "price": -130
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 244.5,
+         "price": -113
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 274.5,
+         "price": 185
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 274.5,
+         "price": -265
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 274.5,
+         "price": 138
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 274.5,
+         "price": -186
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 224.5,
+         "price": -205
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 224.5,
+         "price": 150
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 224.5,
+         "price": -286
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 224.5,
+         "price": 200
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 249.5,
+         "price": -137
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 249.5,
+         "price": 106
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 299.5,
+         "price": 250
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 299.5,
+         "price": -385
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 256.5,
+         "price": -114
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 256.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:11:44Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 35.5,
+         "price": -114
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 35.5,
+         "price": -114
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": -104
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 29.5,
+         "price": -182
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 29.5,
+         "price": 135
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 69.5,
+         "price": 170
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 69.5,
+         "price": -240
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 49.5,
+         "price": 148
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 39.5,
+         "price": 116
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 39.5,
+         "price": -152
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 49.5,
+         "price": 210
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 49.5,
+         "price": -305
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 57.5,
+         "price": -117
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 57.5,
+         "price": -112
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 59.5,
+         "price": -200
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 59.5,
+         "price": 148
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 69.5,
+         "price": -117
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 69.5,
+         "price": -110
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 79.5,
+         "price": 135
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 79.5,
+         "price": -182
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 49.5,
+         "price": -385
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 49.5,
+         "price": 255
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 89.5,
+         "price": 205
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 89.5,
+         "price": -305
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 70.5,
+         "price": -112
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 70.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-07T22:15:19Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T22:14:27Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 267.5,
+         "price": -115
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 267.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:14:27Z",
+       "outcomes": [
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 72.5,
+         "price": -120
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Over",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "De'Von Achane",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 61.5,
+         "price": -105
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 61.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 37.5,
+         "price": -105
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 37.5,
+         "price": -125
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 9.5,
+         "price": 100
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 7.5,
+         "price": -130
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 7.5,
+         "price": 100
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 5.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 6.5,
+         "price": -105
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 6.5,
+         "price": -125
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 4.5,
+         "price": 105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-07T22:14:53Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:11:07Z",
+       "outcomes": [
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 5.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 5.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-07T22:15:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-07T22:11:31Z",
+       "outcomes": [
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 245.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 245.5,
+         "price": -125
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 268.5,
+         "price": -125
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 268.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-07T22:11:31Z",
+       "outcomes": [
+        {
+         "description": "Devon Achane",
+         "name": "Under",
+         "point": 71.5,
+         "price": -125
+        },
+        {
+         "description": "Devon Achane",
+         "name": "Over",
+         "point": 71.5,
+         "price": -125
+        },
+        {
+         "description": "James Cook",
+         "name": "Under",
+         "point": 60.5,
+         "price": -125
+        },
+        {
+         "description": "James Cook",
+         "name": "Over",
+         "point": 60.5,
+         "price": -125
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Under",
+         "point": 36.5,
+         "price": -130
+        },
+        {
+         "description": "Josh Allen",
+         "name": "Over",
+         "point": 36.5,
+         "price": -125
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Under",
+         "point": 5.5,
+         "price": -120
+        },
+        {
+         "description": "Tua Tagovailoa",
+         "name": "Over",
+         "point": 5.5,
+         "price": -135
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Under",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Ty Johnson",
+         "name": "Over",
+         "point": 8.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-08T01:21:00Z",
+   "home_team": "Miami Dolphins",
+   "id": "4ede93bcf0120eff85ceba01144694b9",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-07T22:20:38Z",
+  "previous_timestamp": "2024-01-07T22:10:38Z",
+  "timestamp": "2024-01-07T22:15:38Z"
+ }
+}

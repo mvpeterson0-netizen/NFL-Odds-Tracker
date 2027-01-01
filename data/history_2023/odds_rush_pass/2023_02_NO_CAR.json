@@ -1,0 +1,829 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:26Z",
+ "event_id": "e1573fb36f89f2e295e128bf5ec13a6a",
+ "game_id": "2023_02_NO_CAR",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-09-18T20:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "New Orleans Saints",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2023-09-18T20:09:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T20:10:36Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 191.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 191.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 234.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T20:10:36Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 33.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 33.5,
+         "price": -120
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -115
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 66.5,
+         "price": 100
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 66.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-09-18T20:10:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T20:10:05Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 191.5,
+         "price": -111
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 191.5,
+         "price": -123
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 234.5,
+         "price": -119
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 234.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T20:10:05Z",
+       "outcomes": [
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 10.5,
+         "price": -123
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 10.5,
+         "price": -111
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -123
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -111
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 66.5,
+         "price": -111
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 66.5,
+         "price": -123
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 3.5,
+         "price": -106
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 3.5,
+         "price": -129
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 33.5,
+         "price": -109
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 33.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "William Hill (US)"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-09-18T20:10:11Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T20:09:23Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 230.5,
+         "price": -114
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 230.5,
+         "price": -114
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 224.5,
+         "price": -136
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 224.5,
+         "price": 105
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 149.5,
+         "price": -420
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 149.5,
+         "price": 270
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 249.5,
+         "price": 143
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 249.5,
+         "price": -195
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 174.5,
+         "price": -175
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 174.5,
+         "price": 130
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 274.5,
+         "price": 270
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 274.5,
+         "price": -420
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 199.5,
+         "price": 120
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 199.5,
+         "price": -159
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 199.5,
+         "price": -295
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 199.5,
+         "price": 200
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 224.5,
+         "price": 235
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 224.5,
+         "price": -360
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 174.5,
+         "price": -770
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 174.5,
+         "price": 410
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 188.5,
+         "price": -113
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 188.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T20:09:23Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 3.5,
+         "price": -113
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 3.5,
+         "price": -115
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 59.5,
+         "price": -177
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 59.5,
+         "price": 130
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 89.5,
+         "price": 265
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 89.5,
+         "price": -420
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -109
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 79.5,
+         "price": 165
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 79.5,
+         "price": -235
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": 143
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -195
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 79.5,
+         "price": 235
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 79.5,
+         "price": -360
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 69.5,
+         "price": 102
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 69.5,
+         "price": -132
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 49.5,
+         "price": -225
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 49.5,
+         "price": 160
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 49.5,
+         "price": -345
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 49.5,
+         "price": 230
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 89.5,
+         "price": 380
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 89.5,
+         "price": -670
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 39.5,
+         "price": 143
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 39.5,
+         "price": -195
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 49.5,
+         "price": 270
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 49.5,
+         "price": -420
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 19.5,
+         "price": -385
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 19.5,
+         "price": 255
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 19.5,
+         "price": 225
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 29.5,
+         "price": -148
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 29.5,
+         "price": 112
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 10.5,
+         "price": -112
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 10.5,
+         "price": -117
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 66.5,
+         "price": -115
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 66.5,
+         "price": -113
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 19.5,
+         "price": 410
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 19.5,
+         "price": -770
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 32.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 32.5,
+         "price": -113
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 60.5,
+         "price": -113
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2023-09-18T20:09:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T20:10:50Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 232.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 232.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 189.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 189.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T20:10:50Z",
+       "outcomes": [
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 32.5,
+         "price": -110
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 65.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 3.5,
+         "price": 100
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 3.5,
+         "price": -122
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-09-18T20:09:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-09-18T20:01:30Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 234.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 234.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-09-18T20:01:30Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 3.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 3.5,
+         "price": -120
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Bryce Young",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Over",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Chuba Hubbard",
+         "name": "Under",
+         "point": 33.5,
+         "price": -115
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Over",
+         "point": 66.5,
+         "price": -110
+        },
+        {
+         "description": "Miles Sanders",
+         "name": "Under",
+         "point": 66.5,
+         "price": -120
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    }
+   ],
+   "commence_time": "2023-09-18T23:16:00Z",
+   "home_team": "Carolina Panthers",
+   "id": "e1573fb36f89f2e295e128bf5ec13a6a",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-09-18T20:15:41Z",
+  "previous_timestamp": "2023-09-18T20:05:42Z",
+  "timestamp": "2023-09-18T20:10:43Z"
+ }
+}

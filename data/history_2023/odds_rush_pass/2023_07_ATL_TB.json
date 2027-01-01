@@ -1,0 +1,752 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:44Z",
+ "event_id": "949fd4373890ee339add53eb5f343dc0",
+ "game_id": "2023_07_ATL_TB",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-22T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Atlanta Falcons",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:53:05Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 204.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 204.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 218.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 218.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:53:05Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 8.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-22T13:53:14Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:54:48Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 221.5,
+         "price": 105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 221.5,
+         "price": -135
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 209.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 209.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:54:48Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 37.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 37.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:56:13Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 209.5,
+         "price": 102
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 209.5,
+         "price": -139
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 221.5,
+         "price": 100
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 221.5,
+         "price": -137
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:56:13Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 9.5,
+         "price": -129
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 9.5,
+         "price": -106
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 46.5,
+         "price": -106
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 46.5,
+         "price": -129
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 10.5,
+         "price": -113
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 10.5,
+         "price": -121
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 54.5,
+         "price": -137
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 54.5,
+         "price": 100
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 37.5,
+         "price": -129
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 37.5,
+         "price": -106
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-22T13:53:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:54:36Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 218.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 218.5,
+         "price": -113
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 202.5,
+         "price": -114
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 202.5,
+         "price": -114
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 249.5,
+         "price": 190
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 249.5,
+         "price": -275
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 149.5,
+         "price": -670
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 149.5,
+         "price": 380
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 174.5,
+         "price": -480
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 174.5,
+         "price": 295
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 224.5,
+         "price": 155
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 224.5,
+         "price": -215
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 249.5,
+         "price": 285
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 249.5,
+         "price": -455
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 274.5,
+         "price": 350
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 274.5,
+         "price": -590
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 174.5,
+         "price": -265
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 174.5,
+         "price": 185
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 224.5,
+         "price": 102
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 224.5,
+         "price": -134
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 199.5,
+         "price": -124
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 199.5,
+         "price": -105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 199.5,
+         "price": -200
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 199.5,
+         "price": 145
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-22T13:54:36Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 48.5,
+         "price": -112
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 48.5,
+         "price": -117
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 8.5,
+         "price": -122
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 8.5,
+         "price": -107
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 10.5,
+         "price": -109
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 10.5,
+         "price": -118
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 19.5,
+         "price": 285
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 19.5,
+         "price": -455
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 195
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -278
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 19.5,
+         "price": 230
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 19.5,
+         "price": -345
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 39.5,
+         "price": -220
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 39.5,
+         "price": 155
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 49.5,
+         "price": -104
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 117
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -155
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -157
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 49.5,
+         "price": 120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 69.5,
+         "price": 310
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 69.5,
+         "price": -500
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 29.5,
+         "price": -560
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 29.5,
+         "price": 335
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 225
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 59.5,
+         "price": 175
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 59.5,
+         "price": -250
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 79.5,
+         "price": 320
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -530
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 54.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 54.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-22T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:55:30Z",
+       "outcomes": [
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 209.5,
+         "price": -115
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 209.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-22T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-22T13:53:21Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 221.5,
+         "price": -120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 221.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Under",
+         "point": 209.5,
+         "price": -120
+        },
+        {
+         "description": "Desmond Ridder",
+         "name": "Over",
+         "point": 209.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-22T17:01:00Z",
+   "home_team": "Tampa Bay Buccaneers",
+   "id": "949fd4373890ee339add53eb5f343dc0",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-22T14:00:41Z",
+  "previous_timestamp": "2023-10-22T13:50:41Z",
+  "timestamp": "2023-10-22T13:55:40Z"
+ }
+}

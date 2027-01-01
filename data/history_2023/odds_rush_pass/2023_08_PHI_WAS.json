@@ -1,0 +1,920 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:51Z",
+ "event_id": "4d8b130d0b5c36b7eac558283ebb4490",
+ "game_id": "2023_08_PHI_WAS",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-10-29T14:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Philadelphia Eagles",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-10-29T13:53:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:55Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 232.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 232.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 246.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 246.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:55Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Brian Robinson",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 35.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-10-29T13:53:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:46Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 232.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:46Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 37.5,
+         "price": 100
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 37.5,
+         "price": -130
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 62.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 38.5,
+         "price": 100
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 38.5,
+         "price": -130
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-10-29T13:54:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:53:34Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 232.5,
+         "price": -119
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 250.5,
+         "price": -119
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:53:34Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 38.5,
+         "price": 104
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 38.5,
+         "price": -142
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 62.5,
+         "price": -119
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 37.5,
+         "price": 106
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 37.5,
+         "price": -145
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -119
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -111
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -123
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-10-29T13:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:27Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": -107
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -122
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 234.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 234.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 274.5,
+         "price": 235
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 274.5,
+         "price": -345
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 224.5,
+         "price": -150
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 224.5,
+         "price": 114
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -500
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 310
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 224.5,
+         "price": -220
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 224.5,
+         "price": 155
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 299.5,
+         "price": 325
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 299.5,
+         "price": -530
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 299.5,
+         "price": 440
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 299.5,
+         "price": -835
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 199.5,
+         "price": -315
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 199.5,
+         "price": 215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 274.5,
+         "price": 175
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 274.5,
+         "price": -245
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 249.5,
+         "price": 128
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 249.5,
+         "price": -175
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 174.5,
+         "price": -770
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 174.5,
+         "price": 430
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 246.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 246.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:27Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 39.5,
+         "price": 102
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 39.5,
+         "price": -132
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 37.5,
+         "price": -118
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 29.5,
+         "price": -205
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 29.5,
+         "price": 148
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 39.5,
+         "price": -560
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 39.5,
+         "price": 330
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 49.5,
+         "price": -240
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 49.5,
+         "price": 195
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 49.5,
+         "price": -278
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 69.5,
+         "price": 143
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 69.5,
+         "price": -195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 19.5,
+         "price": -530
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 19.5,
+         "price": 330
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 19.5,
+         "price": -715
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 19.5,
+         "price": 400
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 59.5,
+         "price": -122
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 59.5,
+         "price": -106
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 29.5,
+         "price": -230
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 29.5,
+         "price": 163
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 59.5,
+         "price": 350
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 59.5,
+         "price": -590
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 79.5,
+         "price": 240
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 79.5,
+         "price": -360
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 49.5,
+         "price": 195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 49.5,
+         "price": -278
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 89.5,
+         "price": 400
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 89.5,
+         "price": -715
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": 105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -136
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 59.5,
+         "price": 360
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 59.5,
+         "price": -625
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -113
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 37.5,
+         "price": -114
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 37.5,
+         "price": -114
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -118
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-10-29T13:54:27Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:55:52Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 250.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 232.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:55:52Z",
+       "outcomes": [
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 62.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 62.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-10-29T13:54:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-10-29T13:53:39Z",
+       "outcomes": [
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 250.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 250.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 232.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 232.5,
+         "price": -120
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-10-29T13:53:39Z",
+       "outcomes": [
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Under",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "Brian Robinson Jr.",
+         "name": "Over",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 38.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 17.5,
+         "price": -120
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -125
+        },
+        {
+         "description": "Sam Howell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-10-29T17:03:00Z",
+   "home_team": "Washington Commanders",
+   "id": "4d8b130d0b5c36b7eac558283ebb4490",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-10-29T14:00:41Z",
+  "previous_timestamp": "2023-10-29T13:50:40Z",
+  "timestamp": "2023-10-29T13:55:40Z"
+ }
+}

@@ -1,0 +1,1156 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:26Z",
+ "event_id": "3877bbd549c811dc565cc9e08345eff2",
+ "game_id": "2023_16_IND_ATL",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-24T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Indianapolis Colts",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-24T14:55:26Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-24T14:53:37Z",
+       "outcomes": [
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 205.5,
+         "price": -110
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 205.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 219.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 219.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:53:37Z",
+       "outcomes": [
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -106
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -114
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 5.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-24T14:54:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-24T14:55:02Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 216.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 216.5,
+         "price": -105
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 210.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 210.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:55:02Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -115
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-24T14:53:47Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-24T14:53:35Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 216.5,
+         "price": -129
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 216.5,
+         "price": -106
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 210.5,
+         "price": -117
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 210.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:53:35Z",
+       "outcomes": [
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -119
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 60.5,
+         "price": -119
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 73.5,
+         "price": -135
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 73.5,
+         "price": -101
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 4.5,
+         "price": -109
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -127
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -108
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-24T14:54:24Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-24T14:55:39Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 216.5,
+         "price": -113
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 207.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 207.5,
+         "price": -113
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 249.5,
+         "price": 265
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 249.5,
+         "price": -420
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 199.5,
+         "price": -148
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 199.5,
+         "price": 112
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 174.5,
+         "price": -335
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 174.5,
+         "price": 230
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 224.5,
+         "price": 138
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 224.5,
+         "price": -190
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 199.5,
+         "price": -190
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 199.5,
+         "price": 140
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 224.5,
+         "price": 112
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 224.5,
+         "price": -143
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 249.5,
+         "price": 215
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 249.5,
+         "price": -315
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:55:39Z",
+       "outcomes": [
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -108
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -121
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 4.5,
+         "price": -112
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 4.5,
+         "price": -117
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 60.5,
+         "price": -112
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 60.5,
+         "price": -117
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -109
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 73.5,
+         "price": -113
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 69.5,
+         "price": -141
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 69.5,
+         "price": 108
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 150
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -210
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 19.5,
+         "price": 185
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 19.5,
+         "price": -265
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 89.5,
+         "price": 190
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 89.5,
+         "price": -278
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 59.5,
+         "price": -265
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 59.5,
+         "price": 185
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 39.5,
+         "price": 117
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 39.5,
+         "price": -155
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -245
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 29.5,
+         "price": -182
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 29.5,
+         "price": 135
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 79.5,
+         "price": 120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 79.5,
+         "price": -159
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 49.5,
+         "price": 220
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 49.5,
+         "price": -335
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -114
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -114
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 79.5,
+         "price": 265
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -420
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-24T14:54:15Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:54:05Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-24T14:54:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-24T14:50:51Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 210.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 210.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:50:51Z",
+       "outcomes": [
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 72.5,
+         "price": -120
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 72.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 74.5,
+         "price": -110
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 74.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 58.5,
+         "price": -125
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 58.5,
+         "price": -105
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 35.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 34.5,
+         "price": -125
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 34.5,
+         "price": -105
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 5.5,
+         "price": -105
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 5.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 3.5,
+         "price": -140
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 3.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-24T14:55:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-24T14:50:49Z",
+       "outcomes": [
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 210.5,
+         "price": -115
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 210.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 216.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 216.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:50:49Z",
+       "outcomes": [
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 73.5,
+         "price": -115
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 4.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 4.5,
+         "price": -105
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-24T14:55:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-24T14:54:30Z",
+       "outcomes": [
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 216.5,
+         "price": -125
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 216.5,
+         "price": -125
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 210.5,
+         "price": -125
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 210.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-24T14:54:30Z",
+       "outcomes": [
+        {
+         "description": "Bijan Robinson",
+         "name": "Under",
+         "point": 60.5,
+         "price": -130
+        },
+        {
+         "description": "Bijan Robinson",
+         "name": "Over",
+         "point": 60.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Under",
+         "point": 4.5,
+         "price": -120
+        },
+        {
+         "description": "Gardner Minshew II",
+         "name": "Over",
+         "point": 4.5,
+         "price": -135
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Under",
+         "point": 73.5,
+         "price": -130
+        },
+        {
+         "description": "Jonathan Taylor",
+         "name": "Over",
+         "point": 73.5,
+         "price": -125
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Taylor Heinicke",
+         "name": "Over",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Under",
+         "point": 36.5,
+         "price": -130
+        },
+        {
+         "description": "Tyler Allgeier",
+         "name": "Over",
+         "point": 36.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-24T18:01:00Z",
+   "home_team": "Atlanta Falcons",
+   "id": "3877bbd549c811dc565cc9e08345eff2",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-24T15:00:38Z",
+  "previous_timestamp": "2023-12-24T14:50:37Z",
+  "timestamp": "2023-12-24T14:55:38Z"
+ }
+}

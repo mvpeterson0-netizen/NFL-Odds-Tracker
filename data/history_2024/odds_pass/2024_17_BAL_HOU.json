@@ -1,0 +1,611 @@
+{
+ "downloaded_utc": "2027-01-01T13:45:18Z",
+ "event_id": "adf41cffa9d818a982d19273df911106",
+ "game_id": "2024_17_BAL_HOU",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-12-25T18:30:00Z",
+ "response": {
+  "data": {
+   "away_team": "Baltimore Ravens",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-12-25T18:24:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:37Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 226.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 226.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 243.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 243.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-12-25T18:22:15Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:29Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": -103
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": -133
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": -117
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-12-25T18:24:57Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:00Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 252.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 252.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 225.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 225.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-12-25T18:25:28Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:12Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-12-25T18:25:03Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:45Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 253.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 253.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 225.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-12-25T18:25:16Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:24:37Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 253.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 253.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 225.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-12-25T18:24:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:44Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 242.5,
+         "price": -114
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 242.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 223.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 223.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 219.5,
+         "price": -129
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 219.5,
+         "price": 100
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 259.5,
+         "price": 230
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 259.5,
+         "price": -345
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 279.5,
+         "price": 220
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 279.5,
+         "price": -335
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 259.5,
+         "price": 135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 259.5,
+         "price": -182
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -225
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": 163
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 239.5,
+         "price": 138
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 239.5,
+         "price": -186
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -435
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 275
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -245
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 170
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 239.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 239.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-12-25T18:25:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:03Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 242.5,
+         "price": -114
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 242.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 223.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 223.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 219.5,
+         "price": -129
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 219.5,
+         "price": 100
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 259.5,
+         "price": 230
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 259.5,
+         "price": -345
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 279.5,
+         "price": 220
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 279.5,
+         "price": -335
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 259.5,
+         "price": 135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 259.5,
+         "price": -182
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 219.5,
+         "price": -225
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 219.5,
+         "price": 163
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 239.5,
+         "price": 138
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 239.5,
+         "price": -186
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -435
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 275
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -245
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": 170
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 239.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 239.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "fanatics",
+     "last_update": "2024-12-25T18:25:05Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:38Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 245.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 225.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Fanatics"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-12-25T18:25:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-12-25T18:25:43Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 253.5,
+         "price": -120
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 253.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 225.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 225.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-12-25T21:30:00Z",
+   "home_team": "Houston Texans",
+   "id": "adf41cffa9d818a982d19273df911106",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-12-25T18:30:37Z",
+  "previous_timestamp": "2024-12-25T18:20:38Z",
+  "timestamp": "2024-12-25T18:25:38Z"
+ }
+}

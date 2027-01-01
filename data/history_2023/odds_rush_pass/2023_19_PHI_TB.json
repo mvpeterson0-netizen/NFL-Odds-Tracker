@@ -1,0 +1,1576 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:40Z",
+ "event_id": "628d1c378a60a3a1d743264ac8df8cb8",
+ "game_id": "2023_19_PHI_TB",
+ "game_type": "WC",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-01-15T22:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Philadelphia Eagles",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2024-01-15T21:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-15T21:54:00Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 231.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 231.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:54:00Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 38.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -110
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2024-01-15T21:55:25Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-15T21:55:49Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 235.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 235.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 225.5,
+         "price": 100
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 225.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:55:49Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 10.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-01-15T21:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-15T21:54:03Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 259.5,
+         "price": 180
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 259.5,
+         "price": -250
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 249.5,
+         "price": 143
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 249.5,
+         "price": -195
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 199.5,
+         "price": -295
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 199.5,
+         "price": 200
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 231.5,
+         "price": -113
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 231.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 249.5,
+         "price": 185
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 249.5,
+         "price": -265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 199.5,
+         "price": -215
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 199.5,
+         "price": 155
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 219.5,
+         "price": -118
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 219.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 259.5,
+         "price": 235
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 259.5,
+         "price": -360
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 209.5,
+         "price": -215
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 209.5,
+         "price": 155
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 239.5,
+         "price": 112
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 239.5,
+         "price": -143
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 269.5,
+         "price": 235
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 269.5,
+         "price": -345
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 239.5,
+         "price": 143
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 239.5,
+         "price": -195
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 179.5,
+         "price": -420
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 179.5,
+         "price": 265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 209.5,
+         "price": -157
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 209.5,
+         "price": 120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 189.5,
+         "price": -295
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 189.5,
+         "price": 205
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 229.5,
+         "price": -120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 229.5,
+         "price": -109
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 229.5,
+         "price": 112
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 229.5,
+         "price": -148
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 219.5,
+         "price": -159
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 219.5,
+         "price": 120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 189.5,
+         "price": -420
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 189.5,
+         "price": 265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 220.5,
+         "price": -114
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 220.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:54:03Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 64.5,
+         "price": -117
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 64.5,
+         "price": -112
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 59.5,
+         "price": -157
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 59.5,
+         "price": 120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 9.5,
+         "price": -118
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 79.5,
+         "price": 180
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 79.5,
+         "price": -265
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 19.5,
+         "price": 260
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 19.5,
+         "price": -400
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 49.5,
+         "price": -305
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 49.5,
+         "price": 210
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 69.5,
+         "price": 114
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 69.5,
+         "price": -148
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -113
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 69.5,
+         "price": 145
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 69.5,
+         "price": -195
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 49.5,
+         "price": -240
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 49.5,
+         "price": 170
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 59.5,
+         "price": -122
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 59.5,
+         "price": -107
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 79.5,
+         "price": 245
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 79.5,
+         "price": -375
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -112
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -117
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 29.5,
+         "price": -235
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 29.5,
+         "price": 170
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 49.5,
+         "price": 165
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 49.5,
+         "price": -235
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 19.5,
+         "price": 128
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 19.5,
+         "price": -167
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 34.5,
+         "price": -159
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 34.5,
+         "price": 120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 74.5,
+         "price": 188
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 74.5,
+         "price": -265
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 24.5,
+         "price": 185
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 24.5,
+         "price": -265
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 24.5,
+         "price": -375
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 24.5,
+         "price": 245
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 54.5,
+         "price": -167
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 54.5,
+         "price": 128
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 74.5,
+         "price": 143
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 74.5,
+         "price": -195
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 44.5,
+         "price": -360
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 44.5,
+         "price": 235
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 84.5,
+         "price": 230
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 84.5,
+         "price": -345
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 54.5,
+         "price": 225
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 54.5,
+         "price": -335
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 54.5,
+         "price": -215
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 54.5,
+         "price": 155
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 64.5,
+         "price": 112
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 64.5,
+         "price": -143
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 44.5,
+         "price": 125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 44.5,
+         "price": -165
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -113
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 29.5,
+         "price": 270
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 29.5,
+         "price": -420
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 10.5,
+         "price": -108
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-01-15T21:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-15T21:54:14Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 225.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:54:14Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 64.5,
+         "price": -110
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 64.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 62.5,
+         "price": -105
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 61.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 59.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 59.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 40.5,
+         "price": -110
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 40.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 38.5,
+         "price": -105
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 14.5,
+         "price": -125
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 14.5,
+         "price": -105
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 16.5,
+         "price": 100
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 16.5,
+         "price": -130
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 9.5,
+         "price": 100
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 11.5,
+         "price": 100
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 11.5,
+         "price": -130
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 10.5,
+         "price": 105
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 10.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-01-15T21:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-15T21:54:02Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 235.5,
+         "price": -106
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 235.5,
+         "price": -129
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 220.5,
+         "price": -108
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 220.5,
+         "price": -127
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:54:02Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 63.5,
+         "price": -104
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 63.5,
+         "price": -131
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -108
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -127
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -133
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -103
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 8.5,
+         "price": -113
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 8.5,
+         "price": -121
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 10.5,
+         "price": -111
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 10.5,
+         "price": -123
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -117
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-01-15T21:54:08Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-15T21:54:55Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 235.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 225.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 225.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:54:55Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 63.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-01-15T21:53:43Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:54:24Z",
+       "outcomes": [
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 63.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -115
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -110
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-01-15T21:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-01-15T21:55:50Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 235.5,
+         "price": -125
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 235.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 225.5,
+         "price": -125
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 225.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2024-01-15T21:55:50Z",
+       "outcomes": [
+        {
+         "description": "Baker Mayfield",
+         "name": "Under",
+         "point": 8.5,
+         "price": -115
+        },
+        {
+         "description": "Baker Mayfield",
+         "name": "Over",
+         "point": 8.5,
+         "price": -135
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Under",
+         "point": 10.5,
+         "price": -130
+        },
+        {
+         "description": "Chase Edmonds",
+         "name": "Over",
+         "point": 10.5,
+         "price": -120
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Under",
+         "point": 60.5,
+         "price": -125
+        },
+        {
+         "description": "D'Andre Swift",
+         "name": "Over",
+         "point": 60.5,
+         "price": -130
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Under",
+         "point": 39.5,
+         "price": -120
+        },
+        {
+         "description": "Jalen Hurts",
+         "name": "Over",
+         "point": 39.5,
+         "price": -130
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Under",
+         "point": 15.5,
+         "price": -130
+        },
+        {
+         "description": "Kenneth Gainwell",
+         "name": "Over",
+         "point": 15.5,
+         "price": -120
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Under",
+         "point": 63.5,
+         "price": -125
+        },
+        {
+         "description": "Rachaad White",
+         "name": "Over",
+         "point": 63.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2024-01-16T01:20:00Z",
+   "home_team": "Tampa Bay Buccaneers",
+   "id": "628d1c378a60a3a1d743264ac8df8cb8",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-01-15T22:00:38Z",
+  "previous_timestamp": "2024-01-15T21:50:38Z",
+  "timestamp": "2024-01-15T21:55:38Z"
+ }
+}

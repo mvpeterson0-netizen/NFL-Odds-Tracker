@@ -1,0 +1,1336 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:11Z",
+ "event_id": "b2eeb176fc9adfc63b9098b313905792",
+ "game_id": "2023_13_SEA_DAL",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-30T22:15:00Z",
+ "response": {
+  "data": {
+   "away_team": "Seattle Seahawks",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-30T22:08:11Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-30T22:08:26Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 280.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 280.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 227.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 227.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:08:26Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-30T22:09:36Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-30T22:07:59Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 284.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 284.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 232.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:07:59Z",
+       "outcomes": [
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 0.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -105
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-30T22:08:45Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-30T22:08:43Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 232.5,
+         "price": -101
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 232.5,
+         "price": -135
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 284.5,
+         "price": -103
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 284.5,
+         "price": -133
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:08:43Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -123
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -111
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -119
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 0.5,
+         "price": -117
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 0.5,
+         "price": -117
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 53.5,
+         "price": -113
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 53.5,
+         "price": -121
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 62.5,
+         "price": -133
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 62.5,
+         "price": -103
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -106
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -129
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-30T22:09:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-30T22:10:55Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 284.5,
+         "price": -125
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 284.5,
+         "price": -125
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 232.5,
+         "price": -125
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 232.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:10:55Z",
+       "outcomes": [
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 0.5,
+         "price": -130
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -125
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -130
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 62.5,
+         "price": -125
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 53.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-11-30T22:10:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-30T22:07:28Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 284.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 284.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 232.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:07:28Z",
+       "outcomes": [
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 63.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 63.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 61.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 61.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 54.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 54.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 55.5,
+         "price": -105
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 55.5,
+         "price": -125
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 20.5,
+         "price": 100
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 20.5,
+         "price": -130
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 10.5,
+         "price": -105
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 10.5,
+         "price": -125
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 8.5,
+         "price": -135
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 8.5,
+         "price": 105
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 0.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 2.5,
+         "price": 105
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 2.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-30T22:09:38Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-30T22:09:51Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 229.5,
+         "price": -113
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 229.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 224.5,
+         "price": -625
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 224.5,
+         "price": 370
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 174.5,
+         "price": -670
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 174.5,
+         "price": 380
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 249.5,
+         "price": -275
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 249.5,
+         "price": 188
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 274.5,
+         "price": -134
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 274.5,
+         "price": 104
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 199.5,
+         "price": -275
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 199.5,
+         "price": 190
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 224.5,
+         "price": -130
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 224.5,
+         "price": 100
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 299.5,
+         "price": 140
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 299.5,
+         "price": -190
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 274.5,
+         "price": 270
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 274.5,
+         "price": -420
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 249.5,
+         "price": 148
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 249.5,
+         "price": -200
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 324.5,
+         "price": 250
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 324.5,
+         "price": -385
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 280.5,
+         "price": -114
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 280.5,
+         "price": -114
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:09:51Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -109
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 64.5,
+         "price": -114
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 64.5,
+         "price": -114
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 10.5,
+         "price": -114
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 10.5,
+         "price": -114
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -106
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -124
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 59.5,
+         "price": 130
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 59.5,
+         "price": -177
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 79.5,
+         "price": 195
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 79.5,
+         "price": -278
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 69.5,
+         "price": 230
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 69.5,
+         "price": -345
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 69.5,
+         "price": 116
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 69.5,
+         "price": -152
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 19.5,
+         "price": 225
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 49.5,
+         "price": -305
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 49.5,
+         "price": 205
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 29.5,
+         "price": 240
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 29.5,
+         "price": -360
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 29.5,
+         "price": 360
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 29.5,
+         "price": -625
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 39.5,
+         "price": -335
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 39.5,
+         "price": 225
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 19.5,
+         "price": 163
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 19.5,
+         "price": -230
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 49.5,
+         "price": -148
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 49.5,
+         "price": 112
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 59.5,
+         "price": -155
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 59.5,
+         "price": 117
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 89.5,
+         "price": 320
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 89.5,
+         "price": -530
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 79.5,
+         "price": 400
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 79.5,
+         "price": -715
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 18.5,
+         "price": -118
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 53.5,
+         "price": -112
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 53.5,
+         "price": -117
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-30T22:10:18Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:08:59Z",
+       "outcomes": [
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 62.5,
+         "price": -120
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 0.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-11-30T22:09:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-30T22:11:01Z",
+       "outcomes": [
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 232.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 284.5,
+         "price": -115
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 284.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-30T22:11:01Z",
+       "outcomes": [
+        {
+         "description": "CeeDee Lamb",
+         "name": "Over",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "CeeDee Lamb",
+         "name": "Under",
+         "point": 0.5,
+         "price": -110
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Over",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Tony Pollard",
+         "name": "Under",
+         "point": 62.5,
+         "price": -115
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Geno Smith",
+         "name": "Under",
+         "point": 9.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Over",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Rico Dowdle",
+         "name": "Under",
+         "point": 19.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Over",
+         "point": 53.5,
+         "price": -120
+        },
+        {
+         "description": "Zach Charbonnet",
+         "name": "Under",
+         "point": 53.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Dak Prescott",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2023-12-01T01:16:00Z",
+   "home_team": "Dallas Cowboys",
+   "id": "b2eeb176fc9adfc63b9098b313905792",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-30T22:15:39Z",
+  "previous_timestamp": "2023-11-30T22:05:39Z",
+  "timestamp": "2023-11-30T22:10:39Z"
+ }
+}

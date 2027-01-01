@@ -1,0 +1,1173 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:17Z",
+ "event_id": "c4fa37180b109663749897f5e7ddb134",
+ "game_id": "2023_14_LA_BAL",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-10T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Rams",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-10T14:52:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:55:07Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 195.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 195.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 198.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 198.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:55:07Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 2.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 73.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-10T14:53:54Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:54:04Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 199.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 199.5,
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 196.5,
+         "price": -105
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 196.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:54:04Z",
+       "outcomes": [
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson (BAL)",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-10T14:53:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:54:06Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -121
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": -113
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 196.5,
+         "price": -115
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 196.5,
+         "price": -119
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:54:06Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -131
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -104
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 1.5,
+         "price": -129
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 1.5,
+         "price": -106
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 71.5,
+         "price": -119
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 71.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 46.5,
+         "price": -117
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 46.5,
+         "price": -117
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 36.5,
+         "price": -113
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 36.5,
+         "price": -121
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-10T14:53:57Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:53:06Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -103
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": -127
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 249.5,
+         "price": 320
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 249.5,
+         "price": -530
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -225
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 160
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 224.5,
+         "price": 190
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -275
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 199.5,
+         "price": -115
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 199.5,
+         "price": -113
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 224.5,
+         "price": 165
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 224.5,
+         "price": -235
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 174.5,
+         "price": -250
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 174.5,
+         "price": 175
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 249.5,
+         "price": 370
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 249.5,
+         "price": -625
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 149.5,
+         "price": -625
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 149.5,
+         "price": 370
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 149.5,
+         "price": -560
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 149.5,
+         "price": 335
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 195.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 195.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:06Z",
+       "outcomes": [
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 71.5,
+         "price": -114
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 71.5,
+         "price": -114
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -113
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -109
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 35.5,
+         "price": -112
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 35.5,
+         "price": -117
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 46.5,
+         "price": -113
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 39.5,
+         "price": 128
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 39.5,
+         "price": -167
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 59.5,
+         "price": 185
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 59.5,
+         "price": -265
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -220
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": 160
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 109.5,
+         "price": 420
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 109.5,
+         "price": -770
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 49.5,
+         "price": 107
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 49.5,
+         "price": -139
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 39.5,
+         "price": -205
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 39.5,
+         "price": 150
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 79.5,
+         "price": 125
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 79.5,
+         "price": -167
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 49.5,
+         "price": -420
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 49.5,
+         "price": 270
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 89.5,
+         "price": 190
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 89.5,
+         "price": -275
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 49.5,
+         "price": 280
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 49.5,
+         "price": -435
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 19.5,
+         "price": -770
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 19.5,
+         "price": 425
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 59.5,
+         "price": 155
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 59.5,
+         "price": -215
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 29.5,
+         "price": -420
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 29.5,
+         "price": 270
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 69.5,
+         "price": 320
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 69.5,
+         "price": -530
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 69.5,
+         "price": 255
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 69.5,
+         "price": -385
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 29.5,
+         "price": -200
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 29.5,
+         "price": 148
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 29.5,
+         "price": -455
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 29.5,
+         "price": 285
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": -127
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -103
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 39.5,
+         "price": -182
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 39.5,
+         "price": 135
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 99.5,
+         "price": 285
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 99.5,
+         "price": -455
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 79.5,
+         "price": 420
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 79.5,
+         "price": -770
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-10T14:54:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:52:49Z",
+       "outcomes": [
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 196.5,
+         "price": -115
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 196.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -115
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:52:49Z",
+       "outcomes": [
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 70.5,
+         "price": -120
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 70.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": -125
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -105
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 46.5,
+         "price": -115
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 45.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 45.5,
+         "price": -105
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 48.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 48.5,
+         "price": -105
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 35.5,
+         "price": -125
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 35.5,
+         "price": -105
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 2.5,
+         "price": 100
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 2.5,
+         "price": -130
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 0.5,
+         "price": -140
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 0.5,
+         "price": 110
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-10T14:54:50Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:41Z",
+       "outcomes": [
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 71.5,
+         "price": -110
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 1.5,
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 1.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-10T14:53:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:55:12Z",
+       "outcomes": [
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 199.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 199.5,
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 196.5,
+         "price": -125
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 196.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:55:12Z",
+       "outcomes": [
+        {
+         "description": "Gus Edwards",
+         "name": "Under",
+         "point": 36.5,
+         "price": -125
+        },
+        {
+         "description": "Gus Edwards",
+         "name": "Over",
+         "point": 36.5,
+         "price": -130
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Under",
+         "point": 46.5,
+         "price": -125
+        },
+        {
+         "description": "Keaton Mitchell",
+         "name": "Over",
+         "point": 46.5,
+         "price": -125
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Under",
+         "point": 71.5,
+         "price": -130
+        },
+        {
+         "description": "Kyren Williams",
+         "name": "Over",
+         "point": 71.5,
+         "price": -120
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Under",
+         "point": 49.5,
+         "price": -125
+        },
+        {
+         "description": "Lamar Jackson",
+         "name": "Over",
+         "point": 49.5,
+         "price": -130
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Under",
+         "point": 1.5,
+         "price": -120
+        },
+        {
+         "description": "Matthew Stafford",
+         "name": "Over",
+         "point": 1.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-10T18:03:00Z",
+   "home_team": "Baltimore Ravens",
+   "id": "c4fa37180b109663749897f5e7ddb134",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-10T15:00:39Z",
+  "previous_timestamp": "2023-12-10T14:50:38Z",
+  "timestamp": "2023-12-10T14:55:39Z"
+ }
+}

@@ -1,0 +1,1144 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:33Z",
+ "event_id": "0cad8e04a03b002316d6fca721bf68af",
+ "game_id": "2023_17_LAC_DEN",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-31T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "Los Angeles Chargers",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-31T18:20:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T18:18:21Z",
+       "outcomes": [
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 197.5,
+         "price": -110
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 197.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 209.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 209.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:18:21Z",
+       "outcomes": [
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 23.5,
+         "price": -105
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 19.5,
+         "price": -112
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 19.5,
+         "price": -108
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 46.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 46.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-31T18:20:29Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T18:20:48Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 204.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 204.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 197.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 197.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:20:48Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 18.5,
+         "price": -105
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 24.5,
+         "price": -110
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 24.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-31T18:20:13Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T18:18:39Z",
+       "outcomes": [
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 197.5,
+         "price": -129
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 197.5,
+         "price": -106
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 204.5,
+         "price": -117
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 204.5,
+         "price": -117
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:18:39Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 44.5,
+         "price": -113
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 44.5,
+         "price": -121
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 21.5,
+         "price": -119
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 18.5,
+         "price": -133
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 18.5,
+         "price": -103
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 56.5,
+         "price": -119
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 24.5,
+         "price": 102
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 24.5,
+         "price": -139
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-31T18:20:30Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T18:17:19Z",
+       "outcomes": [
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 199.5,
+         "price": -120
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 199.5,
+         "price": -109
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 208.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 208.5,
+         "price": -113
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 201.5,
+         "price": -113
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 201.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 174.5,
+         "price": -250
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 174.5,
+         "price": 180
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 224.5,
+         "price": 160
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 224.5,
+         "price": -225
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 199.5,
+         "price": -148
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 199.5,
+         "price": 114
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 174.5,
+         "price": -315
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 174.5,
+         "price": 220
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 224.5,
+         "price": 133
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 224.5,
+         "price": -180
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 249.5,
+         "price": 250
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 249.5,
+         "price": -375
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:17:19Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 57.5,
+         "price": -117
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 57.5,
+         "price": -112
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 19.5,
+         "price": -141
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 19.5,
+         "price": 108
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 23.5,
+         "price": -118
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 59.5,
+         "price": 160
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 59.5,
+         "price": -220
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 19.5,
+         "price": -175
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 19.5,
+         "price": 128
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 19.5,
+         "price": -118
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 19.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 59.5,
+         "price": -104
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 59.5,
+         "price": -125
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 29.5,
+         "price": 135
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 29.5,
+         "price": -182
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 49.5,
+         "price": -113
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 49.5,
+         "price": -200
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 49.5,
+         "price": 145
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 69.5,
+         "price": 165
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 69.5,
+         "price": -235
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 29.5,
+         "price": 160
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 29.5,
+         "price": -220
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 29.5,
+         "price": 195
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 29.5,
+         "price": -278
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 39.5,
+         "price": -230
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 39.5,
+         "price": 165
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 21.5,
+         "price": -117
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 21.5,
+         "price": -112
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 69.5,
+         "price": 265
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 69.5,
+         "price": -420
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-31T18:19:50Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:20:50Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-31T18:19:59Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T18:18:58Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 204.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 204.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 197.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 197.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:18:58Z",
+       "outcomes": [
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 55.5,
+         "price": -120
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 55.5,
+         "price": -110
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 54.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 54.5,
+         "price": -105
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 45.5,
+         "price": -120
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 43.5,
+         "price": -105
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 23.5,
+         "price": -125
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 23.5,
+         "price": -105
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 25.5,
+         "price": -105
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 25.5,
+         "price": -125
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 20.5,
+         "price": -105
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 22.5,
+         "price": -105
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 22.5,
+         "price": -125
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 17.5,
+         "price": -125
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 17.5,
+         "price": -105
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 19.5,
+         "price": 100
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 19.5,
+         "price": -130
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-31T18:20:07Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T18:19:49Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 204.5,
+         "price": -125
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 204.5,
+         "price": -125
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 197.5,
+         "price": -125
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 197.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:19:49Z",
+       "outcomes": [
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 44.5,
+         "price": -130
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 21.5,
+         "price": -130
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 21.5,
+         "price": -125
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 18.5,
+         "price": -130
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 18.5,
+         "price": -125
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 24.5,
+         "price": -130
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 24.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 56.5,
+         "price": -125
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 56.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2023-12-31T18:19:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-31T18:17:41Z",
+       "outcomes": [
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 197.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 197.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 204.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 204.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-31T18:17:41Z",
+       "outcomes": [
+        {
+         "description": "Easton Stick",
+         "name": "Over",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Easton Stick",
+         "name": "Under",
+         "point": 21.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Over",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Jarrett Stidham",
+         "name": "Under",
+         "point": 24.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Austin Ekeler",
+         "name": "Under",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Over",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Javonte Williams",
+         "name": "Under",
+         "point": 56.5,
+         "price": -115
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jaleel McLaughlin",
+         "name": "Under",
+         "point": 18.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2023-12-31T21:28:00Z",
+   "home_team": "Denver Broncos",
+   "id": "0cad8e04a03b002316d6fca721bf68af",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-31T18:25:38Z",
+  "previous_timestamp": "2023-12-31T18:15:38Z",
+  "timestamp": "2023-12-31T18:20:38Z"
+ }
+}

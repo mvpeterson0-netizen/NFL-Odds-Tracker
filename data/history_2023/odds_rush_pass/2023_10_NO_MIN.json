@@ -1,0 +1,950 @@
+{
+ "downloaded_utc": "2027-01-01T13:42:58Z",
+ "event_id": "1ef403b76cec4a4fafa9896083ab1e98",
+ "game_id": "2023_10_NO_MIN",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-11-12T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "New Orleans Saints",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-11-12T14:55:05Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:56:06Z",
+       "outcomes": [
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 203.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 203.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 239.5,
+         "price": -110
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 239.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:56:06Z",
+       "outcomes": [
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 30.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 21.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 18.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 18.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-11-12T14:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:54:12Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 241.5,
+         "price": -115
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 241.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 206.5,
+         "price": 100
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 206.5,
+         "price": -130
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:54:12Z",
+       "outcomes": [
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 50.5,
+         "price": -115
+        },
+        {
+         "description": "Brandon Powell",
+         "name": "Over",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "Brandon Powell",
+         "name": "Under",
+         "point": 0.5,
+         "price": -110
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 20.5,
+         "price": 114
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 20.5,
+         "price": -145
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -130
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": 100
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-11-12T14:55:04Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:53:10Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 241.5,
+         "price": -131
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 241.5,
+         "price": -104
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 206.5,
+         "price": -113
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 206.5,
+         "price": -121
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:53:10Z",
+       "outcomes": [
+        {
+         "description": "Brandon Powell",
+         "name": "Over",
+         "point": 0.5,
+         "price": -123
+        },
+        {
+         "description": "Brandon Powell",
+         "name": "Under",
+         "point": 0.5,
+         "price": -111
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 23.5,
+         "price": -119
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 23.5,
+         "price": -115
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 20.5,
+         "price": -103
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 20.5,
+         "price": -133
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -133
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -103
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -119
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 50.5,
+         "price": 104
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 50.5,
+         "price": -142
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-11-12T14:55:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 239.5,
+         "price": -114
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 239.5,
+         "price": -114
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 224.5,
+         "price": -175
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 224.5,
+         "price": 130
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 224.5,
+         "price": 138
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 224.5,
+         "price": -186
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 249.5,
+         "price": 114
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 249.5,
+         "price": -150
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 174.5,
+         "price": -315
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 174.5,
+         "price": 220
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 199.5,
+         "price": -375
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 199.5,
+         "price": 250
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 299.5,
+         "price": 380
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 299.5,
+         "price": -670
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 274.5,
+         "price": 205
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 274.5,
+         "price": -305
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 199.5,
+         "price": -148
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 199.5,
+         "price": 112
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 249.5,
+         "price": 260
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 249.5,
+         "price": -400
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 207.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 207.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:55:05Z",
+       "outcomes": [
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 23.5,
+         "price": -112
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 23.5,
+         "price": -117
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 49.5,
+         "price": -115
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 49.5,
+         "price": -113
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 48.5,
+         "price": -112
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 48.5,
+         "price": -115
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -117
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -112
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 19.5,
+         "price": -159
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 19.5,
+         "price": 120
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 59.5,
+         "price": 180
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 59.5,
+         "price": -250
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 69.5,
+         "price": 330
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 69.5,
+         "price": -560
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 29.5,
+         "price": -590
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 29.5,
+         "price": 360
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 29.5,
+         "price": -670
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 29.5,
+         "price": 375
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 59.5,
+         "price": 160
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 59.5,
+         "price": -220
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 39.5,
+         "price": -235
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 39.5,
+         "price": 170
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 19.5,
+         "price": -235
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 19.5,
+         "price": 165
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 39.5,
+         "price": 195
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 39.5,
+         "price": -278
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 69.5,
+         "price": 275
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 69.5,
+         "price": -435
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 39.5,
+         "price": 275
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 39.5,
+         "price": -435
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 29.5,
+         "price": 100
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 29.5,
+         "price": -130
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 39.5,
+         "price": -230
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 39.5,
+         "price": 165
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 49.5,
+         "price": 360
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 49.5,
+         "price": -625
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 29.5,
+         "price": 140
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 29.5,
+         "price": -190
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 49.5,
+         "price": -105
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 49.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-11-12T14:55:05Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:53:20Z",
+       "outcomes": [
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 23.5,
+         "price": -110
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 23.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Dobbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -120
+        },
+        {
+         "description": "Josh Dobbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -110
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 50.5,
+         "price": -110
+        },
+        {
+         "description": "Brandon Powell",
+         "name": "Over",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "Brandon Powell",
+         "name": "Under",
+         "point": 0.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -110
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -120
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 20.5,
+         "price": 105
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 20.5,
+         "price": -140
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-11-12T14:55:07Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-11-12T14:52:27Z",
+       "outcomes": [
+        {
+         "description": "Derek Carr",
+         "name": "Under",
+         "point": 241.5,
+         "price": -125
+        },
+        {
+         "description": "Derek Carr",
+         "name": "Over",
+         "point": 241.5,
+         "price": -125
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 206.5,
+         "price": -125
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 206.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-11-12T14:52:27Z",
+       "outcomes": [
+        {
+         "description": "Alexander Mattison",
+         "name": "Under",
+         "point": 47.5,
+         "price": -130
+        },
+        {
+         "description": "Alexander Mattison",
+         "name": "Over",
+         "point": 47.5,
+         "price": -125
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Under",
+         "point": 50.5,
+         "price": -120
+        },
+        {
+         "description": "Alvin Kamara",
+         "name": "Over",
+         "point": 50.5,
+         "price": -130
+        },
+        {
+         "description": "Brandon Powell",
+         "name": "Under",
+         "point": 0.5,
+         "price": -120
+        },
+        {
+         "description": "Brandon Powell",
+         "name": "Over",
+         "point": 0.5,
+         "price": -130
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Under",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Jamaal Williams",
+         "name": "Over",
+         "point": 20.5,
+         "price": -125
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Under",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Joshua Dobbs",
+         "name": "Over",
+         "point": 27.5,
+         "price": -125
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Under",
+         "point": 23.5,
+         "price": -130
+        },
+        {
+         "description": "Taysom Hill",
+         "name": "Over",
+         "point": 23.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-11-12T18:03:00Z",
+   "home_team": "Minnesota Vikings",
+   "id": "1ef403b76cec4a4fafa9896083ab1e98",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-11-12T15:00:40Z",
+  "previous_timestamp": "2023-11-12T14:50:40Z",
+  "timestamp": "2023-11-12T14:55:40Z"
+ }
+}

@@ -1,0 +1,1089 @@
+{
+ "downloaded_utc": "2027-01-01T13:43:16Z",
+ "event_id": "affdea10708b9e802b8b0c445be6ce4b",
+ "game_id": "2023_14_HOU_NYJ",
+ "game_type": "REG",
+ "markets": [
+  "player_rush_yds",
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2023-12-10T15:00:00Z",
+ "response": {
+  "data": {
+   "away_team": "Houston Texans",
+   "bookmakers": [
+    {
+     "key": "fanduel",
+     "last_update": "2023-12-10T14:52:17Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:56:12Z",
+       "outcomes": [
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 184.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 184.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 213.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 213.5,
+         "price": -110
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:56:12Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 39.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "draftkings",
+     "last_update": "2023-12-10T14:53:54Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:52:38Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 215.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 215.5,
+         "price": -105
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 191.5,
+         "price": -105
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 191.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:52:38Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 44.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 37.5,
+         "price": -130
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 35.5,
+         "price": -130
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 35.5,
+         "price": 100
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2023-12-10T14:53:06Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 215.5,
+         "price": -103
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 215.5,
+         "price": -133
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 191.5,
+         "price": 106
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 191.5,
+         "price": -145
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:55:31Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 44.5,
+         "price": -117
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 44.5,
+         "price": -117
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 37.5,
+         "price": -135
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 37.5,
+         "price": -101
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -117
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -101
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 35.5,
+         "price": -119
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 35.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2023-12-10T14:53:57Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:53:06Z",
+       "outcomes": [
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 184.5,
+         "price": -113
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 184.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 224.5,
+         "price": 116
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 224.5,
+         "price": -152
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 149.5,
+         "price": -360
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 149.5,
+         "price": 240
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 199.5,
+         "price": -175
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 199.5,
+         "price": 128
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 174.5,
+         "price": -385
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 174.5,
+         "price": 250
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 224.5,
+         "price": 260
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 224.5,
+         "price": -400
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 249.5,
+         "price": 215
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 249.5,
+         "price": -315
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 199.5,
+         "price": 135
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 199.5,
+         "price": -180
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 174.5,
+         "price": -155
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 174.5,
+         "price": 117
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 274.5,
+         "price": 400
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 274.5,
+         "price": -715
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 213.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 213.5,
+         "price": -113
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:53:06Z",
+       "outcomes": [
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 39.5,
+         "price": -121
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 39.5,
+         "price": -108
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 10.5,
+         "price": -110
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 10.5,
+         "price": -118
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 40.5,
+         "price": -113
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 40.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 49.5,
+         "price": 118
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 49.5,
+         "price": -157
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 44.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 44.5,
+         "price": -112
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -110
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -118
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 29.5,
+         "price": 440
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 29.5,
+         "price": -835
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 39.5,
+         "price": -165
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 39.5,
+         "price": 125
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 59.5,
+         "price": 280
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 59.5,
+         "price": -435
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 19.5,
+         "price": 220
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 19.5,
+         "price": -335
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 19.5,
+         "price": -770
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 19.5,
+         "price": 430
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 69.5,
+         "price": 360
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 69.5,
+         "price": -625
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 49.5,
+         "price": 155
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 49.5,
+         "price": -220
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 19.5,
+         "price": 185
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 19.5,
+         "price": -265
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 29.5,
+         "price": -385
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 29.5,
+         "price": 255
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 59.5,
+         "price": 205
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 59.5,
+         "price": -295
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 29.5,
+         "price": -265
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 29.5,
+         "price": 188
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2023-12-10T14:54:49Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:52:50Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 215.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 191.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 191.5,
+         "price": -115
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:52:50Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 45.5,
+         "price": -110
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 45.5,
+         "price": -120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 43.5,
+         "price": -125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 43.5,
+         "price": -105
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 38.5,
+         "price": -105
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 38.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 35.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 35.5,
+         "price": -115
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 36.5,
+         "price": -110
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 36.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 34.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 34.5,
+         "price": -105
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 11.5,
+         "price": -125
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 11.5,
+         "price": -105
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 13.5,
+         "price": 100
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 13.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 8.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 8.5,
+         "price": -105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 10.5,
+         "price": 105
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 10.5,
+         "price": -135
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2023-12-10T14:54:50Z",
+     "markets": [
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:55:18Z",
+       "outcomes": [
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 37.5,
+         "price": -110
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "CJ Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": -105
+        },
+        {
+         "description": "CJ Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -125
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 35.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 35.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -115
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 44.5,
+         "price": -120
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 44.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2023-12-10T14:53:55Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2023-12-10T14:52:54Z",
+       "outcomes": [
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 215.5,
+         "price": -125
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 215.5,
+         "price": -125
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 191.5,
+         "price": -125
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 191.5,
+         "price": -125
+        }
+       ]
+      },
+      {
+       "key": "player_rush_yds",
+       "last_update": "2023-12-10T14:52:54Z",
+       "outcomes": [
+        {
+         "description": "Breece Hall",
+         "name": "Under",
+         "point": 44.5,
+         "price": -125
+        },
+        {
+         "description": "Breece Hall",
+         "name": "Over",
+         "point": 44.5,
+         "price": -130
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Under",
+         "point": 9.5,
+         "price": -135
+        },
+        {
+         "description": "C.J. Stroud",
+         "name": "Over",
+         "point": 9.5,
+         "price": -120
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Under",
+         "point": 37.5,
+         "price": -130
+        },
+        {
+         "description": "Dameon Pierce",
+         "name": "Over",
+         "point": 37.5,
+         "price": -120
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Under",
+         "point": 35.5,
+         "price": -130
+        },
+        {
+         "description": "Devin Singletary",
+         "name": "Over",
+         "point": 35.5,
+         "price": -130
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Under",
+         "point": 12.5,
+         "price": -130
+        },
+        {
+         "description": "Zach Wilson",
+         "name": "Over",
+         "point": 12.5,
+         "price": -125
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    }
+   ],
+   "commence_time": "2023-12-10T18:03:00Z",
+   "home_team": "New York Jets",
+   "id": "affdea10708b9e802b8b0c445be6ce4b",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2023-12-10T15:00:39Z",
+  "previous_timestamp": "2023-12-10T14:50:38Z",
+  "timestamp": "2023-12-10T14:55:39Z"
+ }
+}

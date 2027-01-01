@@ -1,0 +1,766 @@
+{
+ "downloaded_utc": "2027-01-01T13:44:40Z",
+ "event_id": "1c2195dfc898e85136f4d40b4ac512fb",
+ "game_id": "2024_10_NYJ_ARI",
+ "game_type": "REG",
+ "markets": [
+  "player_pass_yds"
+ ],
+ "requested_snapshot": "2024-11-10T18:25:00Z",
+ "response": {
+  "data": {
+   "away_team": "New York Jets",
+   "bookmakers": [
+    {
+     "key": "draftkings",
+     "last_update": "2024-11-10T18:20:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:20:02Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 199.5,
+         "price": -120
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 199.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "DraftKings"
+    },
+    {
+     "key": "williamhill_us",
+     "last_update": "2024-11-10T18:12:37Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:13:14Z",
+       "outcomes": [
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 199.5,
+         "price": -119
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 199.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 244.5,
+         "price": -125
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 244.5,
+         "price": -109
+        }
+       ]
+      }
+     ],
+     "title": "Caesars"
+    },
+    {
+     "key": "fanduel",
+     "last_update": "2024-11-10T18:20:35Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:20:06Z",
+       "outcomes": [
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 198.5,
+         "price": -110
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 198.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 245.5,
+         "price": -110
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 245.5,
+         "price": -110
+        }
+       ]
+      }
+     ],
+     "title": "FanDuel"
+    },
+    {
+     "key": "fliff",
+     "last_update": "2024-11-10T18:20:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:19:57Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 244.5,
+         "price": -120
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 244.5,
+         "price": -120
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 203.5,
+         "price": -120
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 203.5,
+         "price": -120
+        }
+       ]
+      }
+     ],
+     "title": "Fliff"
+    },
+    {
+     "key": "betrivers",
+     "last_update": "2024-11-10T18:20:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:20:19Z",
+       "outcomes": [
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 189.5,
+         "price": -155
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 189.5,
+         "price": 118
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 239.5,
+         "price": -134
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 239.5,
+         "price": 102
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 229.5,
+         "price": -182
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 229.5,
+         "price": 135
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 269.5,
+         "price": 170
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 269.5,
+         "price": -240
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 229.5,
+         "price": 210
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 229.5,
+         "price": -305
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 179.5,
+         "price": -220
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 179.5,
+         "price": 160
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 209.5,
+         "price": -360
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 209.5,
+         "price": 235
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 209.5,
+         "price": 120
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 209.5,
+         "price": -157
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 249.5,
+         "price": 102
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 249.5,
+         "price": -132
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 169.5,
+         "price": -315
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 169.5,
+         "price": 215
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 199.5,
+         "price": -113
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 199.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 259.5,
+         "price": 133
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 259.5,
+         "price": -180
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 279.5,
+         "price": 225
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 279.5,
+         "price": -335
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 219.5,
+         "price": -250
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 219.5,
+         "price": 180
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 219.5,
+         "price": 155
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 219.5,
+         "price": -220
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 159.5,
+         "price": -480
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 159.5,
+         "price": 300
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 239.5,
+         "price": 275
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 239.5,
+         "price": -435
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 289.5,
+         "price": 290
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 289.5,
+         "price": -455
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 244.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "BetRivers"
+    },
+    {
+     "key": "ballybet",
+     "last_update": "2024-11-10T18:20:10Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:20:15Z",
+       "outcomes": [
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 189.5,
+         "price": -155
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 189.5,
+         "price": 118
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 239.5,
+         "price": -134
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 239.5,
+         "price": 102
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 229.5,
+         "price": -182
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 229.5,
+         "price": 135
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 269.5,
+         "price": 170
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 269.5,
+         "price": -240
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 229.5,
+         "price": 210
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 229.5,
+         "price": -305
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 179.5,
+         "price": -220
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 179.5,
+         "price": 160
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 209.5,
+         "price": -360
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 209.5,
+         "price": 235
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 209.5,
+         "price": 120
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 209.5,
+         "price": -157
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 249.5,
+         "price": 102
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 249.5,
+         "price": -132
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 169.5,
+         "price": -315
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 169.5,
+         "price": 215
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 199.5,
+         "price": -113
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 199.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 259.5,
+         "price": 133
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 259.5,
+         "price": -180
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 279.5,
+         "price": 225
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 279.5,
+         "price": -335
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 219.5,
+         "price": -250
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 219.5,
+         "price": 180
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 219.5,
+         "price": 155
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 219.5,
+         "price": -220
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 159.5,
+         "price": -480
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 159.5,
+         "price": 300
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 239.5,
+         "price": 275
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 239.5,
+         "price": -435
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 289.5,
+         "price": 290
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 289.5,
+         "price": -455
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 244.5,
+         "price": -113
+        }
+       ]
+      }
+     ],
+     "title": "Bally Bet"
+    },
+    {
+     "key": "betmgm",
+     "last_update": "2024-11-10T18:20:11Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:20:50Z",
+       "outcomes": [
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 203.5,
+         "price": 100
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 203.5,
+         "price": -130
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 244.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "BetMGM"
+    },
+    {
+     "key": "espnbet",
+     "last_update": "2024-11-10T18:20:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:20:05Z",
+       "outcomes": [
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 249.5,
+         "price": 100
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 249.5,
+         "price": -130
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 199.5,
+         "price": -125
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 199.5,
+         "price": -105
+        }
+       ]
+      }
+     ],
+     "title": "ESPN BET"
+    },
+    {
+     "key": "hardrockbet",
+     "last_update": "2024-11-10T18:20:34Z",
+     "markets": [
+      {
+       "key": "player_pass_yds",
+       "last_update": "2024-11-10T18:20:34Z",
+       "outcomes": [
+        {
+         "description": "Kyler Murray",
+         "name": "Over",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Kyler Murray",
+         "name": "Under",
+         "point": 203.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Over",
+         "point": 244.5,
+         "price": -115
+        },
+        {
+         "description": "Aaron Rodgers",
+         "name": "Under",
+         "point": 244.5,
+         "price": -115
+        }
+       ]
+      }
+     ],
+     "title": "Hard Rock Bet"
+    }
+   ],
+   "commence_time": "2024-11-10T21:25:00Z",
+   "home_team": "Arizona Cardinals",
+   "id": "1c2195dfc898e85136f4d40b4ac512fb",
+   "sport_key": "americanfootball_nfl",
+   "sport_title": "NFL"
+  },
+  "next_timestamp": "2024-11-10T18:25:37Z",
+  "previous_timestamp": "2024-11-10T18:15:37Z",
+  "timestamp": "2024-11-10T18:20:37Z"
+ }
+}
