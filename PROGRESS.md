@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 12:27 PM Central
+**Last updated:** Fri 12:33 PM Central
 
 **Status:** Working  
-**Current coach:** Kevin Stefanski (Atlanta Falcons)  
-**Videos done:** 3,265  
-**Videos left:** 12  
-**Estimated finish:** Fri 12:38 PM Central
+**Current coach:** John Harbaugh (New York Giants)  
+**Videos done:** 3,269  
+**Videos left:** 8  
+**Estimated finish:** Fri 12:40 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -20,12 +20,12 @@ HC = head coach, OC = offensive coordinator.
 | Baltimore Ravens | 97 | 0 | 2 | 0 |
 | Buffalo Bills | 73 | 0 | 18 | 0 |
 | Carolina Panthers | 113 | 0 | 1 | 0 |
-| Chicago Bears | 83 | 1 | 3 | 0 |
+| Chicago Bears | 84 | 0 | 3 | 0 |
 | Cincinnati Bengals | 55 | 0 | 0 | 0 |
 | Cleveland Browns | 151 | 0 | 30 | 0 |
 | Dallas Cowboys | 95 | 0 | 15 | 0 |
 | Denver Broncos | 79 | 0 | 2 | 0 |
-| Detroit Lions | 98 | 1 | 2 | 0 |
+| Detroit Lions | 99 | 0 | 2 | 0 |
 | Green Bay Packers | 198 | 0 | 18 | 0 |
 | Houston Texans | 93 | 0 | 4 | 0 |
 | Indianapolis Colts | 81 | 0 | 18 | 0 |
@@ -38,7 +38,7 @@ HC = head coach, OC = offensive coordinator.
 | Minnesota Vikings | 54 | 0 | 14 | 0 |
 | New England Patriots | 74 | 0 | 14 | 0 |
 | New Orleans Saints | 148 | 1 | 15 | 0 |
-| New York Giants | 133 | 2 | 15 | 0 |
+| New York Giants | 135 | 0 | 15 | 0 |
 | New York Jets | 84 | 2 | 0 | 0 |
 | Philadelphia Eagles | 66 | 0 | 20 | 0 |
 | Pittsburgh Steelers | 99 | 0 | 0 | 0 |
