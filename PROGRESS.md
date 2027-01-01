@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 12:33 PM Central
+**Last updated:** Fri 12:36 PM Central
 
-**Status:** Working  
-**Current coach:** John Harbaugh (New York Giants)  
-**Videos done:** 3,269  
-**Videos left:** 8  
-**Estimated finish:** Fri 12:40 PM Central
+**Status:** Waiting for the next scheduled run  
+**Current coach:** Todd Bowles (Tampa Bay Buccaneers)  
+**Videos done:** 3,270  
+**Videos left:** 7  
+**Estimated finish:** Fri 12:59 PM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -44,5 +44,5 @@ HC = head coach, OC = offensive coordinator.
 | Pittsburgh Steelers | 99 | 0 | 0 | 0 |
 | San Francisco 49ers | 93 | 2 | 6 | 0 |
 | Seattle Seahawks | 70 | 0 | 17 | 0 |
-| Tampa Bay Buccaneers | 104 | 1 | 18 | 0 |
+| Tampa Bay Buccaneers | 105 | 0 | 18 | 0 |
 | Washington Commanders | 94 | 0 | 14 | 0 |
