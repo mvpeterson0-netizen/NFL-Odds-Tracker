@@ -3,7 +3,8 @@
 // Uses only data already in data.json (players' per-game rows, lines, usage; game script minutes from play-by-play).
 // Original leads 1–8 plus append-only forward candidates 9–12. Candidates, not proven edges.
 (function () {
-  const RL = { tab: "t1", mk: "", gid: "", fwd: true };
+  // Record shown (Michael 2027-01-01): Signals opens on All 2026; the Indicators page still opens on since-freeze.
+  const RL = { tab: "t1", mk: "", gid: "", fwdBy: { main: false, ind: true }, get fwd() { return this.fwdBy[SGPAGE]; }, set fwd(v) { this.fwdBy[SGPAGE] = v; } };
   // Game script (nflverse play-by-play, built into games[gid].scr as minutes leading "l<m>" / trailing "t<m>" by each
   // margin m): a team "led big" when ahead by MARGIN+ points for at least MINUTES of the game, "trailed big" likewise.
   // Default 13+ for 30 minutes (Michael's choice); each viewer can change both on the Guide tab (saved in this browser).
