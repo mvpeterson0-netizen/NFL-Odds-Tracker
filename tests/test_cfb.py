@@ -113,7 +113,7 @@ class OddsTests(unittest.TestCase):
         cfb_odds.run(self.store, ["k"], [dict(self.g)], [], NOW - timedelta(days=2), self.fake())
         self.assertEqual(self.calls, [])
         log = []
-        cfb_odds.run(self.store, ["k"], [dict(self.g)], log, NOW, self.fake(left="2500"))
+        cfb_odds.run(self.store, ["k"], [dict(self.g)], log, NOW, self.fake(left="4"))
         self.assertFalse([c for c in self.calls if "/odds" in c])
 
     def test_started_game_skipped(self):
