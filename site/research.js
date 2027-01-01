@@ -74,12 +74,15 @@
       short: () => memTab(id).short(), title: `${what} (${lbl.join(" / ")})`, why: "", desc: () => memTab(id).desc(),
     })),
     // Coach quote signals (Michael 2026-12-31). Flags are in data/coach_flags.json, read before kickoff from head coach press conferences.
-    { id: "cqcrit", n: 50, side: "over", cq: true, front: true, label: "Called Out", short: () => "His head coach criticized him: bet his Overs",
+    { id: "cqcrit", hid: true, n: 50, side: "over", cq: true, front: true, label: "Called Out", short: () => "His head coach criticized him: bet his Overs",
       title: "Every prop Over after his head coach criticized him", why: "A public knock may be followed by a bounce-back or a point made of using him.",
       desc: () => `Bet the <b>Over</b> on every posted passing, rushing and receiving prop of a player when his <b>head coach criticized him</b> in a press conference before the game (a fumble, drop, turnover, mistake, or "he has to be better").<div class="sg-sub">Claude reads each quote before kickoff and keeps only clear criticism of that player. Touchdown props are not included.</div>` },
-    { id: "cqrb", n: 51, side: "under", cq: true, front: true, label: "RB Cleared", short: () => "His head coach said the RB will play: bet his rushing Unders",
+    { id: "cqrb", hid: true, n: 51, side: "under", cq: true, front: true, label: "RB Cleared", short: () => "His head coach said the RB will play: bet his rushing Unders",
       title: "RB rushing yards and attempts Under after his head coach says he will play", why: "Many are backs coming back from an injury who may get a lighter load than the line assumes.",
       desc: () => `Bet an RB's <b>rushing yards Under</b> and <b>rush attempts Under</b> when his <b>head coach said before the game that he will play, practice, be available or be good to go</b>.<div class="sg-sub">Picked by a word list before kickoff, with no one reading it. "We'll see" and day-to-day do not count. A quote such as "I'm hopeful for how he's going to play" does.</div>` },
+    // Michael 2027-01-01: one front tile for the coach quote signals, a button for each. Same rules, lists and records as before.
+    { id: "coach", n: 50, side: "under", cq: true, front: true, label: "Coach Speak", tile: "Coach Speak", opts: [1, 2], optFmt: (v) => ["RB Cleared", "Called Out"][v - 1], optTile: (v) => ["RB Cleared", "Called Out"][v - 1],
+      members: { 1: "cqrb", 2: "cqcrit" }, short: () => memTab("coach").short(), title: "What his head coach said before the game", why: "", desc: () => memTab("coach").desc() },
     { id: "qbr1", page: "old", n: 1, side: "under", combo: true, label: "QB-R1", short: () => "L3 gm avg ≥25yd and line ≥25yd",
       title: "QB rushing yards → Under (rushes a lot, high line)", why: "Books may price a rushing QB's recent output too high.",
       desc: () => `Bet a QB's <b>rushing yards Under</b> when both are true:<ul class="sg-ul"><li>This week's rushing-yards line is <b>25 or more</b>.</li><li>In his <b>last 3 games played</b> he averaged <b>25 or more</b> rushing yards.</li></ul><div class="sg-sub">The idea is that a QB who runs a lot gets a high line, and that line may be set too high.</div>` },
@@ -210,7 +213,7 @@
       desc: () => `Bet a WR's, TE's or RB's <b>receiving yards Under</b> when both are true:<ul class="sg-ul"><li>His <b>aDOT this season</b> (air yards ÷ targets, games before this one, 3+ games and 10+ targets) is <b>${YACS.adot} or less</b>.</li><li>In his <b>last game</b> his yards after catch were at least <b>${YACS.over} above</b> his earlier average since 2023 and at least <b>${YACS.times}×</b> that average (4+ earlier games).</li></ul><div class="sg-sub">Games count when he had a target or a carry. The replay lean is small and could be luck.</div>` },
     // ---- GR1-D (Michael 2026-11-27, frozen today): the underdog subset of GR1. A NEW entry with its own freeze date; GR1 is unchanged. Chosen AFTER seeing that grass favorites were flat
     // (grass dogs 485-348, grass favorites about 0%), so it is a post hoc split of a rule that was itself found on the same data. Tracked forward only. ----
-    { id: "gr1d", n: 41, page: "ind", side: "under", label: "GR1-D", short: () => "Rushing Under on natural grass, team an underdog",
+    { id: "gr1d", n: 41, page: "ind", front: true, side: "under", label: "GR1-D", short: () => "Rushing Under on natural grass, team an underdog",
       title: "Game on natural grass and his team an underdog → QB or RB rushing yards Under", why: "The grass edge in GR1 was concentrated in underdogs; grass favorites were flat in the replay.",
       desc: () => `Bet a QB's or RB's <b>rushing yards Under</b> when both are true:<ul class="sg-ul"><li>The game is played on <b>natural grass</b>, home or away for the player (same surface list as GR1: in 2026 the turf stadiums are ${[...TURF26].filter((t) => t !== "LAR").join(", ")}; every other stadium, including Buffalo's new one, is grass). <b>Neutral-site and international games are left out.</b></li><li>His team is an <b>underdog</b> in the game (the opponent is favored by more than 0; a pick'em never fires). ${SPREAD_NOTE}</li></ul><div class="sg-sub"><b>Where it comes from:</b> GR1 with an underdog filter. It was added <b>after</b> seeing that grass favorites were flat in the same replay, so it is a split chosen from results, on top of a signal that was itself found on these three seasons. Expect the real edge to be smaller than the replay. <b>Overlap with GR1:</b> every GR1-D bet is also a GR1 bet; the two records are not additive. All underdog rushing Unders returned about +2.3% in the replay, so that is the baseline to beat, not zero.</div>` },
     // ---- RP1 (Michael 2026-11-27): receptions Under when the Under itself is priced -130 to -149. A price band, not a line move. Found on 2025 + 2026 wk 1-11 after a price-bucket split
@@ -220,7 +223,7 @@
       desc: () => `Bet a WR's or TE's <b>receptions Under</b> when the <b>Under price is between −130 and −149</b> (both ends included).<ul class="sg-ul"><li>The price is the Under price on the line being scored (the last line before kickoff; Weeks 1–15, the line about 3 hours before). Until kickoff, the list uses the latest price showing, so a player can join or leave the list when the price moves across the band.</li><li>No line-move, game or player-type condition. The odds are the only trigger.</li></ul><div class="sg-sub"><b>Where it comes from:</b> a price-bucket split of every receptions prop on 2025 and 2026 weeks 1 to 11 (2024 receptions did not exist yet; they were added 2026-12-13 as a blind test). The band was chosen <b>after</b> seeing that split, so those weeks are discovery, not a clean test. The neighbors in the same replay: Unders priced −115 to −129 returned about +4.2% and −150 to −164 about −1.6%, so the edge is not smooth across prices and part of it is probably noise. <b>Break-even:</b> 56.5% at −130 up to 59.8% at −149. <b>By position:</b> WR +13.6%, TE +1.6%. <b>Overlap:</b> a bet can also be a Rec Up, SP2 or WX1 bet.</div>` },
   ];
   const WX_HOW = `<div class="sg-sub">Checked about 20 minutes before kickoff. Before that, players show as Projected and don\'t count.</div>`;
-  const OPT0 = { qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 3, fh: 2, su: 1, nqb: 1, wx: 1, tr: 1, cup: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY Spike (Michael 2026-12-14); 1H NL // default toggle values
+  const OPT0 = { coach: 1, qbr2: 5, qbr4: 25, qbru: 2, cm1: 1, gs: 1, sy: 3, fh: 2, su: 1, nqb: 1, wx: 1, tr: 1, cup: 1 }; // QBRu avg 25; CM1 TE; GS RB; SY Spike (Michael 2026-12-14); 1H NL // default toggle values
   // Rules 1–3 for everyone; 4–8 only for people signed in to a Stix account (Google), Michael 2026-10-29.
   // Front-end gate only: the data behind every rule is in data.json, which anyone can download.
   const FREE_RULES = 3;
@@ -580,7 +583,9 @@
       else if (tab === "qbr1" || tab === "qbr4" || (tab === "qbru" && RL.opt.qbru !== 3)) cells = [`<b>${num(line)}</b>`, l3t];
       else if (tab === "qbr2" || tab === "qbru") cells = [`${num(pl)} → <b>${num(line)}</b> <b>${signed(line - pl)}</b>`, l3t];
       else cells = [`${num(pl)} → <b>${num(line)}</b>`, `${num(c.pm.act)} vs ${num(pl)} · ${Math.round(100 * (tab === "sc1" ? sh.trail : sh.lead))}% of plays ${tab === "sc1" ? "trailing" : "leading"} 7+`];
-      out.push({ c, rank: -koMs(c), cells, note });
+      // Coach Speak holds an Over and an Under signal, so each row carries its own side.
+      const cqSide = tab === "cqcrit" || tab === "cqrb" ? { side: TABS.find((t) => t.id === tab).side } : null;
+      out.push({ c, rank: -koMs(c), cells, note, ...cqSide });
     }
     out.sort((a, b) => b.rank - a.rank || a.c.p.name.localeCompare(b.c.p.name));
     return out;
@@ -1219,7 +1224,7 @@
     return `<div class="sgp-res">${why}<div class="sgp-hero"><b style="color:${col(d.roi)}">${pc(d.roi)}</b><b>${esc(d.rec)}</b></div>${mk ? `<p class="small muted sgp-key"><i class="sgp-key-s"></i>This signal <i class="sgp-key-m"></i>Market: ${esc(mk.m)}, no signal filter</p>` : ""}${h}</div>`;
   }
   // Info popup header (Michael 2026-11-21): the tile name and toggle spelled out in full words; tiles keep their short names.
-  const POPN = { qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑", ["All receivers", "High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
+  const POPN = { coach: ["Coach Speak", ["RB Cleared", "Called Out"]], qbru: ["QB Rush", { 1: "Line 25+", 2: "Average 25", 3: "Line up 5+" }], cm1: ["Line Lag", ["TE", "All receivers"]], gs: ["Game Script", ["RB", "WR/TE"]], sy: ["Low YPC", ["N=40", "45+", "Spike"]], fh: ["First Half", ["Line +30%", "No longest catch"]], bl200: ["Big Beat", null], su: ["Big Underdog", ["Yds", "Catch"]], sp5: ["Lil Dog", null], rrwt: ["Catch ↑", null], cup: ["Catch ↑", ["All receivers", "High season aDOT", "High season WOPR"]], nqb: ["New QB", ["Start 1–2", "Start 1"]], wx: ["Weather", ["Wind 18+ mph", "Rain 0.3+ in"]], tr: ["TR-UP3", ["Line up 10%+", "All"]] };
   const popLabel = (t) => { const e = t && POPN[t.id]; if (!e) return null; const v = RL.opt[t.id], o = e[1] ? (Array.isArray(e[1]) ? e[1][v - 1] : e[1][v]) : null; return o ? `${e[0]} · ${o}` : e[0]; };
   const togLabel = (t) => (t.opts ? `${t.label} · ${t.optFmt(RL.opt[t.id])}` : t.label);
   // Panel under the tiles (Michael 2026-11-28): the tile's own name and toggle as printed on the tile, a one-line explanation, and the same (i).
@@ -1416,7 +1421,7 @@
   }
   const seasonTally = (t) => tally(sigRec(t).all);
   // Toggles that keep their OPT0 default instead of auto-picking the best season setting (Michael 2026-11-16: QB-R4 opens on 25+, not 40+).
-  const PINNED_OPT = { qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true, nqb: true, wx: true, tr: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
+  const PINNED_OPT = { coach: true, qbr4: true, qbru: true, cm1: true, gs: true, sy: true, fh: true, su: true, nqb: true, wx: true, tr: true }; // QBRu opens on avg 25 (Michael 2026-11-20)
   function initOpts(tabs) {
     RL.optInit = RL.optInit || {};
     if (RL.optInit[SGPAGE] || !laWeeks().length) return;
@@ -1440,9 +1445,9 @@
     const scopeNow = SGPAGE === "ind" ? RL.scope : "season";
     const mWeeks = scopeNow === "month" ? new Set(Object.values(D.games).filter((g) => g.final && inMonth(g.ko)).map((g) => g.wk)) : null;
     const rows = tabs.map((t) => {
-      const r = sigRec(t), fz = RL.fwd ? fwdWk(t) : 0, sc = r.all.filter(inScope).filter((x) => x.r.wk >= fz);
+      const r = sigRec(t), fz = RL.fwd ? fwdWk(t) : 0, sc = fwdList(t, r.all.filter(inScope)); // fwdList also counts the part-week after a freeze (GR1-D: Week 12 Sunday/Monday)
       let by = scopeNow === "last" ? r.by.filter((x) => x.w === curWk() - 1) : scopeNow === "month" ? r.by.filter((x) => mWeeks.has(x.w)).map((x) => ({ w: x.w, list: x.list.filter(inScope) })) : r.by;
-      if (RL.fwd) by = by.filter((x) => x.w >= fz);
+      if (RL.fwd) by = by.map((x) => ({ w: x.w, list: fwdList(t, x.list) })).filter((x) => x.w >= fz || x.list.length);
       return { t, by, s: tally(sc) };
     });
     const rk = new Map(tabs.map((t) => [t.id, rankStat(t)]));
@@ -1759,7 +1764,7 @@
     inner += `<div class="sg-detail" id="sg-detail">${det}</div>`; // Indicators: placeDetail() moves this block under the picked tile
     setTimeout(placeGate, 0);
     setTimeout(placeDetail, 0);
-    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Four tiles live on Signals: QB Rush, TR-UP3, Called Out and RB Cleared. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : gsecRow("Signals", `<a class="ps-link" href="#/search/players">Player signals ›</a>`);
+    const head = SGPAGE === "ind" ? `${gsecRow("Signals · Indicators")}<p class="small"><a href="#/search" data-ind-back>← Back to Signals</a> <span class="muted">Four tiles live on Signals: QB Rush, TR-UP3, GR1-D and Coach Speak. Everything else is here, grouped by how it held up. Same tiles, charts and lists as Signals.</span></p>` : gsecRow("Signals", `<a class="ps-link" href="#/search/players">Player signals ›</a>`);
     const fwdNote = SGPAGE === "main" ? `<div class="sgview sg-seg" role="tablist" aria-label="Record shown"><button type="button" role="tab" aria-selected="${!!RL.fwd}" class="${RL.fwd ? "on" : ""}" data-sgrec="1">Forward Record</button><button type="button" role="tab" aria-selected="${!RL.fwd}" class="${RL.fwd ? "" : "on"}" data-sgrec="0">All 2026</button></div>` : RL.fwd ? `<p class="muted small sg-fwdnote">Since freeze: each tile counts only bets from the week its signal was frozen (Week ${FWD_WK0} for most; later for signals added after; GR1-D and NQB also count Week 12 Sunday/Monday games). Earlier weeks are discovery. Swipe left on the heading to go back.</p>` : "";
     SG_DRAWN = sgShape();
     return `<section id="rl" data-page="${SGPAGE}"${sgWide() ? ` class="sg-wide${sgCols() === 6 ? " sg-six" : sgCols() === 5 ? " sg-five" : sgCols() === 4 ? " sg-four" : ""}"` : ""}>${head}${fwdNote}${sgToggleHtml()}${inner}</section>`;
