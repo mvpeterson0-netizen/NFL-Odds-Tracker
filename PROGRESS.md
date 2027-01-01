@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 7:22 AM Central
+**Last updated:** Fri 8:20 AM Central
 
-**Status:** Waiting for the next scheduled run  
-**Current coach:** Mike LaFleur (Arizona Cardinals)  
-**Videos done:** 3,259  
-**Videos left:** 4  
-**Estimated finish:** Fri 7:42 AM Central
+**Status:** Working  
+**Current coach:** Jesse Minter (Baltimore Ravens)  
+**Videos done:** 3,260  
+**Videos left:** 5  
+**Estimated finish:** Fri 8:23 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
@@ -17,7 +17,7 @@ HC = head coach, OC = offensive coordinator.
 | Tennessee Titans | 83 | 0 | 0 | 0 |
 | Arizona Cardinals | 80 | 0 | 15 | 0 |
 | Atlanta Falcons | 80 | 0 | 0 | 0 |
-| Baltimore Ravens | 96 | 0 | 2 | 0 |
+| Baltimore Ravens | 97 | 0 | 2 | 0 |
 | Buffalo Bills | 73 | 0 | 18 | 0 |
 | Carolina Panthers | 113 | 0 | 1 | 0 |
 | Chicago Bears | 83 | 0 | 3 | 0 |
@@ -34,7 +34,7 @@ HC = head coach, OC = offensive coordinator.
 | Las Vegas Raiders | 93 | 0 | 0 | 0 |
 | Los Angeles Chargers | 69 | 0 | 0 | 0 |
 | Los Angeles Rams | 88 | 0 | 0 | 0 |
-| Miami Dolphins | 97 | 0 | 19 | 0 |
+| Miami Dolphins | 97 | 1 | 19 | 0 |
 | Minnesota Vikings | 54 | 0 | 14 | 0 |
 | New England Patriots | 74 | 0 | 14 | 0 |
 | New Orleans Saints | 148 | 0 | 15 | 0 |
