@@ -1,12 +1,12 @@
 # Coach quote job
 
-**Last updated:** Fri 8:20 AM Central
+**Last updated:** Fri 8:21 AM Central
 
-**Status:** Working  
+**Status:** Waiting for the next scheduled run  
 **Current coach:** Jesse Minter (Baltimore Ravens)  
 **Videos done:** 3,260  
 **Videos left:** 5  
-**Estimated finish:** Fri 8:23 AM Central
+**Estimated finish:** Fri 8:42 AM Central
 
 Reload to refresh. It updates about every 5 minutes while the job is running. If the time above is more than a day old, the job or the laptop is off.
 
