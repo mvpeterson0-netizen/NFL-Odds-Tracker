@@ -357,7 +357,7 @@
   function accountBox() {
     if (!ready()) return "";
     const del = A.confirmDelete
-      ? `<div class="ac-del"><p class="small"><b>Delete your account?</b> This permanently removes your email and every pick. It can't be undone.</p>
+      ? `<div class="ac-del"><p class="small"><b>Delete your account?</b> Stix and Dime share one account. This permanently removes your email and every pick in both apps. It can't be undone.</p>
           <button id="ac-del-yes" class="ac-danger" ${A.busy ? "disabled" : ""}>${A.busy ? "Deleting…" : "Yes, delete everything"}</button> <button id="ac-del-no">Cancel</button></div>`
       : `<button id="ac-del" class="ac-link">Delete my account</button>`;
     return `<div class="panel ac"><h3>Account</h3><div class="body">
