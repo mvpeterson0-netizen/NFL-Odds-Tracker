@@ -483,3 +483,4 @@ run_utc,finished_utc,trigger,status,built,summary,error
 2027-01-02T15:10:26Z,2027-01-02T15:10:38Z,workflow_dispatch,ok,no,"odds: provider PropLine | espn: 366 status notes, headlines for 81 players (unchanged) | context log: 2 rows added",
 2027-01-02T15:15:28Z,2027-01-02T15:16:40Z,workflow_dispatch,error,no,odds: provider PropLine | odds: key #1 events call failed (PropLine odds HTTP 504),RuntimeError: Odds API events call failed with every key
 2027-01-02T15:20:23Z,2027-01-02T15:20:34Z,workflow_dispatch,error,no,odds: provider PropLine | odds: key #1 events call failed (PropLine odds HTTP 503),RuntimeError: Odds API events call failed with every key
+2027-01-02T15:25:27Z,2027-01-02T15:26:37Z,workflow_dispatch,error,no,odds: provider PropLine | odds: key #1 events call failed (PropLine odds HTTP 504),RuntimeError: Odds API events call failed with every key
